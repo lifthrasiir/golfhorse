@@ -47,7 +47,9 @@ def quote(s):
 # we also don't have EOF, so we need some extra chunks that is harmless to the stream.
 # extra_chunk_func is called (possibly multiple times) with the remaining number of bits;
 # the caller can return some chunk, or None if the next possible chunk won't fit there.
-def encode_bq_v1(chunks, extra_chunk_func):
+#
+# nfullbits: normally 10, but one can try 9 to see if code size can be reduced w/o affecting data
+def encode_bq_v1(chunks, extra_chunk_func, nfullbits=10):
     # we also have a set of forbidden bytes, that are worked around with
     # "widen" bytes that are actually two-byte UTF-8 seqs U+0400..07FF,
     # encoding 10 full bits instead of almost 7 bits.
@@ -75,14 +77,14 @@ def encode_bq_v1(chunks, extra_chunk_func):
             while holesz < nbits:
                 widen = len(vv) in widen_offsets
                 vv.append((0, 0, widen))
-                holesz += 10 if widen else 7
+                holesz += nfullbits if widen else 7
             holesz -= nbits
 
             i = len(vv) - 1
             while True:
                 assert i >= 0
                 v, n, widen = vv[i]
-                nn = 10 if widen else 7
+                nn = nfullbits if widen else 7
                 if n < nn:
                     m = min(nn - n, nbits)
                     v |= (bits & ((1 << m) - 1)) << n
@@ -109,7 +111,7 @@ def encode_bq_v1(chunks, extra_chunk_func):
     ret = []
     for v, n, widen in vv:
         if widen:
-            ret.append(chr(v | 0x400))
+            ret.append(chr(v | (1 << nfullbits)))
         else:
             # try two kinds of padding, probably should work
             w = v | (0b1111111 >> n << n) # try ones first, for the sake of compatibility
@@ -140,6 +142,27 @@ def encode_bq_v2(buf):
 # for the debugging
 def encode_bq_v2_escape(buf):
     return ''.join('\\u%04x' % ord(c) for c in encode_bq_v2(buf))
+
+# this version is suited for smaller applications with the previous byte is always buffered.
+# it is a strict seven-bit encoder with invalid bytes _altering_ the previous byte,
+# so that `bits = (bits << 7) ^ current_char` can be used in the decoding loop.
+def encode_bq_v3(buf):
+    ret = []
+    for v in buf:
+        assert 0 <= v < 128, v
+        if valid_byte(v):
+            ret.append(v)
+        else:
+            assert buf, 'first byte should be valid'
+            found = False
+            for excess in range(1, 128):
+                if valid_byte(excess ^ ret[-1]):
+                    ret[-1] ^= excess
+                    ret.append((excess << 7) | v)
+                    found = True
+                    break
+            assert found, 'no valid byte pair possible? this should be impossible'
+    return ''.join(map(chr, ret))
 
 # for strict bitstreams, we can put guard bits (here, 1) with simpler code:
 # (c|128) if c is narrow, c if c is wide (because it is always guard bit set).
