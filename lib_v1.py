@@ -205,6 +205,16 @@ def encode_huff_v1(s):
 
     return tab, codes
 
+# token_to_bit should return non-zero value, zero is used as a length separator
+def encode_huff_codetab_v1(codetab, token_to_bit):
+    arr = []
+    for codes in codetab:
+        if not codes:
+            arr.append('')
+        else:
+            arr.append(''.join(chr(token_to_bit(c)) for c, _, _ in codes))
+    return quote('\0'.join(arr))
+
 # XXX probably broken.
 def encode_lzw_v1(s, max_dict_size):
     forward = []
