@@ -170,6 +170,7 @@ def encode_bq_v3(buf):
 def adjust_bq_for_bitstream(s):
     return ''.join(chr(ord(c) ^ 128) if '\u0400' <= c <= '\u07ff' else c for c in s)
 
+# XXX this is currently unpredictable
 def encode_huff_v1(s):
     counter = Counter(s)
     freqlist = counter.most_common()

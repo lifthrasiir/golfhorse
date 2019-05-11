@@ -22,7 +22,7 @@ endef
 
 $(eval $(call LEADERBOARD,pokemon,4,1))
 $(eval $(call LEADERBOARD,sigbovik,3,1))
-$(eval $(call LEADERBOARD,ten-hundred,4,1))
+$(eval $(call LEADERBOARD,ten-hundred,5,1))
 $(eval $(call LEADERBOARD,oeis,1,1))
 $(eval $(call LEADERBOARD,wordlist,2,1))
 
