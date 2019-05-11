@@ -24,7 +24,7 @@ $(eval $(call LEADERBOARD,pokemon,2,1))
 $(eval $(call LEADERBOARD,sigbovik,3,1))
 $(eval $(call LEADERBOARD,ten-hundred,4,1))
 $(eval $(call LEADERBOARD,oeis,1,1))
-$(eval $(call LEADERBOARD,wordlist,1,1))
+$(eval $(call LEADERBOARD,wordlist,2,1))
 
 .PHONY: all up
 all: $(LEADERBOARDS) up
