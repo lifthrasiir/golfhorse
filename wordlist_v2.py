@@ -1,4 +1,4 @@
-# 20190512 "" 120329B (not yet submitted)
+# 20190512 "" 120318B (not yet submitted)
 
 import re
 import math
@@ -120,41 +120,42 @@ def encode_bigrams(bigrams):
 encoded_bigrams = encode_bigrams(bigrams)
 
 js = '''
-s = `<ENCODED>`;
 r = -1; // -1 or next 7 bits to read, used for handling wide "bytes"
 t = <INITIALSTATE>; // rANS state
 
-M = <2^(MODELPREC+1)>;
-
-D = []; // precalculated reciprocals
-for (i = 1; i < <2*MODELMAXCOUNT+2>; i += 2) D.push(M / i | 0);
+D = [
+    M = <2^(MODELPREC+1)>
+]; // precalculated reciprocals
+for (i = 3; i < <2*MODELMAXCOUNT+2>; i += 2) D.push(M / i | 0);
 
 // initialize models
+A = Array;
 m = [...'12233333'] // context orders plus one (for bitwise contexts)
     .map(i => [
-        Array(1 << <CODEBITS> * i).fill(0), // count
-        Array(1 << <CODEBITS> * i).fill(M/4), // predictions
-        [0] // weight and some additional values
+        A(1 << <CODEBITS> * i).fill(0), // count
+        A(1 << <CODEBITS> * i).fill(M/4), // predictions
+        [0] // weight
     ]);
 
-z = []; // decoded data (required for context)
-a = ""; // current word
+z = [ // decoded data (required for context)
+    a = "" // current word
+];
 
 // decode and print word
 e = d =>
     // bigram? (never zero; NaN is considered falsy)
-    (x = <ENCODEDBIGRAMS>.charCodeAt(d - <26+NUMNLCODE>)) ?
+    (x = <ENCODEDBIGRAMS>[K](d - <26+NUMNLCODE>)) ? // K is initialized below
         // "bigrams" can be recursively decoded
         e(x % <2^CODEBITS>, e(x >> <CODEBITS>))
     : d < <NUMNLCODE> ?
         // newlines and delta encoding
-        a = a.substr(console.log(a), a.length - d)
+        a = a.slice(console.log(a), a.length - d)
     :
         // alphabets
         a += String.fromCharCode(<97-NUMNLCODE> + d);
 
 for (
-    i = k = 0 // i: read position (in s), k: write position (in z)
+    i = k = 0 // i: read position (in encoded), k: write position (in z)
 ;
     k < <DECODEDLEN>
 ;
@@ -212,11 +213,11 @@ for (
             t = (b ? q : M-q) * (t >> <MODELPREC+1>) + t % M - !b * q
         ;
             // renormalize if needed
-            t < 1 << 21
+            t < M << <20-MODELPREC>
         ;
             r = r ? y & 127 : -1
         )
-            y = ~r ? r : s.charCodeAt(i++),
+            y = ~r ? r : `<ENCODED>`[K = 'charCodeAt'](i++),
             // if wide, consult the lookup table.
             // if narrow, the lookup table evaluates to undefined so y is used instead.
             t = t << 7 | ([,13,36,92,96][r = y >> 7] || y)
@@ -231,6 +232,7 @@ js = js.replace('<CODEBITS>', str(CODEBITS))
 js = js.replace('<2^CODEBITS>', str(1 << CODEBITS))
 js = js.replace('<MODELPREC>', str(MODELPREC))
 js = js.replace('<MODELPREC+1>', str(MODELPREC + 1))
+js = js.replace('<20-MODELPREC>', str(20 - MODELPREC))
 js = js.replace('<2^(MODELPREC+1)>', str(2 << MODELPREC) if MODELPREC < 16 else '2<<%d' % MODELPREC)
 js = js.replace('<MODELMAXCOUNT>', str(MODELMAXCOUNT))
 js = js.replace('<2*MODELMAXCOUNT+2>', str(2 * MODELMAXCOUNT + 2))

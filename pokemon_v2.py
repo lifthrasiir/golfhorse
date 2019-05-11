@@ -20,7 +20,7 @@ def prefix_code(wordlist, maxprefixlen):
 
 MAXPREFIXLEN = max(ord(c) for c in prefix_code(wordlist, 31) if '\0' <= c <= '\x1f')
 
-# token can consist of multiple characters in radix (maxprefixlen+28)
+# token can consist of multiple characters in radix (maxprefixlen+36)
 #
 # 0 (stop, not used for intermediate digits)
 # 1..maxprefixlen+1 (newline, will preserve 0.. first characters)

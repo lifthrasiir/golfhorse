@@ -20,7 +20,7 @@ $(1).js: $(1)_v$(2).py lib_v$(3).py $(1).txt
 	$$(PYTHON) $$<
 endef
 
-$(eval $(call LEADERBOARD,pokemon,2,1))
+$(eval $(call LEADERBOARD,pokemon,4,1))
 $(eval $(call LEADERBOARD,sigbovik,3,1))
 $(eval $(call LEADERBOARD,ten-hundred,4,1))
 $(eval $(call LEADERBOARD,oeis,1,1))
