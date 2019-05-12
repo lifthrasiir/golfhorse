@@ -1,4 +1,4 @@
-# 20190512 "" 2406B (not yet submitted, may need multiple runs)
+# 20190513 "" 2399B (not yet submitted, may need multiple runs)
 
 import re
 from collections import Counter
@@ -77,9 +77,8 @@ def build_bits(tokens, codes):
         codelen, code = codes[tok]
         #if k < 20: print(bin(code)[2:].zfill(codelen))
         chunks.extend([b] for b in encode_bits(code, codelen))
-    return encode_bq_v1(chunks, lambda nbits: None if nbits <= codes['z'][0] else 1/0)
+    return encode_bq_v4(chunks, lambda nbits: [1] * nbits)
 encoded = build_bits(besttokens, bestcodes)
-encoded = adjust_bq_for_bitstream(encoded)
 
 js = '''
 k = [
@@ -97,10 +96,15 @@ for (c<SPACE>of <CODETAB>)
     ) ? 1 : b;
 //console.log(k);
 
-for (c<SPACE>of <ENCODED>)
+for (c<SPACE>of `<ENCODED>`)
     // bit reading loop
     for (
-        c = c[C]() ^ 128 // see adjust_bq_for_bitstream
+        c = c[C](),
+        // 1xxxxxxxx00 -> 1xxxxxxxx00 01101
+        // 1xxxxxxxx01 -> 1xxxxxxxx01 00100
+        // 1xxxxxxxx10 -> 1xxxxxxxx10 11100
+        // 1xxxxxxxx11 -> 1xxxxxxxx11 00000
+        c = c >> 7 ? c << 5 | [13,4,28][c & 3] : c ^ 128
     ;
         c>1
     ;

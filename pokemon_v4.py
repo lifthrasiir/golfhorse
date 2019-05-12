@@ -1,4 +1,4 @@
-# 20190512 "" 3181B (not yet submitted, may need multiple runs)
+# 20190513 "" 3179B (not yet submitted, may need multiple runs)
 
 import re
 from lib_v1 import *
@@ -98,15 +98,14 @@ encoded = build_bits(besttokens, bestcodes)
 
 js = '''
 k = [
-    C = "charCodeAt"
+    b = u = <GUARDBITS> // u: currently read bits
 ];      // codes; k[bits_with_guard] -> tokenbits
         // it will result in a rather large array (up to 81M),
         // should be fine for V8 however
 
 // build huffman mapping k
-b = u = <GUARDBITS>; // u: currently read bits
 for (c<SPACE>of <CODETAB>)
-    b += (k[b] = c[C]()) ? 1 : b;
+    b += (k[b] = c[C = "charCodeAt"]()) ? 1 : b;
 //console.log(k);
 
 j =     // specials position (coerced to int)
