@@ -13,19 +13,21 @@ with open('oeis.txt', encoding='utf-8') as f:
 # endcode+1..127: add a new entry -(127-endcode)..-1
 # 128..255: append 7 more bits to previous
 
+CODEBITS = 8
 ENDCODE = 97
 
 def seq_to_codes(seq):
     ret = []
     prev = 0
+    MINNUM = -((1 << (CODEBITS - 1)) - 1 - ENDCODE)
     for v in seq:
         prev, v = v, v - prev
         vv = []
-        while not (-(127 - ENDCODE) <= v < ENDCODE):
-            vv.append(0x80 | (v & 0x7f))
-            v >>= 7
+        while not (MINNUM <= v < ENDCODE):
+            vv.append((1 << (CODEBITS - 1)) | (v & ((1 << (CODEBITS - 1)) - 1)))
+            v >>= CODEBITS - 1
         if v < 0:
-            vv.append(v + 0x80)
+            vv.append(v + (1 << (CODEBITS - 1)))
         else:
             vv.append(v)
         ret.extend(reversed(vv))
@@ -36,7 +38,6 @@ codes = []
 for seq in seqlist:
     codes.extend(seq_to_codes(seq))
 
-CODEBITS = 8
 model = lambda: charwise_model_v1(CODEBITS)
 model = context_model_v1(model, CODEBITS, 2) # order 2 (0,1)
 
@@ -110,7 +111,7 @@ for (
     v -= <2^CODEBITS>,
     c = c % <2^CODEBITS> << <CODEBITS> | v,
 
-    v >> 7 ?
+    v >> <CODEBITS-1> ?
         // append to current value
         s[j] = s[j] << <CODEBITS-1>n | B(v & <2^(CODEBITS-1)-1>)
     : v - <ENDCODE> ?
