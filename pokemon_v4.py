@@ -1,4 +1,4 @@
-# 20190513 "" 3179B (not yet submitted, may need multiple runs)
+# 20190513 "" 3178B (not yet submitted, may need multiple runs)
 
 import re
 from lib_v1 import *
@@ -105,11 +105,15 @@ k = [
 
 // build huffman mapping k
 for (c<SPACE>of <CODETAB>)
-    b += (k[b] = c[C = "charCodeAt"]()) ? 1 : b;
+    b += (
+        k[b] = c[C = "charCodeAt"](
+            j =    // specials position (coerced to int)
+            w = "" // current word
+                   // (both coerced to 0)
+        )
+    ) ? 1 : b;
 //console.log(k);
 
-j =     // specials position (coerced to int)
-w = ""; // current word
 for (c<SPACE>of `<ENCODED>`)
     // bit reading loop
     for (
