@@ -123,7 +123,7 @@ def encode_bq_v1(chunks, extra_chunk_func, nfullbits=10):
 
 # this version is suited for larger applications where the decoder can use more code bytes.
 # it is a strict seven-bit encoder with invalid bytes escaped as U+0080..027F w/ next 7 bits.
-INVALID_OFFSETS = {13: 0x80, 36: 0x100, 92: 0x180, 96: 0x200}
+INVALID_OFFSETS_V2 = {13: 0x80, 36: 0x100, 92: 0x180, 96: 0x200}
 def encode_bq_v2(buf):
     ret = []
     offset = 0
@@ -135,7 +135,7 @@ def encode_bq_v2(buf):
         elif valid_byte(v):
             ret.append(v)
         else:
-            offset = INVALID_OFFSETS[v]
+            offset = INVALID_OFFSETS_V2[v]
     assert offset == 0, 'suboptimal encoding, put more padding bits to solve this issue'
     return ''.join(map(chr, ret))
 
@@ -162,6 +162,52 @@ def encode_bq_v3(buf):
                     found = True
                     break
             assert found, 'no valid byte pair possible? this should be impossible'
+    return ''.join(map(chr, ret))
+
+# this version is suited when optimal encoding (7 bit per byte) is desired.
+# wide byte encodes invalid_byte[xx] yyyyyyyy to a bit pattern of 1yyyyyyyyxx
+# in order to easily packed to the bit reader where the LSB is extracted each time.
+# note that in this way, wide byte has more information than two narrow bytes unlike others.
+#
+# it receives chunks of bits like encode_bq_v1, but no atomic decoding is expected.
+# extra_chunk_func is same to encode_bq_v1, but should not return None.
+# invalid_order can be used to toy with different invalid byte encodings.
+def encode_bq_v4(chunks, extra_chunk_func, invalid_order=(13, 36, 92, 96)):
+    ret = []
+    k = 0
+    v = 0
+    n = 0
+    wide = -1 # if non-negative, n can go to 8 instead of normal 7
+
+    while True:
+        chunk = None
+        try:
+            chunk = chunks[k]
+            k += 1
+        except IndexError:
+            if n > 0 or wide >= 0: # we are done at the char boundary
+                chunk = extra_chunk_func((7 + (wide >= 0)) - n)
+                assert chunk is not None, 'extra chunk should be given'
+            else:
+                break
+
+        for b in chunk:
+            assert 0 <= b < 2, b
+            v |= b << n
+            n += 1
+            if n == 7 + (wide >= 0):
+                if wide >= 0:
+                    ret.append(0x400 | v << 2 | wide)
+                    v = n = 0
+                    wide = -1
+                elif valid_byte(v):
+                    ret.append(v)
+                    v = n = 0
+                    wide = -1
+                else:
+                    wide = invalid_order.index(v)
+                    v = n = 0
+
     return ''.join(map(chr, ret))
 
 # for strict bitstreams, we can put guard bits (here, 1) with simpler code:
