@@ -1,4 +1,4 @@
-# 20190513 "" 12998B (not yet submitted)
+# 20190513 "" 12314B (not yet submitted)
 
 import re
 from lib_v1 import *
@@ -52,7 +52,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 16. 000120 popcount from 0
     ([0,1,1,2,1,2,2], 'P(n)'),
     # 17. 002487 [0, 1, even -> a(n/2); odd -> a((n-1)/2) + a((n+1)/2)]
-    #([0,1,1,2,1,3,2], 'n<2?n:n&1?s[n>>1]+s[~-n/2]:s[n/2]'),
+    ([0,1,1,2,1,3,2], 'n<2?n:n&1?s[n>>1]+s[-~n/2]:s[n/2]'),
     # 18. 000045 fibonacci 0 1 1 2...
     ([0,1,1,2,3,5,8], 'n<2?n:s[n-1]+s[n-2]'),
     # 19. 000081 # unlabeled rooted trees w/ n nodes
@@ -66,21 +66,21 @@ FORMULAE = [ # (prefix, replacement formula)
     # 23. 000311 # total partitions of n
     ([0,1,1,4,26,236,2752], ''),
     # 24. 002275 repunit
-    ([0,1,11,111,1111], 'n&&"1".repeat(n)'),
+    ([0,1,11,111,1111], 'n&&10n**B(n)/9n'),
     # 25. 000583 n^4
     ([0,1,16,81], 'n*n*n*n'),
     # 26. 005811 # ones in gray code of n
-    ([0,1,2,1,2,3,2,1], 'n?s[n>>1]+(s[n>>1]+n)%2:0'),
+    ([0,1,2,1,2,3,2,1], 'n&&s[n>>1]+(s[n>>1]+n)%2'),
     # 27. 000720 # primes <= n
     ([0,1,2,2,3,3,4,4], ''),
     # 28. 001477 0 1 2 3...
     ([0,1,2,3,4,5,6,7,8,9,10], 'n'),
     # 29. 002113 palindromes in base 10
-    #([0,1,2,3,4,5,6,7,8,9,11], 'n<10?n:n<19?n*11-99:n*10.1-101|0'),
+    ([0,1,2,3,4,5,6,7,8,9,11], 'n<10?n:n<19?n*11-99:(n-9)*10.1|0'),
     # 30. 001481 x^2 + y^2
     ([0,1,2,4,5,8,9,10], ''),
     # 31. 000129 [0, 1, 2a(n-1) + a(n-2)]
-    ([0,1,2,5,12,29], 'n<2?n:2*s[n-1]+s[n-2]'),
+    ([0,1,2,5,12,29], 'n<2?n:s[n-1]+s[n-1]+s[n-2]'),
     # 32. 003136 x^2 + xy + y^2
     ([0,1,3,4,7,9,12,13], ''),
     # 33. 000217 triangular
@@ -96,7 +96,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 38. 000326 pentagonal
     ([0,1,5,12,22,35,51], 'n*(3*n-1)/2'),
     # 39. 000330 square pyramidal
-    #([0,1,5,14,30,55,91], 'n*~-n*(2*n+1)/6'),
+    ([0,1,5,14,30,55,91], 'n*-~n*(2*n+1)/6'),
     # 40. 000578 n^3
     ([0,1,8,27,64,125], 'n*n*n'),
     # 41. 005843 0 2 4 6...
@@ -125,75 +125,75 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,1,1,0,1,1,0,0], ''),
     # 53. 000012 1 1 1 1...
     ([1,1,1,1,1,1], '1'),
-    # 54. 
+    # 54. 007318 binomial/combination coeffs
     ([1,1,1,1,2,1,1,3], ''),
-    # 55. 
+    # 55. 008279 permutation coeffs
     ([1,1,1,1,2,2,1,3], ''),
-    # 56. 
-    ([1,1,1,1,2,3,5,9], ''),
-    # 57. 
-    ([1,1,1,1,2,3,5,9], ''),
-    # 58. 
+    # 56. 000048 # n-bead necklaces w/ 2 colors
+    ([1,1,1,1,2,3,5,9,16], ''),
+    # 57. 000602 # unlabeled rooted trees w/ n nodes and degrees <= 4
+    ([1,1,1,1,2,3,5,9,18], ''),
+    # 58. 000055 # trees w/ n unlabeled nodes
     ([1,1,1,1,2,3,6,11], ''),
-    # 59. 
+    # 59. 006966 # lattices w/ n unlabeled nodes
     ([1,1,1,1,2,5,15,53], ''),
-    # 60. 
+    # 60. 008277 stirling numbers of second kind, s(0,0)=1; s(0,k)=0; s(n,k)=s(n-1,k-1)+k*s(n-1,k)
     ([1,1,1,1,3,1,1,7], ''),
-    # 61. 
+    # 61. 008292 eulerian numbers, t(0,0)=1; t(n,k)=k*t(n-1,k)+(n-k+1)*t(n-1,k-1)
     ([1,1,1,1,4,1,1,11], ''),
-    # 62. 
+    # 62. 000688 # abelian groups of order n
     ([1,1,1,2,1,1,1,3], ''),
-    # 63. 
+    # 63. 001055 mult. partition func.
     ([1,1,1,2,1,2,1,3], ''),
-    # 64. 
+    # 64. 038566 canonical bijection of rationals <= 1 (num.) ~= 020652
     ([1,1,1,2,1,3,1,2], ''),
-    # 65. 
+    # 65. 002033 # perfect partitions of n
     ([1,1,1,2,1,3,1,4], ''),
-    # 66. 
+    # 66. 000009 # partitions of n into distinct parts; coeffs of prod x=1..inf {1 + x^m}
     ([1,1,1,2,2,3,4,5], ''),
-    # 67. 
+    # 67. 002572 # partitions of 1 into 2^-k
     ([1,1,1,2,3,5,9,16], ''),
-    # 68. 
-    ([1,1,1,2,3,6,11,22], ''),
-    # 69. 
+    # 68. 002083 [1, even -> 2a(n-1); odd -> 2a(n-1) - a((n-1)/2)]
+    #([1,1,1,2,3,6,11,22], 'n?2*s[n-1]-n%2*s[n>>2]:1'),
+    # 69. 000105 # free polyominos
     ([1,1,1,2,5,12,35,108], ''),
-    # 70. 
+    # 70. 000109 # simplical polyhedra w/ n nodes
     ([1,1,1,2,5,14,50,233], ''),
-    # 71. 
+    # 71. 000111 up/down
     ([1,1,1,2,5,16,61,272], ''),
-    # 72. 
+    # 72. 003094 # unlabeled connected planar simple graphs w/ n nodes
     ([1,1,1,2,6,20,99,646], ''),
-    # 73. 
+    # 73. 001349 # connected graphs w/ n nodes
     ([1,1,1,2,6,21,112,853], ''),
-    # 74. 
-    ([1,1,1,3,16,125,1296], ''),
-    # 75. 
+    # 74. 000272 [1, n^(n-2)]
+    ([1,1,1,3,16,125,1296], 'n<2?1:B(n)**B(n-2)'),
+    # 75. 001227 # odd divisors of n
     ([1,1,2,1,2,2,2,1], ''),
-    # 76. 
+    # 76. 020652 canonical bijection of positive rationals (num.) ~= 038566
     ([1,1,2,1,3,1,2,3], ''),
-    # 77. 
+    # 77. 038568 canonical bijection of positive rationals (num.)
     ([1,1,2,1,3,2,3,1], ''),
-    # 78. 
-    ([1,1,2,2,3,3,3,3], ''),
-    # 79. 
+    # 78. 070939 binary length of n
+    ([1,1,2,2,3,3,3,3], 'n<2?1:1+s[n>>1]'),
+    # 79. 002322 reduced totient = Carmichael lambda
     ([1,1,2,2,4,2,6,2], ''),
-    # 80. 
+    # 80. 000010 totient
     ([1,1,2,2,4,2,6,4], ''),
-    # 81. 
+    # 81. 000019 # primitive permutation groups of degree n
     ([1,1,2,2,5,4,7,7], ''),
-    # 82. 
+    # 82. 000793 landau's, max LCM of partitions of n
     ([1,1,2,3,4,6,6,12], ''),
-    # 83. 
+    # 83. 000041 # partitions of n
     ([1,1,2,3,5,7,11,15], ''),
-    # 84. 
-    ([1,1,2,3,6,10,20,35], ''),
-    # 85. 
+    # 84. 001405 binomial(n, floor(n/2)) = binomial(n, ceil(n/2))
+    #([1,1,2,3,6,10,20,35], 'n<2?n:(2*s[n-1]+4*~-n*s[n-2])/-~n'),
+    # 85. 005230 stern's
     ([1,1,2,3,6,11,20,40], ''),
-    # 86. 
-    ([1,1,2,3,8,15,48], ''),
-    # 87. 
-    ([1,1,2,4,10,26,76], ''),
-    # 88. 
+    # 86. 006882 double factorial n!!
+    ([1,1,2,3,8,15,48], 'n<2?1:n*s[n-2]'), # within bounds
+    # 87. 000085 # involutions on n letters
+    #([1,1,2,4,10,26,76], 'n?s[n-1]+~-n*s[n-2]:1'),
+    # 88. 005470 # unlabeled planar simple graphs w/ n nodes
     ([1,1,2,4,11,33,142], ''),
     # 89. 
     ([1,1,2,4,11,34,156], ''),
@@ -245,8 +245,8 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,1,3,7,19,51,141], ''),
     # 113. 
     ([1,1,4,1,6,4,8,1], ''),
-    # 114. 
-    ([1,1,4,27,256,3125], ''),
+    # 114. 000312 n^n
+    ([1,1,4,27,256,3125], 'B(n)**B(n)'),
     # 115. 
     ([1,1,4,29,355,6942], ''),
     # 116. 
@@ -259,11 +259,11 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,2,1,3,1,2,1,4], ''),
     # 120. 
     ([1,2,1,3,1,3,2,4], ''),
-    # 121. 
+    # 121. 020653 canonical bijection of positive rationals (denom.)
     ([1,2,1,3,1,4,3,2], ''),
     # 122. 
     ([1,2,1,4,1,2,1,8], ''),
-    # 123. 000111 up/down
+    # 123. 000182 tangent/zag
     ([1,2,16,272,7936,353792], ''),
     # 124. 
     ([1,2,2,1,1,2,1,2], ''),
@@ -279,12 +279,12 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,2,3,2,5,3,7,2], ''),
     # 130. 
     ([1,2,3,3,4,4,5,5], ''),
-    # 131. 
-    ([1,2,3,4,5,6,7,8], ''),
-    # 132. 
-    ([1,2,3,4,5,7,8,9], ''),
-    # 133. 
-    ([1,2,3,4,5,7,8,9], ''),
+    # 131. 000027 positive
+    ([1,2,3,4,5,6,7,8,9], 'n+1'),
+    # 132. 005100 deficient
+    ([1,2,3,4,5,7,8,9,10], ''),
+    # 133. 000961 primes^k (k>=0)
+    ([1,2,3,4,5,7,8,9,11], ''),
     # 134. 
     ([1,2,3,4,6,8,13,18], ''),
     # 135. 
@@ -327,32 +327,32 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,3,5,7,9,11,13,15], ''),
     # 154. 
     ([1,3,7,9,13,15,21], ''),
-    # 155. 
-    ([1,3,9,27,81,243], ''),
-    # 156. 
-    ([1,4,16,64,256], ''),
-    # 157. 
+    # 155. 000244 3^n
+    ([1,3,9,27,81,243], '3**n'), # within bounds
+    # 156. 000302 4^n
+    ([1,4,16,64,256], '4**n'), # within bounds
+    # 157. 004018 theta series of square lattice
     ([1,4,4,0,4,8,0], ''),
-    # 158. 
+    # 158. 018252 nonprimes
     ([1,4,6,8,9,10,12], ''),
-    # 159. 
+    # 159. 035099 McKay-Thompson series of class 2B for the monster group
     ([1,40,276,-2048], ''),
-    # 160. 
+    # 160. 001157 sum of squares of divisors
     ([1,5,10,21,26,50], ''),
-    # 161. 
+    # 161. 000521 q-expansion of modular function j
     ([1,744,196884], ''),
-    # 162. 
+    # 162. 005101 abundant numbers
     ([12,18,20,24,30], ''),
-    # 163. 
-    ([2,1,3,4,7,11,18], ''),
-    # 164. 
+    # 163. 000032 lucas, [2, 1, a(n-1) + a(n-2)]
+    ([2,1,3,4,7,11,18], 'n<2?2-n:s[n-1]+s[n-2]'),
+    # 164. 246655 primes^k (k>0)
     ([2,3,4,5,7,8,9,11], ''),
     # 165. 000040 primes
     ([2,3,5,7,11,13,17], ''),
     # 166. 000043 mersenne exponents
     ([2,3,5,7,13,17,19], ''),
-    # 167. 000058 [2, a(n-1)^2 - a(n) + 1]
-    ([2,3,7,43,1807], ''),
+    # 167. 000058 [2, a(n)^2 - a(n) + 1]
+    ([2,3,7,43,1807], 'n?s[n-1]*s[n-1]-s[n-1]+1n:2n'),
     # 168. 000609 # threshold functions of ~n vars
     ([2,4,14,104,1882], ''),
     # 169. 001113 e
@@ -368,7 +368,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 174. 001358 semiprimes
     ([4,6,9,10,14,15], ''),
     # 175. 000396 perfect numbers
-    ([6,28,496,8128], ''),
+    ([6,28,496,8128], '(x=2n**B(' + quote(''.join(map(chr, [1,2,4,6,12,16,18,30,60,88]))) + '[C](n)))*(x+x-1n)'),
     # 176. 001034 orders of non-cyclic simple groups
     ([60,168,360,504], ''),
 ]
@@ -380,8 +380,8 @@ def seq_to_codes(seq):
     seq_formula = None
     for prefix, formula in FORMULAE:
         assert (len(seq) >> (CODEBITS-1)) == 0, 'sequence is too long'
-        if formula and seq[:len(prefix)] == prefix:
-            assert not seq_formula, 'multiple formula for one sequence'
+        if seq[:len(prefix)] == prefix:
+            assert seq_formula is None, 'multiple formula for one sequence %r' % prefix
             seq_formula = formula
     if seq_formula:
         assert '\0' not in seq_formula, 'formula %r contains null byte' % formula
@@ -405,8 +405,8 @@ def seq_to_codes(seq):
     return ret
 
 codes = []
-for seq in seqlist:
-    codes.extend(seq_to_codes(seq))
+for seq in sorted(map(seq_to_codes, seqlist)):
+    codes.extend(seq)
 
 model = lambda: charwise_model_v2(CODEBITS)
 model = context_model_v1(model, CODEBITS, 2) # order 2 (0,1)
@@ -471,7 +471,15 @@ s = [
     B = BigInt
 ]; // current sequence
 
-L = console.log;
+L = x =>
+    s = [
+        // equivalent to n = -1
+        n = ~console.log(
+            // force toString, console.log does fancy things
+            x + ''
+        )
+    ];
+
 P = x => x && P(x>>1) + x%2; // popcount function used in formulae
 
 for (
@@ -492,11 +500,7 @@ for (
             o += String.fromCharCode(v)
         :
             // formula done, build and reset the sequence
-            s = [
-                n = ~L(
-                    eval(o.repeat(k, k = 0) + ';s') + ''
-                )
-            ]
+            L(eval(o.repeat(k, k = 0) + ';s'))
     : v >> <CODEBITS-1> ?
         ~n ?
             // append to current value
@@ -512,13 +516,7 @@ for (
         s[++n] = B(v -= (v > <ENDCODE>) << <CODEBITS-1>)
     :
         // flush and reset the sequence
-        s = [
-            // equivalent to n = -1
-            n = ~L(
-                // force toString, console.log does fancy things
-                s.map(v => w += v, w = 0n) + ''
-            )
-        ]
+        L(s.map(v => w += v, w = 0n))
 )
     for (
         v = 1;
@@ -545,7 +543,7 @@ for (
         ;
             r = r ? y & 127 : -1
         )
-            y = ~r ? r : `<ENCODED>`.charCodeAt(i++),
+            y = ~r ? r : `<ENCODED>`[C = 'charCodeAt'](i++),
             // if wide, consult the lookup table.
             // if narrow, the lookup table evaluates to undefined so y is used instead.
             t = t << 7 | ([,13,36,92,96][r = y >> 7] || y)
@@ -555,7 +553,7 @@ js = re.sub(r'\s|//[^\n]*(?:\n|$)', '', js)
 js = js.replace('<SPACE>', ' ')
 js = js.replace('<ENDCODE>', str(ENDCODE))
 js = js.replace('<INITIALSTATE>', str(st)) # since st < 2^28, decimal suffices
-js = js.replace('<ENCODEDLEN>', str(len(encoded)))
+js = js.replace('<ENCODEDLEN>', str(len(encoded) + 1))
 js = js.replace('<CODEBITS>', str(CODEBITS))
 js = js.replace('<CODEBITS-1>', str(CODEBITS - 1))
 js = js.replace('<2^CODEBITS>', str(1 << CODEBITS))
