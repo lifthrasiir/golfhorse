@@ -1,4 +1,4 @@
-# 20190513 "" 14044B (not yet submitted)
+# 20190513 "" 14035B (not yet submitted)
 
 import re
 from lib_v1 import *
@@ -38,7 +38,7 @@ codes = []
 for seq in seqlist:
     codes.extend(seq_to_codes(seq))
 
-model = lambda: charwise_model_v1(CODEBITS)
+model = lambda: charwise_model_v2(CODEBITS)
 model = context_model_v1(model, CODEBITS, 2) # order 2 (0,1)
 
 def reset_context():
@@ -93,9 +93,9 @@ t = <INITIALSTATE>; // rANS state
 M = <2^(MODELPREC+1)>;
 
 // initialize model
-A = Array;
-m = A(M << <3*CODEBITS-MODELPREC-1>).fill(1); // count
-p = A(M << <3*CODEBITS-MODELPREC-1>).fill(M/4); // predictions
+A = x => Array(M << <3*CODEBITS-MODELPREC-1>).fill(x);
+m = A(1); // count
+p = A(M/4); // predictions
 
 s = [
     B = BigInt
@@ -133,10 +133,9 @@ for (
 
         // update contexts and weights with b and d (which is now the bit context)
         p[d] +=
-            ((b << <MODELPREC>) - p[d]) *
-                // to be compatible with int ops
-                (M / (m[d] += 2 * (m[d] < <2*MODELMAXCOUNT>)) | 0)
-            >> <MODELPREC>, // >> is fine, we have already verified during encoding
+            (b * M / 2 - p[d] << <30-MODELPREC>) /
+                (m[d] += 2 * (m[d] < <2*MODELMAXCOUNT>))
+            >> <29-MODELPREC>, // >> is fine, we have already verified during encoding
 
         v = v * 2 + b
     )
@@ -172,6 +171,8 @@ js = js.replace('<3*CODEBITS-MODELPREC-1>', str(3 * CODEBITS - MODELPREC - 1))
 js = js.replace('<MODELPREC>', str(MODELPREC))
 js = js.replace('<MODELPREC+1>', str(MODELPREC + 1))
 js = js.replace('<20-MODELPREC>', str(20 - MODELPREC))
+js = js.replace('<29-MODELPREC>', str(29 - MODELPREC))
+js = js.replace('<30-MODELPREC>', str(30 - MODELPREC))
 js = js.replace('<2^(MODELPREC+1)>', str(2 << MODELPREC) if MODELPREC < 16 else '2<<%d' % MODELPREC)
 js = js.replace('<MODELMAXCOUNT>', str(MODELMAXCOUNT))
 js = js.replace('<2*MODELMAXCOUNT>', str(2*MODELMAXCOUNT))

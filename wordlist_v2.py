@@ -1,4 +1,4 @@
-# 20190512 "" 120318B (not yet submitted)
+# 20190513 "" 120283B (not yet submitted)
 
 import re
 import math
@@ -37,7 +37,7 @@ for i in range(26 + NUMNLCODE, 1 << CODEBITS):
 print(len(words))
 print(bigrams)
 
-model = lambda: charwise_model_v1(CODEBITS)
+model = lambda: charwise_model_v2(CODEBITS)
 context = model() # order 0 ()
 context0 = context_model_v1(model, CODEBITS, 1) # order 1 (0)
 context1 = context_model_v1(model, CODEBITS, 1) # order 1 (1)
@@ -123,18 +123,15 @@ js = '''
 r = -1; // -1 or next 7 bits to read, used for handling wide "bytes"
 t = <INITIALSTATE>; // rANS state
 
-D = [
-    M = <2^(MODELPREC+1)>
-]; // precalculated reciprocals
-for (i = 3; i < <2*MODELMAXCOUNT+2>; i += 2) D.push(M / i | 0);
+M = <2^(MODELPREC+1)>;
 
 // initialize models
 A = Array;
 m = [...'12233333'] // context orders plus one (for bitwise contexts)
     .map(i => [
-        A(1 << <CODEBITS> * i).fill(0), // count
-        A(1 << <CODEBITS> * i).fill(M/4), // predictions
-        [0] // weight
+        A(i = 1 << <CODEBITS> * i).fill(M/4), // predictions
+        [0], // weight
+        A(i).fill(1) // count
     ]);
 
 z = [ // decoded data (required for context)
@@ -166,15 +163,15 @@ for (
         v < <2^CODEBITS>;
 
         //console.log('get', !b * q, (b ? q : M-q), <MODELPREC+1>, ';', i, t.toString(16), q),
-        //console.log(b | 0, (q - 1) / 2, m.map((c,i) => c[1][u[i]<<6|v]), m.map(c => c[2][0])),
+        //console.log(b | 0, (q - 1) / 2, m.map((c,i) => c[0][u[i]<<6|v]), m.map(c => c[1][0])),
     
         // update contexts and weights with b and v (which is now the bit context)
-        m.map(([c, p, w], i) => (
+        m.map(([p, w, c], i) => (
             // update the bitwise context (we haven't updated v yet, so this is fine)
             y = p[j = u[i] << <CODEBITS> | v] +=
-                ((b << <MODELPREC>) - p[j]) *
-                D[c[j] += c[j] < <MODELMAXCOUNT>]
-                >> <MODELPREC>, // >> is fine, we have already verified during encoding
+                (b * M / 2 - p[j] << <30-MODELPREC>) /
+                    (c[j] += 2 * (c[j] < <2*MODELMAXCOUNT>))
+                >> <29-MODELPREC>, // >> is fine, we have already verified during encoding
 
             // update the weight
             w[0] += x[i] * (b - q / M)
@@ -199,7 +196,7 @@ for (
 
             // calculate the mixed prediction q
             q = 0, // sum of the weighted preds
-            x = m.map(([, p, [w]], i) => (
+            x = m.map(([p, [w]], i) => (
                 x = p[u[i] << <CODEBITS> | v] * 2 + 1,
                 x = Math.log(x / (M - x)), // stretch(pred), needed for updates
                 q -= w * x,
@@ -233,8 +230,11 @@ js = js.replace('<2^CODEBITS>', str(1 << CODEBITS))
 js = js.replace('<MODELPREC>', str(MODELPREC))
 js = js.replace('<MODELPREC+1>', str(MODELPREC + 1))
 js = js.replace('<20-MODELPREC>', str(20 - MODELPREC))
+js = js.replace('<29-MODELPREC>', str(29 - MODELPREC))
+js = js.replace('<30-MODELPREC>', str(30 - MODELPREC))
 js = js.replace('<2^(MODELPREC+1)>', str(2 << MODELPREC) if MODELPREC < 16 else '2<<%d' % MODELPREC)
 js = js.replace('<MODELMAXCOUNT>', str(MODELMAXCOUNT))
+js = js.replace('<2*MODELMAXCOUNT>', str(2 * MODELMAXCOUNT))
 js = js.replace('<2*MODELMAXCOUNT+2>', str(2 * MODELMAXCOUNT + 2))
 js = js.replace('<NUMNLCODE>', str(NUMNLCODE))
 js = js.replace('<26+NUMNLCODE>', str(26 + NUMNLCODE))

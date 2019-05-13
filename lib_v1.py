@@ -425,8 +425,6 @@ if not True: # usage
 
 MODELPREC = 16
 MODELMAXCOUNT = 63
-MODELCOUNTBITS = 6
-assert MODELMAXCOUNT + 1 == (1 << MODELCOUNTBITS)
 
 DIVCOUNT = [(2 << MODELPREC) // (2 * count + 1) for count in range(MODELMAXCOUNT + 1)]
 
@@ -438,8 +436,22 @@ class bitwise_model_v1:
     def update(self, bit):
         if self.count < MODELMAXCOUNT: self.count += 1
         delta = ((bit << MODELPREC) - self.pred) * DIVCOUNT[self.count]
-        assert -0x80000000 <= delta.bit_length() <= 0x7fffffff # required for JS
+        assert -0x80000000 <= delta <= 0x7fffffff, hex(delta) # required for JS
         self.pred += delta >> MODELPREC
+    def __repr__(self):
+        return '<bitwise pred=%#04x count=%d>' % (self.pred, self.count)
+
+# does not use DIVCOUNT, it turned out that division is not too expensive in JS
+class bitwise_model_v2:
+    def __init__(self):
+        self.pred = 1 << (MODELPREC - 1)
+        self.count = 0
+    reset = __init__
+    def update(self, bit):
+        if self.count < MODELMAXCOUNT: self.count += 1
+        delta = ((bit << MODELPREC) - self.pred) << (30-MODELPREC)
+        assert -0x80000000 <= delta <= 0x7fffffff, hex(delta) # required for JS
+        self.pred += (delta // (2 * self.count + 1)) >> (29-MODELPREC)
     def __repr__(self):
         return '<bitwise pred=%#04x count=%d>' % (self.pred, self.count)
 
@@ -463,6 +475,11 @@ class charwise_model_v1:
             self.bit_context = 1
     def __repr__(self):
         return '<charwise models=%r bit_context=%#x>' % (self.models, self.bit_context)
+
+class charwise_model_v2(charwise_model_v1):
+    def __init__(self, charbits):
+        self.models = [bitwise_model_v2() for i in range(1 << charbits)]
+        self.bit_context = 1
 
 class context_model_v1:
     def __init__(self, model_class, charbits, order):
