@@ -1,4 +1,4 @@
-# 20190514 "" 10346B (not yet submitted)
+# 20190514 "" 10345B (not yet submitted)
 
 import re
 from lib_v1 import *
@@ -17,6 +17,9 @@ with open('oeis.txt', encoding='utf-8') as f:
 # (c - 128) entries will be evaluted with the following formula ending at zero byte.
 # the formula is `eval`ed with n=0 thru n=c-129. it has a full access to the environment,
 # so the recurrence can be done with s[n-1], s[n-2] etc.
+
+# ignore iteration and run only once. k is still retained and can be configured.
+SINGLE = lambda s: s + '//'
 
 FORMULAE = [ # (prefix, replacement formula)
     # 1. 001478 -n from -1
@@ -52,7 +55,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 16. 000120 popcount from 0
     ([0,1,1,2,1,2,2], 'P(n)'),
     # 17. 002487 [0, 1, even -> a(n/2); odd -> a((n-1)/2) + a((n+1)/2)]
-    ([0,1,1,2,1,3,2], 'n<2?n:n&1?s[n>>1]+s[-~n/2]:s[n/2]'),
+    ([0,1,1,2,1,3,2], 'n<2?n:n&1?s[n>>1]+s[n+2>>1]:s[n>>1]'),
     # 18. 000045 fibonacci 0 1 1 2...
     ([0,1,1,2,3,5,8], 'n<2?n:s[n-1]+s[n-2]'),
     # 19. 000081 # unlabeled rooted trees w/ n nodes
@@ -104,7 +107,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 42. 002378 oblong
     ([0,2,6,12,20,30], 'n*-~n'),
     # 43. 001969 popcount even
-    ([0,3,5,6,9,10,12,15], ''),
+    #([0,3,5,6,9,10,12,15], SINGLE('R(130,n=>~P(n)&1)')),
     # 44. 008683 mobius
     ([1,-1,-1,0,-1,1,-1], ''),
     # 45. 027641 bernoulli numerator
@@ -187,7 +190,7 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,1,2,3,5,7,11,15], ''),
     # 84. 001405 binomial(n, floor(n/2)) = binomial(n, ceil(n/2))
     ([1,1,2,3,6,10,20,35], 'n<2?1:(2*s[n-1]+4*~-n*s[n-2])/-~n'),
-    # 85. 005230 stern's
+    # 85. 005230 Stern's
     ([1,1,2,3,6,11,20,40], ''),
     # 86. 006882 double factorial n!!
     ([1,1,2,3,8,15,48], 'n<2?1:n*s[n-2]'), # within bounds
@@ -300,7 +303,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 140. 000124 central polygonal
     ([1,2,4,7,11,16,22], 'n*-~n/2+1'),
     # 141. 000069 popcount odd
-    ([1,2,4,7,8,11,13], ''),
+    #([1,2,4,7,8,11,13], SINGLE('R(129,n=>P(n)&1)')),
     # 142. 000079 2^n
     ([1,2,4,8,16,32,64], '2**n'),
     # 143. 027642 Bernoulli (denom.)
@@ -334,7 +337,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 157. 004018 theta series of square lattice
     ([1,4,4,0,4,8,0], ''),
     # 158. 018252 nonprimes
-    ([1,4,6,8,9,10,12], ''),
+    #([1,4,6,8,9,10,12], SINGLE('R(89,n=>n&&!I(n))')),
     # 159. 035099 McKay-Thompson series of class 2B for the monster group
     ([1,40,276,-2048], ''),
     # 160. 001157 sum of squares of divisors
@@ -348,7 +351,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 164. 246655 primes^k (k>0)
     ([2,3,4,5,7,8,9,11], ''),
     # 165. 000040 primes
-    ([2,3,5,7,11,13,17], ''),
+    #([2,3,5,7,11,13,17], SINGLE('R(272,n=>I(n))')),
     # 166. 000043 mersenne exponents
     ([2,3,5,7,13,17,19], ''),
     # 167. 000058 [2, a(n)^2 - a(n) + 1]
@@ -364,7 +367,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 172. 001097 twin primes
     ([3,5,7,11,13,17], ''),
     # 173. 002808 composites
-    ([4,6,8,9,10,12], ''),
+    #([4,6,8,9,10,12], SINGLE('R(89,n=>n>1&&!I(n))')),
     # 174. 001358 semiprimes
     ([4,6,9,10,14,15], ''),
     # 175. 000396 perfect numbers
@@ -378,14 +381,16 @@ ENDCODE = 97
 
 def seq_to_codes(seq):
     seq_formula = None
-    for prefix, formula in FORMULAE:
+    for prefix, formula, *more in FORMULAE:
         assert (len(seq) >> (CODEBITS-1)) == 0, 'sequence is too long'
         if seq[:len(prefix)] == prefix:
             assert seq_formula is None, 'multiple formula for one sequence %r' % prefix
-            seq_formula = formula
+            seq_formula = formula, *more
     if seq_formula:
-        assert '\0' not in seq_formula, 'formula %r contains null byte' % formula
-        return [len(seq) | (1 << (CODEBITS-1))] + list(map(ord, seq_formula)) + [0]
+        formula, *more = seq_formula
+        if formula:
+            assert '\0' not in formula, 'formula %r contains null byte' % formula
+            return [len(seq) | (1 << (CODEBITS-1))] + list(map(ord, formula)) + [0]
 
     ret = []
     prev = 0
@@ -405,7 +410,7 @@ def seq_to_codes(seq):
     return ret
 
 codes = []
-for seq in sorted(map(seq_to_codes, seqlist)):
+for seq in sorted(map(seq_to_codes, seqlist)): # sorting somehow improves locality
     codes.extend(seq)
 
 model = lambda: charwise_model_v2(CODEBITS)
@@ -480,7 +485,14 @@ L = x =>
         )
     ];
 
-P = x => x && P(x>>1) + x%2; // popcount function used in formulae
+// popcount function used in formulae
+P = x => x && P(x>>1) + x%2;
+// factorial
+//F = x => x ? B(x) * F(x-1) : 1n;
+// filter [0..k-1] via f, k implicit
+//R = (k, f) => [...Array(k).keys()].filter(f);
+// is prime?
+//I = (x, y=2) => x==y || x>y && x%y && I(x,y+1);
 
 for (
     k =   // when nonzero, # of elements to build w/ formula
