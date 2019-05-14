@@ -1,4 +1,4 @@
-# 20190514 "" 10345B (not yet submitted)
+# 20190514 "" 10027B (not yet submitted)
 
 import re
 from lib_v1 import *
@@ -17,9 +17,6 @@ with open('oeis.txt', encoding='utf-8') as f:
 # (c - 128) entries will be evaluted with the following formula ending at zero byte.
 # the formula is `eval`ed with n=0 thru n=c-129. it has a full access to the environment,
 # so the recurrence can be done with s[n-1], s[n-2] etc.
-
-# ignore iteration and run only once. k is still retained and can be configured.
-SINGLE = lambda s: s + '//'
 
 FORMULAE = [ # (prefix, replacement formula)
     # 1. 001478 -n from -1
@@ -75,7 +72,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 26. 005811 # ones in gray code of n
     ([0,1,2,1,2,3,2,1], 'n&&s[n>>1]+(s[n>>1]+n)%2'),
     # 27. 000720 # primes <= n
-    ([0,1,2,2,3,3,4,4], ''),
+    ([0,1,2,2,3,3,4,4], 'n&&s[n-1]+I(n+1)'),
     # 28. 001477 0 1 2 3...
     ([0,1,2,3,4,5,6,7,8,9,10], 'n'),
     # 29. 002113 palindromes in base 10
@@ -107,7 +104,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 42. 002378 oblong
     ([0,2,6,12,20,30], 'n*-~n'),
     # 43. 001969 popcount even
-    #([0,3,5,6,9,10,12,15], SINGLE('R(130,n=>~P(n)&1)')),
+    ([0,3,5,6,9,10,12,15], 'R(n=>~P(n)&1)'),
     # 44. 008683 mobius
     ([1,-1,-1,0,-1,1,-1], ''),
     # 45. 027641 bernoulli numerator
@@ -247,7 +244,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 112. 002426 central trinomial
     ([1,1,3,7,19,51,141], 'n<2?1:((2*n-1)*s[n-1]+3*~-n*s[n-2])/n'),
     # 113. 000593 sum of odd divisors of n
-    ([1,1,4,1,6,4,8,1], ''),
+    ([1,1,4,1,6,4,8,1], 'S(n+1)-n%2*2*S(n+1>>1)'),
     # 114. 000312 n^n
     ([1,1,4,27,256,3125], 'B(n)**B(n)'),
     # 115. 000798 # quasi-orders w/ n labeled elements
@@ -273,7 +270,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 125. 001285 Thue-Morse
     ([1,2,2,1,2,1,1,2], 'n?n&1?3-s[n>>1]:s[n>>1]:1'),
     # 126. 000005 # divisors of n
-    ([1,2,2,3,2,4,2,4], ''),
+    ([1,2,2,3,2,4,2,4], 'S(n+1,0)'),
     # 127. 001462 Golomb's: a = [a(1) 1s, a(2) 2s, a(3) 3s ...]
     ([1,2,2,3,3,4,4,4], ''),
     # 128. 020639 least prime dividing n, a(1)=1
@@ -285,7 +282,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 131. 000027 positive
     ([1,2,3,4,5,6,7,8,9], 'n+1'),
     # 132. 005100 deficient
-    ([1,2,3,4,5,7,8,9,10], ''),
+    ([1,2,3,4,5,7,8,9,10], 'R(n=>S(n)<2*n)'),
     # 133. 000961 primes^k (k>=0)
     ([1,2,3,4,5,7,8,9,11], ''),
     # 134. 000029 # necklaces w/ n beads of 2 colors, allowing turning over
@@ -298,12 +295,12 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,2,4,11,67,2279], 'n?s[n-1]*(s[n-1]+1n)/2n+1n:1n'),
     # 138. 000123 # binary partitions
     ([1,2,4,6,10,14,20], 'n?s[n-1]+s[n>>1]:1'),
-    # 139. 025487 sorted list of 2^a*3^b*5^c... where a>=b>=c>=
+    # 139. 025487 sorted list of 2^a*3^b*5^c... where a>=b>=c>=...
     ([1,2,4,6,8,12,16], ''),
     # 140. 000124 central polygonal
     ([1,2,4,7,11,16,22], 'n*-~n/2+1'),
     # 141. 000069 popcount odd
-    #([1,2,4,7,8,11,13], SINGLE('R(129,n=>P(n)&1)')),
+    ([1,2,4,7,8,11,13], 'R(n=>P(n)&1)'),
     # 142. 000079 2^n
     ([1,2,4,8,16,32,64], '2**n'),
     # 143. 027642 Bernoulli (denom.)
@@ -325,7 +322,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 151. 000204 Lucas [1, 3, a(n-1) + a(n-2)]
     ([1,3,4,7,11,18,29], 'n?n-1?s[n-1]+s[n-2]:3:1'),
     # 152. 000203 sum of divisors of n
-    ([1,3,4,7,6,12,8,15], ''),
+    ([1,3,4,7,6,12,8,15], 'S(n+1)'),
     # 153. 005408 odd
     ([1,3,5,7,9,11,13,15], '2*n+1'),
     # 154. 000959 lucky
@@ -337,21 +334,21 @@ FORMULAE = [ # (prefix, replacement formula)
     # 157. 004018 theta series of square lattice
     ([1,4,4,0,4,8,0], ''),
     # 158. 018252 nonprimes
-    #([1,4,6,8,9,10,12], SINGLE('R(89,n=>n&&!I(n))')),
+    ([1,4,6,8,9,10,12], 'R(n=>n&&!I(n))'),
     # 159. 035099 McKay-Thompson series of class 2B for the monster group
     ([1,40,276,-2048], ''),
     # 160. 001157 sum of squares of divisors
-    ([1,5,10,21,26,50], ''),
+    ([1,5,10,21,26,50], 'S(n+1,2)'),
     # 161. 000521 q-expansion of modular function j
     ([1,744,196884], ''),
-    # 162. 005101 abundant numbers
-    ([12,18,20,24,30], ''),
+    # 162. 005101 abundant
+    ([12,18,20,24,30], 'R(n=>S(n)>2*n)'),
     # 163. 000032 lucas, [2, 1, a(n-1) + a(n-2)]
     ([2,1,3,4,7,11,18], 'n<2?2-n:s[n-1]+s[n-2]'),
     # 164. 246655 primes^k (k>0)
     ([2,3,4,5,7,8,9,11], ''),
     # 165. 000040 primes
-    #([2,3,5,7,11,13,17], SINGLE('R(272,n=>I(n))')),
+    ([2,3,5,7,11,13,17], 'R(I)'),
     # 166. 000043 mersenne exponents
     ([2,3,5,7,13,17,19], ''),
     # 167. 000058 [2, a(n)^2 - a(n) + 1]
@@ -367,7 +364,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 172. 001097 twin primes
     ([3,5,7,11,13,17], ''),
     # 173. 002808 composites
-    #([4,6,8,9,10,12], SINGLE('R(89,n=>n>1&&!I(n))')),
+    ([4,6,8,9,10,12], 'R(n=>n>1&&!I(n))'),
     # 174. 001358 semiprimes
     ([4,6,9,10,14,15], ''),
     # 175. 000396 perfect numbers
@@ -388,6 +385,7 @@ def seq_to_codes(seq):
             seq_formula = formula, *more
     if seq_formula:
         formula, *more = seq_formula
+        #if formula.startswith('R('): formula = None # TODO
         if formula:
             assert '\0' not in formula, 'formula %r contains null byte' % formula
             return [len(seq) | (1 << (CODEBITS-1))] + list(map(ord, formula)) + [0]
@@ -489,10 +487,12 @@ L = x =>
 P = x => x && P(x>>1) + x%2;
 // factorial
 //F = x => x ? B(x) * F(x-1) : 1n;
-// filter [0..k-1] via f, k implicit
-//R = (k, f) => [...Array(k).keys()].filter(f);
+// find first x >= (the last element + 1 or 0) such that f(x) is true
+R = (f, x=s[n-1]+1||0) => f(x) ? x : R(f,x+1);
+// sum of n-th powers of divisors
+S = (x, n=1, y=x) => y && !(x%y) * y**n + S(x,n,y-1);
 // is prime?
-//I = (x, y=2) => x==y || x>y && x%y && I(x,y+1);
+I = x => S(x) == x + 1;
 
 for (
     k =   // when nonzero, # of elements to build w/ formula
@@ -511,8 +511,8 @@ for (
             // formula being composed
             o += String.fromCharCode(v)
         :
-            // formula done, build and reset the sequence
-            L(eval(o.repeat(k, k = 0) + ';s'))
+            // formula done, build, print and reset the sequence
+            L(s, eval(o.repeat(k), k = 0))
     : v >> <CODEBITS-1> ?
         ~n ?
             // append to current value
