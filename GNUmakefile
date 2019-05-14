@@ -21,7 +21,7 @@ $(1).js: $(1)_v$(2).py lib_v$(3).py $(1).txt
 endef
 
 $(eval $(call LEADERBOARD,pokemon,4,1))
-$(eval $(call LEADERBOARD,sigbovik,3,1))
+$(eval $(call LEADERBOARD,sigbovik,4,1))
 $(eval $(call LEADERBOARD,ten-hundred,5,1))
 $(eval $(call LEADERBOARD,oeis,2,1))
 $(eval $(call LEADERBOARD,wordlist,2,1))
