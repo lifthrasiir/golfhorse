@@ -1,4 +1,4 @@
-# 20190514 "" 10027B (not yet submitted)
+# 20190515 "" 9070B (not yet submitted)
 
 import re
 from lib_v1 import *
@@ -16,7 +16,7 @@ with open('oeis.txt', encoding='utf-8') as f:
 # if c >= 128 occurs at the first byte, it is a formula indicator;
 # (c - 128) entries will be evaluted with the following formula ending at zero byte.
 # the formula is `eval`ed with n=0 thru n=c-129. it has a full access to the environment,
-# so the recurrence can be done with s[n-1], s[n-2] etc.
+# so the recurrence can be done with s[n-1], s[n-2] etc.; x is reserved for the scratch.
 
 FORMULAE = [ # (prefix, replacement formula)
     # 1. 001478 -n from -1
@@ -58,7 +58,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 19. 000081 # unlabeled rooted trees w/ n nodes
     ([0,1,1,2,4,9,20,48], ''),
     # 20. 001065 sum of divisors < itself
-    ([0,1,1,3,1,6,1,7], ''),
+    ([0,1,1,3,1,6,1,7], 'S(n+1)-n-1'),
     # 21. 002530 cont frac of sqrt(3)
     ([0,1,1,3,4,11,15], 'n<4?n-(n==2):4*s[n-2]-s[n-4]'),
     # 22. 001045 [0, 1, a(n-1) + 2a(n-2)]
@@ -109,8 +109,8 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,-1,-1,0,-1,1,-1], ''),
     # 45. 027641 bernoulli numerator
     ([1,-1,1,0,-1,0,1,0], ''),
-    # 46. 008275 stirling numbers of first kind, s(0,0)=1; s(n,0)=s(0,k)=0; s(n,k)=s(n-1,k-1)-(n-1)*s(n-1,k)
-    ([1,-1,1,2,-3,1,-6,11], ''),
+    # 46. 008275 stirling numbers of first kind, s(1,1)=1; s(n,1)=s(1,k)=0; s(n,k)=s(n-1,k-1)-(n-1)*s(n-1,k)
+    ([1,-1,1,2,-3,1,-6,11], 'T(n)-N?(T(n)&&s[n-N-1])-N*s[n-N]:1'),
     # 47. 000594 ramanujan tau
     ([1,-24,252,-1472,4830], ''),
     # 48. 000007 0^n
@@ -118,7 +118,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 49. 049310 chebyshev's polynomial coeffs
     ([1,0,1,-1,0,1,0,-2], ''),
     # 50. 000166 derangements
-    ([1,0,1,2,9,44,265,1854], ''),
+    ([1,0,1,2,9,44,265,1854], 'n?B(n)*s[n-1]+B(1-n%2*2):1n'),
     # 51. 002654 # ways to write n as x^2 or x^2 + y^2 (order matters)
     ([1,1,0,1,2,0,0,1], ''),
     # 52. 000161 # partitions as x^2 + y^2
@@ -126,9 +126,9 @@ FORMULAE = [ # (prefix, replacement formula)
     # 53. 000012 1 1 1 1...
     ([1,1,1,1,1,1], '1'),
     # 54. 007318 binomial/combination coeffs
-    ([1,1,1,1,2,1,1,3], ''),
+    ([1,1,1,1,2,1,1,3], 'T(n)%N?s[n-N-1]+s[n-N]:1'),
     # 55. 008279 permutation coeffs
-    ([1,1,1,1,2,2,1,3], ''),
+    ([1,1,1,1,2,2,1,3], 'T(n)?N*s[n-N-1]:1'),
     # 56. 000048 # n-bead necklaces w/ 2 colors
     ([1,1,1,1,2,3,5,9,16], ''),
     # 57. 000602 # unlabeled rooted trees w/ n nodes and degrees <= 4
@@ -137,10 +137,10 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,1,1,1,2,3,6,11], ''),
     # 59. 006966 # lattices w/ n unlabeled nodes
     ([1,1,1,1,2,5,15,53], ''),
-    # 60. 008277 stirling numbers of second kind, s(0,0)=1; s(0,k)=0; s(n,k)=s(n-1,k-1)+k*s(n-1,k)
-    ([1,1,1,1,3,1,1,7], ''),
-    # 61. 008292 eulerian numbers, t(0,0)=1; t(n,k)=k*t(n-1,k)+(n-k+1)*t(n-1,k-1)
-    ([1,1,1,1,4,1,1,11], ''),
+    # 60. 008277 stirling numbers of second kind, s(1,1)=1; s(n,1)=s(1,k)=0; s(n,k)=s(n-1,k-1)+k*s(n-1,k)
+    ([1,1,1,1,3,1,1,7], '(x=T(n))%N?s[n-N-1]+-~x*s[n-N]:1'),
+    # 61. 008292 eulerian numbers, t(1,1)=1; t(n,k)=k*t(n-1,k)+(n-k+1)*t(n-1,k-1)
+    ([1,1,1,1,4,1,1,11], '(x=T(n))%N?(N-x+1)*s[n-N-1]+-~x*s[n-N]:1'),
     # 62. 000688 # abelian groups of order n
     ([1,1,1,2,1,1,1,3], ''),
     # 63. 001055 mult. partition func.
@@ -168,7 +168,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 74. 000272 [1, n^(n-2)]
     ([1,1,1,3,16,125,1296], 'n<2?1:B(n)**B(n-2)'),
     # 75. 001227 # odd divisors of n
-    ([1,1,2,1,2,2,2,1], ''),
+    ([1,1,2,1,2,2,2,1], 'S(n+1,0)-n%2*S(n+1>>1,0)'),
     # 76. 020652 canonical bijection of positive rationals <= 1 (num.) ~= 038566
     ([1,1,2,1,3,1,2,3], ''),
     # 77. 038568 canonical bijection of positive rationals (num.)
@@ -214,7 +214,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 97. 002531 cont. frac. convergents to sqrt(3) (num.)
     ([1,1,2,5,7,19,26,71], 'n<2?1:n%2*s[n-1]+s[n-1]+s[n-2]'),
     # 98. 003418 LCM of 1..n
-    ([1,1,2,6,12,60,60], ''),
+    ([1,1,2,6,12,60,60], 'n?s[n-1]*B(I(n)|n<2?n:n&~-n?{9:3,27:3,81:3,25:5,49:7}[n]||1:2):1n'),
     # 99. 000140 Kendall-Mann
     ([1,1,2,6,22,101], ''),
     # 100. 000142 factorial n!
@@ -261,8 +261,8 @@ FORMULAE = [ # (prefix, replacement formula)
     ([1,2,1,3,1,3,2,4], ''),
     # 121. 020653 canonical bijection of positive rationals (denom.)
     ([1,2,1,3,1,4,3,2], ''),
-    # 122. 003484 Radon function
-    ([1,2,1,4,1,2,1,8], ''),
+    # 122. 003484 Radon function, a(odd*2^k) = 2^(k%4) + 8 floor(k/4)
+    ([1,2,1,4,1,2,1,8], '(x=-~n&~n)<9?x:8+x/16'), # 1:1 2:2 4:4 8:8 16:9 32:10 64:12
     # 123. 000182 tangent/zag
     ([1,2,16,272,7936,353792], ''),
     # 124. 000002 Kolakoski
@@ -272,9 +272,9 @@ FORMULAE = [ # (prefix, replacement formula)
     # 126. 000005 # divisors of n
     ([1,2,2,3,2,4,2,4], 'S(n+1,0)'),
     # 127. 001462 Golomb's: a = [a(1) 1s, a(2) 2s, a(3) 3s ...]
-    ([1,2,2,3,3,4,4,4], ''),
+    ([1,2,2,3,3,4,4,4], 'n?1+s[n-s[s[n-1]-1]]:1'),
     # 128. 020639 least prime dividing n, a(1)=1
-    ([1,2,3,2,5,2,7,2], ''),
+    ([1,2,3,2,5,2,7,2], 'n?R(x=>-~n%x<1,2):1'),
     # 129. 006530 greatest prime dividing n, a(1)=1
     ([1,2,3,2,5,3,7,2], ''),
     # 130. 038567 canonical bijection of rationals <= 1 (denom.)
@@ -290,7 +290,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 135. 000031 # necklaces w/ n beads of 2 colors, no turning over
     ([1,2,3,4,6,8,14,20], ''),
     # 136. 005117 squarefree
-    ([1,2,3,5,6,7,10,11], ''),
+    ([1,2,3,5,6,7,10,11], 'R(n=>n%4*(n%9)*(n%25)*(n%49))'), # since n<=113
     # 137. 006894 # planted 3-trees of height < n
     ([1,2,4,11,67,2279], 'n?s[n-1]*(s[n-1]+1n)/2n+1n:1n'),
     # 138. 000123 # binary partitions
@@ -310,7 +310,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 145. 006318 large Schroeder
     ([1,2,6,22,90,394], ''),
     # 146. 002110 primorial
-    ([1,2,6,30,210,2310], ''),
+    ([1,2,6,30,210,2310], 'n?s[n-1]*B(' + quote(''.join(map(chr, [1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67]))) + '[C](n)):1n'),
     # 147. 000169 # labeled rooted trees w/ n nodes
     ([1,2,9,64,625,7776], 'B(n+1)**B(n)'),
     # 148. 004011 theta series of D_4 lattice
@@ -362,11 +362,11 @@ FORMULAE = [ # (prefix, replacement formula)
     # 171. 000796 pi
     ([3,1,4,1,5,9,2], ''),
     # 172. 001097 twin primes
-    ([3,5,7,11,13,17], ''),
+    ([3,5,7,11,13,17], 'R(n=>I(n)&&(I(n+2)|I(n-2)))'),
     # 173. 002808 composites
     ([4,6,8,9,10,12], 'R(n=>n>1&&!I(n))'),
     # 174. 001358 semiprimes
-    ([4,6,9,10,14,15], ''),
+    ([4,6,9,10,14,15], 'n?R(n=>!I(n)&&s.every(x=>n%x)):4'),
     # 175. 000396 perfect numbers
     ([6,28,496,8128], '(x=2n**B(' + quote(''.join(map(chr, [1,2,4,6,12,16,18,30,60,88]))) + '[C](n)))*(x+x-1n)'),
     # 176. 001034 orders of non-cyclic simple groups
@@ -385,7 +385,6 @@ def seq_to_codes(seq):
             seq_formula = formula, *more
     if seq_formula:
         formula, *more = seq_formula
-        #if formula.startswith('R('): formula = None # TODO
         if formula:
             assert '\0' not in formula, 'formula %r contains null byte' % formula
             return [len(seq) | (1 << (CODEBITS-1))] + list(map(ord, formula)) + [0]
@@ -485,14 +484,14 @@ L = x =>
 
 // popcount function used in formulae
 P = x => x && P(x>>1) + x%2;
-// factorial
-//F = x => x ? B(x) * F(x-1) : 1n;
 // find first x >= (the last element + 1 or 0) such that f(x) is true
 R = (f, x=s[n-1]+1||0) => f(x) ? x : R(f,x+1);
 // sum of n-th powers of divisors
 S = (x, n=1, y=x) => y && !(x%y) * y**n + S(x,n,y-1);
 // is prime?
 I = x => S(x) == x + 1;
+// set N to triangle row number, and returns column number (works for n<=77)
+T = n => n - (N = 1.3 * n ** .51 | 0) * -~N / 2;
 
 for (
     k =   // when nonzero, # of elements to build w/ formula
