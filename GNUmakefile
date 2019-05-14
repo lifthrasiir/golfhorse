@@ -32,3 +32,7 @@ all: $(LEADERBOARDS) up
 up: index.html
 	cat $< | ssh sdf.org 'cat > ~/html/golfhorse/index.html'
 
+HIGHLIGHT=highlight.awk
+index.html: index.src.html $(HIGHLIGHT)
+	awk -f $(HIGHLIGHT) $< > $@
+

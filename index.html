@@ -17,6 +17,8 @@ strong { font-weight: 700; }
 pre { background: #222; padding: 0.2em 0.5em; white-space: pre-wrap; word-break: break-all; }
 pre b { font-weight: bold; color: #ff8; }
 pre i { font-style: normal; color: #f88; }
+pre u { text-decoration: none; color: #aff; }
+pre var { background: black; box-shadow: 0 0 3px black; }
 address { margin-top: 2em; }
 a { color: #ee8; transition: color 0.3s cubic-bezier(0.33,0.66,0.66,1); }
 a:hover { color: #e88; animation-duration: 0.3s; animation-name: a-blink; animation-timing-function: cubic-bezier(0.33,0.66,0.66,1); animation-iteration-count: infinite; animation-direction: alternate; }
@@ -34,7 +36,7 @@ a:focus { color: #e88; }
 <h3 id=bulbasaur>bulbasaur (3420B)</h3>
 <p>A simple but efficient 5 bit packer with the delta coding of the shared prefix. Additional 3 bits for rare specials.</p>
 <pre>
-s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;v=<i>5</i>;<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.charCodeAt(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;v;v-<i>5</i>?w+=<i>" '-.2é♀♂"</i>[v=<i>5</i>,d&amp;<i>7</i>]:d?d&lt;<i>27</i>?w+=String.fromCharCode(<i>96</i>+d):w=w.substr(console.log(w),d-<i>27</i>):v=<i>3</i>)d=b&amp;<i>31</i>,b&gt;&gt;=v
+s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;v=<i>5</i>;<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.<u>charCodeAt</u>(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;v;v-<i>5</i>?w+=<i>" '-.2é♀♂"</i>[v=<i>5</i>,d&amp;<i>7</i>]:d?d&lt;<i>27</i>?w+=<u>String</u>.<u>fromCharCode</u>(<i>96</i>+d):w=w.<u>substr</u>(<u>console</u>.<u>log</u>(w),d-<i>27</i>):v=<i>3</i>)d=b&amp;<i>31</i>,b&gt;&gt;=v
 </pre>
 <h3 id=ivysaur>ivysaur (3224B)</h3>
 <p>Adapted a Huffman decoder from <em>practically</em>.</p>
@@ -44,7 +46,7 @@ s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;v=<i>5</i>;<b>for</b>(i=<i>
 <p>A direct adaptation of <em>bulbasaur</em> to emit 4 bit nibbles instead.</p>
 <p>(I don't know why I ended up with "henry".)</p>
 <pre>
-s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.charCodeAt(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;<i>4</i>;b&gt;&gt;=<i>4</i>)w+=(b&amp;<i>15</i>).toString(<i>16</i>),w.length%<i>64</i>||console.log(w.substr(-<i>64</i>))
+s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.<u>charCodeAt</u>(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;<i>4</i>;b&gt;&gt;=<i>4</i>)w+=(b&amp;<i>15</i>).<u>toString</u>(<i>16</i>),w.<u>length</u>%<i>64</i>||<u>console</u>.<u>log</u>(w.<u>substr</u>(-<i>64</i>))
 </pre>
 <h3 id=bovine>bovine (592B)</h3>
 <p>Switched to <code>BigInt</code> (I suspected this to be available for a long time). This, combined with a clever 7 bit packer, greatly improved both the code size and data size.</p>
@@ -59,6 +61,9 @@ s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;<b>for</b>(i=<i>0</i>;s[i];
 <li>Some periodicity</li>
 </ul>
 <p>This solution does try to exploit them but got nowhere. A ton of bit packing and implicit assumptions (hard to debug) are made. Hence the <a href="https://oeis.org/A100000">name</a>.</p>
+<pre>
+s=<i>`<var>ENCODED</var>`</i>;i=<i>0</i>;b=<i>1</i>;<b>for</b>(r=v=&gt;b&gt;&gt;v?(q=b&amp;(<i>1</i>&lt;&lt;v)-<i>1</i>,b&gt;&gt;=v,q):(g=s.<u>charCodeAt</u>(i++),b=b&lt;&lt;(g&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|g&amp;<i>1023</i>,r(v));l=r(<i>7</i>);<u>console</u>.<u>log</u>(a+<i>''</i>))<b>for</b>(m=r(<i>6</i>),v=<i>2</i>,a=[],e=<i>0</i>;v||e&lt;l;v&amp;&amp;-~c&gt;&gt;v?v&gt;<i>9</i>||r(<i>1</i>)?v=<i>0</i>:v+=v%<i>5</i>:c&gt;<i>999</i>?a[e-<i>1</i>]+=(c+<i>''</i>).<u>substr</u>(<i>1</i>):(e++&amp;&amp;m&amp;<i>2</i>?c+=a[e-<i>2</i>]:<i>0</i>,a.<u>push</u>(v&amp;&amp;m&amp;<i>1</i>&amp;&amp;r(<i>1</i>)?-c:c)))c=v?r(v):a[e-(m&gt;&gt;<i>2</i>)]
+</pre>
 
 <h2>wordlist.asc</h2>
 <h3 id=logistically>logistically (125983B)</h3>
@@ -69,7 +74,7 @@ s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;<b>for</b>(i=<i>0</i>;s[i];
 <h3 id=relationship>relationship (2531B)</h3>
 <p>A 5 bit packer with the delta coding of the shared prefix and the additional bigram coding. Bigram lists are conveniently stored before the actual bitstream, so the bit decoding routine is shared.</p>
 <pre>
-s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;v=<i>5</i>;m=[];p=d=&gt;d&gt;<i>3</i>?w+=String.fromCharCode(<i>93</i>+d):w=w.substr(console.log(w),d);<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.charCodeAt(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;v;v=m[<i>67</i>]?<i>6</i>:<i>5</i>)d=b&amp;<i>63</i>,b&gt;&gt;=v,v-<i>5</i>?p(d&lt;<i>30</i>?d:p(m[d-=<i>30</i>])&amp;&amp;m[d+<i>34</i>]):m.push(d&amp;<i>31</i>)
+s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;v=<i>5</i>;m=[];p=d=&gt;d&gt;<i>3</i>?w+=<u>String</u>.<u>fromCharCode</u>(<i>93</i>+d):w=w.<u>substr</u>(<u>console</u>.<u>log</u>(w),d);<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.<u>charCodeAt</u>(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;v;v=m[<i>67</i>]?<i>6</i>:<i>5</i>)d=b&amp;<i>63</i>,b&gt;&gt;=v,v-<i>5</i>?p(d&lt;<i>30</i>?d:p(m[d-=<i>30</i>])&amp;&amp;m[d+<i>34</i>]):m.<u>push</u>(d&amp;<i>31</i>)
 </pre>
 <h3 id=conversation>conversation (2449B)</h3>
 <p>A carefully designed Huffman decoder. The tree is stored in the compressed format (length-only and bigrams built-in) and rebuilt in ~60 bytes of code. The delta coding is still used.</p>
