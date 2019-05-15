@@ -1,4 +1,4 @@
-# 20190515 "" 9070B (not yet submitted)
+# 20190515 "" 9066B (not yet submitted)
 
 import re
 from lib_v1 import *
@@ -30,11 +30,11 @@ FORMULAE = [ # (prefix, replacement formula)
     # 5. 002620 floor(n^2/4)
     ([0,0,1,2,4,6,9], 'n*n>>2'),
     # 6. 001057 interleaved 0 -1 -2... & 1 2 3...
-    ([0,1,-1,2,-2], '-(n&1?~n:n)>>1'),
+    ([0,1,-1,2,-2], '-(n%2?~n:n)>>1'),
     # 7. 000035 0 1 0 1...
-    ([0,1,0,1,0,1], 'n&1'),
+    ([0,1,0,1,0,1], 'n%2'),
     # 8. 010060 parity from 0
-    ([0,1,1,0,1,0,0,1], 'P(n)&1'),
+    ([0,1,1,0,1,0,0,1], 'P(n)%2'),
     # 9. 000014 series-reduced trees
     ([0,1,1,0,1,1,2], ''),
     # 10. 001221 # distinct primes dividing n
@@ -52,7 +52,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 16. 000120 popcount from 0
     ([0,1,1,2,1,2,2], 'P(n)'),
     # 17. 002487 [0, 1, even -> a(n/2); odd -> a((n-1)/2) + a((n+1)/2)]
-    ([0,1,1,2,1,3,2], 'n<2?n:n&1?s[n>>1]+s[n+2>>1]:s[n>>1]'),
+    ([0,1,1,2,1,3,2], 'n<2?n:n%2?s[n>>1]+s[n+2>>1]:s[n>>1]'),
     # 18. 000045 fibonacci 0 1 1 2...
     ([0,1,1,2,3,5,8], 'n<2?n:s[n-1]+s[n-2]'),
     # 19. 000081 # unlabeled rooted trees w/ n nodes
@@ -84,7 +84,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 32. 003136 x^2 + xy + y^2
     ([0,1,3,4,7,9,12,13], ''),
     # 33. 000217 triangular
-    ([0,1,3,6,10,15,21], 'n*-~n/2'),
+    ([0,1,3,6,10,15,21], 'n*-~n>>1'),
     # 34. 000225 2^n-1
     ([0,1,3,7,15,31,63], '2**n-1'),
     # 35. 001906 fibonacci(2n)
@@ -94,7 +94,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 37. 000290 squares
     ([0,1,4,9,16,25,36], 'n*n'),
     # 38. 000326 pentagonal
-    ([0,1,5,12,22,35,51], 'n*(3*n-1)/2'),
+    ([0,1,5,12,22,35,51], 'n*(3*n-1)>>1'),
     # 39. 000330 square pyramidal
     ([0,1,5,14,30,55,91], 'n*-~n*(2*n+1)/6'),
     # 40. 000578 n^3
@@ -104,7 +104,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 42. 002378 oblong
     ([0,2,6,12,20,30], 'n*-~n'),
     # 43. 001969 popcount even
-    ([0,3,5,6,9,10,12,15], 'R(n=>~P(n)&1)'),
+    ([0,3,5,6,9,10,12,15], 'R(n=>~P(n)%2)'),
     # 44. 008683 mobius
     ([1,-1,-1,0,-1,1,-1], ''),
     # 45. 027641 bernoulli numerator
@@ -154,7 +154,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 67. 002572 # partitions of 1 into 2^-k
     ([1,1,1,2,3,5,9,16], ''),
     # 68. 002083 [1, even -> 2a(n-1); odd -> 2a(n-1) - a((n-1)/2)]
-    ([1,1,1,2,3,6,11,22], 'n<2?1:2*s[n-1]-(n%2?0:s[n/2-1])'),
+    ([1,1,1,2,3,6,11,22], 'n<2?1:2*s[n-1]-(n%2?0:s[n-2>>1])'),
     # 69. 000105 # free polyominos
     ([1,1,1,2,5,12,35,108], ''),
     # 70. 000109 # simplical polyhedra w/ n nodes
@@ -256,7 +256,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 118. 001037 # degree-n irreducible polynomials over GF(2)
     ([1,2,1,2,3,6,9,18], ''),
     # 119. 001511 ruler function ((121)3(121))4((121)3(121))...
-    ([1,2,1,3,1,2,1,4], 'n&1?1+s[n>>1]:1'),
+    ([1,2,1,3,1,2,1,4], 'n%2?1+s[n>>1]:1'),
     # 120. 038569 canonical bijection of positive rationals (denom.)
     ([1,2,1,3,1,3,2,4], ''),
     # 121. 020653 canonical bijection of positive rationals (denom.)
@@ -268,7 +268,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 124. 000002 Kolakoski
     ([1,2,2,1,1,2,1,2], ''),
     # 125. 001285 Thue-Morse
-    ([1,2,2,1,2,1,1,2], 'n?n&1?3-s[n>>1]:s[n>>1]:1'),
+    ([1,2,2,1,2,1,1,2], 'n?n%2?3-s[n>>1]:s[n>>1]:1'),
     # 126. 000005 # divisors of n
     ([1,2,2,3,2,4,2,4], 'S(n+1,0)'),
     # 127. 001462 Golomb's: a = [a(1) 1s, a(2) 2s, a(3) 3s ...]
@@ -300,7 +300,7 @@ FORMULAE = [ # (prefix, replacement formula)
     # 140. 000124 central polygonal
     ([1,2,4,7,11,16,22], 'n*-~n/2+1'),
     # 141. 000069 popcount odd
-    ([1,2,4,7,8,11,13], 'R(n=>P(n)&1)'),
+    ([1,2,4,7,8,11,13], 'R(n=>P(n)%2)'),
     # 142. 000079 2^n
     ([1,2,4,8,16,32,64], '2**n'),
     # 143. 027642 Bernoulli (denom.)
@@ -448,7 +448,7 @@ def decompress(st, buf, nwords):
 
 st, buf = compress(codes)
 print('encoded size', len(buf))
-if not False:
+if False:
     codes2 = decompress(st, buf, len(codes))
     print(codes[:10], codes[-10:])
     print(codes2[:10], codes2[-10:])
