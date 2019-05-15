@@ -39,17 +39,30 @@ a:focus { color: #e88; }
 s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;v=<i>5</i>;<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.<u>charCodeAt</u>(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;v;v-<i>5</i>?w+=<i>" '-.2é♀♂"</i>[v=<i>5</i>,d&amp;<i>7</i>]:d?d&lt;<i>27</i>?w+=<u>String</u>.<u>fromCharCode</u>(<i>96</i>+d):w=w.<u>substr</u>(<u>console</u>.<u>log</u>(w),d-<i>27</i>):v=<i>3</i>)d=b&amp;<i>31</i>,b&gt;&gt;=v
 </pre>
 <h3 id=ivysaur>ivysaur (3224B)</h3>
-<p>Adapted a Huffman decoder from <em>practically</em>.</p>
+<p>Adapted a Huffman decoder from <a href=#practically><em>practically</em></a>.</p>
+<pre>
+k=[C=<i>"charCodeAt"</i>];b=u=<i>2e4</i>;<b>for</b>(c <u>of</u><i>`<var>CODES</var>`</i>)b+=(k[b]=c[C]())?<i>1</i>:b;w=<i>""</i>;<b>for</b>(c <u>of</u><i>`<var>ENCODED</var>`</i>)<b>for</b>(c=c[C]()^<i>128</i>;c&gt;<i>1</i>;c&gt;&gt;=<i>1</i>)<b>for</b>(v=k[u=u*<i>2</i>+c%<i>2</i>];v|=<i>0</i>;u=<i>2e4</i>)d=v%<i>43</i>,v/=<i>43</i>,d&gt;<i>8</i>?w+=<i>" '-.2é♀♂"</i>[d-<i>9</i>]||<u>String</u>.<u>fromCharCode</u>(<i>80</i>+d):w=w.<u>substr</u>(<u>console</u>.<u>log</u>(w),d-<i>1</i>)
+</pre>
+<h3 id=venusaur>venusaur (3178B)</h3>
+<p>Multiple incremental improvements over <a href=#ivysaur><em>ivysaur</em></a>.</p>
+<ul>
+	<li>"Special" characters are no longer encoded in the bitstream. Since there are only 12 of them (for 8 distinct characters) there is an implicit pointer to the next special character that gets incremented each time.</li>
+	<li>It was overlooked that different but equivalently optimal Huffman trees may result in different code size. Tried a bit harder to find the better tree.</li>
+	<li>New bit packer that is more efficient at the expense of code size (~30 bytes). This turned out to be a good bet.</li>
+	<li>More microscopic optimizations.</li>
+</ul>
 
 <h2>sigbovik</h2>
 <h3 id=henry>henry (637B)</h3>
-<p>A direct adaptation of <em>bulbasaur</em> to emit 4 bit nibbles instead.</p>
+<p>A direct adaptation of <a href=#bulbasaur><em>bulbasaur</em></a> to emit 4 bit nibbles instead.</p>
 <p>(I don't know why I ended up with "henry".)</p>
 <pre>
 s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;<b>for</b>(i=<i>0</i>;s[i];++i)<b>for</b>(c=s.<u>charCodeAt</u>(i),b=b&lt;&lt;(c&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|c&amp;<i>1023</i>;b&gt;&gt;<i>4</i>;b&gt;&gt;=<i>4</i>)w+=(b&amp;<i>15</i>).<u>toString</u>(<i>16</i>),w.<u>length</u>%<i>64</i>||<u>console</u>.<u>log</u>(w.<u>substr</u>(-<i>64</i>))
 </pre>
 <h3 id=bovine>bovine (592B)</h3>
 <p>Switched to <code>BigInt</code> (I suspected this to be available for a long time). This, combined with a clever 7 bit packer, greatly improved both the code size and data size.</p>
+<h3 id=boviner>boviner (585B)</h3>
+<p>No code changes, but takes advantage of the rule that reordering is permitted.</p>
 
 <h2>oeis</h2>
 <h3 id=a100000>a100000 (18039B)</h3>
@@ -64,11 +77,18 @@ s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;<b>for</b>(i=<i>0</i>;s[i];
 <pre>
 s=<i>`<var>ENCODED</var>`</i>;i=<i>0</i>;b=<i>1</i>;<b>for</b>(r=v=&gt;b&gt;&gt;v?(q=b&amp;(<i>1</i>&lt;&lt;v)-<i>1</i>,b&gt;&gt;=v,q):(g=s.<u>charCodeAt</u>(i++),b=b&lt;&lt;(g&gt;&gt;<i>7</i>?<i>10</i>:<i>7</i>)|g&amp;<i>1023</i>,r(v));l=r(<i>7</i>);<u>console</u>.<u>log</u>(a+<i>''</i>))<b>for</b>(m=r(<i>6</i>),v=<i>2</i>,a=[],e=<i>0</i>;v||e&lt;l;v&amp;&amp;-~c&gt;&gt;v?v&gt;<i>9</i>||r(<i>1</i>)?v=<i>0</i>:v+=v%<i>5</i>:c&gt;<i>999</i>?a[e-<i>1</i>]+=(c+<i>''</i>).<u>substr</u>(<i>1</i>):(e++&amp;&amp;m&amp;<i>2</i>?c+=a[e-<i>2</i>]:<i>0</i>,a.<u>push</u>(v&amp;&amp;m&amp;<i>1</i>&amp;&amp;r(<i>1</i>)?-c:c)))c=v?r(v):a[e-(m&gt;&gt;<i>2</i>)]
 </pre>
+<h3 id=a000040>a000040 (9066B)</h3>
+<p>Ditched the manual coding and switched to the rANS decoder and order 2 context model (plus delta coding to squeeze a little bit more). This alone was able to save 4KB, and next 5KB was saved via manual definition matching. 91 out of 176 sequences were encoded in about 1.7KB of code before the compression. They are of course compacted, but not necessarily shortest but rather consistent in style because repetition helps the compressor. For the obvious reason several shared <a href="https://oeis.org/A000040">prim</a>itives like &sigma;<sub>n</sub> are introduced.</p>
 
 <h2>wordlist.asc</h2>
 <h3 id=logistically>logistically (125983B)</h3>
 <p>A 7 bit arithmetic decoder (rANS) and five different context models (order 0 through 2 contexts + sparse contexts (0,2) and (0,3)) combined with the logistic context mixing. A recursive bigram and delta coding was also used to exploit low-hanging fruits. Total memory consumption: ~7MB (assuming the optimal memory layout, there is no fancy object), total wall time &lt; 10s.</p>
 <p>This was a bit hard, taking much time, but I did it. I've also tried to exploit the columnar structure but given enough sparse contexts it was deemed redundant. Resulting decoder is also a bit beefy, weighing at ~700 bytes. But the CM already gave me much margin. There are some crazy codes to reduce operations <em>and</em> byte counts simultaneously too.</p>
+<pre>
+s=<i>`<var>ENCODED</var>`</i>;r=-<i>1</i>;t=<i><var>INITIALSTATE</var></i>;M=<i>2</i>&lt;&lt;<i>16</i>;D=[];<b>for</b>(i=<i>1</i>;i&lt;<i>128</i>;i+=<i>2</i>)D.<u>push</u>(M/i|<i>0</i>);m=[...<i>'12333'</i>].<u>map</u>(i=&gt;[<u>Array</u>(<i>1</i>&lt;&lt;<i>6</i>*i).<u>fill</u>(<i>0</i>),<u>Array</u>(<i>1</i>&lt;&lt;<i>6</i>*i).<u>fill</u>(M/<i>4</i>),[<i>0</i>]]);z=[];a=<i>""</i>;e=d=&gt;(x=<i>`<var>BIGRAMS</var>`</i>.<u>charCodeAt</u>(d-<i>50</i>))?e(x%<i>64</i>,e(x&gt;&gt;<i>6</i>)):d&lt;<i>24</i>?a=a.<u>substr</u>(<u>console</u>.<u>log</u>(a),a.<u>length</u>-d):a+=<u>String</u>.<u>fromCharCode</u>(<i>73</i>+d);<b>for</b>(i=k=<i>0</i>;k&lt;<i><var>DECODEDLEN</var></i>;e(z[k++]=v-<i>64</i>))<b>for</b>(v=<i>1</i>;v&lt;<i>64</i>;m.<u>map</u>(([c,p,w],i)=&gt;(y=p[j=u[i]&lt;&lt;<i>6</i>|v]+=((b&lt;&lt;<i>16</i>)-p[j])*D[c[j]+=c[j]&lt;<i>63</i>]&gt;&gt;<i>16</i>,w[<i>0</i>]+=x[i]*(b-q/M))),v=v*<i>2</i>+b)<b>for</b>(u=[,u=z[k-<i>1</i>],z[k-<i>2</i>]&lt;&lt;<i>6</i>|u,z[k-<i>3</i>]&lt;&lt;<i>6</i>|u,z[k-<i>4</i>]&lt;&lt;<i>6</i>|u],q=<i>0</i>,x=m.<u>map</u>(([,p,[w]],i)=&gt;(x=p[u[i]&lt;&lt;<i>6</i>|v]*<i>2</i>+<i>1</i>,x=<u>Math</u>.<u>log</u>(x/(M-x)),q-=w*x,<i>3</i>/<i>2048</i>*x)),q=M/(<i>1</i>+<u>Math</u>.<u>exp</u>(q))|<i>1</i>,b=t%M&lt;q,t=(b?q:M-q)*(t&gt;&gt;<i>17</i>)+t%M-!b*q;t&lt;<i>1</i>&lt;&lt;<i>21</i>;r=r?y&amp;<i>127</i>:-<i>1</i>)y=~r?r:s.<u>charCodeAt</u>(i++),t=t&lt;&lt;<i>7</i>|([,<i>13</i>,<i>36</i>,<i>92</i>,<i>96</i>][r=y&gt;&gt;<i>7</i>]||y)
+</pre>
+<h3 id=contextually>contextually (120282B)</h3>
+<p>Tried to make use of more context models (sparse contexts (1), (1,2) and (2,3)); adding a new one costs about 10--15 bytes, so it was a good tradeoff. Also tweaked the decompressor to save dozens of bytes.</p>
 
 <h2>ten-hundred</h2>
 <h3 id=relationship>relationship (2531B)</h3>
@@ -78,8 +98,16 @@ s=<i>`<var>ENCODED</var>`</i>;w=<i>""</i>;b=<i>1</i>;v=<i>5</i>;m=[];p=d=&gt;d&g
 </pre>
 <h3 id=conversation>conversation (2449B)</h3>
 <p>A carefully designed Huffman decoder. The tree is stored in the compressed format (length-only and bigrams built-in) and rebuilt in ~60 bytes of code. The delta coding is still used.</p>
+<pre>
+s=<i>`<var>ENCODED</var>`</i>;z=<i>`<var>CODES</var>`</i>;k={};b=u=<i>9e3</i>;<b>for</b>(i=<i>0</i>;z[i];c?k[b++]=c:b*=<i>2</i>)c=z.<u>charCodeAt</u>(i++);w=<i>""</i>;<b>for</b>(i=<i>0</i>;s[i];)<b>for</b>(c=s.<u>charCodeAt</u>(i++)^<i>128</i>;c&gt;<i>1</i>;c&gt;&gt;=<i>1</i>)<b>for</b>(v=k[u=u*<i>2</i>+c%<i>2</i>];v|=<i>0</i>;u=<i>9e3</i>)d=v%<i>32</i>,v/=<i>32</i>,d&gt;<i>5</i>?w+=<u>String</u>.<u>fromCharCode</u>(<i>91</i>+d):w=w.<u>substr</u>(<u>console</u>.<u>log</u>(w),d-<i>1</i>)
+</pre>
 <h3 id=practically>practically (2422B)</h3>
-<p>Incremental improvement over <em>conversation</em>. Features a much smaller Huffman decoder.</p>
+<p>Incremental improvement over <a href=#conversation><em>conversation</em></a>. Features a much smaller Huffman decoder.</p>
+<pre>
+k=[C=<i>"charCodeAt"</i>];b=u=<i>9e3</i>;<b>for</b>(c <u>of</u><i>`<var>CODES</var>`</i>)b+=(k[b]=c[C]())?<i>1</i>:b;w=<i>""</i>;<b>for</b>(c <u>of</u><i>`<var>ENCODED</var>`</i>)<b>for</b>(c=c[C]()^<i>128</i>;c&gt;<i>1</i>;c&gt;&gt;=<i>1</i>)<b>for</b>(v=k[u=u*<i>2</i>+c%<i>2</i>];v|=<i>0</i>;u=<i>9e3</i>)d=v%<i>32</i>,v/=<i>32</i>,d&gt;<i>5</i>?w+=<u>String</u>.<u>fromCharCode</u>(<i>91</i>+d):w=w.<u>substr</u>(<u>console</u>.<u>log</u>(w),d-<i>1</i>)
+</pre>
+<h3 id=immediately>immediately (2399B)</h3>
+<p>Incremental improvement over <a href=#practically><em>practically</em></a>, mostly shared with <a href=#venusaur><em>venusaur</em></a> due to the use of the common Huffman decoder.</p>
 
 <address><a href=/>sayuri.tx0.org</a></address>
 </body>

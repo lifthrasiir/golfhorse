@@ -1,4 +1,5 @@
-# 20190513 "" 120283B (not yet submitted)
+# 20190513 "contextually" 120282B
+# http://golf.horse/wordlist.asc/contextually-F81hkL3e5HgGOj4bhaSfXIGSI0DSTkb5n58Qqc6NFmc
 
 import re
 import math
@@ -184,7 +185,7 @@ for (
             B = z[k-3],
             C = z[k-4],
             u = [
-                , // assumed 0
+                q = 0, // sum of the weighted preds, used later
                 u = z[k-1],
                 A = z[k-2],
                 A << <CODEBITS> | u,
@@ -195,7 +196,6 @@ for (
             ],
 
             // calculate the mixed prediction q
-            q = 0, // sum of the weighted preds
             x = m.map(([p, [w]], i) => (
                 x = p[u[i] << <CODEBITS> | v] * 2 + 1,
                 x = Math.log(x / (M - x)), // stretch(pred), needed for updates

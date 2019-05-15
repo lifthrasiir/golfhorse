@@ -39,17 +39,30 @@ a:focus { color: #e88; }
 s=`ENCODED`;w="";b=1;v=5;for(i=0;s[i];++i)for(c=s.charCodeAt(i),b=b<<(c>>7?10:7)|c&1023;b>>v;v-5?w+=" '-.2é♀♂"[v=5,d&7]:d?d<27?w+=String.fromCharCode(96+d):w=w.substr(console.log(w),d-27):v=3)d=b&31,b>>=v
 </pre>
 <h3 id=ivysaur>ivysaur (3224B)</h3>
-<p>Adapted a Huffman decoder from <em>practically</em>.</p>
+<p>Adapted a Huffman decoder from <a href=#practically><em>practically</em></a>.</p>
+<pre>
+k=[C="charCodeAt"];b=u=2e4;for(c of`CODES`)b+=(k[b]=c[C]())?1:b;w="";for(c of`ENCODED`)for(c=c[C]()^128;c>1;c>>=1)for(v=k[u=u*2+c%2];v|=0;u=2e4)d=v%43,v/=43,d>8?w+=" '-.2é♀♂"[d-9]||String.fromCharCode(80+d):w=w.substr(console.log(w),d-1)
+</pre>
+<h3 id=venusaur>venusaur (3178B)</h3>
+<p>Multiple incremental improvements over <a href=#ivysaur><em>ivysaur</em></a>.</p>
+<ul>
+	<li>"Special" characters are no longer encoded in the bitstream. Since there are only 12 of them (for 8 distinct characters) there is an implicit pointer to the next special character that gets incremented each time.</li>
+	<li>It was overlooked that different but equivalently optimal Huffman trees may result in different code size. Tried a bit harder to find the better tree.</li>
+	<li>New bit packer that is more efficient at the expense of code size (~30 bytes). This turned out to be a good bet.</li>
+	<li>More microscopic optimizations.</li>
+</ul>
 
 <h2>sigbovik</h2>
 <h3 id=henry>henry (637B)</h3>
-<p>A direct adaptation of <em>bulbasaur</em> to emit 4 bit nibbles instead.</p>
+<p>A direct adaptation of <a href=#bulbasaur><em>bulbasaur</em></a> to emit 4 bit nibbles instead.</p>
 <p>(I don't know why I ended up with "henry".)</p>
 <pre>
 s=`ENCODED`;w="";b=1;for(i=0;s[i];++i)for(c=s.charCodeAt(i),b=b<<(c>>7?10:7)|c&1023;b>>4;b>>=4)w+=(b&15).toString(16),w.length%64||console.log(w.substr(-64))
 </pre>
 <h3 id=bovine>bovine (592B)</h3>
 <p>Switched to <code>BigInt</code> (I suspected this to be available for a long time). This, combined with a clever 7 bit packer, greatly improved both the code size and data size.</p>
+<h3 id=boviner>boviner (585B)</h3>
+<p>No code changes, but takes advantage of the rule that reordering is permitted.</p>
 
 <h2>oeis</h2>
 <h3 id=a100000>a100000 (18039B)</h3>
@@ -64,11 +77,18 @@ s=`ENCODED`;w="";b=1;for(i=0;s[i];++i)for(c=s.charCodeAt(i),b=b<<(c>>7?10:7)|c&1
 <pre>
 s=`ENCODED`;i=0;b=1;for(r=v=>b>>v?(q=b&(1<<v)-1,b>>=v,q):(g=s.charCodeAt(i++),b=b<<(g>>7?10:7)|g&1023,r(v));l=r(7);console.log(a+''))for(m=r(6),v=2,a=[],e=0;v||e<l;v&&-~c>>v?v>9||r(1)?v=0:v+=v%5:c>999?a[e-1]+=(c+'').substr(1):(e++&&m&2?c+=a[e-2]:0,a.push(v&&m&1&&r(1)?-c:c)))c=v?r(v):a[e-(m>>2)]
 </pre>
+<h3 id=a000040>a000040 (9066B)</h3>
+<p>Ditched the manual coding and switched to the rANS decoder and order 2 context model (plus delta coding to squeeze a little bit more). This alone was able to save 4KB, and next 5KB was saved via manual definition matching. 91 out of 176 sequences were encoded in about 1.7KB of code before the compression. They are of course compacted, but not necessarily shortest but rather consistent in style because repetition helps the compressor. For the obvious reason several shared <a href="https://oeis.org/A000040">prim</a>itives like &sigma;<sub>n</sub> are introduced.</p>
 
 <h2>wordlist.asc</h2>
 <h3 id=logistically>logistically (125983B)</h3>
 <p>A 7 bit arithmetic decoder (rANS) and five different context models (order 0 through 2 contexts + sparse contexts (0,2) and (0,3)) combined with the logistic context mixing. A recursive bigram and delta coding was also used to exploit low-hanging fruits. Total memory consumption: ~7MB (assuming the optimal memory layout, there is no fancy object), total wall time &lt; 10s.</p>
 <p>This was a bit hard, taking much time, but I did it. I've also tried to exploit the columnar structure but given enough sparse contexts it was deemed redundant. Resulting decoder is also a bit beefy, weighing at ~700 bytes. But the CM already gave me much margin. There are some crazy codes to reduce operations <em>and</em> byte counts simultaneously too.</p>
+<pre>
+s=`ENCODED`;r=-1;t=INITIALSTATE;M=2<<16;D=[];for(i=1;i<128;i+=2)D.push(M/i|0);m=[...'12333'].map(i=>[Array(1<<6*i).fill(0),Array(1<<6*i).fill(M/4),[0]]);z=[];a="";e=d=>(x=`BIGRAMS`.charCodeAt(d-50))?e(x%64,e(x>>6)):d<24?a=a.substr(console.log(a),a.length-d):a+=String.fromCharCode(73+d);for(i=k=0;k<DECODEDLEN;e(z[k++]=v-64))for(v=1;v<64;m.map(([c,p,w],i)=>(y=p[j=u[i]<<6|v]+=((b<<16)-p[j])*D[c[j]+=c[j]<63]>>16,w[0]+=x[i]*(b-q/M))),v=v*2+b)for(u=[,u=z[k-1],z[k-2]<<6|u,z[k-3]<<6|u,z[k-4]<<6|u],q=0,x=m.map(([,p,[w]],i)=>(x=p[u[i]<<6|v]*2+1,x=Math.log(x/(M-x)),q-=w*x,3/2048*x)),q=M/(1+Math.exp(q))|1,b=t%M<q,t=(b?q:M-q)*(t>>17)+t%M-!b*q;t<1<<21;r=r?y&127:-1)y=~r?r:s.charCodeAt(i++),t=t<<7|([,13,36,92,96][r=y>>7]||y)
+</pre>
+<h3 id=contextually>contextually (120282B)</h3>
+<p>Tried to make use of more context models (sparse contexts (1), (1,2) and (2,3)); adding a new one costs about 10--15 bytes, so it was a good tradeoff. Also tweaked the decompressor to save dozens of bytes.</p>
 
 <h2>ten-hundred</h2>
 <h3 id=relationship>relationship (2531B)</h3>
@@ -78,8 +98,16 @@ s=`ENCODED`;w="";b=1;v=5;m=[];p=d=>d>3?w+=String.fromCharCode(93+d):w=w.substr(c
 </pre>
 <h3 id=conversation>conversation (2449B)</h3>
 <p>A carefully designed Huffman decoder. The tree is stored in the compressed format (length-only and bigrams built-in) and rebuilt in ~60 bytes of code. The delta coding is still used.</p>
+<pre>
+s=`ENCODED`;z=`CODES`;k={};b=u=9e3;for(i=0;z[i];c?k[b++]=c:b*=2)c=z.charCodeAt(i++);w="";for(i=0;s[i];)for(c=s.charCodeAt(i++)^128;c>1;c>>=1)for(v=k[u=u*2+c%2];v|=0;u=9e3)d=v%32,v/=32,d>5?w+=String.fromCharCode(91+d):w=w.substr(console.log(w),d-1)
+</pre>
 <h3 id=practically>practically (2422B)</h3>
-<p>Incremental improvement over <em>conversation</em>. Features a much smaller Huffman decoder.</p>
+<p>Incremental improvement over <a href=#conversation><em>conversation</em></a>. Features a much smaller Huffman decoder.</p>
+<pre>
+k=[C="charCodeAt"];b=u=9e3;for(c of`CODES`)b+=(k[b]=c[C]())?1:b;w="";for(c of`ENCODED`)for(c=c[C]()^128;c>1;c>>=1)for(v=k[u=u*2+c%2];v|=0;u=9e3)d=v%32,v/=32,d>5?w+=String.fromCharCode(91+d):w=w.substr(console.log(w),d-1)
+</pre>
+<h3 id=immediately>immediately (2399B)</h3>
+<p>Incremental improvement over <a href=#practically><em>practically</em></a>, mostly shared with <a href=#venusaur><em>venusaur</em></a> due to the use of the common Huffman decoder.</p>
 
 <address><a href=/>sayuri.tx0.org</a></address>
 </body>

@@ -1,4 +1,5 @@
-# 20190515 "" 585B (not yet submitted)
+# 20190515 "boviner" 585B
+# http://golf.horse/sigbovik/boviner-wyNM-It8IED2vGt8kbtyowv_6OxeM89F9kJWQfzaUbE
 
 import re
 import random

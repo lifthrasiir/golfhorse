@@ -1,4 +1,5 @@
-# 20190513 "" 3178B (not yet submitted, may need multiple runs)
+# 20190513 "venusaur" 3178B
+# http://golf.horse/pokemon/venusaur-TnK4yyBsT8IrpjKYENXiMPfyjpdaTIsU2AN13THGDDk
 
 import re
 from lib_v1 import *

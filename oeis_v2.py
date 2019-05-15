@@ -1,4 +1,5 @@
-# 20190515 "" 9066B (not yet submitted)
+# 20190515 "a000040" 9066B
+# http://golf.horse/oeis/a000040-UhMA0bFP2dCdAbaP4aL5NvprvGo6Oact5xBZZ21G9uQ
 
 import re
 from lib_v1 import *

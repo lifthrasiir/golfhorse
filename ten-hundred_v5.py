@@ -1,4 +1,5 @@
-# 20190513 "" 2399B (not yet submitted, may need multiple runs)
+# 20190513 "immediately" 2399B
+# http://golf.horse/ten-hundred/immediately-ga__4h55blcdSKLVQ3U0wbK_t-GY8-02Eo4yFZAliME
 
 import re
 from collections import Counter
