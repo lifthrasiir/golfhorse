@@ -411,8 +411,7 @@ codes = []
 for seq in sorted(map(seq_to_codes, seqlist)): # sorting somehow improves locality
     codes.extend(seq)
 
-model = lambda: charwise_model_v2(CODEBITS)
-model = context_model_v1(model, CODEBITS, 2) # order 2 (0,1)
+model = context_model_v2(CODEBITS, 2) # order 2 (0,1)
 
 def reset_context():
     model.reset()
@@ -423,12 +422,12 @@ def update_context(words, k, c):
 
 def compress(words):
     reset_context()
-    enc = rans_encoder_v1()
+    enc = rans_encoder_v2(MODELPREC)
     for k, c in enumerate(words):
         for i in range(CODEBITS - 1, -1, -1):
             bit = c >> i & 1
             #print(bit, model.pred, [i.pred for i in model.models], model.weights)
-            enc.put_bit(bit, model.pred, MODELPREC)
+            enc.put_bit(bit, model.pred)
             model.update(bit)
         update_context(words, k, c)
     return enc.done()

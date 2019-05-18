@@ -38,17 +38,16 @@ for i in range(26 + NUMNLCODE, 1 << CODEBITS):
 print(len(words))
 print(bigrams)
 
-model = lambda: charwise_model_v2(CODEBITS)
-context = model() # order 0 ()
-context0 = context_model_v1(model, CODEBITS, 1) # order 1 (0)
-context1 = context_model_v1(model, CODEBITS, 1) # order 1 (1)
-context01 = context_model_v1(model, CODEBITS, 2) # order 2 (0,1)
-context02 = context_model_v1(model, CODEBITS, 2) # order 2 (0,2)
-context03 = context_model_v1(model, CODEBITS, 2) # order 2 (0,3)
-context04 = context_model_v1(model, CODEBITS, 2) # order 2 (0,4)
-context12 = context_model_v1(model, CODEBITS, 2) # order 2 (1,2)
-context23 = context_model_v1(model, CODEBITS, 2) # order 2 (2,3)
-backup = context_model_v1(model, CODEBITS, 1) # order 1 (last_backup+1), for the same column
+context = context_model_v2(CODEBITS, 0) # order 0 ()
+context0 = context_model_v2(CODEBITS, 1) # order 1 (0)
+context1 = context_model_v2(CODEBITS, 1) # order 1 (1)
+context01 = context_model_v2(CODEBITS, 2) # order 2 (0,1)
+context02 = context_model_v2(CODEBITS, 2) # order 2 (0,2)
+context03 = context_model_v2(CODEBITS, 2) # order 2 (0,3)
+context04 = context_model_v2(CODEBITS, 2) # order 2 (0,4)
+context12 = context_model_v2(CODEBITS, 2) # order 2 (1,2)
+context23 = context_model_v2(CODEBITS, 2) # order 2 (2,3)
+backup = context_model_v2(CODEBITS, 1) # order 1 (last_backup+1), for the same column
 last_backup = 0
 
 model = logistic_mixing_v1(context, context0, context1, context01, context02, context03, context12, context23, learning_rate=1/1024)
@@ -77,12 +76,12 @@ def update_context(words, k, c):
 
 def compress():
     reset_context()
-    enc = rans_encoder_v1()
+    enc = rans_encoder_v2(MODELPREC)
     for k, c in enumerate(words):
         for i in range(CODEBITS - 1, -1, -1):
             bit = c >> i & 1
             #print(bit, model.pred, [i.pred for i in model.models], model.weights)
-            enc.put_bit(bit, model.pred, MODELPREC)
+            enc.put_bit(bit, model.pred)
             model.update(bit)
         update_context(words, k, c)
     return enc.done()

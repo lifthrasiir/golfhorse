@@ -1,5 +1,6 @@
 from math import log, exp
 from collections import Counter
+from array import array
 
 def prefix_len(a, b):
     maxlen = min(len(a), len(b))
@@ -365,6 +366,37 @@ class rans_encoder_v1:
         self.buf = self.st = None
         return st, buf[::-1]
 
+# same to rans_encoder_v1 but has no support for put(), thus saving memory
+class rans_encoder_v2:
+    def __init__(self, scale):
+        self.scale = scale
+        self.st = RANS_L
+        self.buf = []
+        self.reqs = array('I')
+    def put_bit(self, bit, pred):
+        assert 0 <= bit <= 1, bit
+        self.reqs.append((pred << 1) | bit)
+    def put_back(self, start, freq, scale): # prob = freq * 2^-scale
+        assert freq > 0
+        # renormalize
+        st = self.st
+        stmax = (RANS_L >> scale << 7) * freq
+        while st >= stmax:
+            self.buf.append(st & 0x7f)
+            st >>= 7
+        # add to the state
+        self.st = ((st // freq) << scale) + (st % freq) + start
+    def done(self):
+        scale = self.scale + 1
+        for req in reversed(self.reqs):
+            pred = req | 1
+            if req & 1: self.put_back(0, pred, scale)
+            else: self.put_back(pred, (1 << scale) - pred, scale)
+        buf = self.buf
+        st = self.st
+        self.buf = self.st = None
+        return st, buf[::-1]
+
 class rans_decoder_v1:
     def __init__(self, st, buf):
         self.st = st
@@ -495,6 +527,32 @@ class context_model_v1:
         self.models[self.context].update(bit)
     def __repr__(self):
         return '<context models=%r context=%#x>' % (self.models, self.context)
+
+# combines bitwise_model_v2, charwise_model_v2 and context_model_v1
+class context_model_v2:
+    def __init__(self, charbits, order):
+        self.charbits = charbits
+        self.order = order
+        # TODO not practical for orders >= 3, should switch to hashtables
+        self.preds = array('I', [1 << (MODELPREC - 1)]) * (1 << (charbits * (order + 1)))
+        self.counts = array('B', [0]) * (1 << (charbits * (order + 1)))
+        self.bit_context = 1
+        self.context = 0 # can change from the outside
+    def reset(self):
+        self.__init__(self.charbits, self.order)
+    pred = property(lambda self: self.preds[(self.context << self.charbits) | self.bit_context])
+    def update(self, bit):
+        assert (self.context >> (self.charbits * self.order)) == 0, self.context
+        context = (self.context << self.charbits) | self.bit_context
+        if self.counts[context] < MODELMAXCOUNT: self.counts[context] += 1
+        delta = ((bit << MODELPREC) - self.preds[context]) << (30-MODELPREC)
+        assert -0x80000000 <= delta <= 0x7fffffff, hex(delta) # required for JS
+        self.preds[context] += (delta // (2 * self.counts[context] + 1)) >> (29-MODELPREC)
+        self.bit_context = (self.bit_context << 1) | bit
+        if self.bit_context >> self.charbits:
+            self.bit_context = 1
+    def __repr__(self):
+        return '<context charbits=%d order=%d bit_context=%#x context=%#x>' % (self.charbits, self.order, self.bit_context, self.context)
 
 class fixed_mixing_v1:
     def __init__(self, *models_and_weights):
