@@ -1,0 +1,214 @@
+[
+	{
+		"number": 1481,
+		"id": "M0968 N0361",
+		"data": "0,1,2,4,5,8,9,10,13,16,17,18,20,25,26,29,32,34,36,37,40,41,45,49,50,52,53,58,61,64,65,68,72,73,74,80,81,82,85,89,90,97,98,100,101,104,106,109,113,116,117,121,122,125,128,130,136,137,144,145,146,148,149,153,157,160",
+		"name": "Numbers that are the sum of 2 squares.",
+		"comment": [
+			"Numbers n such that n = x^2 + y^2 has a solution in nonnegative integers x, y.",
+			"Closed under multiplication. - _David W. Wilson_, Dec 20 2004",
+			"Also, numbers whose cubes are the sum of 2 squares. - _Artur Jasinski_, Nov 21 2006 (Cf. A125110.)",
+			"Terms are the squares of smallest radii of circles covering (on a square grid) a number of points equal to the terms of A057961. - Philippe Lallouet (philip.lallouet(AT)wanadoo.fr), Apr 16 2007. [Comment corrected by _T. D. Noe_, Mar 28 2008]",
+			"Numbers with more 4k+1 divisors than 4k+3 divisors. If a(n) is a member of this sequence, then so too is any power of a(n). - _Ant King_, Oct 05 2010",
+			"A000161(a(n)) \u003e 0; A070176(a(n)) = 0. - _Reinhard Zumkeller_, Feb 04 2012, Aug 16 2011",
+			"Numbers that are the norms of Gaussian integers. This sequence has unique factorization; the primitive elements are A055025. - _Franklin T. Adams-Watters_, Nov 25 2011",
+			"These are numbers n such that all of n's odd prime factors congruent to 3 modulo 4 occur to an even exponent (Fermat's two-squares theorem). - _Jean-Christophe Hervé_, May 01 2013",
+			"Let's say that an integer n divides a lattice if there exists a sublattice of index n. Example: 2, 4, 5 divide the square lattice. The present sequence without 0 is the sequence of divisors of the square lattice. Say that n is a \"prime divisor\" if the index-n sublattice is not contained in any other sublattice except the original lattice itself. Then A055025 (norms of Gaussian primes) gives the \"prime divisors\" of the square lattice. - _Jean-Christophe Hervé_, May 01 2013",
+			"For any i,j \u003e 0 a(i)*a(j) is a member of this sequence, since (a^2 + b^2)*(c^2 + d^2) = (a*c + b*d)^2 + (a*d - b*c)^2. - _Boris Putievskiy_, May 05 2013",
+			"The sequence is closed under multiplication. Primitive elements are in A055025. The sequence can be split into 3 multiplicatively closed subsequences: {0}, A004431 and A125853. - _Jean-Christophe Hervé_, Nov 17 2013",
+			"Generalizing Jasinski's comment, same as numbers whose odd powers are the sum of 2 squares, by Fermat's two-squares theorem. - _Jonathan Sondow_, Jan 24 2014",
+			"By the 4 squares theorem, every nonnegative integer can be expressed as the sum of two elements of this sequence. - _Franklin T. Adams-Watters_, Mar 28 2015",
+			"There are never more than 3 consecutive terms. Runs of 3 terms start at 0, 8, 16, 72, ... (A082982). - _Ivan Neretin_, Nov 09 2015",
+			"Conjecture: barring the 0+2, 0+4, 0+8, 0+16, ... sequence, the sum of 2 distinct terms in this sequence is never a power of 2. - _J. Lowell_, Jan 14 2022",
+			"All the areas of squares whose vertices have integer coordinates. - _Neeme Vaino_, Jun 14 2023",
+			"Numbers represented by the definite binary quadratic forms x^2 + 2nxy + (n^2+1)y^2 for any integer n. This sequence contains the even powers of any integer. An odd power of a number appears only if the number itself belongs to the sequence. The equation given in the comment by Boris Putievskiy 2013 is Brahmagupta's identity with n = 1. It proves that any set of numbers of the form a^2 + nb^2 is closed under multiplication. - _Klaus Purath_, Sep 06 2023"
+		],
+		"reference": [
+			"J. H. Conway and N. J. A. Sloane, \"Sphere Packings, Lattices and Groups\", Springer-Verlag, p. 106.",
+			"David A. Cox, \"Primes of the Form x^2 + n y^2\", Wiley, 1989.",
+			"Harold Davenport, The Higher Arithmetic, Cambridge University Press, 8th ed., 2008, p. 104.",
+			"Elena Deza and Michel Marie Deza, Figurate numbers, World Scientific Publishing (2012), page 435.",
+			"L. Euler, (E388) Vollständige Anleitung zur Algebra, Zweyter Theil, reprinted in: Opera Omnia. Teubner, Leipzig, 1911, Series (1), Vol. 1, p. 417.",
+			"S. R. Finch, Mathematical Constants, Cambridge, 2003, pp. 98-104.",
+			"G. H. Hardy, Ramanujan, pp. 60-63.",
+			"P. Moree and J. Cazaran, On a claim of Ramanujan in his first letter to Hardy, Expos. Math. 17 (1999), pp. 289-312.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A001481/b001481.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Michael Baake, Uwe Grimm, Dieter Joseph and Przemyslaw Repetowicz, \u003ca href=\"https://arxiv.org/abs/math/9907156\"\u003eAveraged shelling for quasicrystals\u003c/a\u003e, arXiv:math/9907156 [math.MG], 1999.",
+			"Chris Bispels, Matthew Cohen, Joshua Harrington, Joshua Lowrance, Kaelyn Pontes, Leif Schaumann, and Tony W. H. Wong, \u003ca href=\"https://arxiv.org/abs/2507.16135\"\u003eA further investigation on covering systems with odd moduli\u003c/a\u003e, arXiv:2507.16135 [math.NT], 2025. See p. 3.",
+			"Henry Bottomley, \u003ca href=\"/A001481/a001481.gif\"\u003eIllustration of initial terms\u003c/a\u003e.",
+			"Richard T. Bumby, \u003ca href=\"https://sites.math.rutgers.edu/~bumby/squares1.pdf\"\u003eSums of four squares\u003c/a\u003e, in Number theory (New York, 1991-1995), 1-8, Springer, New York, 1996.",
+			"John Butcher, \u003ca href=\"https://www.math.auckland.ac.nz/~butcher/miniature/miniature7.pdf\"\u003eQuadratic residues and sums of two squares\u003c/a\u003e.",
+			"John Butcher, \u003ca href=\"https://www.math.auckland.ac.nz/~butcher/miniature/miniature14.pdf\"\u003eSums of two squares revisited\u003c/a\u003e.",
+			"Leonhard Euler, \u003ca href=\"https://scholarlycommons.pacific.edu/euler-works/388/\"\u003eVollständige Anleitung zur Algebra, Zweiter Teil\u003c/a\u003e; see also \u003ca href=\"https://www.deutschestextarchiv.de/book/view/euler_algebra02_1770\"\u003eDeutsches Textarchiv\u003c/a\u003e.",
+			"Steven R. Finch, \u003ca href=\"http://www.people.fas.harvard.edu/~sfinch/constant/lr/lr.html\"\u003eLandau-Ramanujan Constant\u003c/a\u003e. [broken link]",
+			"Steven R. Finch, \u003ca href=\"https://web.archive.org/web/20010605004309/http://www.mathsoft.com/asolve/constant/lr/lr.html\"\u003eLandau-Ramanujan Constant\u003c/a\u003e, 2001. [From the Wayback Machine]",
+			"Steven R. Finch, \u003ca href=\"http://www.people.fas.harvard.edu/~sfinch/csolve/fermat.pdf\"\u003eOn a Generalized Fermat-Wiles Equation\u003c/a\u003e. [broken link]",
+			"Steven R. Finch, \u003ca href=\"https://web.archive.org/web/20010602030546/http://www.mathsoft.com/asolve/fermat/fermat.html\"\u003eOn a Generalized Fermat-Wiles Equation\u003c/a\u003e, 2001. [From the Wayback Machine]",
+			"J. W. L. Glaisher, \u003ca href=\"/A002654/a002654.pdf\"\u003eOn the function which denotes the difference between the number of (4m+1)-divisors and the number of (4m+3)-divisors of a number\u003c/a\u003e, Proc. London Math. Soc. 15 (1884), 104-122. [Annotated scanned copy of pages 104-107 only]",
+			"Leonor Godinho, Nicholas Lindsay, and Silvia Sabatini, \u003ca href=\"https://arxiv.org/abs/2403.00949\"\u003eOn a symplectic generalization of a Hirzebruch problem\u003c/a\u003e, arXiv:2403.00949 [math.SG], 2024. See p. 17.",
+			"Darij Grinberg, \u003ca href=\"https://web.archive.org/web/20210628002857/http://www-users.math.umn.edu/~dgrinber/19s/notes.pdf\"\u003eUMN Spring 2019 Math 4281 notes\u003c/a\u003e, Univ. Minnesota, College Sci. Engin., 2019. [Wayback Machine copy]",
+			"Shuo Li, \u003ca href=\"https://arxiv.org/abs/2404.08822\"\u003eThe characteristic sequence of the integers that are the sum of two squares is not morphic\u003c/a\u003e, arXiv:2404.08822 [math.NT], 2024.",
+			"Thomas Nickson and Igor Potapov, \u003ca href=\"https://arxiv.org/abs/1410.0573\"\u003eBroadcasting Automata and Patterns on Z^2\u003c/a\u003e, arXiv preprint arXiv:1410.0573 [cs.FL], 2014.",
+			"Michael Penn, \u003ca href=\"https://www.youtube.com/playlist?list=PL22w63XsKjqyloZuYhnlXi4-5NbSdRhjC\"\u003eSums of Squares\u003c/a\u003e, Youtube playlist, 2019, 2020.",
+			"Ginés R. Pérez Teruel, \u003ca href=\"https://www.researchgate.net/profile/Gines-Teruel/publication/412326956\"\u003eA Diophantine Identity of Sophie Germain Type and a Telescoping Family of Series with Zeta Asymptotics\u003c/a\u003e, Bol. Soc. Paran. Mat. 44(6) (2026), 1-16. See p. 2.",
+			"Peter Shiu, \u003ca href=\"https://doi.org/10.1090/S0025-5718-1986-0842141-1\"\u003eCounting Sums of Two Squares: The Meissel-Lehmer Method\u003c/a\u003e, Math. Comput. 47 (1986), 351-360.",
+			"N. J. A. Sloane et al., \u003ca href=\"https://oeis.org/wiki/Binary_Quadratic_Forms_and_OEIS\"\u003eBinary Quadratic Forms and OEIS\u003c/a\u003e (Index to related sequences, programs, references).",
+			"William A. Stein, \u003ca href=\"https://wstein.org/edu/124/lectures/lecture21/lecture21.pdf\"\u003eQuadratic Forms:Sums of Two Squares\u003c/a\u003e.",
+			"A. van Wijngaarden, \u003ca href=\"https://dwc.knaw.nl/DL/publications/PU00018833.pdf\"\u003eA table of partitions into two squares with an application to rational triangles\u003c/a\u003e, Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, Series A, 53 (1950), 869-875.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/GaussianInteger.html\"\u003eGaussian Integer\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/GeneralizedFermatEquation.html\"\u003eGeneralized Fermat Equation\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Landau-RamanujanConstant.html\"\u003eLandau-Ramanujan Constant\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/SquareNumber.html\"\u003eSquare Number\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/SumofSquaresFunction.html\"\u003eSum of Squares Function\u003c/a\u003e.",
+			"Gang Xiao, \u003ca href=\"https://wims.univ-cotedazur.fr/~wims/en_tool~number~twosquares.en.html\"\u003eTwo squares\u003c/a\u003e",
+			"\u003ca href=\"/index/Su#ssq\"\u003eIndex entries for sequences related to sums of squares\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"n = square * 2^{0 or 1} * {product of distinct primes == 1 (mod 4)}.",
+			"The number of integers less than N that are sums of two squares is asymptotic to constant*N/sqrt(log(N)), hence lim_{n-\u003einfinity} a(n)/n = infinity.",
+			"Nonzero terms in expansion of Dirichlet series Product_p (1 - (Kronecker(m, p) + 1)*p^(-s) + Kronecker(m, p)*p^(-2s))^(-1) for m = -1.",
+			"a(n) ~ k*n*sqrt(log n), where k = 1.3085... = 1/A064533. - _Charles R Greathouse IV_, Apr 16 2012",
+			"There are B(x) = x/sqrt(log x) * (K + B2/log x + O(1/log^2 x)) terms of this sequence up to x, where K = A064533 and B2 = A227158. - _Charles R Greathouse IV_, Nov 18 2022"
+		],
+		"maple": [
+			"readlib(issqr): for n from 0 to 160 do for k from 0 to floor(sqrt(n)) do if issqr(n-k^2) then printf(`%d,`,n); break fi: od: od:"
+		],
+		"mathematica": [
+			"upTo = 160; With[{max = Ceiling[Sqrt[upTo]]}, Select[Union[Total /@ (Tuples[Range[0, max], {2}]^2)], # \u003c= upTo \u0026]]  (* _Harvey P. Dale_, Apr 22 2011 *)",
+			"(* Alternative: *)",
+			"Select[Range[0, 160], SquaresR[2, #] != 0 \u0026] (* _Jean-François Alcover_, Jan 04 2013 *)"
+		],
+		"program": [
+			"(PARI) isA001481(n)=local(x,r);x=0;r=0;while(x\u003c=sqrt(n) \u0026\u0026 r==0,if(issquare(n-x^2),r=1);x++);r \\\\ _Michael B. Porter_, Oct 31 2009",
+			"(PARI) is(n)=my(f=factor(n));for(i=1,#f[,1],if(f[i,2]%2 \u0026\u0026 f[i,1]%4==3, return(0))); 1 \\\\ _Charles R Greathouse IV_, Aug 24 2012",
+			"(PARI) B=bnfinit('z^2+1,1);",
+			"is(n)=#bnfisintnorm(B,n) \\\\ _Ralf Stephan_, Oct 18 2013, edited by _M. F. Hasler_, Nov 21 2017",
+			"(PARI) list(lim)=my(v=List(),t); for(m=0,sqrtint(lim\\=1), t=m^2; for(n=0, min(sqrtint(lim-t),m), listput(v,t+n^2))); Set(v) \\\\ _Charles R Greathouse IV_, Jan 05 2016",
+			"(PARI) is_A001481(n)=!for(i=2-bittest(n,0),#n=factor(n)~, bittest(n[1,i],1)\u0026\u0026bittest(n[2,i],0)\u0026\u0026return) \\\\ _M. F. Hasler_, Nov 20 2017",
+			"(Haskell)",
+			"a001481 n = a001481_list !! (n-1)",
+			"a001481_list = [x | x \u003c- [0..], a000161 x \u003e 0]",
+			"-- _Reinhard Zumkeller_, Feb 14 2012, Aug 16 2011",
+			"(Magma) [n: n in [0..160] | NormEquation(1, n) eq true]; // _Arkadiusz Wesolowski_, May 11 2016",
+			"(Python)",
+			"from itertools import count, islice",
+			"from sympy import factorint",
+			"def A001481_gen(): # generator of terms",
+			"    return filter(lambda n:(lambda m:all(d \u0026 3 != 3 or m[d] \u0026 1 == 0 for d in m))(factorint(n)),count(0))",
+			"A001481_list = list(islice(A001481_gen(),30)) # _Chai Wah Wu_, Jun 27 2022"
+		],
+		"xref": [
+			"Disjoint union of A000290 and A000415.",
+			"Disjoint union of A354776 and A057653.",
+			"Complement of A022544.",
+			"Cf. A004018, A000161, A002654, A064533, A055025, A002828, A000378, A025284-A025320, A125110, A118882, A125022.",
+			"A000404 gives another version. Subsequence of A091072, supersequence of A046711.",
+			"Cf. A057961, A232499, A077773, A363763.",
+			"Column k=2 of A336820."
+		],
+		"keyword": "nonn,nice,easy,core,changed",
+		"offset": "1,3",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Deleted an incorrect comment. - _N. J. A. Sloane_, Oct 03 2023"
+		],
+		"references": 261,
+		"revision": 291,
+		"time": "2026-10-20T10:00:07-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 125022,
+		"data": "0,1,2,4,5,8,9,10,13,16,17,18,20,26,29,32,34,36,37,40,41,45,49,52,53,58,61,64,68,72,73,74,80,81,82,89,90,97,98,101,104,106,109,113,116,117,121,122,128,136,137,144,146,148,149,153,157,160,162,164,173,178,180,181",
+		"name": "Numbers with a unique partition as the sum of 2 squares x^2 + y^2.",
+		"comment": [
+			"A000161(a(n)) = 1. [_Reinhard Zumkeller_, Aug 16 2011]"
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A125022/b125022.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A125021(n)/2."
+		],
+		"mathematica": [
+			"Select[Range[0,200],Length@PowersRepresentations[#,2,2]==1\u0026] (* _Giorgos Kalogeropoulos_, Mar 21 2021 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"import Data.List (elemIndices)",
+			"a125022 n = a125022_list !! (n-1)",
+			"a125022_list = elemIndices 1 a000161_list",
+			"-- _Reinhard Zumkeller_, Aug 16 2011"
+		],
+		"xref": [
+			"Cf. A002145, A124982, A125021, A034026.",
+			"Cf. A025284, A081324, A022544, A001481, A118882."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Artur Jasinski_, Nov 16 2006",
+		"ext": [
+			"Name edited by _Giorgos Kalogeropoulos_, Mar 21 2021"
+		],
+		"references": 9,
+		"revision": 18,
+		"time": "2021-03-24T09:30:59-04:00",
+		"created": "2006-12-06T03:00:00-05:00"
+	},
+	{
+		"number": 393572,
+		"data": "0,1,2,4,5,8,9,10,13,16,17,18,19,20,22,25,26,27,29,34,36,37,40,43,45,46,47,49,50,52,53,54,55,56,58,61,62,63,64,65,67,68,70,71,72,73,77,79,81,82,85,86,88,90,94,95,97,98,99,100,101,103,104,109,110,112,116,118,119,121,122,125,127",
+		"name": "Numbers that are the sum of a square and the reverse of a square.",
+		"comment": [
+			"No terms == 3 or 6 mod 9."
+		],
+		"link": [
+			"Robert Israel, \u003ca href=\"/A393572/b393572.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"a(13) = 19 is a term because 19 = 1 + 18 where 1 = 1^2 is a square and 18 is the reverse of 81 = 9^2."
+		],
+		"maple": [
+			"rev:= proc(n) local L,i;",
+			"  L:= convert(n,base,10);",
+			"  add(L[-i]*10^(i-1),i=1..nops(L))",
+			"end proc:",
+			"RS:= map(rev, {seq(i^2,i=0..99)}):",
+			"A:= select(`\u003c`,{seq(seq(x^2 + t, t = RS),x=0..99)},10^3):",
+			"sort(convert(A,list));"
+		],
+		"xref": [
+			"Cf. A000290, A074896."
+		],
+		"keyword": "nonn,base",
+		"offset": "1,3",
+		"author": "_Robert Israel_, Feb 21 2026",
+		"references": 3,
+		"revision": 7,
+		"time": "2026-02-23T09:27:53-05:00",
+		"created": "2026-02-23T09:27:53-05:00"
+	},
+	{
+		"number": 121996,
+		"data": "0,1,2,4,5,8,9,10,13,16,17,18,20,21,22,24,25,26,28,29,30,32,33,34,36,37,38,40,41,42,44,45,46,48,49,50,52,53,54,56,57,58,60,61,62,64,65,66,68,69,70,72,73,74,76,77,78,80,81,82,84,85,86,88,89,90,92,93,94,96,97,98",
+		"name": "Sums of two squares mod 100.",
+		"comment": [
+			"All 72 possible values of ((m^2+n^2) mod 100) for all m's and n's. Not-sums of two squares mod 100 are: 3, 6, 7, 11, 12, 14, 15, 19, 23, 27, 31, 35, 39, 43, 47, 51, 55, 59, 63, 67, 71, 75, 79, 83, 87, 91, 95, 99 (28 terms)."
+		],
+		"xref": [
+			"Cf. A010461, A001481."
+		],
+		"keyword": "fini,full,nonn",
+		"offset": "1,3",
+		"author": "_Zak Seidov_, Sep 11 2006",
+		"references": 0,
+		"revision": 13,
+		"time": "2026-01-02T02:25:43-05:00",
+		"created": "2006-09-29T03:00:00-04:00"
+	}
+]

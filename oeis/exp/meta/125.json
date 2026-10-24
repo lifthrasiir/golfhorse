@@ -1,0 +1,377 @@
+[
+	{
+		"number": 1285,
+		"id": "M0193 N0071",
+		"data": "1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,1,2,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,1,2,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,1,1,2,2,1,2,1",
+		"name": "Thue-Morse sequence: let A_k denote the first 2^k terms; then A_0 = 1 and for k \u003e= 0, A_{k+1} = A_k B_k, where B_k is obtained from A_k by interchanging 1's and 2's.",
+		"comment": [
+			"Or, follow a(0), ..., a(2^k-1) by its complement.",
+			"Equals limiting row of A161175. - _Gary W. Adamson_, Jun 05 2009",
+			"Parse A010060 into consecutive pairs: (01, 10, 10, 01, 10, 01, ...); then apply the rules: (01 -\u003e 1; 10 -\u003e2), obtaining (1, 2, 2, 1, 2, 1, 1, ...). - _Gary W. Adamson_, Oct 25 2010"
+		],
+		"reference": [
+			"J.-P. Allouche and J. Shallit, Automatic Sequences, Cambridge Univ. Press, 2003, p. 15.",
+			"G. Everest, A. van der Poorten, I. Shparlinski and T. Ward, Recurrence Sequences, Amer. Math. Soc., 2003; see esp. p. 255.",
+			"W. H. Gottschalk and G. A. Hedlund, Topological Dynamics. American Mathematical Society, Colloquium Publications, Vol. 36, Providence, RI, 1955, p. 105.",
+			"M. Lothaire, Combinatorics on Words. Addison-Wesley, Reading, MA, 1983, p. 23.",
+			"A. Salomaa, Jewels of Formal Language Theory. Computer Science Press, Rockville, MD, 1981, p. 6.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"Seiichi Manyama, \u003ca href=\"/A001285/b001285.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e (terms 0..1023 from T. D. Noe)",
+			"J.-P. Allouche and Jeffrey Shallit, \u003ca href=\"http://www.cs.uwaterloo.ca/~shallit/Papers/ubiq.ps\"\u003eThe Ubiquitous Prouhet-Thue-Morse Sequence\u003c/a\u003e, in C. Ding. T. Helleseth and H. Niederreiter, eds., Sequences and Their Applications: Proceedings of SETA '98, Springer-Verlag, 1999, pp. 1-16.",
+			"F. Axel et al., \u003ca href=\"https://hal.archives-ouvertes.fr/jpa-00225729\"\u003eVibrational modes in a one dimensional \"quasi-alloy\": the Morse case\u003c/a\u003e, J. de Physique, Colloq. C3, Supp. to No. 7, Vol. 47 (Jul 1986), pp. C3-181-C3-186; see Eq. (10).",
+			"Scott Balchin and Dan Rust, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL20/Rust/rust3.html\"\u003eComputations for Symbolic Substitutions\u003c/a\u003e, Journal of Integer Sequences, Vol. 20 (2017), Article 17.4.1.",
+			"J. D. Currie, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL17/Currie/currie7.html\"\u003eThe Least Self-Shuffle of the Thue-Morse Sequence\u003c/a\u003e, J. Int. Seq. 17 (2014) # 14.10.2.",
+			"Françoise Dejean, \u003ca href=\"https://doi.org/10.1016/0097-3165(72)90011-8\"\u003eSur un Théorème de Thue\u003c/a\u003e, J. Combinatorial Theory, vol. 13 A, iss. 1 (1972) 90-99.",
+			"F. Michel Dekking, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL19/Dekking/dekk4.html\"\u003eMorphisms, Symbolic Sequences, and Their Standard Forms\u003c/a\u003e, Journal of Integer Sequences, Vol. 19 (2016), Article 16.1.1.",
+			"Arturas Dubickas, \u003ca href=\"https://doi.org/10.1016/j.jnt.2005.07.004\"\u003eOn the distance from a rational power to the nearest integer\u003c/a\u003e, Journal of Number Theory, Volume 117, Issue 1, March 2006, Pages 222-239.",
+			"Arturas Dubickas, \u003ca href=\"https://doi.org/10.1016/j.disc.2006.08.001\"\u003eOn a sequence related to that of Thue-Morse and its applications\u003c/a\u003e, Discrete Math. 307 (2007), no. 9-10, 1082--1093. MR2292537 (2008b:11086).",
+			"Michael Gilleland, \u003ca href=\"/selfsimilar.html\"\u003eSome Self-Similar Integer Sequences\u003c/a\u003e",
+			"G. A. Hedlund, \u003ca href=\"https://www.jstor.org/stable/24525014\"\u003eRemarks on the work of Axel Thue on sequences\u003c/a\u003e, Nordisk Mat. Tid., 15 (1967), 148-150.",
+			"A. Hof, O. Knill and B. Simon, \u003ca href=\"http://inis.iaea.org/search/search.aspx?orig_q=RN:27016845\"\u003eSingular continuous spectrum for palindromic Schroedinger operators\u003c/a\u003e, Commun. Math. Phys. 174 (1995), 149-159.",
+			"Tanya Khovanova, \u003ca href=\"https://arxiv.org/abs/1410.2193\"\u003eThere are no coincidences\u003c/a\u003e, arXiv preprint 1410.2193 [math.CO], 2014.",
+			"M. Morse, \u003ca href=\"https://doi.org/10.1090/S0002-9947-1921-1501161-8\"\u003eRecurrent geodesics on a surface of negative curvature\u003c/a\u003e, Trans. Amer. Math. Soc., 22 (1921), 84-100.",
+			"G. Siebert, \u003ca href=\"/A001285/a001285_1.pdf\"\u003eLetter to N. J. A. Sloane, Sept. 1977\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"/A001285/a001285.txt\"\u003eThe first 1000 terms as a string\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"/A001149/a001149_1.pdf\"\u003eHandwritten notes on Self-Generating Sequences, 1970\u003c/a\u003e",
+			"N. J. A. Sloane, P. Flor, L. F. Meyers, G. A. Hedlund. M. Gardner, \u003ca href=\"/A001285/a001285.pdf\"\u003eCollection of documents and notes related to A1285, A3270, A3324\u003c/a\u003e",
+			"S. Wolfram, \u003ca href=\"http://www.wolframscience.com/nksonline/page-889c-text\"\u003eSource for short Thue-Morse generating code\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Fi#FIXEDPOINTS\"\u003eIndex entries for sequences that are fixed points of mappings\u003c/a\u003e"
+		],
+		"formula": [
+			"a(2n) = a(n), a(2n+1) = 3 - a(n), a(0) = 1. Also, a(k+2^m) = 3 - a(k) if 0 \u003c= k \u003c 2^m.",
+			"a(n) = 1 + A010060(n).",
+			"a(n) = 2 - A010059(n) = 1/2*(3 - (-1)^A000120(n)). - _Ralf Stephan_, Jun 20 2003",
+			"a(n) = (Sum{k=0..n} binomial(n, k) mod 2) mod 3 = A001316(n) mod 3. - _Benoit Cloitre_, May 09 2004",
+			"G.f.: (3/(1 - x) - Product_{k\u003e=0} (1 - x^(2^k)))/2. - _Ilya Gutkovskiy_, Apr 03 2019"
+		],
+		"maple": [
+			"A001285 := proc(n) option remember; if n=0 then 1 elif n mod 2 = 0 then A001285(n/2) else 3-A001285((n-1)/2); fi; end;",
+			"s := proc(k) local i, ans; ans := [ 1,2 ]; for i from 0 to k do ans := [ op(ans),op(map(n-\u003eif n=1 then 2 else 1 fi, ans)) ] od; RETURN(ans); end; t1 := s(6); A001285 := n-\u003et1[n]; # s(k) gives first 2^(k+2) terms"
+		],
+		"mathematica": [
+			"Nest[ Flatten@ Join[#, # /. {1 -\u003e 2, 2 -\u003e 1}] \u0026, {1}, 7] (* _Robert G. Wilson v_, Feb 26 2005 *)",
+			"(* Alternative: *)",
+			"a[n_] := Mod[Sum[Mod[Binomial[n, k], 2], {k, 0, n}], 3]; Table[a[n], {n, 0, 101}] (* _Jean-François Alcover_, Jul 02 2019 *)",
+			"(* Alternative: *)",
+			"ThueMorse[Range[0,120]]+1 (* _Harvey P. Dale_, May 07 2021 *)"
+		],
+		"program": [
+			"(PARI) a(n)=1+subst(Pol(binary(n)),x,1)%2",
+			"(PARI) a(n)=sum(k=0,n,binomial(n,k)%2)%3",
+			"(PARI) a(n)=hammingweight(n)%2+1 \\\\ _Charles R Greathouse IV_, Mar 26 2013",
+			"(Haskell)",
+			"a001285 n = a001285_list !! n",
+			"a001285_list = map (+ 1) a010060_list",
+			"-- _Reinhard Zumkeller_, Oct 03 2012",
+			"(Python)",
+			"from itertools import islice",
+			"def A001285_gen(): # generator of terms",
+			"    yield 1",
+			"    blist = [1]",
+			"    while True:",
+			"        c = [3-d for d in blist]",
+			"        blist += c",
+			"        yield from c",
+			"A001285_list = list(islice(A001285_gen(),30)) # _Chai Wah Wu_, Nov 13 2022",
+			"(Python)",
+			"def A001285(n): return 2 if n.bit_count()\u00261 else 1 # _Chai Wah Wu_, Mar 01 2023"
+		],
+		"xref": [
+			"Cf. A010060 for 0, 1 version, which is really the main entry for this sequence; also A003159. A225186 (squares).",
+			"A026465 gives run lengths.",
+			"Cf. A010059 (1, 0 version).",
+			"Cf. A161175. - _Gary W. Adamson_, Jun 05 2009",
+			"Cf. A026430 (partial sums).",
+			"Boustrophedon transforms: A230958, A029885."
+		],
+		"keyword": "nonn,easy,core,nice",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_",
+		"references": 68,
+		"revision": 141,
+		"time": "2026-08-21T16:17:00-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 336691,
+		"data": "1,1,1,1,1,1,1,1,2,1,1,1,2,1,1,1,1,2,2,1,2,1,1,1,1,1,1,2,1,1,2,1,1,2,1,2,2,1,2,2,1,1,2,2,1,1,1,1,2,2,1,2,2,1,1,1,1,2,1,1,2,1,3,1,2,2,2,1,1,2,1,2,2,2,1,2,1,1,1,2,2,1,2,2,1,2,1,1,2,2,1,1,2,2,1,2,2,2,1,2,1,2,3,1,1",
+		"name": "Number of distinct prime factors of 1+sigma(n).",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A336691/b336691.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e",
+			"\u003ca href=\"/index/Si#SIGMAN\"\u003eIndex entries for sequences related to sigma(n)\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A001221(1+A000203(n)) = A001221(A088580(n))."
+		],
+		"program": [
+			"(PARI) A336691(n) = omega(1+sigma(n));"
+		],
+		"xref": [
+			"Cf. A000203, A001221, A088580, A058062, A332459, A336692, A336693, A336694, A336695."
+		],
+		"keyword": "nonn",
+		"offset": "1,9",
+		"author": "_Antti Karttunen_, Jul 31 2020",
+		"references": 9,
+		"revision": 8,
+		"time": "2020-07-31T16:42:47-04:00",
+		"created": "2020-07-31T16:42:47-04:00"
+	},
+	{
+		"number": 100428,
+		"data": "1,2,1,1,2,2,1,2,1,2,2,1,1,2,1,1,2,2,1,2,1,1,2,2,1,1,2,1,2,1,1,2,2,1,2,1,1,2,2,1,2,2,1,2,2,1,2,1,1,2,1,1,2,2,1,2,1,1,2,2,1,2,1,2,2,1,1,2,1,2,1,1,2,2,1,2,2,1,1,2,1,2,2,1,2,2,1,1,2,1,2,2,1,1,2,1,1,2,2,1,1,2,1,2,1",
+		"name": "Bisection of Kolakoski sequence A000002.",
+		"comment": [
+			"Lengths of runs of ones in A000002. - _Reinhard Zumkeller_, Aug 03 2013",
+			"As in the Kolakoski sequence itself, the length of runs in this sequence is 1 or 2 : a run X,X,X is not possible, since it would imply X,Y,X,Y,X in the Kolakoski sequence, which in turn would imply 1, 1, 1 somewhere before (one Y, one X, one Y) which is not possible. - _Jean-Christophe Hervé_, Oct 04 2014"
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A100428/b100428.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"program": [
+			"(Haskell)",
+			"a100428 n = a100428_list !! n",
+			"a100428_list = f a000002_list where f (u:_:us) = u : f us",
+			"-- _Reinhard Zumkeller_, Aug 03 2013"
+		],
+		"xref": [
+			"Cf. A100429, A216345."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_, Nov 20 2004",
+		"ext": [
+			"More terms from _Joshua Zucker_, May 12 2006",
+			"Offset changed by _Reinhard Zumkeller_, Aug 03 2013"
+		],
+		"references": 7,
+		"revision": 16,
+		"time": "2014-10-08T04:30:30-04:00",
+		"created": "2005-02-20T03:00:00-05:00"
+	},
+	{
+		"number": 100429,
+		"data": "2,1,2,2,1,2,1,1,2,1,1,2,2,1,2,1,1,2,2,1,2,2,1,1,2,1,2,2,1,2,2,1,2,1,1,2,2,1,1,2,1,2,1,1,2,2,1,2,1,2,2,1,1,2,2,1,2,1,1,2,1,1,2,1,1,2,1,2,2,1,2,2,1,1,2,1,2,2,1,1,2,1,2,1,1,2,2,1,1,2,1,1,2,2,1,2,1,1,2,2,1,2,2,1,2",
+		"name": "Bisection of Kolakoski sequence A000002.",
+		"comment": [
+			"Lengths of runs of twos in A000002. - _Reinhard Zumkeller_, Aug 03 2013",
+			"As in the Kolakoski sequence itself, the length of runs in this sequence is 1 or 2 (see A100428). - _Jean-Christophe Hervé_, Oct 04 2014"
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A100429/b100429.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"program": [
+			"(Haskell)",
+			"a100429 n = a100429_list !! n",
+			"a100429_list = g a000002_list where g (_:v:vs) = v : g vs",
+			"-- _Reinhard Zumkeller_, Aug 03 2013"
+		],
+		"xref": [
+			"Cf. A100428, A216345."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_, Nov 20 2004",
+		"ext": [
+			"More terms from _Joshua Zucker_, May 12 2006",
+			"Offset changed by _Reinhard Zumkeller_, Aug 03 2013"
+		],
+		"references": 7,
+		"revision": 14,
+		"time": "2014-10-06T17:33:09-04:00",
+		"created": "2005-02-20T03:00:00-05:00"
+	},
+	{
+		"number": 54868,
+		"data": "0,1,1,1,1,1,1,2,1,1,1,2,1,2,2,1,1,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,1,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,2,1,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,2,1,2,2",
+		"name": "Sum of bits of sum of bits of n: a(n) = wt(wt(n)).",
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A054868/b054868.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"Richard Bellman and Harold N. Shapiro, \u003ca href=\"https://www.jstor.org/stable/1969281\"\u003eOn a problem in additive number theory\u003c/a\u003e, Annals Math., 49 (1948), 333-340.",
+			"Michael Gilleland, \u003ca href=\"/selfsimilar.html\"\u003eSome Self-Similar Integer Sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Bi#binary\"\u003eIndex entries for sequences related to binary expansion of n\u003c/a\u003e."
+		],
+		"formula": [
+			"a(n) = A000120(A000120(n)).",
+			"a(2^(2^n-1)-1) = a(A077585(n)) = n (first occurrence). - _Alois P. Heinz_, Jul 04 2022"
+		],
+		"example": [
+			"a(127) = 3 since 127 in base 2 is 1111111, whose sum of bits is 7 and 7 in base 2 is 111, whose sum of bits is 3."
+		],
+		"maple": [
+			"a:= n-\u003e (w-\u003e w(w(n)))(k-\u003e add(i, i=Bits[Split](k))):",
+			"seq(a(n), n=0..100);  # _Alois P. Heinz_, Jul 04 2022"
+		],
+		"mathematica": [
+			"a[n_] := DigitCount[DigitCount[n, 2, 1], 2, 1]; Array[a, 100, 0] (* _Amiram Eldar_, Jul 24 2023 *)"
+		],
+		"program": [
+			"(PARI) a(n) = norml2(binary(norml2(binary(n))))  \\\\ _Michel Marcus_, May 25 2013",
+			"(PARI) a(n) = hammingweight(hammingweight(n)); \\\\ _Ruud H.G. van Tol_, Jul 03 2024",
+			"(Haskell)",
+			"a054868 = a000120 . a000120  -- _Reinhard Zumkeller_, Mar 31 2015",
+			"(Python)",
+			"def a(n): return n.bit_count().bit_count()",
+			"print([a(n) for n in range(99)]) # _Michael S. Branicky_, Jul 04 2022"
+		],
+		"xref": [
+			"Cf. A000120, A077585 (where records occur), A089224."
+		],
+		"keyword": "nonn,base,easy",
+		"offset": "0,8",
+		"author": "_Jeffrey Shallit_, May 15 2000",
+		"references": 5,
+		"revision": 42,
+		"time": "2025-11-05T15:35:29-05:00",
+		"created": "2000-06-15T03:00:00-04:00"
+	},
+	{
+		"number": 54348,
+		"data": "2,2,2,2,2,1,1,2,2,1,1,2,1,2,2,1,1,2,1,2,2,1,2,2,1,1,2,1,2,2,1,2,2,1,1,2,2,2,1,1,2,1,2,2,1,2,2,1,1,2,1,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,1,2,2,1,1,2,1,1,2,2,1,2,1,1,2,1,2,2,1,1,2,1,1,2,1",
+		"name": "Triangular array whose rows are successive generations of the variant of the Kolakoski sequence described in A042942.",
+		"example": [
+			"Triangle begins:",
+			"2;",
+			"2, 2;",
+			"2, 2, 1, 1;",
+			"2, 2, 1, 1, 2, 1;",
+			"2, 2, 1, 1, 2, 1, 2, 2, 1;",
+			"2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2;",
+			"..."
+		],
+		"xref": [
+			"Cf. A000002, A054349, A054350, A054351.",
+			"Row lengths give A042942."
+		],
+		"keyword": "nonn,tabf,easy",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_, May 07 2000",
+		"ext": [
+			"More terms from _David Wasserman_, Mar 04 2002"
+		],
+		"references": 4,
+		"revision": 11,
+		"time": "2020-04-04T04:52:48-04:00",
+		"created": "2000-05-08T03:00:00-04:00"
+	},
+	{
+		"number": 143589,
+		"data": "1,2,1,1,2,1,1,1,2,2,1,2,2,1,1,2,1,1,2,2,2,1,2,2,1,2,1,1,2,2,1,1,2,1,1,2,2,1,2,2,1,2,1,1,2,2,2,1,2,2,1,2,1,1,2,2,1,2,2,1,1,2,1,1,2,1,2,2,1,1,1,1,2,1,1,2,2,1,2,2,1,2,1,1,2,2,1,2,2,1,1,2,1,2,2,1,2,1,1,2,1,1,2,2,1",
+		"name": "Kolakoski fan based on A000034 with initial row 1.",
+		"comment": [
+			"Conjecture (following Benoit Cloitre's conjecture at A111090): if L(n) is the number (assumed finite) of terms in row n of K, then L(n)*(2/3)^n approaches a constant. (L= A143590.)"
+		],
+		"formula": [
+			"Introduced here is an array K called the \"Kolakoski fan based on a sequence s with initial row w\": suppose that s=(s(1),s(2),...) is a sequence of 1's and 2's and that w=(w(1),w(2),...) is a finite or infinite sequence of 1's and 2's. Assume that s(1)=w(1) and that if w(1)=1 then s contains at least one 2. Row 1 of the array K is w. Subsequent rows are defined inductively: the first term of row n is s(n) and the remaining terms are defined by Kolakoski substitution; viz., each number in row n-1 tells the string-length (1 or 2) of the next string in row n, each term being either 1 or 2."
+		],
+		"example": [
+			"s=(1,2,1,2,1,2,1,2,...) and w=1, so the first 7 rows are",
+			"1",
+			"2",
+			"1 1",
+			"2 1",
+			"1 1 2",
+			"2 1 2 2",
+			"1 1 2 1 1 2 2"
+		],
+		"xref": [
+			"Cf. A000002, A143477, A143590."
+		],
+		"keyword": "nonn,tabf",
+		"offset": "1,2",
+		"author": "_Clark Kimberling_, Aug 25 2008",
+		"references": 4,
+		"revision": 8,
+		"time": "2025-10-12T16:11:11-04:00",
+		"created": "2009-01-09T03:00:00-05:00"
+	},
+	{
+		"number": 13949,
+		"data": "1,2,2,1,1,2,1,2,2,1,2,1,1,2,2,1,1,2,2,1,1,2,1,2,2,1,1,2,1,2,2,1,2,1,1,2,1,2,2,1,2,1,1,2,2,1,1,2,2,1,2,1,1,2,2,1,1,2,2,1,1,2,1,2,2,1,1,2,2,1,1,2,2,1,1,2,1,2,2,1,1,2,1,2,2,1,2,1,1,2,1,2,2,1,1,2,1,2,2,1,1,2,1,2,2",
+		"name": "Start with 1, apply 1-\u003e12, 21-\u003e21, 22-\u003e21, 2-\u003e2 (for final 2), take limit.",
+		"keyword": "nonn,easy",
+		"offset": "1,2",
+		"author": "_Clark Kimberling_",
+		"ext": [
+			"More terms from Antonio G. Astudillo (afg_astudillo(AT)lycos.com), Apr 20 2003"
+		],
+		"references": 3,
+		"revision": 4,
+		"time": "2012-03-30T18:55:49-04:00",
+		"created": "1996-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 161175,
+		"data": "1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2,2,1,1,2,1,2,2,1,2,1,1,2,1,2,2,1,1,2,2,1,2,1,1,2",
+		"name": "Triangle read by rows, modified Thue-Morse sequence (A010060 with offset 1): change 0 to 2, else 1.",
+		"comment": [
+			"Row sums = A003945: (1, 3, 6, 12, 24,...).",
+			"Rows tend to A001285: (1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2,...)."
+		],
+		"link": [
+			"Paolo Xausa, \u003ca href=\"/A161175/b161175.txt\"\u003eTable of n, a(n) for n = 1..8191\u003c/a\u003e (rows 1..13 of the triangle, flattened)."
+		],
+		"formula": [
+			"Given A010060 starting with offset 1, change zeros to 2, retain 1's.",
+			"By rows, (n+1)-th row = n-th row with n-th row appended under morphism 1-\u003e2, 2-\u003e1."
+		],
+		"example": [
+			"First few rows of the triangle =",
+			"  1;",
+			"  1, 2;",
+			"  1, 2, 2, 1;",
+			"  1, 2, 2, 1, 2, 1, 1, 2;",
+			"  1, 2, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 2, 1;",
+			"  ...",
+			"Given A010060 starting with 1 (below, top row); 0-\u003e2, else 1:",
+			"  A010060: (1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1,...)",
+			"  A161175: (1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 1,...)",
+			"Triangle read by rows, row 4 = (1, 2, 2, 1, 2, 1, 1, 2) = (2, 1, 1, 2) appended to the right of (1, 2, 2, 1)."
+		],
+		"mathematica": [
+			"ReplaceAll[ThueMorse[Range[127]],0-\u003e2] (* _Paolo Xausa_, Dec 18 2023 *)"
+		],
+		"xref": [
+			"Cf. A010060, A001285, A003945"
+		],
+		"keyword": "nonn,tabf",
+		"offset": "1,3",
+		"author": "_Gary W. Adamson_, Jun 05 2009",
+		"references": 3,
+		"revision": 15,
+		"time": "2024-03-14T18:11:41-04:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	},
+	{
+		"number": 73871,
+		"data": "4,3,3,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,1,2,2,2,1,2,1,2,2,1,2,2,1,2,1,2,2,2,1,2,2,1,2,2,1,2,2,2,1,1,1,2,2,1,1,2,1,2,2,1,2,2,1,2,1,1,2,2,1,1,2,2,2,2,1,2,1,1,2,2,1,2,2,1,1,2,1,2,2,1,1,2,1,2,1,2,2,1,1,1,2,1,2,2,1",
+		"name": "A073870 divided by n.",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A073871/b073871.txt\"\u003eTable of n, a(n) for n = 1..20000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1)=4, a(2) = a(3) = 3. For n \u003e 3, if the odd part of n is 1, 9, or a prime, a(n) = 2, otherwise a(n) = 1. - _Franklin T. Adams-Watters_, May 12 2006"
+		],
+		"program": [
+			"(PARI) A073871(n) = if(n\u003c=3, 3+(1==n), my(op=n\u003e\u003evaluation(n,2)); if(1==op || 9==op || isprime(op), 2, 1)); \\\\ _Antti Karttunen_, Jan 19 2025"
+		],
+		"xref": [
+			"Cf. A073870.",
+			"Cf. A000265."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_Amarnath Murthy_, Aug 16 2002",
+		"ext": [
+			"Corrected and extended by _Franklin T. Adams-Watters_, May 12 2006"
+		],
+		"references": 2,
+		"revision": 10,
+		"time": "2025-01-19T09:26:37-05:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	}
+]

@@ -1,0 +1,623 @@
+[
+	{
+		"number": 9,
+		"id": "M0281 N0100",
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,15,18,22,27,32,38,46,54,64,76,89,104,122,142,165,192,222,256,296,340,390,448,512,585,668,760,864,982,1113,1260,1426,1610,1816,2048,2304,2590,2910,3264,3658,4097,4582,5120,5718,6378",
+		"name": "Expansion of Product_{m \u003e= 1} (1 + x^m); number of partitions of n into distinct parts; number of partitions of n into odd parts.",
+		"comment": [
+			"Partitions into distinct parts are sometimes called \"strict partitions\".",
+			"Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q) (A010054), chi(q) (A000700).",
+			"The result that number of partitions of n into distinct parts = number of partitions of n into odd parts is due to Euler.",
+			"Bijection: given n = L1* 1 + L2*3 + L3*5 + L7*7 + ..., a partition into odd parts, write each Li in binary, Li = 2^a1 + 2^a2 + 2^a3 + ... where the aj's are all different, then expand n = (2^a1 * 1 + ...)*1 + ... by removing the brackets and we get a partition into distinct parts. For the reverse operation, just keep splitting any even number into halves until no evens remain.",
+			"Euler transform of period 2 sequence [1,0,1,0,...]. - _Michael Somos_, Dec 16 2002",
+			"Number of different partial sums 1+[1,2]+[1,3]+[1,4]+..., where [1,x] indicates a choice. E.g., a(6)=4, as we can write 1+1+1+1+1+1, 1+2+3, 1+2+1+1+1, 1+1+3+1. - _Jon Perry_, Dec 31 2003",
+			"a(n) is the sum of the number of partitions of x_j into at most j parts, where j is the index for the j-th triangular number and n-T(j)=x_j. For example; a(12)=partitions into \u003c= 4 parts of 12-T(4)=2 + partitions into \u003c= 3 parts of 12-T(3)=6 + partitions into \u003c= 2 parts of 12-T(2)=9 + partitions into 1 part of 12-T(1)=11 = (2)(11) + (6)(51)(42)(411)(33)(321)(222) + (9)(81)(72)(63)(54)+(11) = 2+7+5+1 = 15. - _Jon Perry_, Jan 13 2004",
+			"Number of partitions of n where if k is the largest part, all parts 1..k are present. - _Jon Perry_, Sep 21 2005",
+			"Jack Grahl and Franklin T. Adams-Watters prove this claim of Jon Perry's by observing that the Ferrers dual of a \"gapless\" partition is guaranteed to have distinct parts; since the Ferrers dual is an involution, this establishes a bijection between the two sets of partitions. - _Allan C. Wechsler_, Sep 28 2021",
+			"The number of connected threshold graphs having n edges. - Michael D. Barrus (mbarrus2(AT)uiuc.edu), Jul 12 2007",
+			"Starting with offset 1 = row sums of triangle A146061 and the INVERT transform of A000700 starting: (1, 0, 1, -1, 1, -1, 1, -2, 2, -2, 2, -3, 3, -3, 4, -5, ...). - _Gary W. Adamson_, Oct 26 2008",
+			"Number of partitions of n in which the largest part occurs an odd number of times and all other parts occur an even number of times. (Such partitions are the duals of the partitions with odd parts.) - _David Wasserman_, Mar 04 2009",
+			"Equals A035363 convolved with A010054. The convolution square of A000009 = A022567 = A000041 convolved with A010054. A000041 = A000009 convolved with A035363. - _Gary W. Adamson_, Jun 11 2009",
+			"Considering all partitions of n into distinct parts: there are A140207(n) partitions of maximal size which is A003056(n), and A051162(n) is the greatest number occurring in these partitions. - _Reinhard Zumkeller_, Jun 13 2009",
+			"Equals left border of triangle A091602 starting with offset 1. - _Gary W. Adamson_, Mar 13 2010",
+			"Number of symmetric unimodal compositions of n+1 where the maximal part appears once. Also number of symmetric unimodal compositions of n where the maximal part appears an odd number of times. - _Joerg Arndt_, Jun 11 2013",
+			"Because for these partitions the exponents of the parts 1, 2, ... are either 0 or 1 (j^0 meaning that part j is absent) one could call these partitions also 'fermionic partitions'. The parts are the levels, that is the positive integers, and the occupation number is either 0 or 1 (like Pauli's exclusion principle). The 'fermionic states' are denoted by these partitions of n. - _Wolfdieter Lang_, May 14 2014",
+			"The set of partitions containing only odd parts forms a monoid under the product described in comments to A047993. - _Richard Locke Peterson_, Aug 16 2018",
+			"Ewell (1973) gives a number of recurrences. - _N. J. A. Sloane_, Jan 14 2020",
+			"a(n) equals the number of permutations p of the set {1,2,...,n+1}, written in one line notation as p = p_1p_2...p_(n+1), satisfying p_(i+1) - p_i \u003c= 1 for 1 \u003c= i \u003c= n, (i.e., those permutations that, when read from left to right, never increase by more than 1) whose major index maj(p) := Sum_{p_i \u003e p_(i+1)} i equals n. For example, of the 16 permutations on 5 letters satisfying p_(i+1) - p_i \u003c= 1, 1 \u003c= i \u003c= 4, there are exactly two permutations whose major index is 4, namely, 5 3 4 1 2 and 2 3 4 5 1. Hence a(4) = 2. See the Bala link in A007318 for a proof. - _Peter Bala_, Mar 30 2022",
+			"Conjecture: Each positive integer n can be written as a_1 + ... + a_k, where a_1,...,a_k are strict partition numbers (i.e., terms of the current sequence) with no one dividing another. This has been verified for n = 1..1350. - _Zhi-Wei Sun_, Apr 14 2023",
+			"Conjecture: For each integer n \u003e 7, a(n) divides none of p(n), p(n) - 1 and p(n) + 1, where p(n) is the number of partitions of n given by A000041. This has been verified for n up to 10^5. - _Zhi-Wei Sun_, May 20 2023 [Verified for n \u003c= 2*10^6. - _Vaclav Kotesovec_, May 23 2023]",
+			"The g.f. Product_{k \u003e= 0} 1 + x^k = Product_{k \u003e= 0} 1 - x^k + 2*x^k == Product_{k \u003e= 0} 1 - x^k == Sum_{k in Z} (-1)^k*x^(k*(3*k-1)/2) (mod 2) by Euler's pentagonal number theorem. It follows that a(n) is odd iff n = k*(3*k - 1)/2 for some integer k, i.e., iff n is a generalized pentagonal number A001318. - _Peter Bala_, Jan 07 2025",
+			"The 2023 New Zealand Mathematical Olympiad, Round Two, Problem 4, asks whether there are infinitely many positive integers m such that a(m) = a(m+1). In fact, a(n) = a(n+1) iff n = 0, 1, 3, while a(n) \u003c a(n+1) for every n \u003e= 4. See the official problem and solution in link. - _Bernard Schott_, Oct 08 2026"
+		],
+		"reference": [
+			"George E. Andrews, The Theory of Partitions, Cambridge University Press, 1998, p. 19.",
+			"George E. Andrews, Number Theory, Dover Publications, 1994, Theorem 12-3, pp. 154-5, and (13-1-1) p. 163.",
+			"Raymond Ayoub, An Introduction to the Analytic Theory of Numbers, Amer. Math. Soc., 1963; see p. 196.",
+			"Mohammad K. Azarian, A Generalization of the Climbing Stairs Problem, Mathematics and Computer Education, Vol. 31, No. 1, pp. 24-28, Winter 1997. MathEduc Database (Zentralblatt MATH, 1997c.01891).",
+			"Mohammad K. Azarian, A Generalization of the Climbing Stairs Problem II, Missouri Journal of Mathematical Sciences, Vol. 16, No. 1, Winter 2004, pp. 12-17. Zentralblatt MATH, Zbl 1071.05501.",
+			"T. J. I'a. Bromwich, Introduction to the Theory of Infinite Series, Macmillan, 2nd. ed. 1949, p. 116, Problem 18.",
+			"Louis Comtet, Advanced Combinatorics, Reidel, 1974, p. 99.",
+			"William Dunham, The Mathematical Universe, pp. 57-62, J. Wiley, 1994.",
+			"Leonhard Euler, De partitione numerorum, Novi commentarii academiae scientiarum Petropolitanae 3 (1750/1), 1753, reprinted in: Commentationes Arithmeticae. (Opera Omnia. Series Prima: Opera Mathematica, Volumen Secundum), 1915, Lipsiae et Berolini, 254-294.",
+			"Ian P. Goulden and David M. Jackson, Combinatorial Enumeration, Wiley, N.Y., 1983, (2.5.1).",
+			"G. H. Hardy, Ramanujan: twelve lectures on subjects suggested by his life and work, Cambridge, University Press, 1940, p. 86.",
+			"G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers. 3rd ed., Oxford Univ. Press, 1954, p. 277, Theorems 344, 346.",
+			"Carlos J. Moreno and Samuel S. Wagstaff, Jr., Sums of Squares of Integers, Chapman and Hall, 2006, p. 253.",
+			"Srinivasa Ramanujan, Collected Papers, Ed. G. H. Hardy et al., Cambridge 1927; Chelsea, NY, 1962. See Table V on page 309.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, pages 288-290."
+		],
+		"link": [
+			"Felix Huber, \u003ca href=\"/A000009/b000009.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e (terms up to n=2000 from N. J. A. Sloane, up to n=5000 from Reinhard Zumkeller)",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"https://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972, p. 836.",
+			"Francesca Aicardi, \u003ca href=\"https://doi.org/10.1007/s11853-011-0045-z\"\u003eMatricial formulae for partitions\u003c/a\u003e, Functional Analysis and Other Mathematics, Vol. 3, No. 2 (2011), pp. 127-133; \u003ca href=\"https://arxiv.org/abs/0806.1273\"\u003earXiv preprint\u003c/a\u003e, arXiv:0806.1273 [math.NT], 2008.",
+			"George E. Andrews, \u003ca href=\"https://doi.org/10.1090/S0273-0979-07-01180-9\"\u003eEuler's \"De Partitio Numerorum\"\u003c/a\u003e, Bull. Amer. Math. Soc., 44 (No. 4, 2007), 561-573.",
+			"George E. Andrews, \u003ca href=\"https://georgeandrews1.github.io/pdf/320.pdf\"\u003eThe Bhargava-Adiga Summation and Partitions\u003c/a\u003e, 2016. See page 4 equation (2.2).",
+			"Joerg Arndt, \u003ca href=\"https://www.jjj.de/fxt/#fxtbook\"\u003eMatters Computational (The Fxtbook)\u003c/a\u003e, pp. 348-350.",
+			"Brennan Benfield and Arindam Roy, \u003ca href=\"https://arxiv.org/abs/2404.03153\"\u003eLog-concavity And The Multiplicative Properties of Restricted Partition Functions\u003c/a\u003e, arXiv:2404.03153 [math.NT], 2024.",
+			"Helena Bergold, Lukas Egeling, and Hung. P. Hoang, \u003ca href=\"https://arxiv.org/abs/2411.19208\"\u003eSignotopes with few plus signs\u003c/a\u003e, arXiv:2411.19208 [math.CO], 2024. See p. 14.",
+			"Andreas B. G. Blobel, \u003ca href=\"https://arxiv.org/abs/1904.07808\"\u003eAn Asymptotic Form of the Generating Function Prod_{k=1,oo} (1+x^k/k)\u003c/a\u003e, arXiv:1904.07808 [math.CO], 2019.",
+			"Alexander Bors, Michael Giudici, and Cheryl E. Praeger, \u003ca href=\"https://arxiv.org/abs/1910.12570\"\u003eDocumentation for the GAP code file OrbOrd.txt\u003c/a\u003e, arXiv:1910.12570 [math.GR], 2019.",
+			"Henry Bottomley, \u003ca href=\"/A000009/a000009.gif\"\u003eIllustration for A000009, A000041, A047967\u003c/a\u003e.",
+			"Andrés Eduardo Caicedo and Brittany Shelton, \u003ca href=\"https://doi.org/10.1080/0025570X.2018.1403233\"\u003eOf puzzles and partitions: Introducing Partiti\u003c/a\u003e, Mathematics Magazine, Vol. 91, No. 1 (2018), pp. 20-23; \u003ca href=\"https://arxiv.org/abs/1710.04495\"\u003earXiv preprint\u003c/a\u003e, arXiv:1710.04495 [math.HO], 2017.",
+			"Huantian Cao, \u003ca href=\"http://cobweb.cs.uga.edu/~rwr/STUDENTS/hcao.html\"\u003eAutoGF: An Automated System to Calculate Coefficients of Generating Functions\u003c/a\u003e, thesis, 2002.",
+			"Huantian Cao, \u003ca href=\"/A000009/a000009.pdf\"\u003eAutoGF: An Automated System to Calculate Coefficients of Generating Functions\u003c/a\u003e, thesis, 2002. [Local copy, with permission]",
+			"H. B. C. Darling, Collected Papers of Ramanujan, \u003ca href=\"https://www.imsc.res.in/~rao/ramanujan/CamUnivCpapers/Cpaper36/page34.htm\"\u003eTable for q(n); n=1 through 100\u003c/a\u003e.",
+			"Alejandro Erickson and Mark Schurch, \u003ca href=\"https://doi.org/10.1016/j.jda.2012.04.002\"\u003eMonomer-dimer tatami tilings of square regions\u003c/a\u003e, Journal of Discrete Algorithms, Vol. 16 (2012), pp. 258-269; \u003ca href=\"https://arxiv.org/abs/1110.5103\"\u003earXiv preprint\u003c/a\u003e, arXiv:1110.5103 [math.CO], 2011.",
+			"John A. Ewell, \u003ca href=\"https://doi.org/10.1016/0097-3165(73)90070-8\"\u003ePartition recurrences\u003c/a\u003e, J. Comb. Theory A, Vol. 14, 125-127, 1973.",
+			"Philippe Flajolet and Robert Sedgewick, \u003ca href=\"https://algo.inria.fr/flajolet/Publications/books.html\"\u003eAnalytic Combinatorics\u003c/a\u003e, Cambridge University Press, 2009; see pages 48 and 499.",
+			"Evangelos Georgiadis, \u003ca href=\"https://web.archive.org/web/20131109101330/http://web.mit.edu/egeorg/Public/Partitions/PartitionsQ.pdf\"\u003eComputing Partition Numbers q(n)\u003c/a\u003e, Technical Report, February (2009).",
+			"Nick Gill, Ngwava Arphaxad Kimeu, and Ian Short, \u003ca href=\"https://arxiv.org/abs/2005.13869\"\u003eNilpotent covers of symmetric and alternating groups\u003c/a\u003e, arXiv:2005.13869 [math.GR], 2020-2021.",
+			"Benjamin Hackl, \u003ca href=\"https://www.youtube.com/watch?v=M4TmnYxS4gk\"\u003e5 + 5 + 1 + 1 + 1 = 10 + 2 + 1, and why there is more to it than you think.\u003c/a\u003e, YouTube video, 2022.",
+			"Cristiano Husu, \u003ca href=\"https://doi.org/10.1016/j.jnt.2018.05.005\"\u003eThe butterfly sequence: the second difference sequence of the numbers of integer partitions with distinct parts\u003c/a\u003e, Journal of Number Theory, Vol. 193 (2018), pp. 171-188; \u003ca href=\"https://arxiv.org/abs/1804.09883\"\u003earXiv preprint\u003c/a\u003e, arXiv:1804.09883 [math.NT], 2018.",
+			"INRIA Algorithms Project, \u003ca href=\"http://ecs.inria.fr/services/structure?nbr=108\"\u003eEncyclopedia of Combinatorial Structures 108\u003c/a\u003e.",
+			"Martin Klazar, \u003ca href=\"https://arxiv.org/abs/1808.08449\"\u003eWhat is an answer? - remarks, results and problems on PIO formulas in combinatorial enumeration, part I\u003c/a\u003e, arXiv:1808.08449 [math.CO], 2018.",
+			"Vaclav Kotesovec, \u003ca href=\"https://arxiv.org/abs/1509.08708\"\u003eA method of finding the asymptotics of q-series based on the convolution of generating functions\u003c/a\u003e, arXiv:1509.08708 [math.CO], 2015-2016.",
+			"Vaclav Kotesovec, \u003ca href=\"https://mathematica.stackexchange.com/questions/130741/getting-wrong-limit-with-bessel\"\u003eGetting wrong limit with Bessel\u003c/a\u003e, Mathematica Stack Exchange, Nov 09 2016.",
+			"Alain Lascoux, \u003ca href=\"https://doi.org/10.1016/j.disc.2002.02.001\"\u003eSylvester's bijection between strict and odd partitions\u003c/a\u003e, Discrete Math., Vol. 277, No. 1-3 (2004), pp. 275-278.",
+			"Jeremy Lovejoy, \u003ca href=\"https://doi.org/10.1112/S0024609302001492\"\u003eThe number of partitions into distinct parts modulo powers of 5\u003c/a\u003e, Bulletin of the London Mathematical Society, Vol. 35, No. 1 (2003), pp. 41-46; \u003ca href=\"https://lovejoy.perso.math.cnrs.fr/5powersQ.pdf\"\u003ealternative link\u003c/a\u003e.",
+			"James Mc Laughlin, Andrew V. Sills, and Peter Zimmer, \u003ca href=\"https://doi.org/10.37236/36\"\u003eRogers-Ramanujan-Slater Type Identities\u003c/a\u003e, Electronic J. Combinatorics, DS15, 1-59, May 31, 2008; see also \u003ca href=\"https://arxiv.org/abs/1901.00946\"\u003earXiv version\u003c/a\u003e, arXiv:1901.00946 [math.NT], 2019.",
+			"Günter Meinardus, \u003ca href=\"https://eudml.org/doc/169463\"\u003eÜber Partitionen mit Differenzenbedingungen\u003c/a\u003e, Mathematische Zeitschrift (1954/55), Volume 61, page 289-302.",
+			"Mircea Merca, \u003ca href=\"https://doi.org/10.1016/j.jnt.2015.08.014\"\u003eCombinatorial interpretations of a recent convolution for the number of divisors of a positive integer\u003c/a\u003e, Journal of Number Theory, Volume 160, March 2016, Pages 60-75, function q(n).",
+			"Mircea Merca, \u003ca href=\"https://doi.org/10.1007/s11139-016-9856-3\"\u003eThe Lambert series factorization theorem\u003c/a\u003e, The Ramanujan Journal, Vol. 44, No. 2 (2017), pp. 417-435; \u003ca href=\"https://www.researchgate.net/publication/312324402\"\u003ealternative link\u003c/a\u003e.",
+			"István Mező, \u003ca href=\"https://arxiv.org/abs/1106.2703\"\u003eSeveral special values of Jacobi theta functions\u003c/a\u003e arXiv:1106.2703v3 [math.CA], 2011-2013.",
+			"G. Mukherjee, H. W. J. Zhang, Y. Zhong, \u003ca href=\"https://doi.org/10.1515/forum-2025-0238\"\u003eAsymptotics and inequalities for the distinct partition function\u003c/a\u003e, Forum Math. 38 (4) (2026) 1061-1077",
+			"Donald J. Newman, \u003ca href=\"https://doi.org/10.1007/978-1-4613-8214-0\"\u003eA Problem Seminar\u003c/a\u003e, pp. 18;93;102-3 Prob. 93 Springer-Verlag NY 1982.",
+			"New Zealand Mathematical Olympiad Committee, \u003ca href=\"https://www.mathsolympiad.org.nz/competitions/nzmo/files/problems.php?round=2\u0026amp;year=2023\u0026amp;type=solutions\"\u003e2023 NZMO Round 2, problem 4\u003c/a\u003e.",
+			"Hieu D. Nguyen and Douglas Taggart, \u003ca href=\"http://citeseerx.ist.psu.edu/pdf/8f2f36f22878c984775ed04368b8893879b99458\"\u003eMining the OEIS: Ten Experimental Conjectures\u003c/a\u003e, 2013. Mentions this sequence.",
+			"Matthew Parker, \u003ca href=\"https://oeis.org/A000009/a000009_100K.7z\"\u003eThe first 100K terms (7-Zip compressed file)\u003c/a\u003e.",
+			"Simon Plouffe, \u003ca href=\"https://arxiv.org/abs/2509.15609\"\u003eNumbers in the base e^Pi\u003c/a\u003e, arXiv:2509.15609 [math.NT], 2025. See p. 8/24, marked 5.",
+			"Marko Riedel, \u003ca href=\"https://math.stackexchange.com/questions/3063971/\"\u003eProof of recurrence by V. Jovovic\u003c/a\u003e.",
+			"Ed Sandifer, How Euler Did It, \u003ca href=\"https://web.archive.org/web/20140319071353/http://eulerarchive.maa.org/hedi/HEDI-2005-10.pdf\"\u003ePhilip Naude's problem\u003c/a\u003e.",
+			"Michael Somos, \u003ca href=\"/A010815/a010815.txt\"\u003eIntroduction to Ramanujan theta functions\u003c/a\u003e.",
+			"Zhi-Wei Sun, \u003ca href=\"https://mathoverflow.net/questions/444761\"\u003eA representation problem involving strict partition numbers\u003c/a\u003e, Question 444761 at MathOverflow, April 14, 2023.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PartitionFunctionP.html\"\u003ePartition Function P\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/PartitionFunctionQ.html\"\u003ePartition Function Q\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/PartitionFunctionb.html\"\u003ePartition Function bk\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/EulerIdentity.html\"\u003eEuler Identity\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/RamanujanThetaFunctions.html\"\u003eRamanujan Theta Functions\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/q-PochhammerSymbol.html\"\u003eq-Pochhammer Symbol\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Glaisher%27s_theorem\"\u003eGlaisher's Theorem\u003c/a\u003e.",
+			"Wolfram Research, \u003ca href=\"https://functions.wolfram.com/IntegerFunctions/PartitionsQ/11/\"\u003eGenerating functions for q(n)\u003c/a\u003e.",
+			"Mingjia Yang and Doron Zeilberger, \u003ca href=\"https://arxiv.org/abs/1910.08989\"\u003eSystematic Counting of Restricted Partitions\u003c/a\u003e, arXiv:1910.08989 [math.CO], 2019.",
+			"Michael P. Zaletel and Roger S. K. Mong, \u003ca href=\"https://doi.org/10.1103/PhysRevB.86.245305\"\u003eExact matrix product states for quantum Hall wave functions\u003c/a\u003e, Physical Review B, Vol. 86, No. 24 (2012), 245305; \u003ca href=\"https://arxiv.org/abs/1208.4862\"\u003earXiv preprint\u003c/a\u003e, arXiv:1208.4862 [cond-mat.str-el], 2012. - From _N. J. A. Sloane_, Dec 25 2012",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/O#Olympiads\"\u003eIndex to sequences related to Olympiads and other Mathematical Competitions\u003c/a\u003e."
+		],
+		"formula": [
+			"G.f.: Product_{m\u003e=1} (1 + x^m) = 1/Product_{m\u003e=0} (1-x^(2m+1)) = Sum_{k\u003e=0} Product_{i=1..k} x^i/(1-x^i) = Sum_{n\u003e=0} x^(n*(n+1)/2) / Product_{k=1..n} (1-x^k).",
+			"G.f.: Sum_{n\u003e=0} x^n*Product_{k=1..n-1} (1+x^k) = 1 + Sum_{n\u003e=1} x^n*Product_{k\u003e=n+1} (1+x^k). - _Joerg Arndt_, Jan 29 2011",
+			"Product_{k\u003e=1} (1+x^(2k)) = Sum_{k\u003e=0} x^(k*(k+1))/Product_{i=1..k} (1-x^(2i)) - Euler (Hardy and Wright, Theorem 346).",
+			"Asymptotics: a(n) ~ exp(Pi l_n / sqrt(3)) / ( 4 3^(1/4) l_n^(3/2) ) where l_n = (n-1/24)^(1/2) (Ayoub).",
+			"For n \u003e 1, a(n) = (1/n)*Sum_{k=1..n} b(k)*a(n-k), with a(0)=1, b(n) = A000593(n) = sum of odd divisors of n; cf. A000700. - _Vladeta Jovovic_, Jan 21 2002",
+			"a(n) = t(n, 0), t as defined in A079211.",
+			"a(n) = Sum_{k=0..n-1} A117195(n,k) = A117192(n) + A117193(n) for n\u003e0. - _Reinhard Zumkeller_, Mar 03 2006",
+			"a(n) = A026837(n) + A026838(n) = A118301(n) + A118302(n); a(A001318(n)) = A051044(n); a(A090864(n)) = A118303(n). - _Reinhard Zumkeller_, Apr 22 2006",
+			"Expansion of 1 / chi(-x) = chi(x) / chi(-x^2) = f(-x) / phi(x) = f(x) / phi(-x^2) = psi(x) / f(-x^2) = f(-x^2) / f(-x) = f(-x^4) / psi(-x) in powers of x where phi(), psi(), chi(), f() are Ramanujan theta functions. - _Michael Somos_, Mar 12 2011",
+			"G.f. is a period 1 Fourier series which satisfies f(-1 / (1152 t)) = 2^(-1/2) / f(t) where q = exp(2 Pi i t). - _Michael Somos_, Aug 16 2007",
+			"Expansion of q^(-1/24) * eta(q^2) / eta(q) in powers of q.",
+			"Expansion of q^(-1/24) 2^(-1/2) f2(t) in powers of q = exp(2 Pi i t) where f2() is a Weber function. - _Michael Somos_, Oct 18 2007",
+			"Given g.f. A(x), then B(x) = x * A(x^3)^8 satisfies 0 = f(B(x), B(x^2)) where f(u, v) = v - u^2 + 16*u*v^2. - _Michael Somos_, May 31 2005",
+			"Given g.f. A(x), then B(x) = x * A(x^8)^3 satisfies 0 = f(B(x), B(x^3)) where f(u, v) = (u^3 - v) * (u + v^3) - 9 * u^3 * v^3. - _Michael Somos_, Mar 25 2008",
+			"From Evangelos Georgiadis, Andrew V. Sutherland, Kiran S. Kedlaya (egeorg(AT)mit.edu), Mar 03 2009: (Start)",
+			"a(0)=1; a(n) = 2*(Sum_{k=1..floor(sqrt(n))} (-1)^(k+1) a(n-k^2)) + sigma(n) where sigma(n) = (-1)^j if (n=(j*(3*j+1))/2 OR n=(j*(3*j-1))/2) otherwise sigma(n)=0 (simpler: sigma = A010815). (End)",
+			"From _Gary W. Adamson_, Jun 13 2009: (Start)",
+			"The product g.f. = (1/(1-x))*(1/(1-x^3))*(1/(1-x^5))*...; = (1,1,1,...)*",
+			"(1,0,0,1,0,0,1,0,0,1,...)*(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,...) * ...; =",
+			"a*b*c*... where a, a*b, a*b*c, ... converge to A000009:",
+			"1, 1, 1, 2, 2, 2, 3, 3, 3, 4, ... = a*b",
+			"1, 1, 1, 2, 2, 3, 4, 4, 5, 6, ... = a*b*c",
+			"1, 1, 1, 2, 2, 3, 4, 5, 6, 7, ... = a*b*c*d",
+			"1, 1, 1, 2, 2, 3, 4, 5, 6, 8, ... = a*b*c*d*e",
+			"1, 1, 1, 2, 2, 3, 4, 5, 6, 8, ... = a*b*c*d*e*f",
+			"... (cf. analogous example in A000041). (End)",
+			"a(A004526(n)) = A172033(n). - _Reinhard Zumkeller_, Jan 23 2010",
+			"a(n) = P(n) - P(n-2) - P(n-4) + P(n-10) + P(n-14) + ... + (-1)^m P(n-2p_m) + ..., where P(n) is the partition function (A000041) and p_m = m(3m-1)/2 is the m-th generalized pentagonal number (A001318). - _Jerome Malenfant_, Feb 16 2011",
+			"a(n) = A054242(n,0) = A201377(n,0). - _Reinhard Zumkeller_, Dec 02 2011",
+			"G.f.: 1/2 (-1; x)_{inf} where (a; q)_k is the q-Pochhammer symbol. - _Vladimir Reshetnikov_, Apr 24 2013",
+			"More precise asymptotics: a(n) ~ exp(Pi*sqrt((n-1/24)/3)) / (4*3^(1/4)*(n-1/24)^(3/4)) * (1 + (Pi^2-27)/(24*Pi*sqrt(3*(n-1/24))) + (Pi^4-270*Pi^2-1215)/(3456*Pi^2*(n-1/24))). - _Vaclav Kotesovec_, Nov 30 2015",
+			"a(n) = A067661(n) + A067659(n). _Wolfdieter Lang_, Jan 18 2016",
+			"From _Vaclav Kotesovec_, May 29 2016: (Start)",
+			"a(n) ~ exp(Pi*sqrt(n/3))/(4*3^(1/4)*n^(3/4)) * (1 + (Pi/(48*sqrt(3)) - (3*sqrt(3))/(8*Pi))/sqrt(n) + (Pi^2/13824 - 5/128 - 45/(128*Pi^2))/n).",
+			"a(n) ~ exp(Pi*sqrt(n/3) + (Pi/(48*sqrt(3)) - 3*sqrt(3)/(8*Pi))/sqrt(n) - (1/32 + 9/(16*Pi^2))/n) / (4*3^(1/4)*n^(3/4)).",
+			"(End)",
+			"a(n) = A089806(n)*A010815(floor(n/2)) + a(n-1) + a(n-2) - a(n-5) - a(n-7) + a(n-12) + ... + A057077(m-1)*a(n-A001318(m)) + ..., where n \u003e A001318(m). - _Gevorg Hmayakyan_, Jul 07 2016",
+			"a(n) ~ Pi*BesselI(1, Pi*sqrt((n+1/24)/3)) / sqrt(24*n+1). - _Vaclav Kotesovec_, Nov 08 2016",
+			"a(n) = A000041(n) - A047967(n). - _R. J. Mathar_, Nov 20 2017",
+			"Sum_{n\u003e=1} 1/a(n) = A237515. - _Amiram Eldar_, Nov 15 2020",
+			"From _Peter Bala_, Jan 15 2021: (Start)",
+			"G.f.: (1 + x)*Sum_{n \u003e= 0} x^(n*(n+3)/2)/Product_{k = 1..n} (1 - x^k) =",
+			"(1 + x)*(1 + x^2)*Sum_{n \u003e= 0} x^(n*(n+5)/2)/Product_{k = 1..n} (1 - x^k) = (1 + x)*(1 + x^2)*(1 + x^3)*Sum_{n \u003e= 0} x^(n*(n+7)/2)/Product_{k = 1..n} (1 - x^k) = ....",
+			"G.f.: (1/2)*Sum_{n \u003e= 0} x^(n*(n-1)/2)/Product_{k = 1..n} (1 - x^k) =",
+			"(1/2)*(1/(1 + x))*Sum_{n \u003e= 0} x^((n-1)*(n-2)/2)/Product_{k = 1..n} (1 - x^k) = (1/2)*(1/((1 + x)*(1 + x^2)))*Sum_{n \u003e= 0} x^((n-2)*(n-3)/2)/Product_{k = 1..n} (1 - x^k) = ....",
+			"G.f.: Sum_{n \u003e= 0} x^n/Product_{k = 1..n} (1 - x^(2*k)) = (1/(1 - x)) * Sum_{n \u003e= 0} x^(3*n)/Product_{k = 1..n} (1 - x^(2*k)) = (1/((1 - x)*(1 - x^3))) * Sum_{n \u003e= 0} x^(5*n)/Product_{k = 1..n} (1 - x^(2*k)) = (1/((1 - x)*(1 - x^3)*(1 - x^5))) * Sum_{n \u003e= 0} x^(7*n)/Product_{k = 1..n} (1 - x^(2*k)) = .... (End)",
+			"From _Peter Bala_, Feb 02 2021: (Start)",
+			"G.f.: A(x) = Sum_{n \u003e= 0} x^(n*(2*n-1))/Product_{k = 1..2*n} (1 - x^k). (Set z = x and q = x^2 in Mc Laughlin et al. (2019 ArXiv version), Section 1.3, Identity 7.)",
+			"Similarly, A(x) = Sum_{n \u003e= 0} x^(n*(2*n+1))/Product_{k = 1..2*n+1} (1 - x^k). (End)",
+			"a(n) = A001227(n) + A238005(n) + A238006(n). - _R. J. Mathar_, Sep 08 2021",
+			"G.f.: A(x) = exp ( Sum_{n \u003e= 1} x^n/(n*(1 - x^(2*n))) ) = exp ( Sum_{n \u003e= 1} (-1)^(n+1)*x^n/(n*(1 - x^n)) ). - _Peter Bala_, Dec 23 2021",
+			"Sum_{n\u003e=0} a(n)/exp(Pi*n) = exp(Pi/24)/2^(1/8) = A292820. - _Simon Plouffe_, May 12 2023 [Proof: Sum_{n\u003e=0} a(n)/exp(Pi*n) = phi(exp(-2*Pi)) / phi(exp(-Pi)), where phi(q) is the Euler modular function. We have phi(exp(-2*Pi)) = exp(Pi/12) * Gamma(1/4) / (2 * Pi^(3/4)) and phi(exp(-Pi)) = exp(Pi/24) * Gamma(1/4) / (2^(7/8) * Pi^(3/4)), see formulas (14) and (13) in I. Mező, 2013. - _Vaclav Kotesovec_, May 12 2023]",
+			"a(2*n) = Sum_{j=1..n} p(n+j, 2*j) and a(2*n+1) = Sum_{j=1..n+1} p(n+j,2*j-1), where p(n, s) is the number of partitions of n having exactly s parts. - _Gregory L. Simay_, Aug 30 2023",
+			"a(n) = n iff n = 1 or n = 10. - _Bernard Schott_, Oct 08 2026"
+		],
+		"example": [
+			"G.f. = 1 + x + x^2 + 2*x^3 + 2*x^4 + 3*x^5 + 4*x^6 + 5*x^7 + 6*x^8 + 8*x^9 + ...",
+			"G.f. = q + q^25 + q^49 + 2*q^73 + 2*q^97 + 3*q^121 + 4*q^145 + 5*q^169 + ...",
+			"The partitions of n into distinct parts (see A118457) for small n are:",
+			"  1: 1",
+			"  2: 2",
+			"  3: 3, 21",
+			"  4: 4, 31",
+			"  5: 5, 41, 32",
+			"  6: 6, 51, 42, 321",
+			"  7: 7, 61, 52, 43, 421",
+			"  8: 8, 71, 62, 53, 521, 431",
+			"  ...",
+			"From _Reinhard Zumkeller_, Jun 13 2009: (Start)",
+			"a(8)=6, A140207(8)=#{5+2+1,4+3+1}=2, A003056(8)=3, A051162(8)=5;",
+			"a(9)=8, A140207(9)=#{6+2+1,5+3+1,4+3+2}=3, A003056(9)=3, A051162(9)=6;",
+			"a(10)=10, A140207(10)=#{4+3+2+1}=1, A003056(10)=4, A051162(10)=4. (End)"
+		],
+		"maple": [
+			"N := 100; t1 := series(mul(1+x^k,k=1..N),x,N); A000009 := proc(n) coeff(t1,x,n); end;",
+			"# Alternative:",
+			"spec := [ P, {P=PowerSet(N), N=Sequence(Z,card\u003e=1)} ]: [ seq(combstruct[count](spec, size=n), n=0..58) ];",
+			"# Alternative:",
+			"spec := [ P, {P=PowerSet(N), N=Sequence(Z,card\u003e=1)} ]: combstruct[allstructs](spec, size=10); # to get the actual partitions for n=10",
+			"# Alternative:",
+			"A000009 := proc(n)",
+			"    local x,m;",
+			"    product(1+x^m,m=1..n+1) ;",
+			"    expand(%) ;",
+			"    coeff(%,x,n) ;",
+			"end proc: # _R. J. Mathar_, Jun 18 2016",
+			"# Alternative:",
+			"lim := 99; # Enlarge if more terms are needed.",
+			"simplify(expand(QDifferenceEquations:-QPochhammer(-1, x, lim)/2, x)):",
+			"seq(coeff(%, x, n), n=0..55); # _Peter Luschny_, Nov 17 2016",
+			"# Alternative:",
+			"a:= proc(n) option remember; `if`(n=0, 1, add(a(n-j)*add(",
+			"     `if`(d::odd, d, 0), d=numtheory[divisors](j)), j=1..n)/n)",
+			"    end:",
+			"seq(a(n), n=0..55);  # _Alois P. Heinz_, Jun 24 2025",
+			"# Alternative:",
+			"f := proc(i) option remember; local d;",
+			"    add(`if`(irem(d, 2) = 1, d, 0), d in NumberTheory:-Divisors(i))",
+			"end proc:",
+			"A000009 := proc(n) option remember; local i;",
+			"    `if`(n = 0, 1, add(A000009(n - i)*f(i), i = 1 .. n)/n)",
+			"end proc:",
+			"seq(A000009(n), n = 0 .. 10000); # _Felix Huber_, Apr 10 2026"
+		],
+		"mathematica": [
+			"PartitionsQ[Range[0, 60]] (* _Harvey Dale_, Jul 27 2009 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ Product[ 1 + x^k, {k, n}], {x, 0, n}]; (* _Michael Somos_, Jul 06 2011 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ 1 / Product[ 1 - x^k, {k, 1, n, 2}], {x, 0, n}]; (* _Michael Somos_, Jul 06 2011 *)",
+			"(* Alternative: *)",
+			"a[ n_] := With[ {t = Log[q] / (2 Pi I)}, SeriesCoefficient[ q^(-1/24) DedekindEta[2 t] / DedekindEta[ t], {q, 0, n}]]; (* _Michael Somos_, Jul 06 2011 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ 1 / QPochhammer[ x, x^2], {x, 0, n}]; (* _Michael Somos_, May 24 2013 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ Series[ QHypergeometricPFQ[ {q}, {q x}, q, - q x], {q, 0, n}] /. x -\u003e 1, {q, 0, n}]; (* _Michael Somos_, Mar 04 2014 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ QHypergeometricPFQ[{}, {}, q, -1] / 2, {q, 0, n}]; (* _Michael Somos_, Mar 04 2014 *)",
+			"(* Alternative: *)",
+			"nmax = 60; CoefficientList[Series[Exp[Sum[(-1)^(k+1)/k*x^k/(1-x^k), {k, 1, nmax}]], {x, 0, nmax}], x] (* _Vaclav Kotesovec_, Aug 25 2015 *)",
+			"(* Alternative: *)",
+			"nmax = 100; poly = ConstantArray[0, nmax + 1]; poly[[1]] = 1; poly[[2]] = 1; Do[Do[poly[[j + 1]] += poly[[j - k + 1]], {j, nmax, k, -1}];, {k, 2, nmax}]; poly (* _Vaclav Kotesovec_, Jan 14 2017 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = if( n\u003c0, 0, polcoeff( prod( k=1, n, 1 + x^k, 1 + x * O(x^n)), n))}; /* _Michael Somos_, Nov 17 1999 */",
+			"(PARI) {a(n) = my(A); if( n\u003c0, 0, A = x * O(x^n); polcoeff( eta(x^2 + A) / eta(x + A), n))};",
+			"(PARI) {a(n) = my(c); forpart(p=n, if( n\u003c1 || p[1]\u003c2, c++; for(i=1, #p-1, if( p[i+1] \u003e p[i]+1, c--; break)))); c}; /* _Michael Somos_, Aug 13 2017 */",
+			"(PARI) lista(nn) = {q='q+O('q^nn); Vec(eta(q^2)/eta(q))} \\\\ _Altug Alkan_, Mar 20 2018",
+			"(Magma) Coefficients(\u0026*[1+x^m:m in [1..100]])[1..100] where x is PolynomialRing(Integers()).1; // Sergei Haller (sergei(AT)sergei-haller.de), Dec 21 2006",
+			"(Haskell)",
+			"import Data.MemoCombinators (memo2, integral)",
+			"a000009 n = a000009_list !! n",
+			"a000009_list = map (pM 1) [0..] where",
+			"   pM = memo2 integral integral p",
+			"   p _ 0 = 1",
+			"   p k m | m \u003c k     = 0",
+			"         | otherwise = pM (k + 1) (m - k) + pM (k + 1) m",
+			"-- _Reinhard Zumkeller_, Sep 09 2015, Nov 05 2013",
+			"(Maxima) num_distinct_partitions(60,list); /* _Emanuele Munarini_, Feb 24 2014 */",
+			"(Maxima)",
+			"h(n):=if oddp(n)=true then 1 else 0;",
+			"S(n,m):=if n=0 then 1 else if n\u003cm then 0 else if n=m then h(n) else sum(h(k)*S(n-k,k),k,m,n/2)+h(n);",
+			"makelist(S(n,1),n,0,27); /* _Vladimir Kruchinin_, Sep 07 2014 */",
+			"(SageMath) # uses[EulerTransform from A166861]",
+			"a = BinaryRecurrenceSequence(0, 1)",
+			"b = EulerTransform(a)",
+			"print([b(n) for n in range(56)]) # _Peter Luschny_, Nov 11 2020",
+			"(Python) # uses A010815",
+			"from functools import lru_cache",
+			"from math import isqrt",
+			"@lru_cache(maxsize=None)",
+			"def A000009(n): return 1 if n == 0 else A010815(n)+2*sum((-1)**(k+1)*A000009(n-k**2) for k in range(1,isqrt(n)+1)) # _Chai Wah Wu_, Sep 08 2021",
+			"(Python)",
+			"import numpy as np",
+			"n = 1000",
+			"arr = np.zeros(n,dtype=object)",
+			"arr[0] = 1",
+			"for i in range(1,n):",
+			"    arr[i:] += arr[:n-i]",
+			"print(arr) # _Yigit Oktar_, Jul 12 2025",
+			"(Julia) # uses A010815",
+			"using Memoize",
+			"@memoize function A000009(n)",
+			"    n == 0 \u0026\u0026 return 1",
+			"    s = sum((-1)^k*A000009(n - k^2) for k in 1:isqrt(n))",
+			"    A010815(n) - 2*s",
+			"end # _Peter Luschny_, Sep 09 2021"
+		],
+		"xref": [
+			"Apart from the first term, equals A052839-1. The rows of A053632 converge to this sequence. When reduced modulo 2 equals the absolute values of A010815. The positions of odd terms given by A001318.",
+			"a(n) = Sum_{n=1..m} A097306(n, m), row sums of triangle of number of partitions of n into m odd parts.",
+			"Cf. A001318, A000041, A000700, A003724, A004111, A007837, A010815, A035294, A068049, A078408, A081360, A088670, A109950, A109968, A132312, A146061, A035363, A010054, A057077, A089806, A091602, A237515, A118457 (the partitions), A118459 (partition lengths), A015723 (total number of parts), A230957 (boustrophedon transform).",
+			"Cf. A167377 (complement).",
+			"Cf. A067659 (odd number of parts), A067661 (even number of parts).",
+			"Number of r-regular partitions for r = 2 through 12: A000009, A000726, A001935, A035959, A219601, A035985, A261775, A104502, A261776, A328545, A328546."
+		],
+		"keyword": "nonn,core,easy,nice,changed",
+		"offset": "0,4",
+		"author": "_N. J. A. Sloane_",
+		"references": 1783,
+		"revision": 609,
+		"time": "2026-10-14T23:06:52-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 17979,
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,16,20,25,32,40,50,64,80,101,128,161,203,256,322,406,512,645,812,1024,1290,1625,2048,2580,3250,4096,5160,6501,8192,10321,13003,16384,20642,26007,32768,41285,52015,65536,82570,104031",
+		"name": "Powers of cube root of 2 rounded down.",
+		"comment": [
+			"Rounding has no effect when n is a multiple of 3, because then obviously (2^(1/3))^n = 2^(n/3). - _Alonso del Arte_, Jan 04 2014"
+		],
+		"link": [
+			"Vincenzo Librandi, \u003ca href=\"/A017979/b017979.txt\"\u003eTable of n, a(n) for n = 0..200\u003c/a\u003e"
+		],
+		"example": [
+			"a(2) = 1 because the cube root of 2 squared is 1.5874...",
+			"a(3) = 2 because the cube root of 2 cubed is 2 exactly.",
+			"a(4) = 2 because the cube root of 2 to the fourth power is 2.519842..."
+		],
+		"mathematica": [
+			"Table[Floor[(2^(1/3))^n], {n, 0, 49}] (* _Alonso del Arte_, Jan 04 2014 *)",
+			"Floor[CubeRoot[2]^Range[0,50]] (* _Harvey P. Dale_, Sep 27 2025 *)"
+		],
+		"program": [
+			"(Magma) [Floor(2^(n/3)): n in [0..50]]; // _Vincenzo Librandi_, Jan 06 2014",
+			"(Python)",
+			"from sympy import integer_nthroot",
+			"def A017979(n): return integer_nthroot(1\u003c\u003cn,3)[0] # _Chai Wah Wu_, Jun 18 2024"
+		],
+		"xref": [
+			"Cf. A017981, A002580.",
+			"Sequences of the type: Powers of cube root of (k) rounded down: this sequence (k=2), A017982 (k=3), A017985 (k=4), A017988 (k=5), A017991 (k=6), A017994 (k=7), A018000 (k=9), A018003 (k=10), A018006 (k=11), A018009 (k=12), A018012 (k=13), A018015 (k=14), A018018 (k=15),  A018021 (k=16), A018024 (k=17), A018027 (k=18), A018030 (k=19), A018033 (k=20), A018036 (k=21), A018039 (k=22), A018042 (k=23), A018045 (k=24)."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"a(44)-a(50) from _Alex Ratushnyak_, Jan 04 2014"
+		],
+		"references": 26,
+		"revision": 30,
+		"time": "2025-09-27T11:34:32-04:00",
+		"created": "1996-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 325855,
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,14,18,22,25,31,37,44,53,59,69,83,100,111,129,152,173,198,232,260,302,342,386,448,498,565,646,728,819,918,1039,1164,1310,1462,1631,1830,2053,2282,2532,2825,3136,3482,3869,4300,4744",
+		"name": "Number of strict integer partitions of n such that every pair of distinct parts has a different product.",
+		"link": [
+			"Fausto A. C. Cariboni, \u003ca href=\"/A325855/b325855.txt\"\u003eTable of n, a(n) for n = 0..250\u003c/a\u003e"
+		],
+		"example": [
+			"The a(1) = 1 through a(10) = 10 partitions (A = 10):",
+			"  (1)  (2)  (3)   (4)   (5)   (6)    (7)    (8)    (9)    (A)",
+			"            (21)  (31)  (32)  (42)   (43)   (53)   (54)   (64)",
+			"                        (41)  (51)   (52)   (62)   (63)   (73)",
+			"                              (321)  (61)   (71)   (72)   (82)",
+			"                                     (421)  (431)  (81)   (91)",
+			"                                            (521)  (432)  (532)",
+			"                                                   (531)  (541)",
+			"                                                   (621)  (631)",
+			"                                                          (721)",
+			"                                                          (4321)"
+		],
+		"mathematica": [
+			"Table[Length[Select[IntegerPartitions[n],UnsameQ@@#\u0026\u0026UnsameQ@@Times@@@Subsets[Union[#],{2}]\u0026]],{n,0,30}]"
+		],
+		"xref": [
+			"The subset case is A196724.",
+			"The maximal case is A325859.",
+			"The integer partition case is A325856.",
+			"The strict integer partition case is A325855.",
+			"Heinz numbers of the counterexamples are given by A325993.",
+			"Cf. A002033, A108917, A143823, A275972, A325854, A325858, A325876, A325877."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_Gus Wiseman_, May 31 2019",
+		"references": 10,
+		"revision": 9,
+		"time": "2021-03-12T17:49:46-05:00",
+		"created": "2019-06-02T00:49:25-04:00"
+	},
+	{
+		"number": 347586,
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,15,18,22,26,31,36,43,49,57,65,75,84,96,107,121,134,150,165,184,201,222,242,266,288,315,340,370,398,431,462,499,533,573,611,655,696,744,789,841,890,946,999,1060,1117,1182,1244,1314,1380,1455",
+		"name": "Number of partitions of n into at most 4 distinct parts.",
+		"link": [
+			"\u003ca href=\"/index/Rec#order_10\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (1,1,0,0,-2,0,0,1,1,-1)."
+		],
+		"formula": [
+			"G.f.: Sum_{k=0..4} x^(k*(k + 1)/2) / Product_{j=1..k} (1 - x^j).",
+			"a(n) ~ A000578(n)/144. - _Stefano Spezia_, Sep 08 2021"
+		],
+		"mathematica": [
+			"nmax = 60; CoefficientList[Series[Sum[x^(k (k + 1)/2)/Product[(1 - x^j), {j, 1, k}], {k, 0, 4}], {x, 0, nmax}], x]",
+			"Join[{1}, LinearRecurrence[{1, 1, 0, 0, -2, 0, 0, 1, 1, -1}, {1, 1, 2, 2, 3, 4, 5, 6, 8, 10}, 60]]"
+		],
+		"xref": [
+			"Cf. A000578, A001400, A014591, A065033, A347587, A347588."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,4",
+		"author": "_Ilya Gutkovskiy_, Sep 08 2021",
+		"references": 8,
+		"revision": 7,
+		"time": "2021-09-08T08:00:56-04:00",
+		"created": "2021-09-08T08:00:56-04:00"
+	},
+	{
+		"number": 34320,
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,15,18,22,27,32,38,46,54,64,76,89,104,122,141,164,191,220,254,293,336,385,442,504,575,656,745,846,960,1086,1228,1388,1564,1762,1984,2228,2501,2806,3142,3516,3932,4390,4898,5462,6082",
+		"name": "Coefficients of completely replicable function 50a with a(0) = 1.",
+		"comment": [
+			"Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q) (A010054), chi(q) (A000700)."
+		],
+		"reference": [
+			"F. Calegari, Review of \"A first Course in modular forms\" by F. Diamond and J. Shurman, Bull. Amer. Math. Soc., 43 (No. 3, 2006), 415-421. See p. 418"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A034320/b034320.txt\"\u003eTable of n, a(n) for n = -1..1000\u003c/a\u003e",
+			"D. Alexander, C. Cummins, J. McKay and C. Simons, \u003ca href=\"https://oeis.org/A007242/a007242_1.pdf\"\u003eCompletely Replicable Functions\u003c/a\u003e, LMS Lecture Notes, 165, ed. Liebeck and Saxl (1992), 87-98, annotated and scanned copy.",
+			"I. Chen and N. Yui, \u003ca href=\"http://www.math.sfu.ca/~ichen/pub.html\"\u003eSingular values of Thompson series\u003c/a\u003e. In Groups, difference sets and the Monster (Columbus, OH, 1993), pp. 255-326, Ohio State University Mathematics Research Institute Publications, 4, de Gruyter, Berlin, 1996.",
+			"D. Ford, J. McKay and S. P. Norton, \u003ca href=\"https://doi.org/10.1080/00927879408825127\"\u003eMore on replicable functions\u003c/a\u003e, Commun. Algebra 22, No. 13, 5175-5193 (1994).",
+			"H. D. Nguyen, D. Taggart, \u003ca href=\"https://citeseerx.ist.psu.edu/pdf/8f2f36f22878c984775ed04368b8893879b99458\"\u003eMining the OEIS: Ten Experimental Conjectures\u003c/a\u003e, 2013; Mentions this sequence.",
+			"H. D. Nguyen, D. Taggart, \u003ca href=\"http://users.rowan.edu/~nguyen/papers/Mining%20the%20Online%20Encyclopedia%20of%20Integer%20Sequences.pdf\"\u003eMining the OEIS: Ten Experimental Conjectures\u003c/a\u003e, 2013",
+			"Michael Somos, \u003ca href=\"/A010815/a010815.txt\"\u003eIntroduction to Ramanujan theta functions\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RamanujanThetaFunctions.html\"\u003eRamanujan Theta Functions\u003c/a\u003e",
+			"\u003ca href=\"/index/Mat#McKay_Thompson\"\u003eIndex entries for McKay-Thompson series for Monster simple group\u003c/a\u003e"
+		],
+		"formula": [
+			"Expansion of Hauptmodul for Gamma_0(50)+50 in powers of q.",
+			"Expansion of q^(-1) * chi(-q^25) / chi(-q) in powers of q where chi() is a Ramanujan theta function. - _Michael Somos_, Jun 09 2007",
+			"Expansion of (eta(q^2) * eta(q^25)) / (eta(q) * eta(q^50)) in powers of q. - _Michael Somos_, Sep 20 2004",
+			"Euler transform of period 50 sequence [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, ...]. - _Michael Somos_, Sep 20 2004",
+			"G.f. is Fourier series of a weight 0 level 50 modular form. f(-1 / (50 t)) = f(t) where q = exp(2 Pi i t). - _Michael Somos_, Jun 09 2007",
+			"G.f. A(x) satisfies 0 = f(A(x), A(x^2), A(x^4)) where f(u, v, w) = u^2*v + 2*u*w + 2*u*v^2*w + v*w^2 - v^2 - u^2*w^2. - _Michael Somos_, Jun 09 2007",
+			"G.f.: 1/x * (Product_{k\u003e0} (1 + x^k) / (1 + x^(25*k))).",
+			"a(n) = A058703(n) unless n=0.",
+			"a(n) ~ exp(2*Pi*sqrt(2*n)/5) / (2^(3/4) * sqrt(5) * n^(3/4)). - _Vaclav Kotesovec_, Sep 06 2015"
+		],
+		"example": [
+			"G.f. = q^-1 + 1 + q + 2*q^2 + 2*q^3 + 3*q^4 + 4*q^5 + 5*q^6 + 6*q^7 + 8*q^8 + ..."
+		],
+		"mathematica": [
+			"a[ n_] := SeriesCoefficient[ q^-1 QPochhammer[q^25, q^50] / QPochhammer[q, q^2], {q, 0, n}]; (* _Michael Somos_, Jul 11 2011 *)",
+			"a[ n_] := SeriesCoefficient[ q^-1 Product[1 + q^k, {k, n + 1}] / Product[1 + q^k, {k, 25, n + 1, 25}], {q, 0, n}]; (* _Michael Somos_, Jul 11 2011 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = my(A); if( n\u003c-1, 0, n++; A = 1 + x * O(x^n); polcoeff( prod( k=1, n, 1 + x^k, A) / prod( k=1, n\\25, 1 + x^(25*k), A),n))}; /* _Michael Somos_, Sep 20 2004 */",
+			"(PARI) {a(n) = my(A); if( n\u003c-1, 0, n++; A = x * O(x^n); polcoeff( eta(x^2 + A) * eta(x^25 + A) / (eta(x + A) * eta(x^50 + A)), n))}; /* _Michael Somos_, Sep 20 2004 */",
+			"(PARI) N=66; q='q+O('q^N); Vec( (eta(q^2)*eta(q^25))/(eta(q)*eta(q^50))/q ) \\\\ _Joerg Arndt_, Apr 09 2016"
+		],
+		"xref": [
+			"Cf. A034321, A058703."
+		],
+		"keyword": "nonn",
+		"offset": "-1,4",
+		"author": "_N. J. A. Sloane_",
+		"references": 4,
+		"revision": 58,
+		"time": "2026-05-30T16:40:03-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 280664,
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,15,18,22,27,33,39,47,56,66,79,93,109,128,150,175,204,237,274,318,367,423,487,559,641,734,839,957,1091,1241,1410,1601,1814,2053,2322,2622,2957,3334,3752,4218,4740,5318,5962,6679",
+		"name": "G.f.: Product_{k\u003e=1, j\u003e=1} (1 + x^(j*k^4)).",
+		"comment": [
+			"In general, if m\u003e=3 and g.f. = Product_{k\u003e=1, j\u003e=1} (1+x^(j*k^m)), then a(n, m) ~ exp(Pi*sqrt(Zeta(m)*n/3) + (2^(1/m)-1) * Pi^(-1/m) * Gamma(1+1/m) * Zeta(1+1/m) * Zeta(1/m) * (3*n/Zeta(m))^(1/(2*m))) * Zeta(m)^(1/4) / (2^(5/4) * 3^(1/4) * n^(3/4))."
+		],
+		"link": [
+			"Vaclav Kotesovec, \u003ca href=\"/A280664/b280664.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) ~ exp(Pi^3 * sqrt(n/30)/3 + 2^(-15/8) * 3^(3/8) * 5^(1/8) * (2^(1/4)-1) * Pi^(-3/4) * Gamma(1/4) * Zeta(5/4) * Zeta(1/4) * n^(1/8)) * Pi / (2^(3/2) * 3^(3/4) * 5^(1/4) * n^(3/4))."
+		],
+		"mathematica": [
+			"nmax = 100; CoefficientList[Series[Product[1+x^(j*k^4), {k, 1, Floor[nmax^(1/4)]+1}, {j, 1, Floor[nmax/k^4]+1}], {x, 0, nmax}], x]"
+		],
+		"xref": [
+			"Cf. A107742 (m=1), A280451 (m=2), A280663 (m=3).",
+			"Cf. A280662."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_Vaclav Kotesovec_, Jan 07 2017",
+		"references": 4,
+		"revision": 8,
+		"time": "2017-01-07T10:57:10-05:00",
+		"created": "2017-01-07T06:38:47-05:00"
+	},
+	{
+		"number": 92833,
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,15,18,22,27,32,38,46,54,64,76,89,105,123,143,167,194,225,260,301,346,398,458,524,600,686,782,891,1014,1151,1306,1480,1674,1892,2137,2409,2713,3053,3431,3852,4322,4842,5421,6064,6776",
+		"name": "Expansion of q / (chi(-q) * chi(-q^23)) in powers of q where chi() is a Ramanujan theta function.",
+		"comment": [
+			"Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q)(A010054), chi(q) (A000700)."
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A092833/b092833.txt\"\u003eTable of n, a(n) for n = 1..1000\u003c/a\u003e",
+			"Michael Somos, \u003ca href=\"/A010815/a010815.txt\"\u003eIntroduction to Ramanujan theta functions\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RamanujanThetaFunctions.html\"\u003eRamanujan Theta Functions\u003c/a\u003e"
+		],
+		"formula": [
+			"G.f.: x * (Product_{k\u003e0} (1 + x^k) * (1 + x^(23*k))).",
+			"Expansion of eta(q^2) * eta(q^46) / (eta(q) * eta(q^23)) in powers of q.",
+			"Euler transform of period 46 sequence with g.f. x / (1 - x^2) + x^23 / (1 - x^46).",
+			"G.f. A(x) satisfies 0 = f(A(x), A(x^2)) where f(u, v) = u^2 - v - 2 * u*v * (1 + v).",
+			"G.f. is a period 1 Fourier series which satisfies f(-1 / (46 t)) = (1/2)  g(t) where q = exp(2 Pi i t) and g(t) is the g.f. for A132322.",
+			"Convolution inverse of A132322.",
+			"a(n) = A112216(2*n). - _Michael Somos_, Aug 11 2015",
+			"a(n) ~ exp(2*Pi*sqrt(2*n/23)) / (2^(7/4) * 23^(1/4) * n^(3/4)). - _Vaclav Kotesovec_, Sep 07 2015"
+		],
+		"example": [
+			"G.f. = q + q^2 + q^3 + 2*q^4 + 2*q^5 + 3*q^6 + 4*q^7 + 5*q^8 + 6*q^9 + 8*q^10 + ..."
+		],
+		"mathematica": [
+			"a[n_] := Coefficient[ Series[ x*Product[(1 + x^k)*(1 + x^(23*k)), {k, 1, n}], {x, 0, n}], x, n]; Table[a[n], {n, 1, 56}] (* _Jean-François Alcover_, Jan 28 2013, from 1st formula *)",
+			"a[ n_] := SeriesCoefficient[ q Product[ (1 + q^k) (1 + q^(23 k)), {k, n}], {q, 0, n}]; (* _Michael Somos_, Aug 11 2015 *)",
+			"a[ n_] := SeriesCoefficient[ q (QPochhammer[ -q, q]  QPochhammer[ -q^23, q^23]), {q, 0, n}]; (* _Michael Somos_, Aug 11 2015 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = my(A, m); if( n\u003c0, 0, A = x + O(x^2); m=1; while( m\u003c=n, m*=2; A = subst(A, x, x^2); A = A + A^2 + sqrt(A + (A + A^2)^2)); polcoeff(A, n))};",
+			"(PARI) {a(n) = my(A); if( n\u003c1, 0, n--; A = x * O(x^n); polcoeff( eta(x^2 + A) * eta(x^46 + A) / eta(x + A) / eta(x^23 + A), n))};"
+		],
+		"xref": [
+			"Cf. A112216, A132322."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Michael Somos_, Mar 06 2004",
+		"references": 3,
+		"revision": 27,
+		"time": "2025-02-16T08:32:53-05:00",
+		"created": "2004-06-12T03:00:00-04:00"
+	},
+	{
+		"number": 157046,
+		"data": "1,1,1,1,1,2,2,3,4,5,6,8,10,12,16,19,24,31,37,46,58,70,86,104,127,156,185,222,273,326,392,463,556,669,792,939,1109,1317,1564,1838,2156,2535,2986,3514,4100,4777,5577,6526,7621,8847,10251,11869,13807,16032,18529,21370",
+		"name": "Maximum number of partitions of n into exactly k parts, each \u003c= k. a(n) is maximum in each row of A157044.",
+		"comment": [
+			"Without the constraint on each part being \u003c= k: see A008284 and A002569."
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A157046/b157046.txt\"\u003eTable of n, a(n) for n = 0..1000\u003c/a\u003e"
+		],
+		"example": [
+			"For n=9 the counts of partitions for k=1..9 is 0,0,1,4,5,3,2,1,1 so the maximum is 5 (at k=5)."
+		],
+		"maple": [
+			"b:= proc(n, i, t) option remember; `if`(n=0, 1,",
+			"     `if`(i*t\u003cn, 0, b(n, i-1, t)+b(n-i, min(n-i, i), t-1)))",
+			"    end:",
+			"a:= n-\u003e max(seq(b(n-i, min(n-i, i-1), i), i=0..n)):",
+			"seq(a(n), n=0..55);  # _Alois P. Heinz_, May 12 2022"
+		],
+		"mathematica": [
+			"Max @@@ Table[T[n,k,k]-T[n,k-1,k],{n,1,128},{k,n}] (* with T[n,a,b] as defined in A047993 *)"
+		],
+		"xref": [
+			"Cf. A157044, A047993, A008284, A002569."
+		],
+		"keyword": "nonn",
+		"offset": "0,6",
+		"author": "_Wouter Meeussen_, Feb 22 2009",
+		"ext": [
+			"a(0)=1 prepended by _Alois P. Heinz_, May 12 2022"
+		],
+		"references": 3,
+		"revision": 18,
+		"time": "2022-05-12T17:33:32-04:00",
+		"created": "2009-02-27T03:00:00-05:00"
+	},
+	{
+		"number": 309999,
+		"data": "1,1,1,2,2,3,4,5,6,8,10,12,15,18,22,25,32,35,44,53,61,72,81,98,114,130,147,176,200,229,257,291,342,387,442,501,573,642,714,807,907,1037,1159,1293,1458,1624,1811,2024,2246,2505,2785,3114,3449,3795,4213,4660",
+		"name": "Number of distinct values of multinomial coefficients M(n;lambda) where lambda ranges over all partitions of n into distinct parts.",
+		"comment": [
+			"Differs from A000009 first at n = 15: a(15) = 25 \u003c 27 = A000009(15). There are two repeated multinomial coefficients for n = 15: 1365 = M(15;11,4) = M(15;12,2,1) and 30030 = M(15;9,5,1) = M(15;10,3,2)."
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A309999/b309999.txt\"\u003eTable of n, a(n) for n = 0..125\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Multinomial_theorem#Multinomial_coefficients\"\u003eMultinomial coefficients\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Partition_(number_theory)\"\u003ePartition (number theory)\u003c/a\u003e"
+		],
+		"maple": [
+			"g:= proc(n, i) option remember; `if`(i*(i+1)/2\u003cn, {}, `if`(n=0, {1},",
+			"     {map(x-\u003ebinomial(n, i)*x, g(n-i, min(n-i, i-1)))[], g(n, i-1)[]}))",
+			"    end:",
+			"a:= n-\u003e nops(g(n$2)):",
+			"seq(a(n), n=0..55);"
+		],
+		"mathematica": [
+			"g[n_, i_] := g[n, i] = If[i(i+1)/2 \u003c n, {}, If[n == 0, {1}, Union[ Binomial[n, i] #\u0026 /@ g[n - i, Min[n - i, i - 1]], g[n, i - 1]]]];",
+			"a[n_] := Length[g[n, n]];",
+			"a /@ Range[0, 55] (* _Jean-François Alcover_, Dec 07 2020, after _Alois P. Heinz_ *)"
+		],
+		"xref": [
+			"Cf. A000009, A070289."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_Alois P. Heinz_, Aug 26 2019",
+		"references": 3,
+		"revision": 17,
+		"time": "2020-12-07T13:59:32-05:00",
+		"created": "2019-08-26T17:47:56-04:00"
+	},
+	{
+		"number": 316081,
+		"data": "0,1,1,1,1,1,1,1,1,1,1,1,2,2,3,4,5,6,8,10,12,16,20,26,35,45,59,79,104,137,183,242,320,427,567,754,1008,1345,1797,2409,3228,4328,5817,7817,10511,14154,19063,25689,34655,46768,63148,85336,115372,156057,211233",
+		"name": "Sequence shifts left nine places under Weigh transform with a(n) = signum(n) for n\u003c9.",
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A316081/b316081.txt\"\u003eTable of n, a(n) for n = 0..2500\u003c/a\u003e"
+		],
+		"formula": [
+			"G.f.: x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 * Product_{n\u003e=1} (1 + x^n)^a(n). - _Ilya Gutkovskiy_, May 09 2019"
+		],
+		"maple": [
+			"b:= proc(n, i) option remember; `if`(n=0, 1, `if`(i\u003c1, 0,",
+			"      add(binomial(a(i), j)*b(n-i*j, i-1), j=0..n/i)))",
+			"    end:",
+			"a:= n-\u003e (k-\u003e `if`(n\u003ck, signum(n), b(n-k$2)))(9):",
+			"seq(a(n), n=0..54);"
+		],
+		"xref": [
+			"Column k=9 of A316074.",
+			"Cf. A057427, A218026."
+		],
+		"keyword": "nonn,eigen",
+		"offset": "0,13",
+		"author": "_Alois P. Heinz_, Jun 23 2018",
+		"references": 3,
+		"revision": 11,
+		"time": "2019-05-09T07:24:20-04:00",
+		"created": "2018-06-24T11:13:19-04:00"
+	}
+]

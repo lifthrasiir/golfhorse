@@ -1,0 +1,218 @@
+[
+	{
+		"number": 2654,
+		"id": "M0012 N0001",
+		"data": "1,1,0,1,2,0,0,1,1,2,0,0,2,0,0,1,2,1,0,2,0,0,0,0,3,2,0,0,2,0,0,1,0,2,0,1,2,0,0,2,2,0,0,0,2,0,0,0,1,3,0,2,2,0,0,0,0,2,0,0,2,0,0,1,4,0,0,2,0,0,0,1,2,2,0,0,0,0,0,2,1,2,0,0,4,0,0,0,2,2,0,0,0,0,0,0,2,1,0,3,2,0,0,2,0",
+		"name": "Number of ways of writing n as a sum of at most two nonzero squares, where order matters; also (number of divisors of n of form 4m+1) - (number of divisors of form 4m+3).",
+		"comment": [
+			"Glaisher calls this E(n) or E_0(n). - _N. J. A. Sloane_, Nov 24 2018",
+			"Number of sublattices of Z X Z of index n that are similar to Z X Z; number of (principal) ideals of Z[i] of norm n.",
+			"a(n) is also one fourth of the number of integer solutions of n = x^2 + y^2 (order and signs matter, and 0 (without signs) is allowed). a(n) = N(n)/4, with N(n) from p. 147 of the Niven-Zuckermann reference. See also Theorem 5.12, p. 150, which defines a (strongly) multiplicative function h(n) which coincides with A056594(n-1), n \u003e= 1, and N(n)/4 = sum(h(d), d divides n). - _Wolfdieter Lang_, Apr 19 2013",
+			"a(2+8*N) = A008441(N) gives the number of ways of writing N as the sum of 2 (nonnegative) triangular numbers for N \u003e= 0. - _Wolfdieter Lang_, Jan 12 2017",
+			"Coefficients of Dedekind zeta function for the quadratic number field of discriminant -4. See A002324 for formula and Maple code. - _N. J. A. Sloane_, Mar 22 2022"
+		],
+		"reference": [
+			"J. M. Borwein, D. H. Bailey and R. Girgensohn, Experimentation in Mathematics, A K Peters, Ltd., Natick, MA, 2004. x+357 pp. See p. 194.",
+			"George Chrystal, Algebra: An elementary text-book for the higher classes of secondary schools and for colleges, 6th ed., Chelsea Publishing Co., New York, 1959, Part II, p. 346 Exercise XXI(17). MR0121327 (22 #12066)",
+			"Emil Grosswald, Representations of Integers as Sums of Squares. Springer-Verlag, NY, 1985, p. 15.",
+			"Ivan Niven and Herbert S. Zuckerman, An Introduction to the Theory of Numbers, New York: John Wiley, 1980, pp. 147 and 150.",
+			"Günter Scheja and Uwe Storch, Lehrbuch der Algebra, Tuebner, 1988, p. 251.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, page 89.",
+			"J. V. Uspensky and M. A. Heaslet, Elementary Number Theory, McGraw-Hill, NY, 1939, p. 340."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A002654/b002654.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Michael Baake, Solution of the coincidence problem in dimensions d \u003c= 4, in R. V. Moody, ed., The Mathematics of Long-Range Aperiodic Order, Kluwer 1997, pp. 9-44; arXiv:\u003ca href=\"https://arxiv.org/abs/math/0605222\"\u003emath/0605222\u003c/a\u003e [math.MG], 2006.",
+			"Michael Baake and Uwe Grimm, \u003ca href=\"https://web.archive.org/web/20241113021837/https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=02-392\"\u003eQuasicrystalline combinatorics\u003c/a\u003e, 2002.",
+			"Shai Covo, \u003ca href=\"https://cms.math.ca/publications/crux/issue?volume=36\u0026amp;issue=7\"\u003eProblem 3586\u003c/a\u003e, Crux Mathematicorum, Vol. 36, No. 7 (2010), pp. 461 and 463; \u003ca href=\"https://cms.math.ca/publications/crux/issue?volume=37\u0026amp;issue=7\"\u003eSolution to Problem 3586\u003c/a\u003e by the proposer, ibid., Vol. 37, No. 7 (2011), pp. 477-479.",
+			"J. W. L. Glaisher, \u003ca href=\"http://gdz.sub.uni-goettingen.de/en/dms/loader/img/?PID=PPN600494829_0020%7CLOG_0017\"\u003eOn the function chi(n)\u003c/a\u003e, Quarterly Journal of Pure and Applied Mathematics, Vol. 20 (1884), pp. 97-167.",
+			"J. W. L. Glaisher, \u003ca href=\"/A002171/a002171.pdf\"\u003eOn the function chi(n)\u003c/a\u003e, Quarterly Journal of Pure and Applied Mathematics, Vol. 20 (1884), pp. 97-167. [Annotated scanned copy]",
+			"J. W. L. Glaisher, \u003ca href=\"https://doi.org/10.1112/plms/s1-15.1.104\"\u003eOn the function which denotes the difference between the number of (4m+1)-divisors and the number of (4m+3)-divisors of a number\u003c/a\u003e, Proc. London Math. Soc., Vol. 15 (1884), pp. 104-122.",
+			"J. W. L. Glaisher, \u003ca href=\"/A002654/a002654.pdf\"\u003eOn the function which denotes the difference between the number of (4m+1)-divisors and the number of (4m+3)-divisors of a number\u003c/a\u003e, Proc. London Math. Soc., Vol. 15 (1884), pp. 104-122. [Annotated scanned copy of pages 104-107 only]",
+			"J. W. L. Glaisher, \u003ca href=\"https://books.google.com/books?id=bLs9AQAAMAAJ\u0026amp;pg=RA1-PA1\"\u003eOn the representations of a number as the sum of two, four, six, eight, ten, and twelve squares\u003c/a\u003e, Quart. J. Math., Vol. 38 (1907), pp. 1-62 (see p. 4 and p. 8).",
+			"Christian Kassel and Christophe Reutenauer, \u003ca href=\"https://arxiv.org/abs/2507.15780\"\u003ePairs of intertwined integer sequences\u003c/a\u003e, arXiv:2507.15780 [math.NT], 2025. See p. 5.",
+			"Vaclav Kotesovec, \u003ca href=\"/A002654/a002654.jpg\"\u003eGraph - the asymptotic ratio of Sum_{k=1..n} a(k)^2\u003c/a\u003e",
+			"Stephen C. Milne, \u003ca href=\"https://doi.org/10.1023/A:1014865816981\"\u003eInfinite families of exact sums of squares formulas, Jacobi elliptic functions, continued fractions and Schur functions\u003c/a\u003e, Ramanujan J., Vol. 6 (2002), pp. 7-149.",
+			"PeakMath, \u003ca href=\"https://www.youtube.com/watch?v=4bzSFNCiKrk\"\u003eL-functions and the Langlands program (RH Saga S1E2)\u003c/a\u003e, YouTube video (2024).",
+			"Srinivasa Ramanujan, \u003ca href=\"http://ramanujan.sirinudi.org/Volumes/published/ram17.html\"\u003eSome formulas in the analytic theory of numbers\u003c/a\u003e, Messenger of Mathematics, XLV, 1916, 81-84, section (K).",
+			"John S. Rutherford, \u003ca href=\"https://doi.org/10.1107/S010876730804333X\"\u003eSublattice enumeration. IV. Equivalence classes of plane sublattices by parent Patterson symmetry and colour lattice group type\u003c/a\u003e, Acta Cryst. (2009). A65, 156-163. [See Table 1]. - From _N. J. A. Sloane_, Feb 23 2009",
+			"\u003ca href=\"/index/Su#ssq\"\u003eIndex entries for sequences related to sums of squares\u003c/a\u003e.",
+			"\u003ca href=\"/index/Su#sublatts\"\u003eIndex entries for sequences related to sublattices\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Ge#Glaisher\"\u003eIndex entries for sequences mentioned by Glaisher\u003c/a\u003e."
+		],
+		"formula": [
+			"Dirichlet series: (1-2^(-s))^(-1)*Product (1-p^(-s))^(-2) (p=1 mod 4) * Product (1-p^(-2s))^(-1) (p=3 mod 4) = Dedekind zeta-function of Z[ i ].",
+			"Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m, p)+1)*p^(-s)+Kronecker(m, p)*p^(-2s))^(-1) for m = -16.",
+			"If n=2^k*u*v, where u is product of primes 4m+1, v is product of primes 4m+3, then a(n)=0 unless v is a square, in which case a(n) = number of divisors of u (Jacobi).",
+			"Multiplicative with a(p^e) = 1 if p = 2; e+1 if p == 1 (mod 4); (e+1) mod 2 if p == 3 (mod 4). - _David W. Wilson_, Sep 01 2001",
+			"G.f. A(x) satisfies 0 = f(A(x), A(x^2), A(x^4)) where f(u, v, w) = (u - v)^2 - (v - w) * (4*w + 1). - _Michael Somos_, Jul 19 2004",
+			"G.f.: Sum_{n\u003e=1} ((-1)^floor(n/2)*x^((n^2+n)/2)/(1+(-x)^n)). - _Vladeta Jovovic_, Sep 15 2004",
+			"Expansion of (eta(q^2)^10 / (eta(q) * eta(q^4))^4 - 1)/4 in powers of q.",
+			"G.f.: Sum_{k\u003e0} x^k / (1 + x^(2*k)) = Sum_{k\u003e0} -(-1)^k * x^(2*k - 1) / (1 - x^(2*k - 1)). - _Michael Somos_, Aug 17 2005",
+			"a(4*n + 3) = a(9*n + 3) = a(9*n + 6) = 0. a(9*n) = a(2*n) = a(n). - _Michael Somos_, Nov 01 2006",
+			"a(4*n + 1) = A008441(n). a(3*n + 1) = A122865(n). a(3*n + 2) = A122856(n). a(12*n + 1) = A002175(n). a(12*n + 5) = 2 * A121444(n). 4 * a(n) = A004018(n) unless n=0.",
+			"a(n) = Sum_{k=1..n} A010052(k)*A010052(n-k). a(A022544(n)) = 0; a(A001481(n)) \u003e 0.",
+			"- _Reinhard Zumkeller_, Sep 27 2008",
+			"a(n) = A001826(n) - A001842(n). - _R. J. Mathar_, Mar 23 2011",
+			"a(n) = Sum_{d|n} A056594(d-1), n \u003e= 1. See the above comment on A056594(d-1) = h(d) of the Niven-Zuckerman reference. - _Wolfdieter Lang_, Apr 19 2013",
+			"Dirichlet g.f.: zeta(s)*beta(s) = zeta(s)*L(chi_2(4),s). - _Ralf Stephan_, Mar 27 2015",
+			"G.f.: (theta_3(x)^2 - 1)/4, where theta_3() is the Jacobi theta function. - _Ilya Gutkovskiy_, Apr 17 2018",
+			"a(n) = Sum_{ m: m^2|n } A000089(n/m^2). - _Andrei Zabolotskii_, May 07 2018",
+			"a(n) = A053866(n) + 2 * A025441(n). - _Andrei Zabolotskii_, Apr 23 2019",
+			"a(n) = Im(Sum_{d|n} i^d). - _Ridouane Oudra_, Feb 02 2020",
+			"a(n) = Sum_{d|n} sin((1/2)*d*Pi). - _Ridouane Oudra_, Jan 22 2021",
+			"Sum_{n\u003e=1} (-1)^n*a(n)/n = Pi*log(2)/4 (Covo, 2010). - _Amiram Eldar_, Apr 07 2022",
+			"Asymptotic mean: Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = Pi/4 = 0.785398... (A003881). - _Amiram Eldar_, Oct 11 2022",
+			"From _Vaclav Kotesovec_, Mar 10 2023: (Start)",
+			"Sum_{k=1..n} a(k)^2 ~ n * (log(n) + C) / 4, where C = A241011 =",
+			"4*gamma - 1 + log(2)/3 - 2*log(Pi) + 8*log(Gamma(3/4)) - 12*Zeta'(2)/Pi^2 = 2.01662154573340811526279685971511542645018417752364748061...",
+			"The constant C, published by Ramanujan (1916, formula (22)), 4*gamma - 1 + log(2)/3 - log(Pi) + 4*log(Gamma(3/4)) - 12*Zeta'(2)/Pi^2 = 2.3482276258576... is wrong! (End)"
+		],
+		"example": [
+			"4 = 2^2, so a(4) = 1; 5 = 1^2 + 2^2 = 2^2 + 1^2, so a(5) = 2.",
+			"x + x^2 + x^4 + 2*x^5 + x^8 + x^9 + 2*x^10 + 2*x^13 + x^16 + 2*x^17 + x^18 + ...",
+			"2 = (+1)^2 + (+1)^2 = (+1)^2 + (-1)^2  = (-1)^2 + (+1)^2 = (-1)^2 + (-1)^2. Hence there are 4 integer solutions, called N(2) in the Niven-Zuckerman reference, and a(2) = N(2)/4 = 1.  4 = 0^1 + (+2)^2 = (+2)^2 + 0^2 = 0^2 + (-2)^2 = (-2)^2 + 0^2. Hence N(4) = 4 and a(4) = N(4)/4 = 1. N(5) = 8, a(5) = 2. - _Wolfdieter Lang_, Apr 19 2013"
+		],
+		"maple": [
+			"with(numtheory):",
+			"A002654 := proc(n)",
+			"    local count1, count3, d;",
+			"    count1 := 0:",
+			"    count3 := 0:",
+			"    for d in numtheory[divisors](n) do",
+			"        if d mod 4 = 1 then",
+			"            count1 := count1+1",
+			"        elif d mod 4 = 3 then",
+			"            count3 := count3+1",
+			"        fi:",
+			"    end do:",
+			"    count1-count3;",
+			"end proc:",
+			"# Alternative:",
+			"a:= n-\u003e add(`if`(d::odd, (-1)^((d-1)/2), 0), d=numtheory[divisors](n)):",
+			"seq(a(n), n=1..100);  # _Alois P. Heinz_, Feb 04 2020"
+		],
+		"mathematica": [
+			"a[n_] := Count[Divisors[n], d_ /; Mod[d, 4] == 1] - Count[Divisors[n], d_ /; Mod[d, 4] == 3]; a/@Range[105] (* _Jean-François Alcover_, Apr 06 2011, after _R. J. Mathar_ *)",
+			"QP = QPochhammer; CoefficientList[(1/q)*(QP[q^2]^10/(QP[q]*QP[q^4])^4-1)/4 + O[q]^100, q] (* _Jean-François Alcover_, Nov 24 2015 *)",
+			"f[2, e_] := 1; f[p_, e_] := If[Mod[p, 4] == 1, e + 1, Mod[e + 1, 2]]; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100] (* _Amiram Eldar_, Sep 19 2020 *)",
+			"Rest[CoefficientList[Series[EllipticTheta[3, 0, q]^2/4, {q, 0, 100}], q]] (* _Vaclav Kotesovec_, Mar 10 2023 *)",
+			"SquaresR[2, Range[100]]/4 (* _Paolo Xausa_, Oct 01 2026 *)"
+		],
+		"program": [
+			"(PARI) direuler(p=2,101,1/(1-X)/(1-kronecker(-4,p)*X))",
+			"(PARI) {a(n) = polcoeff( sum(k=1, n, x^k / (1 + x^(2*k)), x * O(x^n)), n)}",
+			"(PARI) {a(n) = sumdiv( n, d, (d%4==1) - (d%4==3))}",
+			"(PARI) {a(n) = local(A); A = x * O(x^n); polcoeff( eta(x^2 + A)^10 / (eta(x + A) * eta(x^4 + A))^4 / 4, n)} \\\\ _Michael Somos_, Jun 03 2005",
+			"(PARI) a(n)=my(f=factor(n\u003e\u003evaluation(n,2))); prod(i=1,#f~, if(f[i,1]%4==1, f[i,2]+1, (f[i,2]+1)%2)) \\\\ _Charles R Greathouse IV_, Sep 09 2014",
+			"(PARI) my(B=bnfinit(x^2+1)); vector(100,n,#bnfisintnorm(B,n)) \\\\ _Joerg Arndt_, Jun 01 2024",
+			"(Haskell)",
+			"a002654 n = product $ zipWith f (a027748_row m) (a124010_row m) where",
+			"   f p e | p `mod` 4 == 1 = e + 1",
+			"         | otherwise      = (e + 1) `mod` 2",
+			"   m = a000265 n",
+			"-- _Reinhard Zumkeller_, Mar 18 2013",
+			"(Python)",
+			"from math import prod",
+			"from sympy import factorint",
+			"def A002654(n): return prod(1 if p == 2 else (e+1 if p % 4 == 1 else (e+1) % 2) for p, e in factorint(n).items()) # _Chai Wah Wu_, May 09 2022"
+		],
+		"xref": [
+			"Cf. A000161, A001481, A003881.",
+			"Equals 1/4 of A004018. Partial sums give A014200.",
+			"Cf. A002175, A008441, A121444, A122856, A122865, A022544, A143574, A000265, A027748, A124010, A025426 (two squares, order does not matter), A120630 (Dirichlet inverse).",
+			"If one simply reads the table in Glaisher, PLMS 1884, which omits the zero entries, one gets A213408.",
+			"Moebius transform gives A101455.",
+			"Cf. A002313 (primes not inert in Q(i)), A002144 (primes decomposing), A002145 (primes remaining inert), A045326 (primes not decomposing).",
+			"Dedekind zeta functions for imaginary quadratic number fields of discriminants D = -3..-47, -67, -163: A002324, this sequence, A035182, A002325, A035179, A035175, A035171, A035170, A035167, A192013, A035159, A035155, A035151, A035180, A035147, A035143, A318982, A318983.",
+			"Dedekind zeta functions for real quadratic number fields of discriminants D = 5..41: A035187, A035185, A035194, A035195, A035199, A035203, A035188, A035210, A035211, A035215, A035219, A035192, A035223."
+		],
+		"keyword": "core,easy,nonn,nice,mult",
+		"offset": "1,5",
+		"author": "_N. J. A. Sloane_",
+		"references": 121,
+		"revision": 199,
+		"time": "2026-10-01T17:42:41-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 382518,
+		"data": "1,1,0,1,2,0,0,1,1,2,0,0,3,0,0,1,3,1,0,2,0,0,0,0,3,4,0,0,3,0,0,1,0,4,0,1,3,0,0,2,3,0,0,0,2,0,0,0,1,4",
+		"name": "Let N = A001481(n), the n-th number that is the sum of two nonnegative squares. a(n) is the index of the first lattice-edge sequence that will accept N so that no sequence contains the edges of a triangle, otherwise if no such sequence exists, a(n) = 0.",
+		"comment": [
+			"a(n) is only defined where n is the sum of two nonnegative squares. a(n) = 0 is used in all cases where this is untrue.",
+			"Conjecture 1: bin #1 contains the orthogonal and 45-degree diagonal lattice edges.",
+			"Conjecture 2: After chessboard coloring the lattice, bin #3 contains only lattice edges that connect black and white points."
+		],
+		"example": [
+			"Let's find a(13). a(13) corresponds to the lattice edge connecting {0,0} to {3,2} because 3^2 = 2^2 = 13. to find a(13) we must know all previous values.",
+			"a(1), a(2), a(4), a(8) and a(9) are all in bin#1. a(5) and a(10) are both in bin#2. a(13) cannot be in bin#1 because the lattice edges a(1), a(8) and a(13) make a triangle. a(13) cannot be in bin#2 because a(5), a(10) and a(13) form a triangle. a(13) can go into bin#3. a(13) = 3.",
+			"Let's find a(32). It goes into bin#1 because no combination of previous lattice edges added to that bin form a triangle that includes the lattice edge corresponding with a(32). a(32) = 1."
+		],
+		"xref": [
+			"A001481 numbers that are the sum of two nonnegative squares.",
+			"A382109 uses the same technique on a cascade of Issai Schur additive sequences."
+		],
+		"keyword": "nonn,more",
+		"offset": "1,5",
+		"author": "_Gordon Hamilton_, Mar 29 2025",
+		"references": 0,
+		"revision": 24,
+		"time": "2025-04-02T23:14:41-04:00",
+		"created": "2025-04-02T15:15:34-04:00"
+	},
+	{
+		"number": 113652,
+		"data": "1,-1,0,-1,2,0,0,-1,1,-2,0,0,2,0,0,-1,2,-1,0,-2,0,0,0,0,3,-2,0,0,2,0,0,-1,0,-2,0,-1,2,0,0,-2,2,0,0,0,2,0,0,0,1,-3,0,-2,2,0,0,0,0,-2,0,0,2,0,0,-1,4,0,0,-2,0,0,0,-1,2,-2,0,0,0,0,0,-2,1,-2,0,0,4,0,0,0,2,-2,0,0,0,0,0,0,2,-1,0,-3,2,0,0,-2,0",
+		"name": "Expansion of (1 - theta_4(q)^2) / 4 in powers of q.",
+		"reference": [
+			"M. Abramowitz and I. A. Stegun, eds., Handbook of Mathematical Functions, National Bureau of Standards Applied Math. Series 55, 1964 (and various reprintings), p. 576.",
+			"B. C. Berndt, Ramanujan's Notebooks Part III, Springer-Verlag, see p. 114 Entry 8(v).",
+			"J. M. Borwein and P. B. Borwein, Pi and the AGM, Wiley, 1987.",
+			"P. A. MacMahon, Combinatory Analysis, Cambridge Univ. Press, London and New York, Vol. 1, 1915 and Vol. 2, 1916; see vol. 2, p 28, Article 269."
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A113652/b113652.txt\"\u003eTable of n, a(n) for n = 1..1000\u003c/a\u003e",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"http://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972."
+		],
+		"formula": [
+			"a(n) is multiplicative with a(2^e) = -1 if e\u003e0, a(p^e) = e+1 if p == 1 (mod 4), (1 + (-1)^e)/2 if p == 3 (mod 4).",
+			"Expansion of (1 - eta(q)^4 / eta(q^2)^2) / 4 in powers of q.",
+			"Moebius transform is period 8 sequence [ 1, -2, -1, 0, 1, 2, -1, 0, ...].",
+			"G.f. A(x) satisfies 0 = f(A(x), A(x^2), A(x^3), A(x^6)) where f(u1, u2, u3, u6) = u2 - 2*u3 + u6 - u1^2 + 3*u3^2 + 2*u1*u3 - 4*u2*u6.",
+			"G.f.: Sum_{k\u003e0} -(-1)^k * x^((k^2 + k)/2) / (1 + x^k).",
+			"G.f.: Sum_{k\u003e0} -(-1)^k * x^k / (1 + x^(2*k)).",
+			"G.f.: Sum_{k\u003e0} -(-1)^k * x^(2*k - 1) / (1 + x^(2*k - 1)).",
+			"a(n) = -(-1)^n * A002654(n). a(n) = - A104794(n) / 4 unless n = 0.",
+			"a(2*n) = - A002654(n). a(3*n + 1) = A258277(n). a(3*n + 2) = - A258278(n). a(4*n + 1) = A008441(n). a(4*n + 3) = 0. a(6*n + 2) = - A122856(n). a(6*n + 4 ) = - A122856(n). - _Michael Somos_, Jun 06 2015",
+			"a(8*n + 1) = A113407(n). a(8*n + 5) = 2 * A053692(n). a(9*n + 3) = a(9*n + 6) = 0. - _Michael Somos_, Jun 06 2015"
+		],
+		"example": [
+			"G.f. = x - x^2 - x^4 + 2*x^5 - x^8 + x^9 - 2*x^10 + 2*x^13 - x^16 + 2*x^17 + ..."
+		],
+		"mathematica": [
+			"a[ n_] := If[ n \u003c 1, 0, -(-1)^n DivisorSum[ n, KroneckerSymbol[ -4, #] \u0026]]; (* _Michael Somos_, Jun 06 2015 *)",
+			"a[ n_] := SeriesCoefficient[ (1 - EllipticTheta[4, 0, q]^2) / 4, {q, 0, n}]; (* _Michael Somos_, Jun 06 2015 *)",
+			"a[ n_] := With[ {m = InverseEllipticNomeQ @ -q}, SeriesCoefficient[(1 - EllipticK[m] / (Pi/2)) / 4, {q, 0, n}]]; (* _Michael Somos_, Jun 06 2015 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = if( n\u003c1, 0, -(-1)^n * sumdiv(n, d, kronecker( -4, d)))};",
+			"(PARI) {a(n) = my(A, p, e); if( n\u003c1, 0, A = factor(n); prod(k=1, matsize(A)[1], [p, e] = A[k,]; if( p==2, -1, p%4==1, e+1, !(e%2))))};",
+			"(PARI) {a(n) = if( n\u003c1, 0, direuler(p=2, n, if( p==2, 1 - X/(1 - X), 1 / ((1 - X) * (1 - kronecker( -4, p)*X))) )[n])};",
+			"(PARI) {a(n) = my(A); if( n\u003c1, 0, A = x * O(x^n); polcoeff( (1 - eta(x + A)^4 / eta(x^2 + A)^2) / 4, n))};"
+		],
+		"xref": [
+			"Cf. A002654, A053692, A008441, A104794, A113407, A122856, A122865, A258277, A258278."
+		],
+		"keyword": "sign,mult",
+		"offset": "1,5",
+		"author": "_Michael Somos_, Nov 03 2005",
+		"references": 8,
+		"revision": 25,
+		"time": "2026-08-04T16:54:47-04:00",
+		"created": "2006-01-24T03:00:00-05:00"
+	}
+]

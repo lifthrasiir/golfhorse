@@ -1,0 +1,280 @@
+[
+	{
+		"number": 5101,
+		"id": "M4825",
+		"data": "12,18,20,24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,88,90,96,100,102,104,108,112,114,120,126,132,138,140,144,150,156,160,162,168,174,176,180,186,192,196,198,200,204,208,210,216,220,222,224,228,234,240,246,252,258,260,264,270",
+		"name": "Abundant numbers (sum of divisors of m exceeds 2m).",
+		"comment": [
+			"A number m is abundant if sigma(m) \u003e 2m (this sequence), perfect if sigma(m) = 2m (cf. A000396), or deficient if sigma(m) \u003c 2m (cf. A005100), where sigma(m) is the sum of the divisors of m (A000203).",
+			"While the first even abundant number is 12 = 2^2*3, the first odd abundant is 945 = 3^3*5*7, the 232nd abundant number!",
+			"It appears that for m abundant and \u003e 23, 2*A001055(m) - A101113(m) is NOT 0. - _Eric Desbiaux_, Jun 01 2009",
+			"If m is a term so is every positive multiple of m. \"Primitive\" terms are in A091191.",
+			"If m=6k (k\u003e=2), then sigma(m) \u003e= 1 + k + 2*k + 3*k + 6*k \u003e 12*k = 2*m. Thus all such m are in the sequence.",
+			"According to Deléglise (1998), the abundant numbers have natural density 0.2474 \u003c A(2) \u003c 0.2480. Thus the n-th abundant number is asymptotic to 4.0322*n \u003c n/A(2) \u003c 4.0421*n. - _Daniel Forgues_, Oct 11 2015",
+			"From _Bob Selcoe_, Mar 28 2017 (prompted by correspondence with Peter Seymour): (Start)",
+			"Applying similar logic as the proof that all multiples of 6 \u003e= 12 appear in the sequence, for all odd primes p:",
+			"i) all numbers of the form j*p*2^k (j \u003e= 1) appear in the sequence when p \u003c 2^(k+1) - 1;",
+			"ii) no numbers appear when p \u003e 2^(k+1) - 1 (i.e., are deficient and are in A005100);",
+			"iii) when p = 2^(k+1) - 1 (i.e., perfect numbers, A000396), j*p*2^k (j \u003e= 2) appear.",
+			"Note that redundancies are eliminated when evaluating p only in the interval [2^k, 2^(k+1)].",
+			"The first few even terms not of the forms i or iii are {70, 350, 490, 550, 572, 650, 770, ...}. (End)"
+		],
+		"reference": [
+			"L. E. Dickson, Theorems and tables on the sum of the divisors of a number, Quart. J. Pure Appl. Math., Vol. 44 (1913), pp. 264-296.",
+			"Richard K. Guy, Unsolved Problems in Number Theory, 3rd Edition, Springer, 2004, Section B2, pp. 74-84.",
+			"Ross Honsberger, Ingenuity in Mathematics, Random House, 1970, p. 125.",
+			"Clifford A. Pickover, A Passion for Mathematics, Wiley, 2005; see p. 59.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, page 128."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A005101/b005101.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"C. K. Caldwell, The Prime Glossary, \u003ca href=\"https://t5k.org/glossary/page.php/AbundantNumber.html\"\u003eabundant number\u003c/a\u003e.",
+			"Marc Deléglise, \u003ca href=\"http://projecteuclid.org/euclid.em/1048515661\"\u003eBounds for the density of abundant integers\u003c/a\u003e, Experiment. Math., Volume 7, Issue 2 (1998), pp. 137-143.",
+			"Jason Earls, \u003ca href=\"http://fs.unm.edu/SNJ/OnSmarandacheRepunit.pdf\"\u003eOn Smarandache repunit n numbers\u003c/a\u003e, in Smarandache Notions Journal, Vol. 14, No. 1 (2004), page 243.",
+			"S. Flora Jeba, Anirban Roy, and Manjil P. Saikia, \u003ca href=\"https://doi.org/10.1007/978-981-97-6798-4_9\"\u003eOn k-Facile Perfect Numbers\u003c/a\u003e, Algebra and Its Applications (ICAA-2023) Springer Proc. Math. Stat., Vol. 474, 111-121. See p. 112.",
+			"Christian Kassel and Christophe Reutenauer, \u003ca href=\"https://arxiv.org/abs/1505.07229v3\"\u003eThe zeta function of the Hilbert scheme of n points on a two-dimensional torus\u003c/a\u003e, arXiv:1505.07229v3 [math.AG], 2015. [A later version of this paper has a different title and different contents, and the number-theoretical part of the paper was moved to the publication below.]",
+			"Christian Kassel and Christophe Reutenauer, \u003ca href=\"https://arxiv.org/abs/1610.07793\"\u003eComplete determination of the zeta function of the Hilbert scheme of n points on a two-dimensional torus\u003c/a\u003e, arXiv:1610.07793 [math.NT], 2016.",
+			"Walter Nissen, \u003ca href=\"http://upforthecount.com/math/abundance.html\"\u003eAbundancy : Some Resources\u003c/a\u003e.",
+			"Paul Pollack and Carl Pomerance, \u003ca href=\"https://doi.org/10.1090/btran/10\"\u003eSome problems of Erdős on the sum-of-divisors function\u003c/a\u003e, For Richard Guy on his 99th birthday: May his sequence be unbounded, Trans. Amer. Math. Soc. Ser. B, Vol. 3 (2016), pp. 1-26; \u003ca href=\"http://pollack.uga.edu/reversal-errata.pdf\"\u003eErrata\u003c/a\u003e.",
+			"Tyler Ross, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL27/Ross/ross3.html\"\u003eA Perfect Number Generalization and Some Euclid-Euler Type Results\u003c/a\u003e, Journal of Integer Sequences, Vol. 27 (2024), Article 24.7.5. See p. 10.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/AbundantNumber.html\"\u003eAbundant Number\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Abundance.html\"\u003eAbundance\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Abundant_number\"\u003eAbundant number\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e."
+		],
+		"formula": [
+			"a(n) is asymptotic to C*n with C=4.038... (Deléglise, 1998). - _Benoit Cloitre_, Sep 04 2002",
+			"A005101 = { n | A033880(n) \u003e 0 }. - _M. F. Hasler_, Apr 19 2012",
+			"A001065(a(n)) \u003e a(n). - _Reinhard Zumkeller_, Nov 01 2015"
+		],
+		"maple": [
+			"with(numtheory): for n from 1 to 270 do if sigma(n)\u003e2*n then printf(`%d,`,n) fi: od:",
+			"isA005101 := proc(n)",
+			"    simplify(numtheory[sigma](n) \u003e 2*n) ;",
+			"end proc: # _R. J. Mathar_, Jun 18 2015",
+			"A005101 := proc(n)",
+			"    option remember ;",
+			"    local a ;",
+			"    if n =1 then",
+			"        12 ;",
+			"    else",
+			"        a := procname(n-1)+1 ;",
+			"        while numtheory[sigma](a) \u003c= 2*a do",
+			"            a := a+1 ;",
+			"        end do ;",
+			"        a ;",
+			"    end if ;",
+			"end proc: # _R. J. Mathar_, Oct 11 2017"
+		],
+		"mathematica": [
+			"abQ[n_] := DivisorSigma[1, n] \u003e 2n; A005101 = Select[ Range[270], abQ[ # ] \u0026] (* _Robert G. Wilson v_, Sep 15 2005 *)",
+			"Select[Range[300], DivisorSigma[1, #] \u003e 2 # \u0026] (* _Vincenzo Librandi_, Oct 12 2015 *)"
+		],
+		"program": [
+			"(PARI) isA005101(n) = (sigma(n) \u003e 2*n) \\\\ _Michael B. Porter_, Nov 07 2009",
+			"(Haskell)",
+			"a005101 n = a005101_list !! (n-1)",
+			"a005101_list = filter (\\x -\u003e a001065 x \u003e x) [1..]",
+			"-- _Reinhard Zumkeller_, Nov 01 2015, Jan 21 2013",
+			"(Python)",
+			"from sympy import divisors",
+			"def ok(n): return sum(divisors(n)) \u003e 2*n",
+			"print(list(filter(ok, range(1, 271)))) # _Michael S. Branicky_, Aug 29 2021",
+			"(Python)",
+			"from sympy import divisor_sigma",
+			"from itertools import count, islice",
+			"def A005101_gen(startvalue=1): return filter(lambda n:divisor_sigma(n) \u003e 2*n, count(max(startvalue, 1))) # generator of terms \u003e= startvalue",
+			"A005101_list = list(islice(A005101_gen(), 20)) # _Chai Wah Wu_, Jan 14 2022"
+		],
+		"xref": [
+			"Cf. A005835, A005100, A091194, A091196, A080224, A091191 (primitive).",
+			"Cf. A005231 and A006038 (odd abundant numbers).",
+			"Cf. A094268 (n consecutive abundant numbers).",
+			"Cf. A173490 (even abundant numbers).",
+			"Cf. A001065.",
+			"Cf. A000396 (perfect numbers).",
+			"Cf. A302991."
+		],
+		"keyword": "nonn,easy,core,nice",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 432,
+		"revision": 180,
+		"time": "2026-06-28T15:47:49-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 88723,
+		"data": "6,12,18,20,24,30,36,40,42,48,54,56,60,66,72,78,80,84,90,96,100,102,108,110,112,114,120,126,132,138,140,144,150,156,160,162,168,174,180,182,186,192,198,200,204,210,216,220,222,224,228,234,240,246,252,258,260",
+		"name": "Numbers k with at least one divisor d\u003e1 such that d+1 also divides k.",
+		"comment": [
+			"Complement of A088725.",
+			"Complement of A132895 relative to A005843, the even numbers. - _Ray Chandler_, May 29 2008",
+			"The numbers of terms that do not exceed 10^k, for k = 1, 2, ..., are 1, 21, 222, 2218, 22187, 221945, 2219452, 22194766, 221947862, 2219480686, ... . Apparently, the asymptotic density of this sequence exists and equals 0.22194... . - _Amiram Eldar_, Apr 20 2025"
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A088723/b088723.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"A088722(a(n)) \u003e 0."
+		],
+		"mathematica": [
+			"Select[Range[300],MemberQ[Differences[Select[Divisors[#], #\u003e1\u0026]], 1]\u0026]  (* _Harvey P. Dale_, Apr 03 2011 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a088723 n = a088723_list !! (n-1)",
+			"a088723_list = filter f [2..] where",
+			"   f x = 1 `elem` (zipWith (-) (tail divs) divs)",
+			"         where divs = tail $ a027750_row x",
+			"-- _Reinhard Zumkeller_, Dec 16 2013",
+			"(PARI) isok(k) = if(k%2, 0, if(!(k%3), 1, fordiv(k, d, if(d \u003e 1 \u0026\u0026 !(k % (d+1)), return(1))); 0)); \\\\ _Amiram Eldar_, Apr 20 2025"
+		],
+		"xref": [
+			"Cf. A088722, A088724, A088725, A088726.",
+			"Cf. A027750, A008588 (subsequence)."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_Reinhard Zumkeller_, Oct 12 2003",
+		"ext": [
+			"Extended by _Ray Chandler_, May 29 2008"
+		],
+		"references": 11,
+		"revision": 22,
+		"time": "2025-04-20T02:35:14-04:00",
+		"created": "2004-02-19T03:00:00-05:00"
+	},
+	{
+		"number": 173490,
+		"data": "12,18,20,24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,88,90,96,100,102,104,108,112,114,120,126,132,138,140,144,150,156,160,162,168,174,176,180,186,192,196,198,200,204,208,210,216,220,222,224,228,234,240",
+		"name": "Even abundant numbers (even numbers n whose sum of divisors exceeds 2n).",
+		"comment": [
+			"Set difference of abundant numbers A005101 by odd abundant numbers A005231.",
+			"While the first even abundant number is 12 = 2^2*3, the first odd abundant is 945 = 3^3*5*7, the 232nd abundant number!  Thus the first 231 terms of this sequence are the same as for sequence A005101 of abundant numbers.",
+			"Dickson proves that, for each m and n, there are only a finite number of these numbers having a factor 2^m and n distinct odd prime factors. - _T. D. Noe_, Mar 31 2011",
+			"The asymptotic density of this sequence is in the interval (0.245548, 0.245578) (based on the known bounds on the densities of A005101 and A005231; see A302991 and A322287). - _Amiram Eldar_, Mar 11 2024"
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A173490/b173490.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"L. E. Dickson, \u003ca href=\"https://www.jstor.org/stable/2370406\"\u003eEven abundant numbers\u003c/a\u003e, American Journal of Mathematics 35 (1913), pp. 423-426."
+		],
+		"formula": [
+			"a(n) = 2 * A039725(n). - _Amiram Eldar_, Mar 11 2024"
+		],
+		"mathematica": [
+			"Select[2*Range[150], DivisorSigma[1, #] \u003e 2 # \u0026] (* _T. D. Noe_, Jun 25 2012 *)"
+		],
+		"program": [
+			"(PARI) is(n)=n%2==0 \u0026\u0026 sigma(n,-1)\u003e2 \\\\ _Charles R Greathouse IV_, Feb 21 2017"
+		],
+		"xref": [
+			"Cf. A005101, A005231, A039725, A302991, A322287."
+		],
+		"keyword": "easy,nonn",
+		"offset": "1,1",
+		"author": "_Daniel Forgues_, Nov 22 2010",
+		"references": 8,
+		"revision": 27,
+		"time": "2025-11-05T15:35:33-05:00",
+		"created": "2010-11-12T14:22:25-05:00"
+	},
+	{
+		"number": 94519,
+		"data": "6,12,18,20,24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,90,96,100,102,108,110,112,114,120,126,132,138,140,144,150,156,160,162,168,174,180,182,186,192,198,200,204,210,216,220,222,224,228,234,240,246",
+		"name": "Numbers having at least one pair (x,y) of divisors with x\u003cy such that x+y is also a divisor.",
+		"comment": [
+			"If m is in the sequence then so is k*m for k \u003e 0. Furthermore, all terms are even. - _David A. Corneth_, Aug 31 2019",
+			"If (x,y) = (1,m) with m \u003e 1, then oblong numbers m*(m+1) \u003e= 6 belong to this sequence, and each oblong number \u003e= 6 is a primitive term of the subsequence {k*m*(m+1), k \u003e= 1}. Examples: with pair (1,2), we get multiples of 6 (see A008588); with (1,3) we get multiples of 12 (see A008594); with (1,4) we get multiples of 20 (see A008602); with (1,7) we get multiples of 56. - _Bernard Schott_, Aug 31 2019",
+			"The numbers of terms that do not exceed 10^k, for k = 1, 2, ..., are 1, 22, 230, 2317, 23201, 232209, 2322920, 23232166, 232332309, 2323370184, ... . Apparently, the asymptotic density of this sequence exists and equals 0.23233... . - _Amiram Eldar_, Apr 20 2025"
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A094519/b094519.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"A094518(a(n)) \u003e 0."
+		],
+		"mathematica": [
+			"aQ[n_] := AnyTrue[Total /@ Subsets[Divisors[n], {2}], Divisible[n, #] \u0026]; Select[Range[250], aQ] (* _Amiram Eldar_, Aug 31 2019 *)"
+		],
+		"program": [
+			"(PARI) is(n) = {my(d = divisors(n)); for(i = 1, #d - 2, for(j = i + 1, #d - 1, if(n % (d[i] + d[j]) == 0, return(1) ) ) ); 0 } \\\\ _David A. Corneth_, Aug 31 2019",
+			"(Python)",
+			"from itertools import count, islice",
+			"from sympy import divisors",
+			"def A094519_gen(): # generator of terms",
+			"    for n in count(1):",
+			"        for i in range(1,len(d:=divisors(n))):",
+			"            di = d[i]",
+			"            for j in range(i):",
+			"                if n % (di+d[j]) == 0:",
+			"                    yield n",
+			"                    break",
+			"            else:",
+			"                continue",
+			"            break",
+			"A094519_list = list(islice(A094519_gen(),20)) # _Chai Wah Wu_, Dec 26 2021"
+		],
+		"xref": [
+			"Cf. A094518.",
+			"Complement of A094520.",
+			"A superset of A088723. - _R. J. Mathar_, Sep 16 2007",
+			"Subsequences: A002378 \\ {0, 2}, A008588 \\ {0}, A008602 \\ {0}."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_Reinhard Zumkeller_, May 06 2004",
+		"references": 6,
+		"revision": 49,
+		"time": "2025-04-20T02:35:34-04:00",
+		"created": "2004-06-12T03:00:00-04:00"
+	},
+	{
+		"number": 383488,
+		"data": "12,18,20,24,30,36,40,42,48,54,56,60,66,70,72,78,80,84,88,90,96,99,100,102,104,105,108,110,112,114,120,126,130,132,138,140,144,150,154,156,160,162,168,170,174,176,180,186,189,192,196,198,200,204,208,210,216",
+		"name": "Numbers k that have at least one divisor d_i(k) for which a divisor d_j(k) exists such that d_i(k) \u003c d_j(k) \u003c sigma(d_i(k)).",
+		"comment": [
+			"Numbers k (without multiplicity) that are multiples of lcm(c,i), where c is any composite and i is any integer from [c + 1, sigma(c) - 1]."
+		],
+		"link": [
+			"Felix Huber, \u003ca href=\"/A383488/b383488.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"All multiples of 12 (A008594) are terms because 12 has the divisors 4 and 6 where sigma(4) = 7 \u003e 6.",
+			"All multiples of 18 (A008600) are terms because 18 has the divisors 6 and 9 where sigma(6) = 12 \u003e 9.",
+			"All multiples of 20 (A008602) are terms because 20 has the divisors 4 and 5 where sigma(4) = 7 \u003e 5."
+		],
+		"maple": [
+			"with(NumberTheory):",
+			"A383488:=proc(n)",
+			"    option remember;",
+			"    local k,i,L;",
+			"    if n=1 then",
+			"        12",
+			"    else",
+			"        for k from procname(n-1)+1 do",
+			"            L:=Divisors(k);",
+			"            for i to nops(L)-1 do",
+			"                if sigma(L[i])\u003eL[i+1] then",
+			"                    return k",
+			"                fi",
+			"            od",
+			"        od",
+			"    fi;",
+			"end proc;",
+			"seq(A383488(n),n=1..57);"
+		],
+		"xref": [
+			"Supersequence of A008594, A008600, A008602, A008606, A044102, A135628.",
+			"Cf. A000203, A002808, A027750, A109042, A383360, A383489."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_Felix Huber_, May 03 2025",
+		"references": 2,
+		"revision": 8,
+		"time": "2025-05-08T21:06:15-04:00",
+		"created": "2025-05-08T21:06:15-04:00"
+	}
+]

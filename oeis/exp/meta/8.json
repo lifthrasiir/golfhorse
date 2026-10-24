@@ -1,0 +1,798 @@
+[
+	{
+		"number": 10060,
+		"data": "0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1",
+		"name": "Thue-Morse sequence: let A_k denote the first 2^k terms; then A_0 = 0 and for k \u003e= 0, A_{k+1} = A_k B_k, where B_k is obtained from A_k by interchanging 0's and 1's.",
+		"comment": [
+			"Named after Axel Thue, whose name is pronounced as if it were spelled \"Tü\" where the ü sound is roughly as in the German word üben. (It is incorrect to say \"Too-ee\" or \"Too-eh\".) - _N. J. A. Sloane_, Jun 12 2018",
+			"Also called the Thue-Morse infinite word, or the Morse-Hedlund sequence, or the parity sequence.",
+			"Fixed point of the morphism 0 --\u003e 01, 1 --\u003e 10, see example. - _Joerg Arndt_, Mar 12 2013",
+			"The sequence is cubefree (does not contain three consecutive identical blocks) [see Offner for a direct proof] and is overlap-free (does not contain XYXYX where X is 0 or 1 and Y is any string of 0's and 1's).",
+			"a(n) = \"parity sequence\" = parity of number of 1's in binary representation of n.",
+			"To construct the sequence: alternate blocks of 0's and 1's of successive lengths A003159(k) - A003159(k-1), k = 1, 2, 3, ... (A003159(0) = 0). Example: since the first seven differences of A003159 are 1, 2, 1, 1, 2, 2, 2, the sequence starts with 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0. - _Emeric Deutsch_, Jan 10 2003",
+			"Characteristic function of A000069 (odious numbers). - _Ralf Stephan_, Jun 20 2003",
+			"a(n) = S2(n) mod 2, where S2(n) = sum of digits of n, n in base-2 notation. There is a class of generalized Thue-Morse sequences: Let Sk(n) = sum of digits of n; n in base-k notation. Let F(t) be some arithmetic function. Then a(n)= F(Sk(n)) mod m is a generalized Thue-Morse sequence. The classical Thue-Morse sequence is the case k=2, m=2, F(t)= 1*t. - _Ctibor O. Zizka_, Feb 12 2008 (with correction from _Daniel Hug_, May 19 2017)",
+			"More generally, the partial sums of the generalized Thue-Morse sequences a(n) = F(Sk(n)) mod m are fractal, where Sk(n) is sum of digits of n, n in base k; F(t) is an arithmetic function; m integer. - _Ctibor O. Zizka_, Feb 25 2008",
+			"Starting with offset 1, = running sums mod 2 of the kneading sequence (A035263, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, ...); also parity of A005187: (1, 3, 4, 7, 8, 10, 11, 15, 16, 18, 19, ...). - _Gary W. Adamson_, Jun 15 2008",
+			"Generalized Thue-Morse sequences mod n (n\u003e1) = the array shown in A141803. As n -\u003e infinity the sequences -\u003e (1, 2, 3, ...). - _Gary W. Adamson_, Jul 10 2008",
+			"The Thue-Morse sequence for N = 3 = A053838, (sum of digits of n in base 3, mod 3): (0, 1, 2, 1, 2, 0, 2, 0, 1, 1, 2, ...) = A004128 mod 3. - _Gary W. Adamson_, Aug 24 2008",
+			"For all positive integers k, the subsequence a(0) to a(2^k-1) is identical to the subsequence a(2^k+2^(k-1)) to a(2^(k+1)+2^(k-1)-1). That is to say, the first half of A_k is identical to the second half of B_k, and the second half of A_k is identical to the first quarter of B_{k+1}, which consists of the k/2 terms immediately following B_k.",
+			"Proof: The subsequence a(2^k+2^(k-1)) to a(2^(k+1)-1), the second half of B_k, is by definition formed from the subsequence a(2^(k-1)) to a(2^k-1), the second half of A_k, by interchanging its 0's and 1's. In turn, the subsequence a(2^(k-1)) to a(2^k-1), the second half of A_k, which is by definition also B_{k-1}, is by definition formed from the subsequence a(0) to a(2^(k-1)-1), the first half of A_k, which is by definition also A_{k-1}, by interchanging its 0's and 1's. Interchanging the 0's and 1's of a subsequence twice leaves it unchanged, so the subsequence a(2^k+2^(k-1)) to a(2^(k+1)-1), the second half of B_k, must be identical to the subsequence a(0) to a(2^(k-1)-1), the first half of A_k.",
+			"Also, the subsequence a(2^(k+1)) to a(2^(k+1)+2^(k-1)-1), the first quarter of B_{k+1}, is by definition formed from the subsequence a(0) to a(2^(k-1)-1), the first quarter of A_{k+1}, by interchanging its 0's and 1's. As noted above, the subsequence a(2^(k-1)) to a(2^k-1), the second half of A_k, which is by definition also B_{k-1}, is by definition formed from the subsequence a(0) to a(2^(k-1)-1), which is by definition A_{k-1}, by interchanging its 0's and 1's, as well. If two subsequences are formed from the same subsequence by interchanging its 0's and 1's then they must be identical, so the subsequence a(2^(k+1)) to a(2^(k+1)+2^(k-1)-1), the first quarter of B_{k+1}, must be identical to the subsequence a(2^(k-1)) to a(2^k-1), the second half of A_k.",
+			"Therefore the subsequence a(0), ..., a(2^(k-1)-1), a(2^(k-1)), ..., a(2^k-1) is identical to the subsequence a(2^k+2^(k-1)), ..., a(2^(k+1)-1), a(2^(k+1)), ..., a(2^(k+1)+2^(k-1)-1), QED.",
+			"According to the German chess rules of 1929 a game of chess was drawn if the same sequence of moves was repeated three times consecutively. Euwe, see the references, proved that this rule could lead to infinite games. For his proof he reinvented the Thue-Morse sequence. - _Johannes W. Meijer_, Feb 04 2010",
+			"\"Thue-Morse 0-\u003e01 \u0026 1-\u003e10, at each stage append the previous with its complement. Start with 0, 1, 2, 3 and write them in binary. Next calculate the sum of the digits (mod 2) - that is divide the sum by 2 and use the remainder.\" Pickover, The Math Book.",
+			"Let s_2(n) be the sum of the base-2 digits of n and epsilon(n) = (-1)^s_2(n), the Thue-Morse sequence, then prod(n \u003e= 0, ((2*n+1)/(2*n+2))^epsilon(n) ) = 1/sqrt(2). - _Jonathan Vos Post_, Jun 06 2012",
+			"Dekking shows that the constant obtained by interpreting this sequence as a binary expansion is transcendental; see also \"The Ubiquitous Prouhet-Thue-Morse Sequence\". - _Charles R Greathouse IV_, Jul 23 2013",
+			"Drmota, Mauduit, and Rivat proved that the subsequence a(n^2) is normal--see A228039. - _Jonathan Sondow_, Sep 03 2013",
+			"Although the probability of a 0 or 1 is equal, guesses predicated on the latest bit seen produce a correct match 2 out of 3 times. - _Bill McEachen_, Mar 13 2015",
+			"From a(0) to a(2n+1), there are n+1 terms equal to 0 and n+1 terms equal to 1 (see Hassan Tarfaoui link, Concours Général 1990). - _Bernard Schott_, Jan 21 2022",
+			"Making one step forward at each 0 and a 60º turn at each 1, this sequence will draw a Koch fractal made of triangles. Turning by 180° or going forward and turning by 60° draws the classical Koch curve without triangles (cf. section about \"turtle graphics\" on the Wikipedia page). Making always the opposite choice gives the same result, just rotated. - _M. F. Hasler_, May 03 2026",
+			"From _Charles L. Hohn_, Jun 08 2026: (Start)",
+			"Given function f(n) comprised of any polynomial in n of degree d, for any positive integer m, Sum_{n=0..m*2^(d+1)-1} ((-1)^a(n) * f(n)) = 0. Further, Sum_{n2=0..m*2^(d+2)-1} (Sum_{n=0..n2} ((-1)^a(n) * f(n))) = 0 (the average running average). This is a generalization and extension of Prouhet's powers-of-2 solution to the Prouhet-Tarry-Escott problem utilizing the Thue-Morse sequence (a mathematical basis for using Thue-Morse turn-taking to produce an equitable outcome), with f(n) returning the value of choice n starting at n = 0.",
+			"In at least some cases where f(n) is not a polynomial, Thue-Morse turn-taking does not eliminate all bias from the outcome, e.g., depreciating functions f(n) = 2^(-n), f(n) = 1/(n+1), f(n) = -log(n+1), and f(n) = -sqrt(n) all favor the party that gets the first turn, as lim_{k-\u003eoo} (Sum_{n=0..2^k-1} ((-1)^a(n) * f(n))), with these given examples returning 0.35018... (A215016), 0.39876... (A351404), 0.34657... (A016655/10), and 0.63407... respectively. (End)"
+		],
+		"reference": [
+			"J.-P. Allouche and J. Shallit, Automatic Sequences, Cambridge Univ. Press, 2003, p. 15.",
+			"Jason Bell, Michael Coons, and Eric Rowland, \"The Rational-Transcendental Dichotomy of Mahler Functions\", Journal of Integer Sequences, Vol. 16 (2013), #13.2.10.",
+			"J. Berstel and J. Karhumaki, Combinatorics on words - a tutorial, Bull. EATCS, #79 (2003), pp. 178-228.",
+			"B. Bollobas, The Art of Mathematics: Coffee Time in Memphis, Cambridge, 2006, p. 224.",
+			"S. Brlek, Enumeration of factors in the Thue-Morse word, Discrete Applied Math., 24 (1989), 83-96. doi:10.1016/0166-218X(92)90274-E.",
+			"Yann Bugeaud and Guo-Niu Han, A combinatorial proof of the non-vanishing of Hankel determinants of the Thue-Morse sequence, Electronic Journal of Combinatorics 21(3) (2014), #P3.26.",
+			"Y. Bugeaud and M. Queffélec, On Rational Approximation of the Binary Thue-Morse-Mahler Number, Journal of Integer Sequences, 16 (2013), #13.2.3.",
+			"Currie, James D. \"Non-repetitive words: Ages and essences.\" Combinatorica 16.1 (1996): 19-40",
+			"Colin Defant, Anti-Power Prefixes of the Thue-Morse Word, Journal of Combinatorics, 24(1) (2017), #P1.32",
+			"F. M. Dekking, Transcendance du nombre de Thue-Morse, Comptes Rendus de l'Académie des Sciences de Paris 285 (1977), pp. 157-160.",
+			"F. M. Dekking, On repetitions of blocks in binary sequences. J. Combinatorial Theory Ser. A 20 (1976), no. 3, pp. 292-299. MR0429728(55 #2739)",
+			"Dekking, Michel, Michel Mendès France, and Alf van der Poorten. \"Folds.\" The Mathematical Intelligencer, 4.3 (1982): 130-138 \u0026 front cover, and 4:4 (1982): 173-181 (printed in two parts).",
+			"Dubickas, Artūras. On a sequence related to that of Thue-Morse and its applications. Discrete Math. 307 (2007), no. 9-10, 1082--1093. MR2292537 (2008b:11086).",
+			"Fabien Durand, Julien Leroy, and Gwenaël Richomme, \"Do the Properties of an S-adic Representation Determine Factor Complexity?\", Journal of Integer Sequences, Vol. 16 (2013), #13.2.6.",
+			"M. Euwe, Mengentheoretische Betrachtungen Über das Schachspiel, Proceedings Koninklijke Nederlandse Akademie van Wetenschappen, Amsterdam, Vol. 32 (5): 633-642, 1929.",
+			"S. Ferenczi, Complexity of sequences and dynamical systems, Discrete Math., 206 (1999), 145-154.",
+			"S. R. Finch, Mathematical Constants, Cambridge, 2003, Section 6.8.",
+			"W. H. Gottschalk and G. A. Hedlund, Topological Dynamics. American Mathematical Society, Colloquium Publications, Vol. 36, Providence, RI, 1955, p. 105.",
+			"J. Grytczuk, Thue type problems for graphs, points and numbers, Discrete Math., 308 (2008), 4419-4429.",
+			"A. Hof, O. Knill and B. Simon, Singular continuous spectrum for palindromic Schroedinger operators, Commun. Math. Phys. 174 (1995), 149-159.",
+			"Mari Huova and Juhani Karhumäki, \"On Unavoidability of k-abelian Squares in Pure Morphic Words\", Journal of Integer Sequences, Vol. 16 (2013), #13.2.9.",
+			"B. Kitchens, Review of \"Computational Ergodic Theory\" by G. H. Choe, Bull. Amer. Math. Soc., 44 (2007), 147-155.",
+			"Le Breton, Xavier, Linear independence of automatic formal power series. Discrete Math. 306 (2006), no. 15, 1776-1780.",
+			"M. Lothaire, Combinatorics on Words. Addison-Wesley, Reading, MA, 1983, p. 23.",
+			"Donald MacMurray, A mathematician gives an hour to chess, Chess Review 6 (No. 10, 1938), 238. [Discusses Marston's 1938 article]",
+			"Mauduit, Christian. Multiplicative properties of the Thue-Morse sequence. Period. Math. Hungar. 43 (2001), no. 1-2, 137--153. MR1830572 (2002i:11081)",
+			"Morton, Patrick, and W. J. Mourant. \"Paper folding, digit patterns and groups of arithmetic fractals.\" Proceedings of the London Mathematical Society 3.2 (1989): 253-293.",
+			"C. A. Pickover, Wonders of Numbers, Adventures in Mathematics, Mind and Meaning, Chapter 17, 'The Pipes of Papua,' Oxford University Press, Oxford, England, 2000, pages 34-38.",
+			"C. A. Pickover, A Passion for Mathematics, Wiley, 2005; see p. 60.",
+			"Clifford A. Pickover, The Math Book, From Pythagoras to the 57th Dimension, 250 Milestones in the History of Mathematics, Sterling Publ., NY, 2009, page 316.",
+			"Narad Rampersad and Elise Vaslet, \"On Highly Repetitive and Power Free Words\", Journal of Integer Sequences, Vol. 16 (2013), #13.2.7.",
+			"G. Richomme, K. Saari, L. Q. Zamboni, Abelian complexity in minimal subshifts, J. London Math. Soc. 83(1) (2011) 79-95.",
+			"Michel Rigo, Formal Languages, Automata and Numeration Systems, 2 vols., Wiley, 2014. Mentions this sequence - see \"List of Sequences\" in Vol. 2.",
+			"M. Rigo, P. Salimov, and E. Vandomme, \"Some Properties of Abelian Return Words\", Journal of Integer Sequences, Vol. 16 (2013), #13.2.5.",
+			"Benoit Rittaud, Elise Janvresse, Emmanuel Lesigne and Jean-Christophe Novelli, Quand les maths se font discrètes, Le Pommier, 2008 (ISBN 978-2-7465-0370-0).",
+			"A. Salomaa, Jewels of Formal Language Theory. Computer Science Press, Rockville, MD, 1981, p. 6.",
+			"Shallit, J. O. \"On Infinite Products Associated with Sums of Digits.\" J. Number Th. 21, 128-134, 1985.",
+			"Ian Stewart, \"Feedback\", Mathematical Recreations Column, Scientific American, 274 (No. 3, 1996), page 109 [Historical notes on this sequence]",
+			"Thomas Stoll, On digital blocks of polynomial values and extractions in the Rudin-Shapiro sequence, RAIRO - Theoretical Informatics and Applications (RAIRO: ITA), EDP Sciences, 2016, 50, pp. 93-99. \u003chal-01278708\u003e.",
+			"A. Thue. Über unendliche Zeichenreihen, Norske Vid. Selsk. Skr. I. Mat. Nat. Kl. Christiania, No. 7 (1906), 1-22.",
+			"A. Thue, Über die gegenseitige Lage gleicher Teile gewisser Zeichenreihen, Norske Vid. Selsk. Skr. I. Mat. Nat. Kl. Christiania, 1 (1912), 1-67.",
+			"S. Wolfram, A New Kind of Science, Wolfram Media, 2002; p. 890."
+		],
+		"link": [
+			"N. J. A. Sloane, \u003ca href=\"/A010060/b010060.txt\"\u003eTable of n, a(n) for n = 0..16383\u003c/a\u003e",
+			"A. G. M. Ahmed, \u003ca href=\"http://archive.bridgesmathart.org/2013/bridges2013-263.pdf\"\u003eAA Weaving\u003c/a\u003e. In: Proceedings of Bridges 2013: Mathematics, Music, Art, ..., 2013.",
+			"A. Aksenov, \u003ca href=\"https://arxiv.org/abs/1108.5352\"\u003eThe Newman phenomenon and Lucas sequence\u003c/a\u003e, arXiv preprint arXiv:1108.5352 [math.NT], 2011-2012.",
+			"Max A. Alekseyev and N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/2112.14365\"\u003eOn Kaprekar's Junction Numbers\u003c/a\u003e, arXiv:2112.14365, 2021; Journal of Combinatorics and Number Theory 12:3 (2022), 115-155.",
+			"Bill Allombert and Alain Lasjaunias, \u003ca href=\"https://arxiv.org/abs/2505.20102\"\u003eOn a family of continued fractions in Q((T^1)) associated to infinite binary words derived from the Thue-Morse sequence\u003c/a\u003e, arXiv:2505.20102 [math.NT], 2025. See p. 2.",
+			"J.-P. Allouche, \u003ca href=\"http://algo.inria.fr/seminars/sem92-93/allouche.pdf\"\u003eSeries and infinite products related to binary expansions of integers\u003c/a\u003e, Behaviour, 4.4 (1992): p. 5.",
+			"J.-P. Allouche, \u003ca href=\"http://ssdnm.mimuw.edu.pl/pliki/wyklady/allouche-uj.pdf\"\u003eLecture notes on automatic sequences\u003c/a\u003e, Krakow October 2013.",
+			"J.-P. Allouche, \u003ca href=\"https://doi.org/10.5802/jtnb.906\"\u003eThue, Combinatorics on words, and conjectures inspired by the Thue-Morse sequence\u003c/a\u003e, J. de Théorie des Nombres de Bordeaux, 27, no. 2 (2015), 375-388.",
+			"Jean-Paul Allouche, \u003ca href=\"https://webusers.imj-prg.fr/~jean-paul.allouche/121-12221.pdf\"\u003eOn the morphism 1 -\u003e 121, 2 -\u003e 12221\u003c/a\u003e, CNRS France, 2024. See p. 3.",
+			"Jean-Paul Allouche, \u003ca href=\"/A026465/a026465.pdf\"\u003eOn the morphism 1 -\u003e 121, 2 -\u003e 12221\u003c/a\u003e, Preprint, 2024 [Local copy, with permission]",
+			"J.-P. Allouche, Andre Arnold, Jean Berstel, Srecko Brlek, William Jockusch, Simon Plouffe and Bruce E. Sagan, \u003ca href=\"https://doi.org/10.1016/0012-365X(93)00147-W\"\u003eA relative of the Thue-Morse sequence\u003c/a\u003e, Discrete Math., 139 (1995), 455-461.",
+			"Jean-Paul Allouche, Julien Cassaigne, Jeffrey Shallit and Luca Q. Zamboni, \u003ca href=\"https://arxiv.org/abs/1711.10807\"\u003eA Taxonomy of Morphic Sequences\u003c/a\u003e, arXiv preprint arXiv:1711.10807 [cs.FL], Nov 29 2017.",
+			"J.-P. Allouche and H. Cohen, \u003ca href=\"https://doi.org/10.1112/blms/17.6.531\"\u003eDirichlet Series and Curious Infinite Products\u003c/a\u003e, Bull. London Math. Soc. 17, 531-538, 1985.",
+			"J.-P. Allouche and T. Johnson, \u003ca href=\"https://hal.science/hal-02986050v1\"\u003eNarayana's cows and delayed morphisms\u003c/a\u003e, in G. Assayag, M. Chemillier, and C. Eloy, Troisièmes Journées d'Informatique Musicale, JIM '96, Île de Tatihou, France, 1996, pp. 2-7. [The hal link does not always work. - _N. J. A. Sloane_, Feb 19 2025]",
+			"J.-P. Allouche and T. Johnson, \u003ca href=\"/A000930/a000930.pdf\"\u003eNarayana's cows and delayed morphisms\u003c/a\u003e, in G. Assayag, M. Chemillier, and C. Eloy, Troisièmes Journées d'Informatique Musicale, JIM '96, Île de Tatihou, France, 1996, pp. 2-7. [Local copy with annotations and a correction from _N. J. A. Sloane_, Feb 19 2025]",
+			"J.-P. Allouche and M. Mendes France, \u003ca href=\"https://webusers.imj-prg.fr/~jean-paul.allouche/allmendeshouches.pdf\"\u003eAutomata and Automatic Sequences\u003c/a\u003e, in: Axel F. and Gratias D. (eds), Beyond Quasicrystals. Centre de Physique des Houches, vol 3. Springer, Berlin, Heidelberg, pp. 293-367, 1995; DOI https://doi.org/10.1007/978-3-662-03130-8_11.",
+			"J.-P. Allouche and M. Mendes France, \u003ca href=\"/A003842/a003842.pdf\"\u003eAutomata and Automatic Sequences\u003c/a\u003e, in: Axel F. and Gratias D. (eds), Beyond Quasicrystals. Centre de Physique des Houches, vol 3. Springer, Berlin, Heidelberg, pp. 293-367, 1995; DOI https://doi.org/10.1007/978-3-662-03130-8_11. [Local copy]",
+			"J.-P. Allouche and Jeffrey Shallit, \u003ca href=\"http://www.cs.uwaterloo.ca/~shallit/Papers/ubiq.ps\"\u003eThe Ubiquitous Prouhet-Thue-Morse Sequence\u003c/a\u003e, in C. Ding. T. Helleseth and H. Niederreiter, eds., Sequences and Their Applications: Proceedings of SETA '98, Springer-Verlag, 1999, pp. 1-16.",
+			"J.-P. Allouche and J. Shallit, \u003ca href=\"https://webusers.imj-prg.fr/~jean-paul.allouche/kreg2.ps\"\u003eThe Ring of k-regular Sequences, II\u003c/a\u003e, Theoretical Computer Science 307.1 (2003): 3-29. \u003ca href=\"https://doi.org/10.1016/S0304-3975(03)00090-2\"\u003edoi:10.1016/S0304-3975(03)00090-2\u003c/a\u003e",
+			"Jorge Almeida and Ondrej Klíma, \u003ca href=\"https://arxiv.org/abs/1904.07137\"\u003eBinary patterns in the Prouhet-Thue-Morse sequence\u003c/a\u003e, arXiv:1904.07137 [math.CO], 2019.",
+			"Joerg Arndt, \u003ca href=\"http://www.jjj.de/fxt/#fxtbook\"\u003eMatters Computational (The Fxtbook)\u003c/a\u003e, p. 44.",
+			"G. N. Arzhantseva, C. H. Cashen, D. Gruber and D. Hume, \u003ca href=\"https://arxiv.org/abs/1602.03767\"\u003eContracting geodesics in infinitely presented graphical small cancellation groups\u003c/a\u003e, arXiv preprint arXiv:1602.03767 [math.GR], 2016-2018.",
+			"Ricardo Astudillo, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL6/Astudillo/astudillo12.html\"\u003eOn a Class of Thue-Morse Type Sequences\u003c/a\u003e, J. Integer Seqs., Vol. 6, 2003.",
+			"F. Axel et al., \u003ca href=\"https://doi.org/10.1051/jphyscol:1986318\"\u003eVibrational modes in a one dimensional \"quasi-alloy\": the Morse case\u003c/a\u003e, J. de Physique, Colloq. C3, Supp. to No. 7, Vol. 47 (Jul 1986), pp. C3-181-C3-186; see Eq. (10).",
+			"M. Baake, U. Grimm and J. Nilsson, \u003ca href=\"https://arxiv.org/abs/1311.4371\"\u003eScaling of the Thue-Morse diffraction measure\u003c/a\u003e, arXiv preprint arXiv:1311.4371 [math-ph], 2013.",
+			"Scott Balchin and Dan Rust, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL20/Rust/rust3.html\"\u003eComputations for Symbolic Substitutions\u003c/a\u003e, Journal of Integer Sequences, Vol. 20 (2017), Article 17.4.1.",
+			"Lucilla Baldini and Josef Eschgfäller, \u003ca href=\"https://arxiv.org/abs/1609.01750\"\u003eRandom functions from coupled dynamical systems\u003c/a\u003e, arXiv preprint arXiv:1609.01750 [math.CO], 2016. See Example 3.11.",
+			"J. Berstel, \u003ca href=\"/A010060/a010060.pdf\"\u003eAxel Thue's papers on repetitions in words: a translation\u003c/a\u003e, July 21 1994. Publications du LaCIM, Département de mathématiques et d'informatique 20, Université du Québec à Montréal, 1995, 85 pages. [Cached copy]",
+			"J.-F. Bertazzon, \u003ca href=\"https://arxiv.org/abs/1201.2502\"\u003eResolution of an integral equation with the Thue-Morse sequence\u003c/a\u003e, arXiv:1201.2502v1 [math.CO], Jan 12, 2012.",
+			"J. Cooper and A. Dutle, \u003ca href=\"https://www.jstor.org/stable/10.4169/amer.math.monthly.120.05.441\"\u003eGreedy Galois Games\u003c/a\u003e, Amer. Math. Mnthly, 120 (2013), 441-451.",
+			"Françoise Dejean, \u003ca href=\"https://doi.org/10.1016/0097-3165(72)90011-8\"\u003eSur un Théorème de Thue\u003c/a\u003e, J. Combinatorial Theory, vol. 13 A, iss. 1 (1972) 90-99.",
+			"F. Michel Dekking, \u003ca href=\"https://arxiv.org/abs/1509.00260\"\u003eMorphisms, Symbolic sequences, and their Standard Forms\u003c/a\u003e, arXiv:1509.00260 [math.CO], 2015.",
+			"F. M. Dekking, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL26/Dekking/dek25.html\"\u003eThe Thue-Morse Sequence in Base 3/2\u003c/a\u003e, J. Int. Seq., Vol. 26 (2023), Article 23.2.3.",
+			"A. de Luca and S. Varricchio, \u003ca href=\"https://doi.org/10.1016/0304-3975(89)90013-3\"\u003eSome combinatorial properties of the Thue-Morse sequence and a problem in semigroups\u003c/a\u003e, Theoret. Comput. Sci. 63 (1989), 333-348.",
+			"Emeric Deutsch and B. E. Sagan, \u003ca href=\"https://arxiv.org/abs/math.CO/0407326\"\u003eCongruences for Catalan and Motzkin numbers and related sequences\u003c/a\u003e, J. Num. Theory 117 (2006), 191-215.",
+			"Arthur Dolgopolov, \u003ca href=\"https://arthurdolgopolov.net/papers/TM.pdf\"\u003eEquitable Sequencing and Allocation Under Uncertainty\u003c/a\u003e, Preprint, 2016.",
+			"M. Drmota, C. Mauduit and J. Rivat, \u003ca href=\"http://www.dmg.tuwien.ac.at/drmota/alongsquares.pdf\"\u003eThe Thue-Morse Sequence Along The Squares is Normal\u003c/a\u003e, Abstract, ÖMG-DMV Congress, 2013.",
+			"J. Endrullis, D. Hendriks and J. W. Klop, \u003ca href=\"https://www.researchgate.net/profile/Joerg_Endrullis/publication/235711311_Degrees_of_Streams/links/00b495321615fe0696000000.pdf\"\u003eDegrees of streams\u003c/a\u003e, Journal of Integers B 11 (2011): 1-40.",
+			"Bastiàn Espinoza, Pierre Popoli, and Manon Stipulanti, \u003ca href=\"https://arxiv.org/abs/2602.03746\"\u003eFactor-balancedness, linear recurrence, and factor complexity\u003c/a\u003e, arXiv:2602.03746 [math.CO], 2026. See p. 12.",
+			"A. S. Fraenkel, \u003ca href=\"http://www.integers-ejcnt.org/eg6/eg6.Abstract.html\"\u003eNew games related to old and new sequences\u003c/a\u003e, INTEGERS, Electronic J. of Combinatorial Number Theory, Vol. 4, Paper G6, 2004.",
+			"Hao Fu and G.-N. Han, \u003ca href=\"https://arxiv.org/abs/1601.04370\"\u003eComputer assisted proof for Apwenian sequences related to Hankel determinants\u003c/a\u003e, arXiv preprint arXiv:1601.04370 [math.NT], 2016.",
+			"Maciej Gawro and Maciej Ulas, \"On formal inverse of the Prouhet-Thue-Morse sequence.\" Discrete Mathematics 339.5 (2016): 1459-1470. Also \u003ca href=\"https://arxiv.org/abs/1601.04840\"\u003earXiv:1601.04840\u003c/a\u003e, 2016.",
+			"Michael Gilleland, \u003ca href=\"/selfsimilar.html\"\u003eSome Self-Similar Integer Sequences\u003c/a\u003e",
+			"Daniel Goc, Luke Schaeffer and Jeffrey Shallit, \u003ca href=\"https://arxiv.org/abs/1206.5352\"\u003eThe Subword Complexity of k-Automatic Sequences is k-Synchronized\u003c/a\u003e, arXiv 1206.5352 [cs.FL], Jun 28 2012.",
+			"G. A. Hedlund, \u003ca href=\"https://www.jstor.org/stable/24525014\"\u003eRemarks on the work of Axel Thue on sequences\u003c/a\u003e, Nordisk Mat. Tid., 15 (1967), 148-150.",
+			"Russell Jay Hendel, \u003ca href=\"https://arxiv.org/abs/2505.20547\"\u003eA Family of Sequences Generalizing the Thue Morse and Rudin Shapiro Sequences\u003c/a\u003e, arXiv:2505.20547 [cs.FL], 2025. See p. 2.",
+			"Dimitri Hendriks, Frits G. W. Dannenberg, Jorg Endrullis, Mark Dow and Jan Willem Klop, \u003ca href=\"https://arxiv.org/abs/1201.3786\"\u003eArithmetic Self-Similarity of Infinite Sequences\u003c/a\u003e, arXiv preprint 1201.3786 [math.CO], 2012.",
+			"Andreas M. Hinz, Sandi Klavžar, Uroš Milutinović, and Ciril Petr, \u003ca href=\"https://doi.org/10.1007/978-3-0348-0237-6\"\u003eThe Tower of Hanoi - Myths and Maths\u003c/a\u003e, Birkhäuser 2013. See page 79. \u003ca href=\"http://tohbook.info\"\u003eWebsite for book\u003c/a\u003e",
+			"Denis Janković, Rémi Pasquier, Jean-Gabriel Hartmann, and Paul-Antoine Hervieux, \u003ca href=\"https://arxiv.org/abs/2501.09610\"\u003eElucidating the Physical and Mathematical Properties of the Prouhet-Thue-Morse Sequence in Quantum Computing\u003c/a\u003e, arXiv:2501.09610 [quant-ph], 2025. See p. 17.",
+			"Tanya Khovanova, \u003ca href=\"https://arxiv.org/abs/1410.2193\"\u003eThere are no coincidences\u003c/a\u003e, arXiv preprint 1410.2193 [math.CO], 2014.",
+			"Clark Kimberling, \u003ca href=\"https://doi.org/10.4171/EM/468\"\u003eIntriguing infinite words composed of zeros and ones\u003c/a\u003e, Elemente der Mathematik (2021).",
+			"Naoki Kobayashi, Kazutaka Matsuda and Ayumi Shinohara, \u003ca href=\"http://www.kb.ecei.tohoku.ac.jp/~koba/papers/pepm2012-full.pdf\"\u003eFunctional Programs as Compressed Data\u003c/a\u003e, Higher-Order and Symbolic Computation, 25, no. 1 (2012): 39-84.",
+			"Nadav Kohen, \u003ca href=\"https://www.proquest.com/openview/4544d73a9a0935be942fe4efcb5e6a22/1\"\u003eThe Automatic Study of Constant Term Sequences Modulo Prime Powers\u003c/a\u003e, Ph. D. Thesis, Indiana Univ. ProQuest (2025) 32282826. See p. 39.",
+			"Philip Lafrance, Narad Rampersad, and Randy Yee, \u003ca href=\"https://arxiv.org/abs/1408.2277\"\u003eSome properties of a Rudin-Shapiro-like sequence\u003c/a\u003e, arXiv:1408.2277 [math.CO], 2014.",
+			"Christian Mauduit and Joël Rivat, \u003ca href=\"https://doi.org/10.1007/s11511-009-0040-0\"\u003eLa somme des chiffres des carrés\u003c/a\u003e, Acta Mathem. 203 (1) (2009) 107-148.",
+			"Filippo Mignosi, Antonio Restivo, and Marinella Sciortino, \u003ca href=\"https://doi.org/10.1016/S0304-3975(00)00436-9\"\u003eWords and forbidden factors\u003c/a\u003e, WORDS (Rouen, 1999). Theoret. Comput. Sci. 273(1-2) (2002), 99-117. MR1872445 (2002m:68096).",
+			"Harold Marston Morse, \u003ca href=\"https://doi.org/10.1090/S0002-9947-1921-1501161-8\"\u003eRecurrent geodesics on a surface of negative curvature\u003c/a\u003e, Trans. Amer. Math. Soc., 22 (1921), 84-100.",
+			"Delaram Moradi, \u003ca href=\"https://hdl.handle.net/10012/23044\"\u003eState Complexity of Linear Relations and Linear Subsequences of Automatic Sequences\u003c/a\u003e, Master's Thesis, Univ. Waterloo (Ontario, Canada, 2026). See p. 18.",
+			"Marston Morse, \u003ca href=\"https://doi.org/10.1090/S0002-9904-1938-06817-6\"\u003eA solution of the problem of infinite play in chess\u003c/a\u003e, (review), Bull. Amer. Math. Soc., 44 (No. 9, 1938), p. 632. [Mentions an application to chess]",
+			"Keisuke Nakano, \u003ca href=\"https://doi.org/10.1007/978-3-642-35308-6_14\"\u003eShall We Juggle, Coinductively?\u003c/a\u003e, in Certified Programs and Proofs, Lecture Notes in Computer Science Volume 7679, 2012, pp. 160-172.",
+			"Hieu D. Nguyen, \u003ca href=\"https://arxiv.org/abs/1405.6958\"\u003eA mixing of Prouhet-Thue-Morse sequences and Rademacher functions\u003c/a\u003e, arXiv preprint arXiv:1405.6958 [math.NT], 2014.",
+			"Hieu D. Nguyen, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL18/Nguyen/nguyen6.html\"\u003eA Generalization of the Digital Binomial Theorem \u003c/a\u003e, J. Int. Seq. 18 (2015) # 15.5.7.",
+			"C. D. Offner, \u003ca href=\"http://www.rw.cdl.uni-saarland.de/~joba/Info3/material/quadratfrei.pdf\"\u003eRepetitions of Words and the Thue-Morse sequence\u003c/a\u003e. Preprint, no date.",
+			"Matt Parker, \u003ca href=\"https://www.youtube.com/watch?v=prh72BLNjIk\"\u003eThe Fairest Sharing Sequence Ever\u003c/a\u003e, YouTube video, Nov 27 2015",
+			"A. Parreau, M. Rigo, E. Rowland and E. Vandomme, \u003ca href=\"https://arxiv.org/abs/1405.3532\"\u003eA new approach to the 2-regularity of the l-abelian complexity of 2-automatic sequences\u003c/a\u003e, arXiv preprint arXiv:1405.3532 [cs.FL], 2014.",
+			"C. A. Pickover, \"Wonders of Numbers, Adventures in Mathematics, Mind and Meaning,\" \u003ca href=\"http://www.zentralblatt-math.org/zmath/en/search/?q=an:0983.00008\u0026amp;format=complete\"\u003eZentralblatt review\u003c/a\u003e",
+			"Saúl Pilatowsky-Cameo, Soonwon Choi, and Wen Wei Ho, \u003ca href=\"https://arxiv.org/abs/2502.06936\"\u003eCritically slow Hilbert-space ergodicity in quantum morphic drives\u003c/a\u003e, arXiv:2502.06936 [quant-ph], 2025. See pp. 6, 15.",
+			"E. Prouhet, \u003ca href=\"https://gallica.bnf.fr/ark:/12148/bpt6k29901/f227.item\"\u003eMémoire sur quelques relations entre les puissances des nombres\u003c/a\u003e, Comptes Rendus Acad. des Sciences, 33 (No. 8, 1851), p. 225. [Said to implicitly mention this sequence]",
+			"Michel Rigo, \u003ca href=\"https://arxiv.org/abs/1602.03364\"\u003eRelations on words\u003c/a\u003e, arXiv preprint arXiv:1602.03364 [cs.FL], 2016.",
+			"Luke Schaeffer and Jeffrey Shallit, \u003ca href=\"https://doi.org/10.37236/5752\"\u003eClosed, Palindromic, Rich, Privileged, Trapezoidal, and Balanced Words in Automatic Sequences\u003c/a\u003e, Electronic Journal of Combinatorics 23(1) (2016), #P1.25.",
+			"M. R. Schroeder \u0026 N. J. A. Sloane, \u003ca href=\"/A005599/a005599.pdf\"\u003eCorrespondence, 1991\u003c/a\u003e",
+			"R. Schroeppel and R. W. Gosper, \u003ca href=\"http://www.inwap.com/pdp10/hbaker/hakmem/series.html#item122\"\u003eHACKMEM #122\u003c/a\u003e (1972).",
+			"Vladimir Shevelev, \u003ca href=\"https://arxiv.org/abs/1603.04434\"\u003eTwo analogs of Thue-Morse sequence\u003c/a\u003e, arXiv preprint arXiv:1603.04434 [math.NT], 2016-2017.",
+			"N. J. A. Sloane, \u003ca href=\"/A010060/a010060.txt\"\u003eThe first 1000 terms as a string\u003c/a\u003e",
+			"L. Spiegelhofer, \u003ca href=\"https://doi.org/10.1093/qmath/hav029\"\u003eNormality of the Thue-Morse Sequence along Piatetski-Shapiro sequences\u003c/a\u003e, Quart. J. Math. 66 (3) (2015).",
+			"Hassan Tarfaoui, \u003ca href=\"http://d.tarfaoui.free.fr/cg/1990/EX1/exobis.pdf\"\u003eConcours Général 1990 - Exercice 1\u003c/a\u003e (in French).",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Thue-MorseSequence.html\"\u003eThue-Morse Sequence\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Thue-MorseConstant.html\"\u003eThue-Morse Constant\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Parity.html\"\u003eParity\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence\"\u003eThue-Morse sequence\u003c/a\u003e, first published 2004 (or earlier?).",
+			"Joost Winter, Marcello M. Bonsangue, and Jan J. M. M. Rutten, \u003ca href=\"http://oai.cwi.nl/oai/asset/21313/21313A.pdf\"\u003eContext-free coalgebras\u003c/a\u003e, Journal of Computer and System Sciences, 81.5 (2015): 911-939.",
+			"Hans Zantema, \u003ca href=\"https://doi.org/10.1007/978-3-030-40608-0_18\"\u003eComplexity of Automatic Sequences\u003c/a\u003e, International Conference on Language and Automata Theory and Applications (LATA 2020): Language and Automata Theory and Applications, 260-271.",
+			"\u003ca href=\"/index/Fi#FIXEDPOINTS\"\u003eIndex entries for sequences that are fixed points of mappings\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Bi#binary\"\u003eIndex entries for sequences related to binary expansion of n\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e",
+			"\u003ca href=\"/index/O#Olympiads\"\u003eIndex to sequences related to Olympiads and other Mathematical competitions\u003c/a\u003e."
+		],
+		"formula": [
+			"a(2n) = a(n), a(2n+1) = 1 - a(n), a(0) = 0. Also, a(k+2^m) = 1 - a(k) if 0 \u003c= k \u003c 2^m.",
+			"If n = Sum b_i*2^i is the binary expansion of n then a(n) = Sum b_i (mod 2).",
+			"Let S(0) = 0 and for k \u003e= 1, construct S(k) from S(k-1) by mapping 0 -\u003e 01 and 1 -\u003e 10; sequence is S(infinity).",
+			"G.f.: (1/(1 - x) - Product_{k \u003e= 0} (1 - x^(2^k)))/2. - _Benoit Cloitre_, Apr 23 2003",
+			"a(0) = 0, a(n) = (n + a(floor(n/2))) mod 2; also a(0) = 0, a(n) = (n - a(floor(n/2))) mod 2. - _Benoit Cloitre_, Dec 10 2003",
+			"a(n) = -1 + (Sum_{k=0..n} binomial(n,k) mod 2) mod 3 = -1 + A001316(n) mod 3. - _Benoit Cloitre_, May 09 2004",
+			"Let b(1) = 1 and b(n) = b(ceiling(n/2)) - b(floor(n/2)) then a(n-1) = (1/2)*(1 - b(2n-1)). - _Benoit Cloitre_, Apr 26 2005",
+			"a(n) = 1 - A010059(n) = A001285(n) - 1. - _Ralf Stephan_, Jun 20 2003",
+			"a(n) = A001969(n+1) - 2n. - _Franklin T. Adams-Watters_, Aug 28 2006 [corrected by _Falk Hüffner_, Jun 14 2026]",
+			"a(n) = A115384(n) - A115384(n-1) for n \u003e 0. - _Reinhard Zumkeller_, Aug 26 2007",
+			"a(A160217(n)) = 1 - a(n) for n \u003e 0. - _Vladimir Shevelev_, May 05 2009",
+			"a(n) == A000069(n) (mod 2). - _Robert G. Wilson v_, Jan 18 2012",
+			"a(n) = A000035(A000120(n)). - _Omar E. Pol_, Oct 26 2013",
+			"a(n) = A000035(A193231(n)). - _Antti Karttunen_, Dec 27 2013",
+			"a(n) + A181155(n-1) = 2n for n \u003e= 1. - _Clark Kimberling_, Oct 06 2014",
+			"G.f. A(x) satisfies: A(x) = x / (1 - x^2) + (1 - x) * A(x^2). - _Ilya Gutkovskiy_, Jul 29 2021",
+			"From _Bernard Schott_, Jan 21 2022: (Start)",
+			"a(n) = a(n*2^k) for k \u003e= 0.",
+			"a((2^m-1)^2) = (1-(-1)^m)/2 (see Hassan Tarfaoui link, Concours Général 1990). (End)"
+		],
+		"example": [
+			"The evolution starting at 0 is:",
+			"  0",
+			"  0, 1",
+			"  0, 1, 1, 0",
+			"  0, 1, 1, 0, 1, 0, 0, 1",
+			"  0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0",
+			"  0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1",
+			"  .......",
+			"A_2 = 0 1 1 0, so B_2 = 1 0 0 1 and A_3 = A_2 B_2 = 0 1 1 0 1 0 0 1.",
+			"From _Joerg Arndt_, Mar 12 2013: (Start)",
+			"The first steps of the iterated substitution are",
+			"Start: 0",
+			"Rules:",
+			"  0 --\u003e 01",
+			"  1 --\u003e 10",
+			"-------------",
+			"0:   (#=1)",
+			"  0",
+			"1:   (#=2)",
+			"  01",
+			"2:   (#=4)",
+			"  0110",
+			"3:   (#=8)",
+			"  01101001",
+			"4:   (#=16)",
+			"  0110100110010110",
+			"5:   (#=32)",
+			"  01101001100101101001011001101001",
+			"6:   (#=64)",
+			"  0110100110010110100101100110100110010110011010010110100110010110",
+			"(End)",
+			"From _Omar E. Pol_, Oct 28 2013: (Start)",
+			"Written as an irregular triangle in which row lengths is A011782, the sequence begins:",
+			"  0;",
+			"  1;",
+			"  1,0;",
+			"  1,0,0,1;",
+			"  1,0,0,1,0,1,1,0;",
+			"  1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1;",
+			"  1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0;",
+			"It appears that: row j lists the first A011782(j) terms of A010059, with j \u003e= 0; row sums give A166444 which is also 0 together with A011782; right border gives A000035.",
+			"(End)"
+		],
+		"maple": [
+			"s := proc(k) local i, ans; ans := [ 0,1 ]; for i from 0 to k do ans := [ op(ans),op(map(n-\u003e(n+1) mod 2, ans)) ] od; return ans; end; t1 := s(6); A010060 := n-\u003et1[n]; # s(k) gives first 2^(k+2) terms.",
+			"# Alternative:",
+			"a := proc(k) b := [0]: for n from 1 to k do b := subs({0=[0,1], 1=[1,0]},b) od: b; end; # a(k), after the removal of the brackets, gives the first 2^k terms. # Example: a(3); gives [[[[0, 1], [1, 0]], [[1, 0], [0, 1]]]]",
+			"# Alternative:",
+			"A010060:=proc(n)",
+			"    add(i,i=convert(n, base, 2)) mod 2 ;",
+			"end proc:",
+			"seq(A010060(n),n=0..104); # _Emeric Deutsch_, Mar 19 2005",
+			"# Alternative:",
+			"map(`-`,convert(StringTools[ThueMorse](1000),bytes),48); # _Robert Israel_, Sep 22 2014"
+		],
+		"mathematica": [
+			"Table[ If[ OddQ[ Count[ IntegerDigits[n, 2], 1]], 1, 0], {n, 0, 100}];",
+			"(* Alternative: *)",
+			"Mod[ Count[ #, 1 ]\u0026 /@Table[ IntegerDigits[ i, 2 ], {i, 0, 2^7 - 1} ], 2 ] (* _Harlan J. Brothers_, Feb 05 2005 *)",
+			"(* Alternative: *)",
+			"Nest[ Flatten[ # /. {0 -\u003e {0, 1}, 1 -\u003e {1, 0}}] \u0026, {0}, 7] (* _Robert G. Wilson v_ Sep 26 2006 *)",
+			"(* Alternative: *)",
+			"a[n_] := If[n == 0, 0, If[Mod[n, 2] == 0, a[n/2], 1 - a[(n - 1)/2]]] (* _Ben Branman_, Oct 22 2010 *)",
+			"(* Alternative: *)",
+			"a[n_] := Mod[Length[FixedPointList[BitAnd[#, # - 1] \u0026, n]], 2] (* _Jan Mangaldan_, Jul 23 2015 *)",
+			"(* Alternative: *)",
+			"Table[2/3 (1 - Cos[Pi/3 (n - Sum[(-1)^Binomial[n, k], {k, 1, n}])]), {n, 0, 100}] (* _Vladimir Reshetnikov_, May 06 2016 *)",
+			"(* Alternative: for version 10.2 or higher *) Table[ThueMorse[n], {n, 0, 100}] (* _Vladimir Reshetnikov_, May 06 2016 *)",
+			"(* Alternative: *)",
+			"ThueMorse[Range[0, 100]] (* The program uses the ThueMorse function from Mathematica version 11 *) (* _Harvey P. Dale_, Aug 11 2016 *)",
+			"(* Alternative: *)",
+			"Nest[Join[#, 1 - #] \u0026, {0}, 7] (* _Paolo Xausa_, Oct 25 2024 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a010060 n = a010060_list !! n",
+			"a010060_list =",
+			"   0 : interleave (complement a010060_list) (tail a010060_list)",
+			"   where complement = map (1 - )",
+			"         interleave (x:xs) ys = x : interleave ys xs",
+			"-- Doug McIlroy (doug(AT)cs.dartmouth.edu), Jun 29 2003",
+			"-- Edited by _Reinhard Zumkeller_, Oct 03 2012",
+			"(PARI) a(n)=hammingweight(n)%2 \\\\ _Charles R Greathouse IV_, Mar 22 2013",
+			"(Python)",
+			"A010060_list = [0]",
+			"for _ in range(14):",
+			"    A010060_list += [1-d for d in A010060_list] # _Chai Wah Wu_, Mar 04 2016",
+			"(Python)",
+			"def A010060(n): return n.bit_count()\u00261 # _Chai Wah Wu_, Mar 01 2023",
+			"(R)",
+			"maxrow \u003c- 8 # by choice",
+			"b01 \u003c- 1",
+			"for(m in 0:maxrow) for(k in 0:(2^m-1)){",
+			"b01[2^(m+1)+    k] \u003c-   b01[2^m+k]",
+			"b01[2^(m+1)+2^m+k] \u003c- 1-b01[2^m+k]",
+			"}",
+			"(b01 \u003c- c(0,b01))",
+			"# _Yosu Yurramendi_, Apr 10 2017"
+		],
+		"xref": [
+			"Cf. A001285 (for 1, 2 version), A010059 (for 1, 0 version), A106400 (for +1, -1 version), A048707.",
+			"a(n) = A000120(n) mod 2, where A000120 = Hamming weight.",
+			"Cf. A007413, A080813, A080814, A036581, A108694. See also the Thue (or Roth) constant A014578, also A014571.",
+			"Cf. also A001969, A035263, A005187, A115384, A132680, A141803, A104248, A193231.",
+			"Run lengths give A026465. Backward first differences give A029883.",
+			"Cf. A004128, A053838, A059448, A171900, A161916, A214212, A005942 (subword complexity), A010693 (Abelian complexity), A225186 (squares), A228039 (a(n^2)), A282317.",
+			"Sequences mentioned in the Allouche et al. \"Taxonomy\" paper, listed by example number: 1: A003849, 2: A010060, 3: A010056, 4: A020985 and A020987, 5: A191818, 6: A316340 and A273129, 18: A316341, 19: A030302, 20: A063438, 21: A316342, 22: A316343, 23: A003849 minus its first term, 24: A316344, 25: A316345 and A316824, 26: A020985 and A020987, 27: A316825, 28: A159689, 29: A049320, 30: A003849, 31: A316826, 32: A316827, 33: A316828, 34: A316344, 35: A043529, 36: A316829, 37: A010060."
+		],
+		"keyword": "nonn,core,easy,nice,changed",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 605,
+		"revision": 619,
+		"time": "2026-10-18T01:10:44-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 10059,
+		"data": "1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0",
+		"name": "Another version of the Thue-Morse sequence: let A_k denote the first 2^k terms; then A_0 = 1 and for k \u003e= 0, A_{k+1} = A_k B_k, where B_k is obtained from A_k by interchanging 0's and 1's.",
+		"comment": [
+			"Characteristic function of A001969 (evil numbers). - _Ralf Stephan_, Jun 20 2003",
+			"From _Gary W. Adamson_, Aug 24 2008: (Start)",
+			"Parity of A143579 (Odious numbers (A000069) interleaved with Evil numbers (A001969)).",
+			"Two conjectures: If n is even, the ratio of 1's to 0's = 1:1.",
+			"There are no three adjacent terms of the same parity. (End)",
+			"Conjecture (verified for the first 280000 entries): this is the characteristic function of A001969. - _R. J. Mathar_, Sep 05 2008",
+			"From _Michel Dekking_, Jan 05 2021: (Start)",
+			"Proof of these three conjectures: the first two follow directly from the third, because the sequence A010059 is the binary complement of the Thue-Morse sequence A010060.",
+			"For the third conjecture: the odious and evil numbers occur as quadruples EOOE and OEEO, simply by their definition. To obtain the mod 2 version of the interleave of the odious and evil numbers we therefore have to apply a transformation",
+			"      EOOE -\u003e OEOE, OEEO -\u003e OEOE to these quadruples.",
+			"But this changes the parities from the corresponding 4n, 4n+1, 4n+2, 4n+3 quadruples from 0101 to 1001 in the first case, and from 0101 to 0110 in the second case. Since the quadruples EOOE and OEEO occur in a Thue Morse pattern, then also the quadruples 1001 and 0110 occur in a Thue Morse pattern, finishing the proof.",
+			"(End)"
+		],
+		"reference": [
+			"W. H. Gottschalk and G. A. Hedlund, Topological Dynamics. American Mathematical Society, Colloquium Publications, Vol. 36, Providence, RI, 1955, p. 105.",
+			"M. Lothaire, Combinatorics on Words. Addison-Wesley, Reading, MA, 1983, p. 23.",
+			"A. Salomaa, Jewels of Formal Language Theory. Computer Science Press, Rockville, MD, 1981, p. 6."
+		],
+		"link": [
+			"Robert Israel, \u003ca href=\"/A010059/b010059.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"J.-P. Allouche and Jeffrey Shallit, \u003ca href=\"https://cs.uwaterloo.ca/~shallit/Papers/ubiq.pdf\"\u003eThe Ubiquitous Prouhet-Thue-Morse Sequence\u003c/a\u003e, in C. Ding. T. Helleseth and H. Niederreiter, eds., Sequences and Their Applications: Proceedings of SETA '98, Springer-Verlag, 1999, pp. 1-16.",
+			"Scott Balchin and Dan Rust, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL20/Rust/rust3.html\"\u003eComputations for Symbolic Substitutions\u003c/a\u003e, Journal of Integer Sequences, Vol. 20 (2017), Article 17.4.1.",
+			"Françoise Dejean, \u003ca href=\"https://doi.org/10.1016/0097-3165(72)90011-8\"\u003eSur un Théorème de Thue\u003c/a\u003e, J. Combinatorial Theory, vol. 13 A, iss. 1 (1972) 90-99.",
+			"F. Michel Dekking, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL19/Dekking/dekk4.pdf\"\u003eMorphisms, Symbolic Sequences, and Their Standard Forms\u003c/a\u003e, Journal of Integer Sequences, Vol. 19 (2016), Article 16.1.1.",
+			"Michael Gilleland, \u003ca href=\"/selfsimilar.html\"\u003eSome Self-Similar Integer Sequences\u003c/a\u003e",
+			"G. A. Hedlund, \u003ca href=\"https://www.jstor.org/stable/24525014\"\u003eRemarks on the work of Axel Thue on sequences\u003c/a\u003e, Nordisk Mat. Tid., 15 (1967), 148-150.",
+			"Tanya Khovanova, \u003ca href=\"https://arxiv.org/abs/1410.2193\"\u003eThere are no coincidences\u003c/a\u003e, arXiv preprint 1410.2193 [math.CO], 2014.",
+			"Nadav Kohen, \u003ca href=\"https://www.proquest.com/openview/4544d73a9a0935be942fe4efcb5e6a22/1\"\u003eThe Automatic Study of Constant Term Sequences Modulo Prime Powers\u003c/a\u003e, Ph. D. Thesis, Indiana Univ. ProQuest (2025) 32282826. See p. 67.",
+			"H. M. Morse, \u003ca href=\"https://doi.org/10.1090/S0002-9947-1921-1501161-8\"\u003eRecurrent geodesics on a surface of negative curvature\u003c/a\u003e, Trans. Amer. Math. Soc., 22 (1921), 84-100.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Thue-MorseSequence.html\"\u003eThue-Morse Sequence\u003c/a\u003e.",
+			"Stephen Wolfram, \u003ca href=\"https://www.wolframscience.com/nksonline/page-889c-text?firstview=1\"\u003eA New Kind Of Science | Online\u003c/a\u003e.",
+			"\u003ca href=\"/index/Bi#binary\"\u003eIndex entries for sequences related to binary expansion of n\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e"
+		],
+		"formula": [
+			"G.f.: (1/2) * (1/(1-x) + Product_{k\u003e=0} (1 - x^2^k)). - _Ralf Stephan_, Jun 20 2003",
+			"a(n) = A143579(n) mod 2. - _Gary W. Adamson_, Aug 24 2008",
+			"a(n) + A010060(n) = 1 for all n.",
+			"a(n+1) = A159481(n+1) - A159481(n). - _Reinhard Zumkeller_, Apr 16 2009 [Corrected by _Alper Ferudun_, Oct 19 2026]",
+			"a(n) + A026147(n-1) = 2n for n \u003e= 1. - _Clark Kimberling_, Oct 06 2014",
+			"a(n) = A000069(n+1) (mod 2). - _John M. Campbell_, Jun 30 2016",
+			"a(n) = A059448(A054429(n)) = (A106400(n)+1)/2 = (1+A008836(A005940(1+n)))/2. - _Antti Karttunen_, May 30 2017",
+			"If A(n)=(a(0),a(2),...,a(2^n-1)), then A(n+1)=(A(n),1-A(n)). - _Arie Bos_, Jul 27 2022",
+			"a(n) = (1 + (-1)^A000120(n))/2. - _Lorenzo Sauras Altuzarra_, Mar 10 2024"
+		],
+		"example": [
+			"The evolution starting at 1 is:",
+			" 1",
+			" 1, 0",
+			" 1, 0, 0, 1,",
+			" 1, 0, 0, 1, 0, 1, 1, 0",
+			" 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1",
+			" 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0",
+			"..........."
+		],
+		"maple": [
+			"A010059 := n-\u003e1-A010060(n);",
+			"map(t-\u003e49-t,convert(StringTools[ThueMorse](1000),bytes)); # _Robert Israel_, Feb 02 2016",
+			"# Alternative:",
+			"a := n -\u003e ifelse(type(add(convert(n, base, 2)), even), 1, 0):",
+			"seq(a(n), n = 0 .. 104); # _Peter Luschny_, Mar 11 2024"
+		],
+		"mathematica": [
+			"Mod[ CoefficientList[Series[(1 + Sqrt[(1 - 3x)/(1 + x)])/(2(1 + x)), {x, 0, 111}], x], 2] (* Stephan Wolfram *)",
+			"CoefficientList[ Series[1/(1 - x) + Product[1 - x^2^k, {k, 0, 10}], {x, 0, 111}]/2, x] (* _Robert G. Wilson v_, Jul 16 2004 *)",
+			"Nest[ Flatten[ # /. {0 -\u003e {0, 1}, 1 -\u003e {1, 0}}] \u0026, {1}, 7] (* _Robert G. Wilson v_ Sep 26 2006 *)",
+			"od = Select[ Range[0, 129], OddQ@ DigitCount[ #, 2, 1] \u0026]; ev = Select[ Range[0, 129], EvenQ@ DigitCount[ #, 2, 1] \u0026]; Mod[ Flatten@ Transpose[{od, ev}], 2] (* _Robert G. Wilson v_, Apr 14 2009 *)",
+			"Nest[ Join[ #, Mod[2# + 1, 3]] \u0026, {1}, 7] (* _Robert G. Wilson v_, Jul 27 2014 *)",
+			"{{1}}~Join~SubstitutionSystem[{0 -\u003e {0, 1}, 1 -\u003e {1, 0}}, {0}, 6] // Flatten (* _Michael De Vlieger_, Aug 15 2016, Version 10.2 *)",
+			"1 - ThueMorse[Range[0, 100]] (* _Paolo Xausa_, Oct 25 2024 *)"
+		],
+		"program": [
+			"(Haskell) a010059 = (1 -) . a010060  -- _Reinhard Zumkeller_, Feb 04 2013",
+			"(PARI) a(n)=!(hammingweight(n)%2); \\\\ _Charles R Greathouse IV_, Mar 29 2013",
+			"(R)",
+			"maxrow \u003c- 8 # by choice",
+			"b01 \u003c- 0",
+			"for(m in 0:maxrow) for(k in 0:(2^m-1)){",
+			"b01[2^(m+1)+    k] \u003c-   b01[2^m+k]",
+			"b01[2^(m+1)+2^m+k] \u003c- 1-b01[2^m+k]",
+			"}",
+			"(b01 \u003c- c(1,b01))",
+			"# _Yosu Yurramendi_, Apr 10 2017",
+			"(Python)",
+			"def A010059(n): return n.bit_count()\u00261^1 # _Chai Wah Wu_, Mar 01 2023"
+		],
+		"xref": [
+			"Cf. A001285 (1, 2 version), A010060 (0, 1 version), A106400 (+1, -1 version), A059448 (with reversed subsections).",
+			"Cf. also A000069, A026147, A159481.",
+			"Cf. A000120, A001969, A143579."
+		],
+		"keyword": "nonn,easy,changed",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 61,
+		"revision": 140,
+		"time": "2026-10-19T23:57:52-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 101264,
+		"data": "0,1,1,1,0,1,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,0,1,0,0,1,0,0,0,1,0,1,1,0,1,1,0,1,0,0,0,0,0,0,1,0,1,0,0,1,1,0,0,0,0,1,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,1,0,0,0,0,1,1,0,1,1,0,0,0,0,0",
+		"name": "a(n) = 1 if 2*n + 1 is prime, otherwise a(n) = 0.",
+		"comment": [
+			"Inverse Mobius transform of the sequence, after dropping a(0), yields A086668. - _R. J. Mathar_, Jan 25 2009",
+			"If we drop a(0) then we may describe the sequence as: for all numbers k(n) [k(n) = 4 ceiling(n/2) + (-1)^n] congruent to -1 or +1 (mod 4) starting with k(n) = {3,5,7,9,11,...}, a(k(n)) is 1 if k(n) is prime and 0 if k(n) is composite. - _Daniel Forgues_, Mar 01 2009"
+		],
+		"reference": [
+			"D. H. Lehmer, \"Computer Technology Applied to the Theory of Numbers,\" from Studies in Number Theory, ed. William J. LeVeque. Englewood Cliffs, New Jersey: Prentice Hall (1969): 138."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A101264/b101264.txt\"\u003eTable of n, a(n) for n=0..49999\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A057427(A085090(n+1)). - _Reinhard Zumkeller_, Sep 14 2006",
+			"For n \u003e 0, a(n) = (2n-1)! mod (2n+1). - _Thomas Ordowski_, Jul 23 2016",
+			"a(n) = A099801(n) - A099802(n). - _Ridouane Oudra_, Feb 21 2026"
+		],
+		"example": [
+			"a(1) = 1 because 2*1+1 = 3 is prime;",
+			"a(2) = 1 because 2*2+1 = 5 is prime;",
+			"a(3) = 1 because 2*3+1 = 7 is prime;",
+			"a(4) = 0 because 2*4+1 = 9 is composite."
+		],
+		"maple": [
+			"a := n -\u003e`if`(isprime(2*n+1),1,0): seq(a(n), n=0..120); # _Ridouane Oudra_, Feb 21 2026"
+		],
+		"mathematica": [
+			"Table[If[PrimeQ[2n + 1], 1, 0], {n, 0, 104}] (* _Ray Chandler_, Jan 09 2005 *)",
+			"Table[Boole[PrimeQ[n]], {n, 1, 209, 2}] (* _Alonso del Arte_, Sep 25 2012 *)"
+		],
+		"program": [
+			"(Magma) [IsPrime(2*n+1) select 1 else 0: n in [1..100]]; // _Marius A. Burtea_, Aug 25 2019",
+			"(PARI) first(n) = {my(res = vector(n)); forprime(p = 3, 2*n - 1, res[p \\ 2] = 1); res} \\\\ _David A. Corneth_, Aug 25 2019"
+		],
+		"xref": [
+			"Bisection (odd n) of A010051.",
+			"Cf. A065091, A063524, A000720, A099801, A099802.",
+			"If we drop a(0), equals absolute value of A156707. - _Daniel Forgues_, Mar 01 2009"
+		],
+		"keyword": "easy,nonn",
+		"offset": "0,1",
+		"author": "_Giovanni Teofilatto_, Dec 18 2004",
+		"ext": [
+			"Corrected by _Ray Chandler_, Jan 09 2005"
+		],
+		"references": 23,
+		"revision": 56,
+		"time": "2026-04-24T00:59:19-04:00",
+		"created": "2005-02-20T03:00:00-05:00"
+	},
+	{
+		"number": 316345,
+		"data": "0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1",
+		"name": "An example of a word that is uniform morphic and recurrent, but neither pure morphic nor primitive morphic.",
+		"link": [
+			"Jack W Grahl, \u003ca href=\"/A316345/b316345.txt\"\u003eTable of n, a(n) for n = 0..999\u003c/a\u003e",
+			"Jean-Paul Allouche, Julien Cassaigne, Jeffrey Shallit, Luca Q. Zamboni, \u003ca href=\"https://arxiv.org/abs/1711.10807\"\u003eA Taxonomy of Morphic Sequences\u003c/a\u003e, arXiv preprint arXiv:1711.10807 [cs.FL], Nov 29 2017. See Example 25.",
+			"Jack W Grahl, \u003ca href=\"/A316345/a316345.hs.txt\"\u003eHaskell code to generate this sequence.\u003c/a\u003e"
+		],
+		"xref": [
+			"See A316824 for another example.",
+			"Sequences mentioned in the Allouche et al. \"Taxonomy\" paper, listed by example number: 1: A003849, 2: A010060, 3: A010056, 4: A020985 and A020987, 5: A191818, 6: A316340 and A273129, 18: A316341, 19: A030302, 20: A063438, 21: A316342, 22: A316343, 23: A003849 minus its first term, 24: A316344, 25: A316345 and A316824, 26: A020985 and A020987, 27: A316825, 28: A159689, 29: A049320, 30: A003849, 31: A316826, 32: A316827, 33: A316828, 34: A316344, 35: A043529, 36: A316829, 37: A010060."
+		],
+		"keyword": "nonn",
+		"offset": "0",
+		"author": "_N. J. A. Sloane_, Jul 14 2018",
+		"ext": [
+			"More terms from _Jack W Grahl_, Jul 23 2018"
+		],
+		"references": 23,
+		"revision": 10,
+		"time": "2018-07-26T07:10:45-04:00",
+		"created": "2018-07-14T22:09:28-04:00"
+	},
+	{
+		"number": 59448,
+		"data": "0,1,0,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1",
+		"name": "The parity of the number of zero digits when n is written in binary.",
+		"comment": [
+			"Old name was: \"If A_k are the terms from 2^(k-1) through to 2^k-1, then A_(k+1) is B_k A_k where B_k is A_k with 0's and 1's swapped, starting from a(1)=0; also parity of number of zero digits when n is written in binary. a(0) not given as it could be 1 or 0 depending on the definition or formula used.\" - _Michel Dekking_, Sep 11 2020",
+			"The sequence (when prefixed by 0) is overlap-free [Allouche and Shallit].",
+			"From _Vladimir Shevelev_, May 23 2017: (Start)",
+			"Theorem: The sequence is cubefree.",
+			"Here we show only that the sequence contains no three consecutive equal terms. Indeed, using the recursions below, we have",
+			"a(4*n)=a(n), a(4*n+1)=1-a(n), a(4*n+2)=1-a(n), a(4*n+3)=a(n), n \u003e= 1, and our statement easily follows. In general, the Theorem could be proved either directly (cf. A269027) or using the remark below from _Jeffrey Shallit_ and the well-known fact [first proved not later than 1912 by Axel Thue (private communication from _Jean-Paul Allouche_)] that the Thue-Morse sequence is cubefree.",
+			"Note that, by the formulas modulo 4, the sequence is constructed over four terms {a(4*n),a(4*n+1),a(4*n+2),a(4*n+3)} which, starting with a(4), are either {0,1,1,0} or {1,0,0,1}, the first elements of which form {a(n)}. (End)"
+		],
+		"reference": [
+			"J.-P. Allouche and J. Shallit, Automatic Sequences, Cambridge Univ. Press, 2003, p. 26, Problem 23."
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A059448/b059448.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Jeffrey Shallit, Arseny M. Shur, and Stefan Zorcic, \u003ca href=\"https://arxiv.org/abs/2310.15064\"\u003eNew constructions for 3-free and 3+-free binary morphisms\u003c/a\u003e, arXiv:2310.15064 [math.CO], 2023. Mentions this sequence.",
+			"\u003ca href=\"/index/Bi#binary\"\u003eIndex entries for sequences related to binary expansion of n\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e"
+		],
+		"formula": [
+			"a(2n) = 1 - a(n); a(2n+1) = a(n) = 1 - a(2n). If 2^k \u003c= n \u003c 2^(k+1) then a(n) = 1 - a(n-2^(k-1)). a(n) = A023416(n) mod 2 = A059009(n) - 2n = 2n + 1 - A059010(n) = |A010060(n) - A030300(n-1)|.",
+			"Let b(1)=1 and b(n) = b(n-ceiling(n/2)) - b(n-floor(n/2)); then for n \u003e= 1, a(n) = (1/2)*(1-b(2n+1)). - _Benoit Cloitre_, Apr 26 2005",
+			"Alternatively, if x is the sequence, then x = 010 mu^2(x), where mu is the Thue-Morse morphism sending 0 to 01 and 1 to 10. - _Jeffrey Shallit_, Jun 06 2016",
+			"a(n) = A010059(A054429(n)) = (1+A008836(A163511(n)))/2. - _Antti Karttunen_, May 30 2017",
+			"Alternatively, if x is the sequence, then x = 0 tau(x), where tau is the \"twisted\" Thue-Morse morphism sending 0 to 10 and 1 to 01. Note that tau^2 = mu^2, giving x = 010 mu^2(x). - _Michel Dekking_, Sep 30 2020"
+		],
+		"maple": [
+			"s1:=[];",
+			"for n from 1 to 200 do",
+			"t1:=convert(n,base,2); t2:=subs(1=NULL,t1); s1:=[op(s1),nops(t2) mod 2]; od:",
+			"s1;"
+		],
+		"mathematica": [
+			"Table[Boole[OddQ[Count[IntegerDigits[n, 2], 0]]], {n, 1, 105}] (* _Jean-François Alcover_, Apr 05 2013 *)"
+		],
+		"program": [
+			"(PARI)",
+			"a(n)=(#binary(n)-hammingweight(n))%2;",
+			"vector(99,n,a(n)) /* _Joerg Arndt_, Sep 11 2020 */",
+			"(Haskell)",
+			"a059448 = (`mod` 2) . a023416  -- _Reinhard Zumkeller_, Mar 01 2012",
+			"(Python)",
+			"def A059448(n): return (n.bit_length()^n.bit_count())\u00261 # _Chai Wah Wu_, Jul 26 2023"
+		],
+		"xref": [
+			"Characteristic function of A059009.",
+			"Cf. A298952 (complement), A242179 (values +-1).",
+			"Cf. A023416 (A080791), A054429, A010059, A010060, A106400."
+		],
+		"keyword": "nice,nonn",
+		"offset": "1,1",
+		"author": "_Henry Bottomley_, Feb 02 2001",
+		"ext": [
+			"Name changed by _Michel Dekking_, Sep 11 2020"
+		],
+		"references": 15,
+		"revision": 78,
+		"time": "2023-10-24T04:44:49-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 217831,
+		"data": "0,1,1,0,1,0,0,1,1,0,0,1,0,1,0,0,1,1,1,1,0,0,1,0,0,0,1,0,0,1,1,1,1,1,1,0,0,1,0,1,0,1,0,1,0,0,1,1,0,1,1,0,1,1,0,0,1,0,1,0,0,0,1,0,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0,1,0,0,0,1,0,1,0,0,0,1,0,0,1,1,1,1",
+		"name": "Euclid's triangle read by rows. T(n, k) = 1 if k is prime to n, otherwise 0.",
+		"comment": [
+			"Turner defined his triangle T by use of a 'neck-tie' device, and a 'double-cycling' procedure, in order to define his cycle-numbers. See the links below for further details.",
+			"From _Peter Luschny_, Jul 28 2023: (Start)",
+			"Two nonnegative integers n, k are relatively prime or coprime if they are not both equal to 0 and there does not exist an integer d \u003e 1 with d | k and d | n. The triangle is the indicator function of this relation, for 0 \u003c= k \u003c= n.",
+			"J. C. Turner thinks that a development of the number system that is more basic than the one obtained from Peano's axioms can be based on this triangle, with the basic concepts of the set {0, 1}, the zero number 0, and a cycle generation operation that he describes in his paper.  (End)"
+		],
+		"reference": [
+			"Ronald L. Graham, Donald E. Knuth, and Oren Patashnik, Concrete Mathematics, Addison-Wesley, Reading, 2nd ed. 1994, thirty-fourth printing 2022, p.115. [The authors propose to use the term 'prime' instead of 'coprime' (as in \"a is prime to b\"), a suggestion followed in the title.]"
+		],
+		"link": [
+			"Paolo Xausa, \u003ca href=\"/A217831/b217831.txt\"\u003eTable of n, a(n) for n = 0..11475\u003c/a\u003e (rows 0..150 of the triangle, flattened).",
+			"John C. Turner, \u003ca href=\"http://jcturner.co.nz/\"\u003eMusings of a Mathematician\u003c/a\u003e",
+			"John C. Turner and William J. Rogers, \u003ca href=\"https://publikacio.uni-eszterhazy.hu/2733/\"\u003eA representation of the natural numbers by means of cycle-numbers, with consequences in number theory\u003c/a\u003e, Annales Mathematicae et Informaticae, 41 (2013) pp. 235-254. Presented to the Fifteenth International Conference on Fibonacci numbers and Their Applications, in Eger, Hungary, on 25 June 2012. See \u003ca href=\"http://hdl.handle.net/10289/9070\"\u003ealso\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RelativelyPrime.html\"\u003eRelatively Prime\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Coprime_integers\"\u003eCoprime integers\u003c/a\u003e."
+		],
+		"formula": [
+			"Previous name was: Label the entries T(0,0), T(1,0), T(0,1), T(2,0), T(1,1), T(0,2), T(3,0), ... Then T(n,k) = T(k,n), T(0,0) = 0, T(1,0) = 1, and for n \u003e 1, T(n,0) = 0 and T(n,in+j) = T(n-j,j) (i,j \u003e= 0, not both 0).",
+			"From _Peter Luschny_, Jul 28 2023: (Start)",
+			"T(n, 0) = 1 = T(n, n) if n = 1, otherwise 0.",
+			"T(n, 1) = 1 = T(n, n-1) if n \u003e= 1.",
+			"For n \u003e= 2 the row sum is A000010(n).",
+			"Each row is palindromic. (End)"
+		],
+		"example": [
+			"The triangle begins:",
+			"  [ 0] [0],",
+			"  [ 1] [1, 1],",
+			"  [ 2] [0, 1, 0],",
+			"  [ 3] [0, 1, 1, 0],",
+			"  [ 4] [0, 1, 0, 1, 0],",
+			"  [ 5] [0, 1, 1, 1, 1, 0],",
+			"  [ 6] [0, 1, 0, 0, 0, 1, 0],",
+			"  [ 7] [0, 1, 1, 1, 1, 1, 1, 0],",
+			"  [ 8] [0, 1, 0, 1, 0, 1, 0, 1, 0],",
+			"  [ 9] [0, 1, 1, 0, 1, 1, 0, 1, 1, 0],",
+			"  [10] [0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0],",
+			"  [11] [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],",
+			"  ...",
+			"Seen as an array:",
+			"  [ 0] 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...",
+			"  [ 1] 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...",
+			"  [ 2] 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, ...",
+			"  [ 3] 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, ...",
+			"  [ 4] 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, ...",
+			"  [ 5] 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, ...",
+			"  [ 6] 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, ...",
+			"  [ 7] 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, ...",
+			"  [ 8] 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, ...",
+			"  [ 9] 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, ...",
+			"  [10] 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, ...",
+			"  [11] 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, ..."
+		],
+		"maple": [
+			"T := proc(n,k) option remember; local j;",
+			"  if n=0 and k=0 then 0;",
+			"  elif n=1 then 1;",
+			"  elif k=0 or k=n then 0;",
+			"  elif k\u003en then T(k,n);",
+			"  else j:= (k mod n); T(n-j,j); fi; end;",
+			"  g := n -\u003e [seq(T(n-i,i), i=0..n)];",
+			"  [seq(g(n),n=0..20)];  # _Peter Luschny_, Jul 28 2023",
+			"# Alternative:",
+			"A217831 := (n, k) -\u003e if NumberTheory:-AreCoprime(n, k) then 1 else 0 fi:",
+			"for n from 0 to 11 do seq(A217831(n, k),k=0..n) od; # _Peter Luschny_, May 14 2024"
+		],
+		"mathematica": [
+			"T[n_, k_] := T[n, k] = Module[{i, j}, Which[n == 0 \u0026\u0026 k == 0, 0, n == 1, 1, k == 0 || k == n, 0, k\u003en, T[k, n], True, j = Mod[k, n]; i = (k-j)/n; T[n-j, j]]]; g[n_] := Table[T[n-i, i], {i, 0, n}]; Table[g[n], {n, 0, 20}] // Flatten (* _Jean-François Alcover_, Mar 06 2014, after Maple *)",
+			"(* Alternative: *)",
+			"Table[Boole[CoprimeQ[n,k]],{n,0,10},{k,0,n}] (* _Paolo Xausa_, Nov 24 2023 *)"
+		],
+		"program": [
+			"(SageMath)",
+			"def coprimes(n): return [int(gcd(i, n) == 1) for i in (0..n)]",
+			"for n in range(12): print(coprimes(n)) # _Peter Luschny_, Jul 28 2023",
+			"(Python)",
+			"def Euclid(x, y):",
+			"    while y != 0: t = y; y = x % y; x = t",
+			"    return 1 if x == 1 else 0",
+			"def EuclidTriangle(L): return [Euclid(i,n) for n in range(L) for i in range(n+1)]",
+			"print(EuclidTriangle(12))  # _Peter Luschny_, Jul 29 2023",
+			"(PARI) T(n, k) = 1==gcd(n, k) \\\\ _Ruud H.G. van Tol_, Oct 30 2025"
+		],
+		"xref": [
+			"Cf. A000010, A349136, A055034, A062570, A023022, A092790, A056188, A023896, A092790, A053818, A063524 (main diagonal), A113704.",
+			"Cf. A054431, A054521, A300294, A367544 - A367547."
+		],
+		"keyword": "core,nice,easy,nonn,tabl",
+		"offset": "0",
+		"author": "_N. J. A. Sloane_, Oct 14 2012",
+		"ext": [
+			"New name by _Peter Luschny_, Jul 28 2023"
+		],
+		"references": 13,
+		"revision": 62,
+		"time": "2026-05-12T09:37:28-04:00",
+		"created": "2012-10-14T23:36:52-04:00"
+	},
+	{
+		"number": 69848,
+		"data": "2,0,2,1,0,1,0,0,2,1,0,1,2,0,1,1,0,0,3,0,1,1,0,0,1,0,2,0,0,1,1,0,3,1,0,1,0,0,3,0,0,0,1,0,1,1,0,1,1,0,2,0,0,1,1,0,2,1,0,1,2,0,1,1,0,0,1,0,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,0,1,0,2,1,0,1,1,0,1,1,0,1,2,0,1,0,0,0,1,0,0",
+		"name": "Number of distinct primes obtained by inserting a 7 at all possible places in n. This includes prefixing as well as suffixing.",
+		"example": [
+			"See the example in A069842."
+		],
+		"mathematica": [
+			"Table[ Count[ PrimeQ[ Union[ FromDigits /@ Table[ Insert[ IntegerDigits[n], 7, j], {j, 1, Floor[ Log[10, n] + 2]}]]], True], {n, 1, 105}]"
+		],
+		"xref": [
+			"Cf. A069842, A069843, A069844, A069845, A069846, A069847, A069849, A069850 and A069851."
+		],
+		"keyword": "base,nonn",
+		"offset": "1,1",
+		"author": "_Amarnath Murthy_, Apr 16 2002",
+		"ext": [
+			"Edited and extended by _Robert G. Wilson v_, Apr 18 2002"
+		],
+		"references": 9,
+		"revision": 4,
+		"time": "2013-12-05T19:55:18-05:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 266141,
+		"data": "4,2,3,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0",
+		"name": "Number of n-digit primes in which n-1 of the digits are 2's.",
+		"comment": [
+			"The leading digits must be 2's and only the trailing digit can vary.",
+			"For n large a(n) is usually zero.",
+			"a(n) \u003c= 4.  If n \u003e 1 and not a multiple of 3, then a(n) \u003c= 2.  It appears that a(n) \u003c= 1 for n \u003e 3. - _Chai Wah Wu_, Dec 26 2015"
+		],
+		"link": [
+			"Dana Jacobsen, \u003ca href=\"/A266141/b266141.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e (first 1500 terms from Michael De Vlieger and Robert G. Wilson v)"
+		],
+		"example": [
+			"a(3) = 3 since 223, 227 and 229 are all primes."
+		],
+		"mathematica": [
+			"d = 2; Array[Length@ Select[d (10^# - 1)/9 + (Range[0, 9] - d), PrimeQ] \u0026, 100]"
+		],
+		"program": [
+			"(Python)",
+			"from sympy import isprime",
+			"def A266141(n):",
+			"    return 4 if n==1 else sum(1 for d in '1379' if isprime(int('2'*(n-1)+d))) # _Chai Wah Wu_, Dec 26 2015",
+			"(Perl) use ntheory \":all\"; sub a266141 { my $n=shift; return 4 if $n==1; 0+scalar(grep{is_prime(\"2\"x($n-1).$_)} 1,3,7,9); } say a266141($_) for 1..20; # _Dana Jacobsen_, Dec 27 2015"
+		],
+		"xref": [
+			"Cf. A265733, A266142, A266143, A266144, A266145, A266146, A266147, A266148, A266149, A084832, A096506, A099409, A099410."
+		],
+		"keyword": "base,nonn",
+		"offset": "1,1",
+		"author": "_Michael De Vlieger_ and _Robert G. Wilson v_, Dec 21 2015",
+		"references": 9,
+		"revision": 25,
+		"time": "2019-03-02T21:03:09-05:00",
+		"created": "2015-12-26T03:51:01-05:00"
+	},
+	{
+		"number": 269027,
+		"data": "0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1",
+		"name": "Parity of the number of 1's in A039724(n).",
+		"comment": [
+			"An analog of Thue-Morse sequence in base -2: a(n) is the parity of number of 1's in the extension of n in negabinary (A039724).",
+			"Conjecture. Let A_k denote the first 2^k terms; then A_0={0} and for even k\u003e=0, A_(k+1)= A_kB_k, where B_k is obtained from A_k by complementing its 0's and 1's; for odd k\u003e=1, A_(k+1)= A_kC_k, where C_k is obtained from A_k by complementing its last (2/3)*(2^(k-1)-1) 0's and 1's.",
+			"For example,A_2={0,1,0,1}. Then B_2={1,0,1,0} and A_3={0,1,0,1,1,0,1,0}; further, C_3 is obtained from A_3 complementing its last 2 0's and 1's. So, A_4={0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,1}.",
+			"Theorem. Conjecture is true. - _Vladimir Shevelev_, Feb 20 2016",
+			"From _Vladimir Shevelev_, Feb 18 2016: (Start)",
+			"Theorem: The sequence is cubefree.",
+			"Proof: First note that there are no three consecutive equal terms - this follows from the formula suggested by _Robert Israel_ (see below) which was proved in the Shevelev link.",
+			"The sequence is cubefree if it does not contain a subsequence of the form XXX. Here we consider only one of several cases (the others are handled in a similar way). Let n==0 (mod 4), s==2 or 3 (mod 4). For example, if s=2, consider XXX with positions (4*k,4*k+1)(4*k+2,4*k+3)(4*k+4,4*k+5).",
+			"Suppose a(4*k)=a(4*k+2)=a(4*k+4), then a(k)=1-a(k+1)=a(k+1), a contradiction; if s=3, consider XXX with positions (4*k,4*k+1,4*k+2) (4*k+3,4*k+4,4*k+5) (4*k+6,4*k+7,4*k+8). Then a(4*k)=a(4*k+3)=a(4*k+6), a(k)=a(k+1), and a(4*k+1)=a(4*k+4)=a(4*k+7), 1-a(k)=a(k+1)=a(k).",
+			"  A contradiction. (End)",
+			"In general for odd s\u003e3, n=4*k, let first s=4*m+1, m\u003e=1, s\u003e=5. Let XXX have positions (4*k,...,4*k+s-1)(4*k+s,...,4*k+2*s-1)(4*k+2*s,...,4*k+3*s-1). Consider in the first X a(4*k+3) and in the second X a(4*k+3+s). Then we should have a(4*k+3)=a(4*k+3+s)=a(4*k+4*m+4) or a(k+1)=a(k+m+1). Now in the first X we consider a(4k+4) and in the second X a(4*k+4+s). Then we should have a(4*k+4)=a(4*k+4+4*m+1) or a(k+1)=1-a(k+m+1). So a(k+m+1)= 1-a(k+m+1), a contradiction. Further, if s=4*m+3, m\u003e=1, s\u003e=7, in the same way we obtain a contradiction, choosing in the first X a(4*k)=a(k) and a(4*k+1)=1-a(k), then comparing with a(4*k+4*m+3)=a(k+m+1) and a(4*k+4*m +4)=a(k+m+1) in the second X we obtain a(k+m+1)=a(k) and a(k+m+1)=1-a(k). A contradiction. - _Vladimir Shevelev_, May 08 2017",
+			"Finally consider the general case of even s, also demonstrating it for n=4*k. Let first s=4*m+2, m\u003e=1. Then we have the following 4 pairs of equations:",
+			"  a(4*k+1) = 1-a(k), a(4*k+4*m+3) = a(k+m+1);",
+			"  a(4*k+2) = 1-a(k+1), a(4*k+4*m+4) = a(k+m+1);",
+			"  a(4*k+4) = a(k+1), a(4*k+4*m+6) = 1-a(k+m+2);",
+			"  a(4*k+6) = 1-a(k+2), a(4*k+4*m+8) = a(k+m+2).",
+			"From the first two pairs we find a(k)=a(k+1). From the last two pars we find a(k+1)=a(k+2). So a(k)=a(k+1)=a(k+2), a contradiction. Analogously we prove the considered cases of s when n==1,2,3 (mod 4). The case s = 4*m now is proved easily by a simple induction (in more detail see in [shevelev] link, Section 7). - _Vladimir Shevelev_, May 11 2017",
+			"Note that the sequence has two additional common properties with the Thue-Morse sequence (cf. [Offner] link). 1) In the [Shevelev] link we show that a(2*n)=1-a(2*n+1). Thus if a(n)= a(n+1), then n should be odd. 2) Show also that in any 5 consecutive terms there must be 2 consecutive equal terms. Indeed, in other cases we should have either consecutive terms 10101 or 01010. Consider the case that the first term has position 4*k (other cases can be dealt with in the same way). Then in the first case we should have a(4*k) =a(k)=1, ... , a(4*k+3)=a(k+1)=0, a(4*k+4)= a(k+1)=1, a contradiction (and the same contradiction for the second case). - _Vladimir Shevelev_, May 14 2017",
+			"Consider the constant G=0.0101101001011..._2 which is obtained by the concatenated terms {a(n)} and interpreted as a binary real number G. Theorem. G is transcendental number. A proof one is given in the [shevelev] link, Section 9. - _Vladimir Shevelev_, May 24 2017",
+			"If W(n) is the infinite word formed from the terms {a(n)} and M is the morphism {0 -\u003e 1001, 1 -\u003e 0110} then M(W(n)) = 10|W(n). - _Charlie Neder_, Jun 10 2019"
+		],
+		"link": [
+			"Peter J. C. Moses, \u003ca href=\"/A269027/b269027.txt\"\u003eTable of n, a(n) for n = 0..2047\u003c/a\u003e",
+			"C. D. Offner, \u003ca href=\"http://www.rw.cdl.uni-saarland.de/~joba/Info3/material/quadratfrei.pdf\"\u003eRepetitions of Words and the Thue-Morse sequence\u003c/a\u003e.",
+			"Jeffrey Shallit, Sonja Linghui Shan, and Kai Hsiang Yang, \u003ca href=\"https://arxiv.org/abs/2208.06025\"\u003eAutomatic Sequences in Negative Bases and Proofs of Some Conjectures of Shevelev\u003c/a\u003e, arXiv:2208.06025 [cs.FL], 2022.",
+			"Vladimir Shevelev, \u003ca href=\"https://arxiv.org/abs/1603.04434\"\u003eTwo analogs of Thue-Morse sequence\u003c/a\u003e, arXiv:1603.04434 [math.NT], 2016.",
+			"Eric Weisstein, \u003ca href=\"https://mathworld.wolfram.com/Negabinary.html\"\u003eNegabinary\u003c/a\u003e (MathWorld)"
+		],
+		"formula": [
+			"The conjecture in the comment is equivalent to the following formula: for odd k\u003e=1 and 0 \u003c= m \u003c 2^k - (2/3)*(2^(k-1)-1), a(m+2^k)=a(m);",
+			"while if 2^k - (2/3)*(2^(k-1)-1) \u003c=m \u003c 2^k,",
+			"a(m+2^k)=1-a(m); for even k\u003e=2 and 2^(k-1) \u003c= m \u003c 2^k, a(m+2^k) = 1-a(m).",
+			"From _Robert Israel_, Feb 24 2016: (Start)",
+			"a(4k) = a(k).",
+			"a(4k+1) = 1 - a(k).",
+			"a(4k+2) = 1 - a(k+1).",
+			"a(4k+3) = a(k+1).",
+			"G.f. g(x) satisfies g(x) = x/(1-x+x^2-x^3)-(1-x-x^2+x^3)*g(x^4)/x^2. (End)",
+			"a(n) = A268643(A039724(n)) mod 2 = A000035(A268643(A039724(n))). - _Robert Israel_, Feb 28 2016",
+			"a(n) = A010060(A005351(n)). - _Alan Michael Gómez Calderón_, Oct 10 2025"
+		],
+		"maple": [
+			"f:= proc(n) option remember; local r;",
+			"r:= round(n/4);",
+			"if (n-4*r) mod 3 = 1 then 1-procname(r) else procname(r) fi",
+			"end proc:",
+			"f(0):= 0:",
+			"seq(f(i),i=0..100); # _Robert Israel_, Feb 24 2016"
+		],
+		"mathematica": [
+			"With[{b = 2}, Table[Boole@ OddQ@ # \u0026@ Count[Rest@ Reverse@ Mod[#, b] \u0026@ NestWhileList[(# - Mod[#, b])/-b \u0026, n, # != 0 \u0026], 1], {n, 0, 106}]] (* _Michael De Vlieger_, May 08 2017 *)"
+		],
+		"xref": [
+			"Cf. A000035, A005351, A010060, A039724, A268411(quint-free sequence), A268643, A268865, A268866, A269003.",
+			"Cf. A268272 (positions of 0s), A268273 (positions of 1s)."
+		],
+		"keyword": "nonn,base",
+		"offset": "0",
+		"author": "_Vladimir Shevelev_, Feb 18 2016",
+		"ext": [
+			"More terms from _Peter J. C. Moses_, Feb 18 2016"
+		],
+		"references": 9,
+		"revision": 115,
+		"time": "2025-11-05T15:22:31-05:00",
+		"created": "2016-03-25T23:05:17-04:00"
+	},
+	{
+		"number": 341774,
+		"data": "1,0,0,1,0,0,1,0,0,2,0,0,1,0,0,1,0,0,1,1,0,1,1,0,0,1,0,1,1,0,0,1,0,0,1,0,0,2,1,0,1,1,0,1,0,0,1,1,0,0,0,0,1,1,0,1,1,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1,1,1,1,0,0,2,0,0,0,0,0,2,0,0,1,1,0,2,0,0,2",
+		"name": "Number of partitions of n into 3 nonzero tetrahedral numbers.",
+		"xref": [
+			"Cf. A000292, A023533, A024692, A063993, A068980, A341775, A341776, A341777, A341778."
+		],
+		"keyword": "nonn",
+		"offset": "3,10",
+		"author": "_Ilya Gutkovskiy_, Feb 19 2021",
+		"references": 9,
+		"revision": 5,
+		"time": "2021-02-19T19:48:40-05:00",
+		"created": "2021-02-19T19:48:40-05:00"
+	}
+]

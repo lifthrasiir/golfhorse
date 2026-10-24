@@ -1,0 +1,566 @@
+[
+	{
+		"number": 4526,
+		"data": "0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,30,30,31,31,32,32,33,33,34,34,35,35,36,36",
+		"name": "Nonnegative integers repeated, floor(n/2).",
+		"comment": [
+			"Number of elements in the set {k: 1 \u003c= 2k \u003c= n}.",
+			"Dimension of the space of weight 2n+4 cusp forms for Gamma_0(2).",
+			"Dimension of the space of weight 1 modular forms for Gamma_1(n+1).",
+			"Number of ways 2^n is expressible as r^2 - s^2 with s \u003e 0. Proof: (r+s) and (r-s) both should be powers of 2, even and distinct hence a(2k) = a(2k-1) = (k-1) etc. - _Amarnath Murthy_, Sep 20 2002",
+			"Lengths of sides of Ulam square spiral; i.e., lengths of runs of equal terms in A063826. - _Donald S. McDonald_, Jan 09 2003",
+			"Number of partitions of n into two parts. A008619 gives partitions of n into at most two parts, so A008619(n) = a(n) + 1 for all n \u003e= 0. Partial sums are A002620 (Quarter-squares). - _Rick L. Shepherd_, Feb 27 2004",
+			"a(n+1) is the number of 1's in the binary expansion of the Jacobsthal number A001045(n). - _Paul Barry_, Jan 13 2005",
+			"Number of partitions of n+1 into two distinct (nonzero) parts. Example: a(8) = 4 because we have [8,1],[7,2],[6,3] and [5,4]. - _Emeric Deutsch_, Apr 14 2006",
+			"Complement of A000035, since A000035(n)+2*a(n) = n. Also equal to the partial sums of A000035. - _Hieronymus Fischer_, Jun 01 2007",
+			"Number of binary bracelets of n beads, two of them 0. For n \u003e= 2, a(n-2) is the number of binary bracelets of n beads, two of them 0, with 00 prohibited. - _Washington Bomfim_, Aug 27 2008",
+			"Let A be the Hessenberg n X n matrix defined by: A[1,j] = j mod 2, A[i,i]:=1, A[i,i-1] = -1, and A[i,j] = 0 otherwise. Then, for n \u003e= 1, a(n+1) = (-1)^n det(A). - _Milan Janjic_, Jan 24 2010",
+			"From _Clark Kimberling_, Mar 10 2011: (Start)",
+			"Let RT abbreviate rank transform (A187224). Then",
+			"RT(this sequence) = A187484;",
+			"RT(this sequence without 1st term) = A026371;",
+			"RT(this sequence without 1st 2 terms) = A026367;",
+			"RT(this sequence without 1st 3 terms) = A026363. (End)",
+			"The diameter (longest path) of the n-cycle. - _Cade Herron_, Apr 14 2011",
+			"For n \u003e= 3, a(n-1) is the number of two-color bracelets of n beads, three of them are black, having a diameter of symmetry. - _Vladimir Shevelev_, May 03 2011",
+			"Pelesko (2004) refers erroneously to this sequence instead of A008619. - _M. F. Hasler_, Jul 19 2012",
+			"Number of degree 2 irreducible characters of the dihedral group of order 2(n+1). - _Eric M. Schmidt_, Feb 12 2013",
+			"For n \u003e= 3 the sequence a(n-1) is the number of non-congruent regions with infinite area in the exterior of a regular n-gon with all diagonals drawn. See A217748. - _Martin Renner_, Mar 23 2013",
+			"a(n) is the number of partitions of 2n into exactly 2 even parts. a(n+1) is the number of partitions of 2n into exactly 2 odd parts. This just rephrases the comment of E. Deutsch above. - _Wesley Ivan Hurt_, Jun 08 2013",
+			"Number of the distinct rectangles and square in a regular n-gon is a(n/2) for even n and n \u003e= 4. For odd n, such number is zero, see illustration in link. - _Kival Ngaokrajang_, Jun 25 2013",
+			"x-coordinate from the image of the point (0,-1) after n reflections across the lines y = n and y = x respectively (alternating so that one reflection is applied on each step): (0,-1) -\u003e (0,1) -\u003e (1,0) -\u003e (1,2) -\u003e (2,1) -\u003e (2,3) -\u003e ... . - _Wesley Ivan Hurt_, Jul 12 2013",
+			"a(n) is the number of partitions of 2n into exactly two distinct odd parts. a(n-1) is the number of partitions of 2n into exactly two distinct even parts, n \u003e 0. - _Wesley Ivan Hurt_, Jul 21 2013",
+			"a(n) is the number of permutations of length n avoiding 213, 231 and 312, or avoiding 213, 312 and 321 in the classical sense which are breadth-first search reading words of increasing unary-binary trees. For more details, see the entry for permutations avoiding 231 at A245898. - _Manda Riehl_, Aug 05 2014",
+			"Also a(n) is the number of different patterns of 2-color, 2-partition of n. - _Ctibor O. Zizka_, Nov 19 2014",
+			"Minimum in- and out-degree for a directed K_n (see link). - _Jon Perry_, Nov 22 2014",
+			"a(n) is also the independence number of the triangular graph T(n). - _Luis Manuel Rivera Martínez_, Mar 12 2015",
+			"For n \u003e= 3, a(n+4) is the least positive integer m such that every m-element subset of {1,2,...,n} contains distinct i, j, k with i + j = k (equivalently, with i - j = k). - _Rick L. Shepherd_, Jan 24 2016",
+			"More generally, the ordinary generating function for the integers repeated k times is x^k/((1 - x)(1 - x^k)). - _Ilya Gutkovskiy_, Mar 21 2016",
+			"a(n) is the number of numbers of the form F(i)*F(j) between F(n+3) and F(n+4), where 2 \u003c i \u003c j and F = A000045 (Fibonacci numbers). - _Clark Kimberling_, May 02 2016",
+			"The arithmetic function v_2(n,2) as defined in A289187. - _Robert Price_, Aug 22 2017",
+			"a(n) is also the total domination number of the (n-3)-gear graph. - _Eric W. Weisstein_, Apr 07 2018",
+			"Consider the numbers 1, 2, ..., n; a(n) is the largest integer t such that these numbers can be arranged in a row so that all consecutive terms differ by at least t. Example: a(6) = a(7) = 3, because of respectively (4, 1, 5, 2, 6, 3) and (1, 5, 2, 6, 3, 7, 4) (see link BMO - Problem 2). - _Bernard Schott_, Mar 07 2020",
+			"a(n-1) is also the number of integer-sided triangles whose sides a \u003c b \u003c c are in arithmetic progression with a middle side b = n (see A307136). Example, for b = 4, there exists a(3) = 1 such triangle corresponding to Pythagorean triple (3, 4, 5). For the triples, miscellaneous properties and references, see A336750. - _Bernard Schott_, Oct 15 2020",
+			"For n \u003e= 1, a(n-1) is the greatest remainder on division of n by any k in 1..n. - _David James Sycamore_, Sep 05 2021",
+			"Number of incongruent right triangles that can be formed from the vertices of a regular n-gon is given by a(n/2) for n even. For n odd such number is zero. For a regular n-gon, the number of incongruent triangles formed from its vertices is given by A069905(n). The number of incongruent acute triangles is given by A005044(n). The number of incongruent obtuse triangles is given by A008642(n-4) for n \u003e 3 otherwise 0, with offset 0. - _Frank M Jackson_, Nov 26 2022",
+			"The inverse binomial transform is 0, 0, 1, -2, 4, -8, 16, -32, ... (see A122803). - _R. J. Mathar_, Feb 25 2023",
+			"a(n) is superadditive, that is a(m+n) \u003e= a(m)+a(n), proved by considering even and odd indices. - _Branko Curgus_, Sep 09 2025",
+			"a(n) is the value of k such that binomial(n,k) is maximal. - _Stefano Spezia_, Apr 05 2026"
+		],
+		"reference": [
+			"G. L. Alexanderson et al., The William Powell Putnam Mathematical Competition - Problems and Solutions: 1965-1984, M.A.A., 1985; see Problem A-1 of 27th Competition.",
+			"Miklos Bona, Introduction to Enumerative and Analytic Combinatorics, CRC Press, 2025, p. 352.",
+			"L. Comtet, Advanced Combinatorics, Reidel, 1974, p. 120, P(n,2).",
+			"Graham, Knuth and Patashnik, Concrete Mathematics, Addison-Wesley, NY, 1989, page 77 (partitions of n into at most 2 parts)."
+		],
+		"link": [
+			"David Wasserman, \u003ca href=\"/A004526/b004526.txt\"\u003eTable of n, a(n) for n = 0..1000\u003c/a\u003e",
+			"Jonathan Bloom and Nathan McNew, \u003ca href=\"https://arxiv.org/abs/1908.03953\"\u003eCounting pattern-avoiding integer partitions\u003c/a\u003e, arXiv:1908.03953 [math.CO], 2019.",
+			"Thomas Bloom, \u003ca href=\"https://www.erdosproblems.com/982\"\u003eProblem 982\u003c/a\u003e, Erdős Problems.",
+			"British Mathematical Olympiad, \u003ca href=\"https://bmos.ukmt.org.uk/home/bmo1-2012.pdf\"\u003e2011/2012 - Round 1 - Problem 2\u003c/a\u003e.",
+			"Shalosh B. Ekhad and Doron Zeilberger, \u003ca href=\"https://arxiv.org/abs/1901.08172\"\u003eIn How many ways can I carry a total of n coins in my two pockets, and have the same amount in both pockets?\u003c/a\u003e, arXiv:1901.08172 [math.CO], 2019.",
+			"Erdős problems database contributors, \u003ca href=\"https://github.com/teorth/erdosproblems/blob/main/README.md#table\"\u003eErdős problem database\u003c/a\u003e, see no. 982.",
+			"Ricardo Gómez Aíza, \u003ca href=\"https://arxiv.org/abs/2402.16111\"\u003eTrees with flowers: A catalog of integer partition and integer composition trees with their asymptotic analysis\u003c/a\u003e, arXiv:2402.16111 [math.CO], 2024. See p. 23.",
+			"Andreas M. Hinz and Paul K. Stockmeyer, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL25/Hinz/hinz5.html\"\u003ePrecious Metal Sequences and Sierpinski-Type Graphs\u003c/a\u003e, J. Int. Seq. 25 (2022), Art. 22.4.8.",
+			"Zachary Hoelscher and Eyvindur Ari Palsson, \u003ca href=\"https://arxiv.org/abs/2011.14502\"\u003eCounting Restricted Partitions of Integers into Fractions: Symmetry and Modes of the Generating Function and a Connection to omega(t)\u003c/a\u003e, arXiv:2011.14502 [math.NT], 2020.",
+			"Kival Ngaokrajang, \u003ca href=\"/A004526/a004526.jpg\"\u003eThe distinct rectangles and square in a regular n-gon for n = 4..18\u003c/a\u003e.",
+			"John A. Pelesko, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL7/Pelesko/pel11.html\"\u003eGeneralizing the Conway-Hofstadter $10,000 Sequence\u003c/a\u003e, J. Int. Seq. 7 (2004), Art. 04.3.5.",
+			"Jon Perry, \u003ca href=\"/A004526/a004526.pdf\"\u003eSquare of a directed graph\u003c/a\u003e, 2013.",
+			"William A. Stein, \u003ca href=\"https://wstein.org/Tables/dimskg0n.gp\"\u003eDimensions of the spaces S_k(Gamma_0(N))\u003c/a\u003e.",
+			"William A. Stein, \u003ca href=\"https://wstein.org/Tables/\"\u003eThe modular forms database\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/GearGraph.html\"\u003eGear Graph\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PrimePartition.html\"\u003ePrime Partition\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/TotalDominationNumber.html\"\u003eTotal Domination Number\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/O#Olympiads\"\u003eIndex to sequences related to Olympiads\u003c/a\u003e",
+			"\u003ca href=\"/index/Rec#order_03\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (1,1,-1)."
+		],
+		"formula": [
+			"G.f.: x^2/((1+x)*(x-1)^2).",
+			"a(n) = floor(n/2).",
+			"a(n) = ceiling((n-1)/2). - _Eric W. Weisstein_, Jan 11 2024",
+			"a(n) = 1 + a(n-2).",
+			"a(n) = a(n-1) + a(n-2) - a(n-3).",
+			"a(2*n) = a(2*n+1) = n.",
+			"a(n+1) = n - a(n). - _Henry Bottomley_, Jul 25 2001",
+			"For n \u003e 0, a(n+1) = Sum_{i=1..n} (1/2)/cos(Pi*(2*i-(1-(-1)^n)/2)/(2*n+1)). - _Benoit Cloitre_, Oct 11 2002 [Corrected by _Alper Ferudun_, Oct 19 2026]",
+			"a(n) = (2*n-1)/4 + (-1)^n/4; a(n+1) = Sum_{k=0..n} k*(-1)^(n+k). - _Paul Barry_, May 20 2003",
+			"E.g.f.: ((2*x-1)*exp(x) + exp(-x))/4. - _Paul Barry_, Sep 03 2003",
+			"G.f.: (1/(1-x)) * Sum_{k \u003e= 0} t^2/(1-t^4) where t = x^2^k. - _Ralf Stephan_, Feb 24 2004",
+			"a(n+1) = A000120(A001045(n)). - _Paul Barry_, Jan 13 2005",
+			"a(n) = (n-(1-(-1)^n)/2)/2 = (1/2)*(n-|sin(n*Pi/2)|). Likewise: a(n) = (n-A000035(n))/2. Also: a(n+1) = Sum_{k=0..n} A000035(k). - _Hieronymus Fischer_, Jun 01 2007 [Corrected by _Alper Ferudun_, Oct 19 2026]",
+			"The expression floor((x^2-1)/(2*x)) (x \u003e= 1) produces this sequence. - _Mohammad K. Azarian_, Nov 08 2007; corrected by _M. F. Hasler_, Nov 17 2008",
+			"a(n+1) = A002378(n) - A035608(n). - _Reinhard Zumkeller_, Jan 27 2010",
+			"a(n+1) = A002620(n+1) - A002620(n) = floor((n+1)/2)*ceiling((n+1)/2) - floor(n^2/4). - _Jonathan Vos Post_, May 20 2010",
+			"For n \u003e= 2, a(n) = floor(log_2(2^a(n-1) + 2^a(n-2))). - _Vladimir Shevelev_, Jun 22 2010",
+			"a(n) = A180969(2,n). - _Adriano Caroli_, Nov 24 2010",
+			"A001057(n-1) = (-1)^n*a(n), n \u003e 0. - _M. F. Hasler_, Jul 19 2012",
+			"a(n) = A008615(n) + A002264(n). - _Reinhard Zumkeller_, Apr 28 2014",
+			"Euler transform of length 2 sequence [1, 1]. - _Michael Somos_, Jul 03 2014",
+			"For n\u003e3, a(n) * a(n-1) = Sum_{k=0...n-1} a(k). - _Benjamin W P Cornish_, Mar 01 2026"
+		],
+		"example": [
+			"G.f. = x^2 + x^3 + 2*x^4 + 2*x^5 + 3*x^6 + 3*x^7 + 4*x^8 + 4*x^9 + 5*x^10 + ..."
+		],
+		"maple": [
+			"A004526 := n-\u003efloor(n/2); seq(floor(i/2),i=0..50);"
+		],
+		"mathematica": [
+			"Table[(2n - 1)/4 + (-1)^n/4, {n, 0, 70}] (* _Stefan Steinerberger_, Apr 02 2006 *)",
+			"(* Alternative: *)",
+			"f[n_] := If[OddQ[n], (n - 1)/2, n/2]; Array[f, 74, 0] (* _Robert G. Wilson v_, Apr 20 2012 *)",
+			"(* Alternative: *)",
+			"With[{c=Range[0,40]},Riffle[c,c]] (* _Harvey P. Dale_, Aug 26 2013 *)",
+			"(* Alternative: *)",
+			"CoefficientList[Series[x^2/(1 - x - x^2 + x^3), {x, 0, 75}], x] (* _Robert G. Wilson v_, Feb 05 2015 *)",
+			"(* Alternative: *)",
+			"LinearRecurrence[{1, 1, -1}, {0, 0, 1}, 75] (* _Robert G. Wilson v_, Feb 05 2015 *)",
+			"(* Alternative: *)",
+			"Floor[Range[0, 40]/2] (* _Eric W. Weisstein_, Apr 07 2018 *)"
+		],
+		"program": [
+			"(PARI) a(n)=n\\2 /* _Jaume Oliver Lafont_, Mar 25 2009 */",
+			"(PARI) x='x+O('x^100); concat([0, 0], Vec(x^2/((1+x)*(x-1)^2))) \\\\ _Altug Alkan_, Mar 21 2016",
+			"(Haskell)",
+			"a004526 = (`div` 2)",
+			"a004526_list = concatMap (\\x -\u003e [x, x]) [0..]",
+			"-- _Reinhard Zumkeller_, Jul 27 2012",
+			"(Maxima) makelist(floor(n/2),n,0,50); /* _Martin Ettl_, Oct 17 2012 */",
+			"(SageMath) def a(n) : return( dimension_cusp_forms( Gamma0(2), 2*n+4) ); # _Michael Somos_, Jul 03 2014",
+			"(SageMath) def a(n) : return( dimension_modular_forms( Gamma1(n+1), 1) ); # _Michael Somos_, Jul 03 2014",
+			"(Magma) [Floor(n/2): n in [0..100]]; // _Vincenzo Librandi_, Nov 19 2014",
+			"(Python)",
+			"def a(n): return n//2",
+			"print([a(n) for n in range(74)]) # _Michael S. Branicky_, Apr 30 2022"
+		],
+		"xref": [
+			"a(n+2) = A008619(n). See A008619 for more references.",
+			"A001477(n) = a(n+1)+a(n). A000035(n) = a(n+1)-a(n).",
+			"a(n) = A008284(n, 2), n \u003e= 1.",
+			"Zero followed by the partial sums of A000035.",
+			"Column 2 of triangle A094953. Second row of A180969.",
+			"Cf. A002264, A002265, A002266, A010761, A010762, A110532, A110533.",
+			"Partial sums: A002620. Other related sequences: A010872, A010873, A010874.",
+			"Cf. similar sequences of the integers repeated k times: A001477 (k = 1), this sequence (k = 2), A002264 (k = 3), A002265 (k = 4), A002266 (k = 5), A152467 (k = 6), A132270 (k = 7), A132292 (k = 8), A059995 (k = 10).",
+			"Cf. A289187, A139756 (binomial transf).",
+			"Cf. A307136, A336750."
+		],
+		"keyword": "nonn,easy,core,nice,changed",
+		"offset": "0,5",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Partially edited by _Joerg Arndt_, Mar 11 2010, and _M. F. Hasler_, Jul 19 2012"
+		],
+		"references": 514,
+		"revision": 441,
+		"time": "2026-10-20T15:26:58-04:00",
+		"created": "1996-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 140106,
+		"data": "0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,30,30,31,31,32,32,33,33,34,34,35,35,36,36,37",
+		"name": "Number of noncongruent diagonals in a regular n-gon.",
+		"comment": [
+			"Number of double-stars (diameter 3 trees) with n nodes. For n \u003e= 3, number of partitions of n-2 into two parts. - _Washington Bomfim_, Feb 12 2011",
+			"Number of roots of the n-th Bernoulli polynomial in the left half-plane. - _Michel Lagneau_, Nov 08 2012",
+			"From _Gus Wiseman_, Oct 17 2020: (Start)",
+			"Also the number of 3-part non-strict integer partitions of n - 1. The Heinz numbers of these partitions are given by A285508. The version for partitions of any length is A047967, with Heinz numbers A013929. The a(4) = 1 through a(15) = 6 partitions are (A = 10, B = 11, C = 12):",
+			"  111  211  221  222  322  332  333  433  443  444  544  554",
+			"            311  411  331  422  441  442  533  552  553  644",
+			"                      511  611  522  622  551  633  661  662",
+			"                                711  811  722  822  733  833",
+			"                                          911  A11  922  A22",
+			"                                                    B11  C11",
+			"(End)",
+			"Also the number of n-bit fixed points of the binary Kaprekar map (i.e., the number of n-bit terms in A163205). - _Dieter Renz_, Aug 25 2026"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A140106/b140106.txt\"\u003eTable of n, a(n) for n = 1..5000\u003c/a\u003e",
+			"Washington Bomfim, \u003ca href=\"https://oeis.org/wiki/File:Ff2.png\"\u003eDouble-star corresponding to the partition [3,7]\u003c/a\u003e",
+			"\u003ca href=\"/index/Rec#order_03\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (1,1,-1).",
+			"\u003ca href=\"/index/Tra#trees\"\u003eIndex entries for sequences related to trees\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = floor((n-2)/2), for n \u003e 1, otherwise 0. - _Washington Bomfim_, Feb 12 2011",
+			"G.f.: x^4/(1-x-x^2+x^3). - _Colin Barker_, Jan 31 2012",
+			"a(n) = floor(A129194(n-1)/A022998(n)), for n \u003e 1. - _Paul Curtz_, Jul 23 2017",
+			"a(n) = A001399(n-3) - A001399(n-6). Compare to A007997(n) = A001399(n-3) + A001399(n-6). - _Gus Wiseman_, Oct 17 2020"
+		],
+		"example": [
+			"The square (n=4) has two congruent diagonals; so a(4)=1. The regular pentagon also has congruent diagonals; so a(5)=1. Among all the diagonals in a regular hexagon, there are two noncongruent ones; hence a(6)=2, etc."
+		],
+		"maple": [
+			"with(numtheory): for n from 1 to 80 do:it:=0:",
+			"y:=[fsolve(bernoulli(n,x) , x, complex)] : for m from 1 to nops(y) do : if Re(y[m])\u003c0 then it:=it+1:else fi:od: printf(`%d, `,it):od:"
+		],
+		"mathematica": [
+			"a[1]=0; a[n_?OddQ] := (n-3)/2; a[n_] := n/2-1; Array[a, 100] (* _Jean-François Alcover_, Nov 17 2015 *)"
+		],
+		"program": [
+			"(PARI) a(n)=if(n\u003e1,n\\2-1,0) \\\\ _Charles R Greathouse IV_, Oct 16 2015",
+			"(Magma)",
+			"A140106:= func\u003c n | n eq 1 select 0 else Floor((n-2)/2) \u003e;",
+			"[A140106(n): n in [1..80]]; // _G. C. Greubel_, Feb 10 2023",
+			"(SageMath)",
+			"def A140106(n): return 0 if (n==1) else (n-2)//2",
+			"[A140106(n) for n in range(1,81)] # _G. C. Greubel_, Feb 10 2023",
+			"(Python)",
+			"def A140106(n): return n-2\u003e\u003e1 if n\u003e1 else 0 # _Chai Wah Wu_, Sep 18 2023"
+		],
+		"xref": [
+			"Cf. A000554, A007304, A007997, A013929, A022998.",
+			"Cf. A047967, A129194, A235451, A285508, A321773.",
+			"A001399(n-3) = A069905(n) = A211540(n+2) counts 3-part partitions.",
+			"Essentially the same as A004526 and A123108.",
+			"Cf. A163205."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,6",
+		"author": "_Andrew McFarland_, Jun 03 2008",
+		"ext": [
+			"More terms from _Joseph Myers_, Sep 05 2009"
+		],
+		"references": 23,
+		"revision": 70,
+		"time": "2026-08-26T20:56:48-04:00",
+		"created": "2008-06-29T03:00:00-04:00"
+	},
+	{
+		"number": 23961,
+		"data": "0,4,7,0,2,4,6,8,0,1,3,4,6,7,8,0,1,2,3,4,5,6,7,8,0,0,1,2,3,4,5,6,7,8,9,0,0,1,2,3,4,4,5,6,7,7,8,9,0,0,1,2,2,3,4,4,5,6,6,7,8,8,9,0,0,1,1,2,3,3,4,4,5,6,6,7,7,8,8,9,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,0,0,0,1,1,2",
+		"name": "First digit after decimal point of square root of n.",
+		"comment": [
+			"When n is a square, a(n) is equal to 0, but the converse is not true, see A034096. - _Michel Marcus_, Sep 21 2015"
+		],
+		"link": [
+			"Nathaniel Johnston, \u003ca href=\"/A023961/b023961.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A010879(A000196(100*n)). - _Robert Israel_, Jul 30 2015"
+		],
+		"example": [
+			"sqrt(1) = 1.00000000... hence a(1) = 0.",
+			"sqrt(2) = 1.41421356... hence a(2) = 4.",
+			"sqrt(3) = 1.73205080... hence a(3) = 7.",
+			"sqrt(4) = 2.00000000... hence a(4) = 0.",
+			"Note that 26 = 2 * 13 and sqrt(26) = 5.09901951... so a(26) = 0 even though 26 is not a perfect square."
+		],
+		"maple": [
+			"A023961 := proc(n) return floor(10*sqrt(n)) mod 10: end: seq(A023961(n),n=1..100); # _Nathaniel Johnston_, May 04 2011"
+		],
+		"mathematica": [
+			"Array[Function[n, RealDigits[N[Power[n, 1/2], 10], 10] // (#[[1, #[[2]] + 1]]) \u0026], 110]",
+			"fd[n_] := Module[{rd = RealDigits[Sqrt[n], 10, 10]}, First[rd][[Last[rd] + 1]]]; Array[fd, 90] (* _Harvey P. Dale_, Jan 16 2014 *)"
+		],
+		"program": [
+			"(PARI) a(n) = sqrtint(100*n) % 10; \\\\ _Michel Marcus_, Sep 21 2015"
+		],
+		"xref": [
+			"Cf. A111862, A111850, A111851, A111852, A111853, A111854, A111855, A111856, A111857, A111858, A111859."
+		],
+		"keyword": "nonn,easy,base",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_, _Olivier Gérard_",
+		"references": 18,
+		"revision": 38,
+		"time": "2026-01-07T20:41:23-05:00",
+		"created": "1998-06-14T03:00:00-04:00"
+	},
+	{
+		"number": 90616,
+		"data": "0,0,0,0,1,1,2,2,3,3,4,4,5,5,5,5,7,7,8,8,9,9,9,9,11,11,11,11,12,12,13,13,15,15,16,16,17,17,17,17,19,19,19,19,20,20,21,21,23,23,23,23,24,24,25,25,26,26,27,27,28,28,28,28,31,31,32,32,33,33,33,33,35,35,35,35,36",
+		"name": "Exponent of highest power of 4 dividing n!.",
+		"link": [
+			"Vincenzo Librandi, \u003ca href=\"/A090616/b090616.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A090622(n, 4) = floor(A011371(n)/2) = floor((floor(n/2) + floor(n/4) + floor(n/8) + floor(n/16) + ...)/2).",
+			"a(n) = A235127(n!). - _R. J. Mathar_, Jul 08 2021"
+		],
+		"example": [
+			"a(6) = 2 since 6! = 720 = 4^2 * 45."
+		],
+		"mathematica": [
+			"IntegerExponent[Range[0, 100]!, 4] (* _Vincenzo Librandi_, Mar 10 2013 *)",
+			"(* Alternative: *)",
+			"a[n_] := Floor[(n - DigitSum[n, 2])/2]; Array[a, 100, 0] (* _Amiram Eldar_, Sep 28 2026 *)"
+		],
+		"program": [
+			"(PARI) a(n) = valuation( n!, 4 ); /* _Joerg Arndt_, Mar 10 2013 */",
+			"(PARI) a(n) = (n - hammingweight(n)) \\ 2; \\\\ _Amiram Eldar_, Sep 28 2026",
+			"(Python)",
+			"def A090616(n): return (n-n.bit_count())\u003e\u003e1 # _Chai Wah Wu_, Jul 09 2022"
+		],
+		"xref": [
+			"Cf. A011371, A054861, A027868, A054896, A090617, A090621, A090622, A235127."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,7",
+		"author": "_Henry Bottomley_, Dec 06 2003",
+		"references": 10,
+		"revision": 28,
+		"time": "2026-09-28T10:30:31-04:00",
+		"created": "2004-02-19T03:00:00-05:00"
+	},
+	{
+		"number": 21895,
+		"data": "0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,9,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,9,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,9,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,9,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,9,0,0,1,1,2,2,3,3,4",
+		"name": "Decimal expansion of 1/891.",
+		"comment": [
+			"Sqrt(161616161616161616161616161616161616) = 12*sqrt(1122334455667789001122334455667789). - _Ryohei Miyadera_, Yosuke Ikeda, Yasushi Kondo, and Yasuhiko Sakaitani, Jan 16 2006"
+		],
+		"reference": [
+			"Albert H. Beiler, Recreations in the theory of numbers, New York, Dover, (2nd ed.) 1966. See p. 59."
+		],
+		"link": [
+			"\u003ca href=\"/index/Rec#order_18\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1)."
+		],
+		"formula": [
+			"G.f.: x^2*(Sum_{i=0..17} floor((i+2)/2)*x^i + x^15 - 9*x^16*(1 + x))/(1 - x^18). - _Stefano Spezia_, Jul 30 2024"
+		],
+		"mathematica": [
+			"Join[{0,0},RealDigits[1/891,10,120][[1]]] (* _Harvey P. Dale_, Sep 26 2020 *)"
+		],
+		"program": [
+			"(PARI) 1/891. \\\\ _Charles R Greathouse IV_, Apr 25 2016"
+		],
+		"xref": [
+			"Cf. A004526."
+		],
+		"keyword": "nonn,cons,easy",
+		"offset": "0,5",
+		"author": "_N. J. A. Sloane_",
+		"references": 7,
+		"revision": 35,
+		"time": "2026-03-01T09:34:48-05:00",
+		"created": "1996-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 14589,
+		"data": "0,0,1,1,2,2,3,3,4,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,0,4,1,5,2,6,3,4,7,0,0,1,1,2,2,3,3,4,8,5,7,6,8,9,0,4,1,5,2,6,0,4,1,5,2,6,3,4,7,5,8,4,10,5,7,6,8,4,7,5,8,6,10,9,7,4,8,5,10,6,0,4,1,5,2,6,0,4,1,5,2,6,3",
+		"name": "Nim function for Take-a-Prime (or Subtract-a-Prime) Game.",
+		"comment": [
+			"The zero positions are given by A025043. - _Nathan Fox_, May 21 2013",
+			"Concerning the January 1997 dissertation of Achim Flammenkamp, his home page (currently http://wwwhomes.uni-bielefeld.de/cgi-bin/cgiwrap/achim/index.cgi) has the link shown below, and a comment that a book was published in July 1997 by Hans-Jacobs-Verlag, Lage, Germany with the title Lange Perioden in Subtraktions-Spielen (ISBN 3-932136-10-1). This is an enlarged study (more than 200 pages) of his dissertation. - _N. J. A. Sloane_, Jul 25 2019",
+			"As noted by Alexis Huet, a(n) \u003c= 11 for all n \u003c= 32452842 (see links). - _Pontus von Brömssen_, Jul 09 2022",
+			"From _Bert Dobbelaere_, Apr 09 2024: (Start)",
+			"For n \u003c= 10^9, a(n) \u003c= 11.",
+			"For even n \u003c= 10^9, if a(n)=0, n is in {0, 10, 34, 100, 310}.",
+			"For even n \u003c= 10^9, if a(n)=1, n is in {2, 12, 36, 102, 312}.",
+			"For even n \u003c= 10^9, if a(n)=2, n is in {4, 14, 38, 104, 314, 1574}.",
+			"For even n \u003c= 10^9, if a(n)=3, n is in {6, 16, 40, 106, 316, 1576, 1996, 5566}.",
+			"The only odd n \u003c= 10^9 for which a(n)=4 is 17.",
+			"The only odd n \u003c= 10^9 for which a(n)=5 is 19.",
+			"The only odd n \u003c= 10^9 for which a(n)=6 is 21.",
+			"The only even n \u003c= 10^9 for which a(n)=7 is 24.",
+			"There are no even n \u003c= 10^9 for which a(n)=8 or a(n)=10.",
+			"There are no odd n \u003c= 10^9 for which a(n)=11. (End)"
+		],
+		"reference": [
+			"R. K. Guy, Unsolved Problems in Number Theory, E26."
+		],
+		"link": [
+			"Eric M. Schmidt, \u003ca href=\"/A014589/b014589.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"Achim Flammenkamp, \u003ca href=\"http://wwwhomes.uni-bielefeld.de/~achim/diss.ps.gz\"\u003eLange Perioden in Subtraktions-Spielen\u003c/a\u003e, Dissertation, Dept. Math., University of Bielefeld, Germany.",
+			"Alexis Huet, \u003ca href=\"https://github.com/ahstat/nim-take-a-prime/blob/master/outputs/primes/nims/primes_32452843.csv\"\u003eFirst 32452843 terms\u003c/a\u003e.",
+			"Alexis Huet, \u003ca href=\"https://ahstat.github.io/Nim-take-a-prime/\"\u003eNim function for take-a-prime game\u003c/a\u003e."
+		],
+		"program": [
+			"(SageMath)",
+			"def A014589_list(max) :",
+			"    res = []",
+			"    for i in range(max+1) :",
+			"        moves = list({res[i-p] for p in prime_range(i+1)})",
+			"        moves.sort()",
+			"        k = len(moves)",
+			"        mex = next((j for j in range(k) if moves[j] != j), k)",
+			"        res.append(mex)",
+			"    return res",
+			"print(A014589_list(50))",
+			"# _Eric M. Schmidt_, Jul 20 2013, corrected _Eric M. Schmidt_, Apr 24 2019"
+		],
+		"xref": [
+			"Cf. A025043, A014586-A014588, A355557."
+		],
+		"keyword": "nonn",
+		"offset": "0,5",
+		"author": "_Achim Flammenkamp_",
+		"references": 6,
+		"revision": 42,
+		"time": "2025-09-22T16:00:23-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 27191,
+		"data": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,2,2,3,3,4,4,5,5,7,7,9,10,13,14,18,20,25,28,35,39,48,54,65,74,89,100,119,135,160,181,213,241,282,320,372,422,490,554,641,726,836,946,1087,1229,1408,1591,1817,2052,2341,2639,3002,3384",
+		"name": "Number of partitions of n into an odd number of parts, the least being 5; also, a(n+5) = number of partitions of n into an even number of parts, each \u003e=5.",
+		"link": [
+			"Vaclav Kotesovec, \u003ca href=\"/A027191/b027191.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A026798(n) - A027197(n). - _Jean-François Alcover_, Feb 06 2020",
+			"G.f.: x^5 * Sum_{k\u003e=0} x^(10*k)/Product_{j=1..2*k} (1-x^j). - _Seiichi Manyama_, May 15 2023",
+			"a(n) ~ Pi^4 * exp(Pi*sqrt(2*n/3)) / (4*3^(3/2)*n^3). - _Vaclav Kotesovec_, Jun 20 2025"
+		],
+		"mathematica": [
+			"b[n_, i_, t_] := b[n, i, t] = If[n == 0, t, If[i \u003e n, 0, b[n, i + 1, t] + b[n - i, i, 1 - t]]];",
+			"a027197[n_] := If[n \u003c 5, 0, b[n - 5, 5, 0]];",
+			"a026798[n_] := SeriesCoefficient[x^5/QPochhammer[x^5, x], {x, 0, n}];",
+			"a[n_] := a026798[n] - a027197[n];",
+			"a /@ Range[55] (* _Jean-François Alcover_, Feb 06 2020, after _Alois P. Heinz_ in A027197 *)"
+		],
+		"xref": [
+			"Cf. A026798, A027197."
+		],
+		"keyword": "nonn",
+		"offset": "1,17",
+		"author": "_Clark Kimberling_",
+		"ext": [
+			"More terms from _Seiichi Manyama_, May 15 2023"
+		],
+		"references": 4,
+		"revision": 25,
+		"time": "2025-06-20T07:22:12-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 180639,
+		"data": "0,0,1,1,2,2,3,3,4,4,5,5,6,7,8,8,9,9,10,10,11,11,12,12,13,14,15,15,16,16,17,17,18,19,20,20,21,22,23,23,24,24,25,25,26,26,27,27,28,29,30,30,31,31,32,32,33,33,34,34,35,36,37,37,38,38,39,40,41,41",
+		"name": "a(n) is the number of integers k \u003c= n that are not solution of phi(x) = k for any x, where phi is the Euler totient function A000010.",
+		"comment": [
+			"Not all integers give the number of integers less than or equal to some k that are prime to k (Euler totient function A000010): the sequence counts how many of them there are up to n."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A180639/b180639.txt\"\u003eTable of n, a(n) for n = 1..1000\u003c/a\u003e",
+			"D. Bressoud, \u003ca href=\"http://www.macalester.edu/~bressoud/books/CNT.m\"\u003eCNT.m\u003c/a\u003e Computational Number Theory Mathematica package."
+		],
+		"formula": [
+			"a(n) = Sum_{k = 1..n} 1-A264739(k). - _Reinhard Zumkeller_, Nov 26 2015",
+			"a(n) = n - A264810(n). - _M. F. Hasler_, Aug 15 2021"
+		],
+		"example": [
+			"a(16) = 8 since 3, 5, 7, 9, 11, 13, 14, 15 are not values of phi(n) for any n \u003c= 16."
+		],
+		"mathematica": [
+			"Needs[\"CNT`\"]; tot = 0; Table[If[PhiInverse[n] == {}, tot++]; tot, {n, 100}]"
+		],
+		"program": [
+			"(Haskell)",
+			"a180639 n = a180639_list !! (n-1)",
+			"a180639_list = scanl1 (+) $ map ((1 -) . a264739) [1..]",
+			"-- _Reinhard Zumkeller_, Nov 26 2015",
+			"(PARI) A180639(n)=sum(k=1,n,!istotient(k)) \\\\ _M. F. Hasler_, Aug 15 2021",
+			"(PARI) A180639_vec(n,s=0)=vector(n,k,s+=!istotient(k)) \\\\ _M. F. Hasler_, Aug 15 2021"
+		],
+		"xref": [
+			"Cf. A000010, A007617.",
+			"Cf. A264739, A264810."
+		],
+		"keyword": "nonn",
+		"offset": "1,5",
+		"author": "_Carmine Suriano_, Sep 14 2010",
+		"ext": [
+			"Definition corrected by _M. F. Hasler_, Sep 01 2021"
+		],
+		"references": 4,
+		"revision": 18,
+		"time": "2021-09-29T08:54:33-04:00",
+		"created": "2010-10-02T03:00:00-04:00"
+	},
+	{
+		"number": 331163,
+		"data": "0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,12,14,15,15,15,15,15,15,15,15,15,17,18,18,18,18,18,18,18,18,18,18,19,20,21,21,21,21,22,23,24,25,25,25,25,25,25,25,25,25,25,25,25,25,27,28,28,28,28,28,28,28,28,28,28,28,28,28,28,29,30,31,31,31,31,31",
+		"name": "a(n) is the number of occurrences of the most frequently seen difference between adjacent digits in the concatenation of a(0) to a(n-1), with a(0) = 0, a(1) = 0.",
+		"comment": [
+			"In the first 10 million terms the most frequently seen digit difference is 1, which leads other digit difference counts for 2589052 terms. The least seen is 9, which only holds the lead for 990 terms and does not become the most frequently seen digit difference until a(23521), after a run of 1228 consecutive terms of 9090. The longest series of unchanging terms begins at a(7727945) = 7040480 which begins a run of 94553 consecutive terms of 7040480."
+		],
+		"link": [
+			"Robert Israel, \u003ca href=\"/A331163/b331163.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"example": [
+			"a(2) = 1 as the concatenation of a(0) and a(1) = '00', and the only adjacent digit difference in '00' is 0, and that difference has occurred one time.",
+			"a(3) = 1 as the adjacent digit differences in '001' are 0 and 1, both of which have occurred one time.",
+			"a(4) = 2 as '0011' contains two pairs of adjacent digits which differ by 0.",
+			"a(22) = 12 as '001122334455667788991010' contains twelve pairs of adjacent digits which differ by 1."
+		],
+		"maple": [
+			"DC:= [0]: last:= 0:",
+			"Res:= 0,0:",
+			"Ct:= Array(0..9):",
+			"Ct[0]:= 1:",
+			"for n from 2 to 100 do",
+			"  v:= max(Ct);",
+			"  Res:= Res, v;",
+			"  L:= [last,op(ListTools:-Reverse(convert(v,base,10)))];",
+			"  DL:= map(abs,L[2..-1]-L[1..-2]);",
+			"  last:= L[-1];",
+			"  for i from 1 to nops(DL) do",
+			"    Ct[DL[i]]:= Ct[DL[i]]+1",
+			"  od;",
+			"od:",
+			"Res; # _Robert Israel_, Jan 16 2020"
+		],
+		"xref": [
+			"Cf. A040115."
+		],
+		"keyword": "nonn,base",
+		"offset": "0,5",
+		"author": "_Scott R. Shannon_, Jan 11 2020",
+		"references": 4,
+		"revision": 13,
+		"time": "2020-01-16T13:12:24-05:00",
+		"created": "2020-01-13T20:35:46-05:00"
+	},
+	{
+		"number": 359216,
+		"data": "0,1,1,0,0,-1,-1,-2,-2,-1,-1,0,0,1,1,2,2,3,3,2,2,1,1,0,0,-1,-1,-2,-2,-3,-3,-4,-4,-3,-3,-2,-2,-1,-1,0,0,1,1,2,2,3,3,4,4,5,5,4,4,3,3,2,2,1,1,0,0,-1,-1,-2,-2,-3,-3,-4,-4,-5,-5,-6,-6,-5,-5,-4",
+		"name": "X-coordinates of a point moving in a counterclockwise undulating spiral in a square grid.",
+		"comment": [
+			"Y-coordinates are given in A359217.",
+			"The undulating spiral is",
+			"   y ^",
+			"     |",
+			"   4 |             25--24",
+			"     |              |   |",
+			"   3 |         27--26  23--22",
+			"     |          |           |",
+			"   2 |     29--28   5---4  21--20",
+			"     |      |       |   |       |",
+			"   1 | 31--30   7---6   3---2  19--18",
+			"     |  |       |           |       |",
+			"   0 | 32--33   8---9   0---1  16--17",
+			"     |      |       |           |       |",
+			"  -1 |     34--35  10--11  14--15  46--47",
+			"     |          |       |   |       |",
+			"  -2 |         36--37  12--13  44--45",
+			"     |              |           |",
+			"  -3 |             38--39  42--43",
+			"     |                  |   |",
+			"  -4 |                 40--41",
+			"     +------------------------------------\u003e",
+			"       -4  -3  -2  -1   0   1   2   3   4 x"
+		],
+		"link": [
+			"Rémy Sigrist, \u003ca href=\"/A359216/b359216.txt\"\u003eTable of n, a(n) for n = 0..10081\u003c/a\u003e",
+			"Hans G. Oberlack, \u003ca href=\"/A359217/a359217.pdf\"\u003eCounterclockwise undulating spiral in a square grid\u003c/a\u003e",
+			"Rémy Sigrist, \u003ca href=\"/A359216/a359216.gp.txt\"\u003ePARI program\u003c/a\u003e",
+			"\u003ca href=\"/index/Con#coordinates_2D_curves\"\u003eIndex entries for sequences related to coordinates of 2D curves\u003c/a\u003e"
+		],
+		"formula": [
+			"a(2*n) = A329116(n). - _Rémy Sigrist_, Apr 01 2023"
+		],
+		"program": [
+			"(PARI) See Links section."
+		],
+		"xref": [
+			"Cf. A329116, A359058, A359217."
+		],
+		"keyword": "sign,walk",
+		"offset": "0,8",
+		"author": "_Hans G. Oberlack_, Dec 21 2022",
+		"references": 4,
+		"revision": 36,
+		"time": "2023-04-01T11:22:41-04:00",
+		"created": "2023-03-13T11:45:54-04:00"
+	}
+]

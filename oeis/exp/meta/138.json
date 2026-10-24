@@ -1,0 +1,223 @@
+[
+	{
+		"number": 123,
+		"id": "M1011 N0378",
+		"data": "1,2,4,6,10,14,20,26,36,46,60,74,94,114,140,166,202,238,284,330,390,450,524,598,692,786,900,1014,1154,1294,1460,1626,1828,2030,2268,2506,2790,3074,3404,3734,4124,4514,4964,5414,5938,6462,7060,7658,8350,9042,9828",
+		"name": "Number of binary partitions: number of partitions of 2n into powers of 2.",
+		"comment": [
+			"Also, a(n) = number of \"non-squashing\" partitions of 2n (or 2n+1), that is, partitions 2n = p_1 + p_2 + ... + p_k with 1 \u003c= p_1 \u003c= p_2 \u003c= ... \u003c= p_k and p_1 + p_2 + ... + p_i \u003c= p_{i+1} for all 1 \u003c= i \u003c k [Hirschhorn and Sellers].",
+			"Row sums of A101566. - _Paul Barry_, Jan 03 2005",
+			"Equals infinite convolution product of [1,2,2,2,2,2,2,2,2] aerated A000079 - 1 times, i.e., [1,2,2,2,2,2,2,2,2] * [1,0,2,0,2,0,2,0,2] * [1,0,0,0,2,0,0,0,2]. - _Mats Granvik_ and _Gary W. Adamson_, Aug 04 2009",
+			"Which can be further decomposed to the infinite convolution product of finally supported sequences, namely [1,1] aerated A000079 - 1 times with multiplicity A000027 + 1 times, i.e., [1,1] * [1,1] * [1,0,1] * [1,0,1] * [1,0,1] * ... (next terms are [1,0,0,0,1] 4 times, etc.). - _Eitan Y. Levine_, Jun 18 2023",
+			"Given A018819 = A000123 with repeats, polcoeff (1, 1, 2, 2, 4, 4, ...) * (1, 1, 1, ...) = (1, 2, 4, 6, 10, ...) = (1, 0, 2, 0, 4, 0, 6, ...) * (1, 2, 2, 2, ...). - _Gary W. Adamson_, Dec 16 2009",
+			"Let M = an infinite lower triangular matrix with (1, 2, 2, 2, ...) in every column shifted down twice. A000123 = lim_{n-\u003einfinity} M^n, the left-shifted vector considered as a sequence. Replacing (1, 2, 2, 2, ...) with (1, 3, 3, 3, ...) and following the same procedure, we obtain A171370: (1, 3, 6, 12, 18, 30, 42, 66, 84, 120, ...). - _Gary W. Adamson_, Dec 06 2009",
+			"First differences of the sequence are (1, 2, 2, 4, 4, 6, 6, 10, ...), A018819, i.e., the sequence itself with each term duplicated except for the first one (unless a 0 is prefixed before taking the first differences), as shown by the formula a(n) - a(n-1) = a(floor(n/2)), valid for all n including n = 0 if we let a(-1) = 0. - _M. F. Hasler_, Feb 19 2019",
+			"Sum over k \u003c= n of number of partitions of k into powers of 2, A018819. - _Peter Munn_, Feb 21 2020"
+		],
+		"reference": [
+			"G. E. Andrews, The Theory of Partitions, Addison-Wesley, 1976.",
+			"R. F. Churchhouse, Binary partitions, pp. 397-400 of A. O. L. Atkin and B. J. Birch, editors, Computers in Number Theory. Academic Press, NY, 1971.",
+			"G. Everest, A. van der Poorten, I. Shparlinski and T. Ward, Recurrence Sequences, Amer. Math. Soc., 2003; see esp. p. 255.",
+			"H. Gupta, A simple proof of the Churchhouse conjecture concerning binary partitions, Indian J. Pure Appl. Math. 3 (1972), 791-794.",
+			"H. Gupta, A direct proof of the Churchhouse conjecture concerning binary partitions, Indian J. Math. 18 (1976), 1-5.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A000123/b000123.txt\"\u003eTable of n, a(n) for n = 0..65536\u003c/a\u003e (first 10001 terms from T. D. Noe)",
+			"Joerg Arndt, \u003ca href=\"http://www.jjj.de/fxt/#fxtbook\"\u003eMatters Computational (The Fxtbook)\u003c/a\u003e, p. 728",
+			"C. Banderier, H.-K. Hwang, V. Ravelomanana and V. Zacharovas, \u003ca href=\"https://algo.stat.sinica.edu.tw/hk/files/2012/07/mis-n-to-the-logn.pdf\"\u003eAnalysis of an exhaustive search algorithm in random graphs and the n^{c logn}-asymptotics\u003c/a\u003e, 2012. - From _N. J. A. Sloane_, Dec 23 2012",
+			"Sara Billey, Matjaž Konvalinka and Frederick A. Matsen IV, \u003ca href=\"https://hal.archives-ouvertes.fr/hal-02173394\"\u003eOn trees, tanglegrams, and tangled chains\u003c/a\u003e, hal-02173394 [math.CO], 2020.",
+			"Henry Bottomley, \u003ca href=\"/A000123/a000123.gif\"\u003eIllustration of initial terms\u003c/a\u003e",
+			"N. G. de Bruijn, \u003ca href=\"http://www.dwc.knaw.nl/DL/publications/PU00018536.pdf\"\u003eOn Mahler's partition problem\u003c/a\u003e, Indagationes Mathematicae, vol. X (1948), 210-220.",
+			"R. F. Churchhouse, \u003ca href=\"https://doi.org/10.1017/S0305004100045072\"\u003eCongruence properties of the binary partition function\u003c/a\u003e, Proc. Cambridge Philos. Soc. 66 1969 371-376.",
+			"Philippe Deléham, \u003ca href=\"/A033485/a033485.pdf\"\u003eLetter to N. J. A. Sloane, Apr 20 1998\u003c/a\u003e",
+			"P. Dumas and P. Flajolet, \u003ca href=\"http://jtnb.cedram.org/item?id=JTNB_1996__8_1_1_0\"\u003eAsymptotique des recurrences mahleriennes: le cas cyclotomique\u003c/a\u003e, Journal de Théorie des Nombres de Bordeaux 8 (1996), pp. 1-30.",
+			"Amanda Folsom et al, \u003ca href=\"https://doi.org/10.1016/j.disc.2015.12.019\"\u003eOn a general class of non-squashing partitions\u003c/a\u003e, Discrete Mathematics 339.5 (2016): 1482-1506.",
+			"C.-E. Froberg, \u003ca href=\"https://doi.org/10.1007/BF01933448\"\u003eAccurate estimation of the number of binary partitions\u003c/a\u003e, Nordisk Tidskr. Informationsbehandling (BIT) 17 (1977), 386-391.",
+			"C.-E. Froberg, \u003ca href=\"/A000123/a000123.pdf\"\u003eAccurate estimation of the number of binary partitions\u003c/a\u003e [Annotated scanned copy]",
+			"Maciej Gawron, Piotr Miska and Maciej Ulas, \u003ca href=\"https://arxiv.org/abs/1703.01955\"\u003eArithmetic properties of coefficients of power series expansion of Prod_{n\u003e=0} (1-x^(2^n))^t\u003c/a\u003e, arXiv:1703.01955 [math.NT], 2017.",
+			"H. Gupta, \u003ca href=\"https://doi.org/10.1017/S0305004100049665\"\u003eProof of the Churchhouse conjecture concerning binary partitions\u003c/a\u003e, Proc. Camb. Phil. Soc. 70 (1971), 53-56.",
+			"R. K. Guy, \u003ca href=\"/A000123/a000123_1.pdf\"\u003eLetters to N. J. A. Sloane and J. W. Moon, 1988\u003c/a\u003e",
+			"M. D. Hirschhorn and J. A. Sellers, A different view of m-ary partitions, \u003ca href=\"https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p193.pdf\"\u003eAustralasian J. Combin.\u003c/a\u003e, 30 (2004), 193-196.",
+			"M. D. Hirschhorn and J. A. Sellers, \u003ca href=\"http://www.math.psu.edu/sellersj/mike-m-ary.pdf\"\u003eA different view of m-ary partitions\u003c/a\u003e",
+			"Youkow Homma, Jun Hwan Ryu and Benjamin Tong, \u003ca href=\"http://sumry.yale.edu/sites/default/files/files/Sequence_nonsquashing_partitions.pdf\"\u003eSequence non-squashing partitions\u003c/a\u003e, Slides from a talk, Jul 24 2014.",
+			"K. Ji and H. S. Wilf, \u003ca href=\"https://www.jstor.org/stable/27642506\"\u003eExtreme palindromes\u003c/a\u003e, Amer. Math. Monthly, 115, no. 5 (2008), 447-451.",
+			"Y. Kachi and P. Tzermias, \u003ca href=\"http://mi.mathnet.ru/adm508\"\u003eOn the m-ary partition numbers\u003c/a\u003e, Algebra and Discrete Mathematics, Volume 19 (2015). Number 1, pp. 67-76.",
+			"Martin Klazar, \u003ca href=\"https://arxiv.org/abs/1808.08449\"\u003eWhat is an answer? — remarks, results and problems on PIO formulas in combinatorial enumeration, part I\u003c/a\u003e, arXiv:1808.08449 [math.CO], 2018.",
+			"D. E. Knuth, \u003ca href=\"https://www.fq.math.ca/Scanned/4-2/knuth.pdf\"\u003eAn almost linear recurrence\u003c/a\u003e, Fib. Quart., 4 (1966), 117-128.",
+			"M. Konvalinka and I. Pak, \u003ca href=\"http://www.math.ucla.edu/~pak/papers/CayleyComp7.pdf\"\u003eCayley compositions, partitions, polytopes, and geometric bijections\u003c/a\u003e - _N. J. A. Sloane_, Dec 22 2012",
+			"M. Konvalinka and I. Pak, \u003ca href=\"https://doi.org/10.1016/j.jcta.2013.11.008\"\u003eCayley compositions, partitions, polytopes, and geometric bijections\u003c/a\u003e, Journal of Combinatorial Theory, Series A, Volume 123, Issue 1, April 2014, Pages 86-91.",
+			"Vaclav Kotesovec, \u003ca href=\"/A000123/a000123_2.pdf\"\u003eGraph - the asymptotic ratio (10^8 terms)\u003c/a\u003e",
+			"M. Latapy, \u003ca href=\"https://doi.org/10.46298/dmtcs.2279\"\u003ePartitions of an integer into powers\u003c/a\u003e, DMTCS Proceedings AA (DM-CCG), 2001, 215-228.",
+			"M. Latapy, \u003ca href=\"/A005706/a005706.pdf\"\u003ePartitions of an integer into powers\u003c/a\u003e, DMTCS Proceedings AA (DM-CCG), 2001, 215-228. [Cached copy, with permission]",
+			"K. Mahler, \u003ca href=\"https://doi.org/10.1112/jlms/s1-15.2.115\"\u003eOn a special functional equation\u003c/a\u003e, Journ. London Math. Soc. 15 (1940), 115-123.",
+			"Mathematics Stack Exchange, \u003ca href=\"https://math.stackexchange.com/a/4944090/929945\"\u003eEfficient computation of number of partitions into powers of 2\u003c/a\u003e, Jul 10 2024.",
+			"E. O'Shea, \u003ca href=\"https://doi.org/10.1016/j.disc.2004.07.016\"\u003eM-partitions: optimal partitions of weight for one scale pan\u003c/a\u003e, Discrete Math. 289 (2004), 81-93. See Lemma 29.",
+			"Igor Pak, \u003ca href=\"https://arxiv.org/abs/1803.06636\"\u003eComplexity problems in enumerative combinatorics\u003c/a\u003e, arXiv:1803.06636 [math.CO], 2018.",
+			"John L. Pfaltz, \u003ca href=\"http://virginia.edu/~jlp/partition.ps\"\u003eEvaluating the binary partition function when N = 2^n\u003c/a\u003e, Congr. Numer, 109:3-12, 1995. [Broken link]",
+			"B. Reznick, \u003ca href=\"https://doi.org/10.1007/978-1-4612-3464-7_29\"\u003eSome binary partition functions\u003c/a\u003e, in \"Analytic number theory\" (Conf. in honor P. T. Bateman, Allerton Park, IL, 1989), 451-477, Progr. Math., 85, Birkhäuser Boston, Boston, MA, 1990.",
+			"O. J. Rodseth, \u003ca href=\"https://doi.org/10.1016/j.disc.2006.02.010\"\u003eEnumeration of M-partitions\u003c/a\u003e, Discrete Math., 306 (2006), 694-698.",
+			"O. J. Rodseth and J. A. Sellers, \u003ca href=\"https://doi.org/10.1006/jcta.2001.3223\"\u003eBinary partitions revisited\u003c/a\u003e, J. Combinatorial Theory, Series A 98 (2002), 33-45.",
+			"O. J. Rodseth and J. A. Sellers, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL8/Sellers/sellers75.html\"\u003eOn a Restricted m-Non-Squashing Partition Function\u003c/a\u003e, Journal of Integer Sequences, Vol. 8 (2005), Article 05.5.4.",
+			"D. Ruelle, \u003ca href=\"http://www.ams.org/notices/200208/fea-ruelle.pdf\"\u003eDynamical zeta functions and transfer operators\u003c/a\u003e, Notices Amer. Math. Soc., 49 (No. 8, 2002), 887-895; see p. 888.",
+			"Frank Ruskey, \u003ca href=\"https://web.archive.org/web/20170508233132/theory.cs.uvic.ca/inf/nump/BinaryPartition.html\"\u003eInfo on binary partitions\u003c/a\u003e",
+			"N. J. A. Sloane and J. A. Sellers, \u003ca href=\"https://arxiv.org/abs/math/0312418\"\u003eOn non-squashing partitions\u003c/a\u003e, arXiv:math/0312418 [math.CO], 2003.",
+			"N. J. A. Sloane and J. A. Sellers, \u003ca href=\"https://doi.org/10.1016/j.disc.2004.11.014\"\u003eOn non-squashing partitions\u003c/a\u003e, Discrete Math., 294 (2005), 259-274.",
+			"Daniel G. Zhu, \u003ca href=\"https://arxiv.org/abs/2402.10025\"\u003eAn improved lower bound on the Shannon capacities of complements of odd cycles\u003c/a\u003e, arXiv:2402.10025 [math.CO], 2024.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A018819(2*n).",
+			"a(n) = a(n-1) + a(floor(n/2)). For proof see A018819.",
+			"2 * a(n) = a(n+1) + a(n-1) if n is even. - _Michael Somos_, Jan 07 2011",
+			"G.f.: (1-x)^(-1) Product_{n\u003e=0} (1 - x^(2^n))^(-1).",
+			"a(n) = Sum_{i=0..n} a(floor(i/2)) [O'Shea].",
+			"a(n) = (1/n)*Sum_{k=1..n} (A038712(k)+1)*a(n-k), n \u003e 1, a(0)=1. - _Vladeta Jovovic_, Aug 22 2002",
+			"Conjecture: Limit_{n -\u003einfinity} (log(n)*a(2n))/(n*a(n)) = c = 1.63... - _Benoit Cloitre_, Jan 26 2003 [The constant c is equal to 2*log(2) = 1.38629436... =A016627. - _Vaclav Kotesovec_, Aug 07 2019]",
+			"G.f. A(x) satisfies A(x^2) = ((1-x)/(1+x)) * A(x). - _Michael Somos_, Aug 25 2003",
+			"G.f.: Product_{k\u003e=0} (1+x^(2^k))/(1-x^(2^k)) = (Product_{k\u003e=0} (1+x^(2^k))^(k+1) )/(1-x) = Product_{k\u003e=0} (1+x^(2^k))^(k+2). - _Joerg Arndt_, Apr 24 2005",
+			"From _Philippe Flajolet_, Sep 06 2008: (Start)",
+			"The asymptotic rate of growth is known precisely - see De Bruijn's paper. With p(n) the number of partitions of n into powers of two, the asymptotic formula of de Bruijn is: log(p(2*n)) = 1/(2*L2)*(log(n/log(n)))^2 + (1/2 + 1/L2 + LL2/L2)*log(n) - (1 + LL2/L2)*log(log(n)) + Phi(log(n/log(n))/L2), where L2=log(2), LL2=log(log(2)) and Phi(x) is a certain periodic function with period 1 and a tiny amplitude.",
+			"Numerically, Phi(x) appears to have a mean value around 0.66. An expansion up to O(1) term had been obtained earlier by Kurt Mahler. (End)",
+			"G.f.: exp( Sum_{n\u003e=1} 2^A001511(n) * x^n/n ), where 2^A001511(n) is the highest power of 2 that divides 2*n. - _Paul D. Hanna_, Oct 30 2012",
+			"(n/2)*a(n) = Sum_{k = 0..n-1} (n-k)/A000265(n-k)*a(k). - _Peter Bala_, Mar 03 2019"
+		],
+		"example": [
+			"For non-squashing partitions and binary partitions see the example in A018819.",
+			"For n=3, the a(3)=6 admitted partitions of 2n=6 are 1+1+1+1+1+1, 1+1+1+1+2, 1+1+2+2, 2+2+2, 1+1+4 and 2+4. - _R. J. Mathar_, Aug 11 2021"
+		],
+		"maple": [
+			"A000123 := proc(n) option remember; if n=0 then 1 else A000123(n-1)+A000123(floor(n/2)); fi; end; [ seq(A000123(i),i=0..50) ];",
+			"# Alternative: more efficient for large n; try: a( 10^25 );",
+			"g:= proc(b, n) option remember; `if`(b\u003c0, 0, `if`(b=0 or",
+			"      n=0, 1, `if`(b\u003e=n, add((-1)^(t+1)*binomial(n+1, t)",
+			"      *g(b-t, n), t=1..n+1), g(b-1, n)+g(2*b, n-1))))",
+			"    end:",
+			"a:= n-\u003e (t-\u003e g(n/2^(t-1), t))(max(ilog2(2*n), 1)):",
+			"seq(a(n), n=0..60); # _Alois P. Heinz_, Apr 16 2009, revised Apr 14 2016"
+		],
+		"mathematica": [
+			"a[0] = 1; a[n_] := a[n] = a[Floor[n/2]] + a[n-1]; Array[a,49,0] (* _Jean-François Alcover_, Apr 11 2011, after _M. F. Hasler_ *)",
+			"(* Alternative: *)",
+			"Fold[Append[#1, Total[Take[Flatten[Transpose[{#1, #1}]], #2]]] \u0026, {1}, Range[2, 49]] (* _Birkas Gyorgy_, Apr 18 2011 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = my(A, m); if( n\u003c1, n==0, m=1; A = 1 + O(x); while(m\u003c=n, m*=2; A = subst(A, x, x^2) * (1+x) / (1-x)); polcoeff(A, n))}; /* _Michael Somos_, Aug 25 2003 */",
+			"(PARI) {a(n) = if( n\u003c1, n==0, a(n\\2) + a(n-1))}; /* _Michael Somos_, Aug 25 2003 */",
+			"(PARI) A123=[];A000123(n)={ n\u003c3 \u0026\u0026 return(2^n); if( n\u003c=#A123, A123[n] \u0026\u0026 return(A123[n]); A123[n-1] \u0026\u0026 return( A123[n] = A123[n-1]+A000123(n\\2) ), n\u003e2*#A123 \u0026\u0026 A123=concat(A123,vector((n-#A123)\\2))); A123[if(n\u003e#A123,1,n)]=2*sum(k=1,n\\2-1,A000123(k),1)+(n%2+1)*A000123(n\\2)} \\\\ Stores results in global vector A123 dynamically resized to at most 3n/4 when size is less than n/2. Gives a(n*10^6) in ~ n sec. - _M. F. Hasler_, Apr 30 2009",
+			"(PARI) {a(n)=polcoeff(exp(sum(m=1,n,2^valuation(2*m,2)*x^m/m)+x*O(x^n)),n)} \\\\ _Paul D. Hanna_, Oct 30 2012",
+			"(Haskell)",
+			"import Data.List (transpose)",
+			"a000123 n = a000123_list !! n",
+			"a000123_list = 1 : zipWith (+)",
+			"   a000123_list (tail $ concat $ transpose [a000123_list, a000123_list])",
+			"-- _Reinhard Zumkeller_, Nov 15 2012, Aug 01 2011",
+			"(Magma) [1] cat [n eq 1 select n+1 else Self(n-1) + Self(n div 2): n in [1..70]]; // _Vincenzo Librandi_, Dec 17 2016",
+			"(Python)",
+			"from functools import lru_cache",
+			"@lru_cache(maxsize=None)",
+			"def A000123(n): return 1 if n == 0 else A000123(n-1) + A000123(n//2) # _Chai Wah Wu_, Jan 18 2022"
+		],
+		"xref": [
+			"Cf. A000041, A002033, A002487, A002577, A005704-A005706, A023359, A040039, A100529. Partial sums and bisection of A018819.",
+			"A column of A072170. Row sums of A089177. Twice A033485.",
+			"Cf. A145515. - _Alois P. Heinz_, Apr 16 2009",
+			"Cf. A171370. - _Gary W. Adamson_, Dec 06 2009"
+		],
+		"keyword": "nonn,easy,core,nice",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from Robin Trew (trew(AT)hcs.harvard.edu)",
+			"Values up to a(10^4) checked with given PARI code by _M. F. Hasler_, Apr 30 2009"
+		],
+		"references": 111,
+		"revision": 324,
+		"time": "2026-07-23T03:56:34-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 88932,
+		"data": "1,2,4,6,10,14,20,26,36,46,60,74,94,114,140,166,201,236,280,324,380,436,504,572,656,740,840,940,1060,1180,1320,1460,1625,1790,1980,2170,2390,2610,2860,3110,3396,3682,4004,4326,4690,5054,5460,5866,6321,6776,7280,7784",
+		"name": "G.f.: 1/((1-x)^2*(1-x^2)*(1-x^4)*(1-x^8)).",
+		"comment": [
+			"a(n) is the number of partitions of 2*n into powers of 2 less than or equal to 2^4.  First differs from A000123 at n=16. - _Alois P. Heinz_, Apr 02 2012"
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A088932/b088932.txt\"\u003eTable of n, a(n) for n = 0..2000\u003c/a\u003e",
+			"N. J. A. Sloane and J. A. Sellers, \u003ca href=\"https://arxiv.org/abs/math/0312418\"\u003eOn non-squashing partitions\u003c/a\u003e, arXiv:math/0312418 [math.CO], 2003.",
+			"N. J. A. Sloane and J. A. Sellers, \u003ca href=\"https://doi.org/10.1016/j.disc.2004.11.014\"\u003eOn non-squashing partitions\u003c/a\u003e, Discrete Math., 294 (2005), 259-274.",
+			"\u003ca href=\"/index/Rec#order_16\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (2,0,-2,2,-2,0,2,0,-2,0,2,-2,2,0,-2,1)."
+		],
+		"formula": [
+			"a(n) = (8*floor(n/4)^4 + 8*(m+8)*floor(n/4)^3 - 2*(m^3 - 6*m^2 - 19*m - 86)*floor(n/4)^2 -8*(m^3 - 6*m^2 - 6*m - 22)*floor(n/4) - 7*m^3 + 42*m^2 + 13*m + 54 - (m^3 - 6*m^2 + 5*m + 6)*(-1)^floor(n/4))/48 where m = n mod 4. - _Luce ETIENNE_, Apr 07 2018"
+		],
+		"maple": [
+			"f := proc(n,k) option remember; if k \u003e n then RETURN(0); fi; if k= 0 then if n=0 then RETURN(1) else RETURN(0); fi; fi; if k = 1 then RETURN(1); fi; if n mod 2 = 1 then RETURN(f(n-1,k)); fi; f(n-1,k)+f(n/2,k-1); end; # present sequence is f(2m,5)",
+			"GFF := k-\u003ex^(2^(k-2))/((1-x)*mul((1-x^(2^j)),j=0..k-2)); # present g.f. is GFF(5)/x^8",
+			"a:= proc(n) local m, r; m := iquo(n, 8, 'r'); r:= r+1; [1, 2, 4, 6, 10, 14, 20, 26][r]+ (((8/3*m +(4*r +28)/3)*m +[0, 4, 9, 14, 20, 26, 33, 40][r] +43/3)*m +[22, 33, 50, 67, 93, 119, 154, 189][r]/3)*m end: seq(a(n), n=0..60); # _Alois P. Heinz_, Apr 17 2009"
+		],
+		"mathematica": [
+			"CoefficientList[Series[1/((1-x)^2(1-x^2)(1-x^4)(1-x^8)), {x,0,60}], x]  (* _Harvey P. Dale_, Apr 22 2011 *)",
+			"Table[1 + 1237*n/1536 + 17*n^2/96 + 13*n^3/768 + n^4/1536 + (5/32 + n/32) * Floor[n/4] + (81/256 + 3*n/32 + n^2/128) * Floor[n/2] - Floor[(n+1)/8]/4 - (n+3) * Floor[(n+1)/4]/32 - Floor[(n+2)/8]/4, {n, 0, 100}] (* _Vaclav Kotesovec_, May 02 2018 *)",
+			"Table[Simplify[1023/1024 + 85*n/96 + 341*n^2/1536 + n^3/48 + n^4/1536 + (-1)^n*(113/1024 + n/32 + n^2/512) - (1 + Sqrt[2])*Cos[Pi*n/4]/16 + Cos[Pi*n/2]/64 + (Sqrt[2] - 1) * Cos[3*Pi*n/4]/16 + (1/8 + n/64)*Sin[Pi*n/2]], {n, 0, 100}] (* _Vaclav Kotesovec_, May 02 2018 *)"
+		],
+		"program": [
+			"(PARI) Vec(1/((1-x)^2*(1-x^2)*(1-x^4)*(1-x^8))+O(x^99)) \\\\ _Charles R Greathouse IV_, Sep 03 2011"
+		],
+		"xref": [
+			"See A000027, A002620, A008804, A088954, A000123 for similar sequences.",
+			"Column k=4 of A181322.",
+			"Cf. A010873."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_, Dec 02 2003",
+		"references": 5,
+		"revision": 35,
+		"time": "2018-05-02T10:15:16-04:00",
+		"created": "2004-02-19T03:00:00-05:00"
+	},
+	{
+		"number": 88954,
+		"data": "1,2,4,6,10,14,20,26,36,46,60,74,94,114,140,166,202,238,284,330,390,450,524,598,692,786,900,1014,1154,1294,1460,1626,1827,2028,2264,2500,2780,3060,3384,3708,4088,4468,4904,5340,5844,6348,6920,7492,8148,8804,9544",
+		"name": "G.f.: 1/((1-x)^2*(1-x^2)*(1-x^4)*(1-x^8)*(1-x^16)).",
+		"comment": [
+			"a(n) is the number of partitions of 2*n into powers of 2 less than or equal to 2^5.  First differs from A000123 at n=32. - _Alois P. Heinz_, Apr 02 2012"
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A088954/b088954.txt\"\u003eTable of n, a(n) for n = 0..2000\u003c/a\u003e",
+			"N. J. A. Sloane and J. A. Sellers, \u003ca href=\"http://arXiv.org/abs/math.CO/0312418\"\u003eOn non-squashing partitions\u003c/a\u003e, Discrete Math., 294 (2005), 259-274.",
+			"\u003ca href=\"/index/Rec#order_32\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (2, 0, -2, 2, -2, 0, 2, 0, -2, 0, 2, -2, 2, 0, -2, 2, -2, 0, 2, -2, 2, 0, -2, 0, 2, 0, -2, 2, -2, 0, 2, -1)."
+		],
+		"formula": [
+			"a(0)=1, a(1)=2, a(2)=4, a(3)=6, a(4)=10, a(5)=14, a(6)=20, a(7)=26, a(8)=36, a(9)=46, a(10)=60, a(11)=74, a(12)=94, a(13)=114, a(14)=140, a(15)=166, a(16)=202, a(17)=238, a(18)=284, a(19)=330, a(20)=390, a(21)=450, a(22)=524, a(23)=598, a(24)=692, a(25)=786, a(26)=900, a(27)=1014, a(28)=1154, a(29)=1294, a(30)=1460, a(31)=1626, a(n)=2*a(n-1)-2*a(n-3)+ 2*a(n-4)- 2*a(n-5)+ 2*a(n-7)-2*a(n-9)+2*a(n-11)-2*a(n-12)+2*a(n-13)-2*a(n-15)+2*a(n-16)-2*a(n-17)+ 2*a(n-19)- 2*a(n-20)+ 2*a(n-21)-2*a(n-23)+2*a(n-25)-2*a(n-27)+2*a(n-28)-2*a(n-29)+ 2*a(n-31)-a(n-32). - _Harvey P. Dale_, Feb 12 2013",
+			"a(n) = n^5/122880 + n^4/1536 + O(n^3). - _Charles R Greathouse IV_, May 25 2026"
+		],
+		"maple": [
+			"f := proc(n,k) option remember; if k \u003e n then RETURN(0); fi; if k= 0 then if n=0 then RETURN(1) else RETURN(0); fi; fi; if k = 1 then RETURN(1); fi; if n mod 2 = 1 then RETURN(f(n-1,k)); fi; f(n-1,k)+f(n/2,k-1); end; # present sequence is f(2m,6)",
+			"GFF := k-\u003ex^(2^(k-2))/((1-x)*mul((1-x^(2^j)),j=0..k-2)); # present g.f. is GFF(6)/x^16",
+			"a:= proc(n) local m, r; m:= iquo(n, 16, 'r'); r:= r+1; [1, 2, 4, 6, 10, 14, 20, 26, 36, 46, 60, 74, 94, 114, 140, 166][r] +(((((128/5*m +8*(15+r))*m +(228 +[0, 32, 68, 104, 144, 184, 228, 272, 320, 368, 420, 472, 528, 584, 644, 704][r]))*m +(172 +[0, 43, 98, 153, 223, 293, 378, 463, 566, 669, 790, 911, 1053, 1195, 1358, 1521][r]))*m +(247/5 +[0, 22, 55, 88, 138, 188, 255, 322, 415, 508, 627, 746, 900, 1054, 1243, 1432][r]))*m)/3 end: seq(a(n), n=0..60); # _Alois P. Heinz_, Apr 17 2009"
+		],
+		"mathematica": [
+			"CoefficientList[Series[1/((1-x)^2(1-x^2)(1-x^4)(1-x^8)(1-x^16)),{x,0,70}],x] (* _Harvey P. Dale_, Feb 12 2013 *)",
+			"(* Alternative: *)",
+			"LinearRecurrence[{2,0,-2,2,-2,0,2,0,-2,0,2,-2,2,0,-2,2,-2,0,2,-2,2,0,-2,0,2,0,-2,2,-2,0,2,-1},{1,2,4,6,10,14,20,26,36,46,60,74,94,114,140,166,202,238,284,330,390,450,524,598,692,786,900,1014,1154,1294,1460,1626},70] (* _Harvey P. Dale_, Feb 12 2013 *)"
+		],
+		"program": [
+			"(PARI) Vec(1/((1+x^8)*(1+x^4)^2*(1+x^2)^3*(1+x)^4*(1-x)^6)+O(x^99)) \\\\ _Charles R Greathouse IV_, May 25 2026"
+		],
+		"xref": [
+			"See A000027, A002620, A008804, A088932, A000123 for similar sequences.",
+			"Column k=5 of A181322."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_, Dec 02 2003",
+		"references": 4,
+		"revision": 24,
+		"time": "2026-07-01T15:51:21-04:00",
+		"created": "2004-02-19T03:00:00-05:00"
+	}
+]

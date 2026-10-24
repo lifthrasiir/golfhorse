@@ -1,0 +1,440 @@
+[
+	{
+		"number": 38567,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12,12,12,12,13,13,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,14,15,15,15,15,15,15,15,15,16,16,16,16,16,16",
+		"name": "Denominators in canonical bijection from positive integers to positive rationals \u003c= 1.",
+		"comment": [
+			"n occurs phi(n) times (cf. A000010).",
+			"Least k such that phi(1) + phi(2) + phi(3) + ... + phi(k) \u003e= n. - _Benoit Cloitre_, Sep 17 2002",
+			"Sum of numerator and denominator of fractions arranged by Cantor's ordering (1/1, 2/1, 1/2, 1/3, 3/1, 4/1, 3/2, 2/3, 1/4, 1/5, 5/1, 6/1, ...) with equivalent fractions removed. - _Ron R. King_, Mar 07 2009 [This applies to a(1, 2, ...) without initial term a(0) = 1 which could correspond to 0/1. - Editor's Note.]",
+			"Care has to be taken in considering the offset which may be 0 or 1 in related sequences (see crossrefs), e.g., A038568 \u0026 A038569 also have offset 0, in A038566 offset has been changed to 1. - _M. F. Hasler_, Oct 18 2021"
+		],
+		"reference": [
+			"S. Cook, Problem 511: An Enumeration Problem, Journal of Recreational Mathematics, Vol. 9:2 (1976-77), 137. Solution by the Problem Editor, JRM, Vol. 10:2 (1977-78), 122-123.",
+			"Hans Lauwerier, Fractals, Princeton University Press, 1991, p. 23."
+		],
+		"link": [
+			"David Wasserman, \u003ca href=\"/A038567/b038567.txt\"\u003eTable of n, a(n) for n = 0..100000\u003c/a\u003e",
+			"Paul Yiu, \u003ca href=\"https://web.archive.org/web/20120304183456/http://math.fau.edu/Yiu/RecreationalMathematics2003.pdf\"\u003eRecreational Mathematics\u003c/a\u003e, 24.3.1 Appendix: Two enumerations of the rational numbers in (0,1), page 633. [Wayback Machine link]",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Ra#rational\"\u003eIndex entries for sequences related to enumerating the rationals\u003c/a\u003e.",
+			"\u003ca href=\"/index/St#Stern\"\u003eIndex entries for sequences related to Stern's sequences\u003c/a\u003e."
+		],
+		"formula": [
+			"From _Henry Bottomley_, Dec 18 2000: (Start)",
+			"a(n) = A020652(n) + A020653(n) for all n \u003e 0, e.g., a(1) = 2 = 1 + 1 = A020652(1) + A020653(1). [Corrected and edited by _M. F. Hasler_, Dec 10 2021]",
+			"n = a(A015614(n)) = a(A002088(n)) - 1 = a(A002088(n-1)). (End)",
+			"a(n) = A002024(A169581(n+1)). - _Reinhard Zumkeller_, Dec 02 2009 [Corrected by _Alper Ferudun_, Oct 20 2026]",
+			"a(A002088(n)) = n for n \u003e 1. - _Reinhard Zumkeller_, Jul 29 2012",
+			"a(n) = A071912(2*n+1). - _Reinhard Zumkeller_, Dec 16 2013",
+			"a(n) ~ c * sqrt(n), where c = Pi/sqrt(3) = 1.813799... (A093602). - _Amiram Eldar_, Dec 27 2024"
+		],
+		"example": [
+			"Arrange fractions by increasing denominator then by increasing numerator: 1/1, 1/2, 1/3, 2/3, 1/4, 3/4, 1/5, 2/5, 3/5, ...: this is A038566/A038567."
+		],
+		"maple": [
+			"with (numtheory): A038567 := proc (n) local sum, k; sum := 1: k := 2: while (sum \u003c n) do: sum := sum + phi(k): k := k + 1: od: RETURN (k-1): end: # Ulrich Schimke (ulrschimke(AT)aol.com)"
+		],
+		"mathematica": [
+			"a[n_] := (k = 0; While[ Total[ EulerPhi[ Range[k]]] \u003c= n, k++]; k); Table[ a[n], {n, 0, 77}] (* _Jean-François Alcover_, Dec 08 2011, after Pari *)",
+			"(* Alternative: *)",
+			"Flatten[Table[Table[n,{EulerPhi[n]}],{n,20}]] (* _Harvey P. Dale_, Mar 12 2013 *)"
+		],
+		"program": [
+			"(PARI) a(n)=if(n\u003c0,0,s=1; while(sum(i=1,s,eulerphi(i))\u003cn,s++); s)",
+			"(Haskell)",
+			"import Data.List (genericTake)",
+			"a038567 n = a038567_list !! n",
+			"a038567_list = concatMap (\\x -\u003e genericTake (a000010 x) $ repeat x) [1..]",
+			"-- _Reinhard Zumkeller_, Dec 16 2013, Jul 29 2012",
+			"(Python)",
+			"from sympy import totient",
+			"def a(n):",
+			"    s=1",
+			"    while sum(totient(i) for i in range(1, s + 1))\u003cn: s+=1",
+			"    return s # _Indranil Ghosh_, May 23 2017",
+			"(Python)",
+			"from functools import lru_cache",
+			"@lru_cache(maxsize=None)",
+			"def A002088(n): # based on second formula in A018805",
+			"    if n == 0:",
+			"        return 0",
+			"    c, j = 0, 2",
+			"    k1 = n//j",
+			"    while k1 \u003e 1:",
+			"        j2 = n//k1 + 1",
+			"        c += (j2-j)*((A002088(k1)\u003c\u003c1)-1)",
+			"        j, k1 = j2, n//j2",
+			"    return n*(n-1)-c+j\u003e\u003e1",
+			"def A038567(n):",
+			"    kmin, kmax = 0, 1",
+			"    while A002088(kmax) \u003c= n:",
+			"        kmax \u003c\u003c= 1",
+			"    kmin = kmax\u003e\u003e1",
+			"    while True:",
+			"        kmid = kmax+kmin\u003e\u003e1",
+			"        if A002088(kmid) \u003e n:",
+			"            kmax = kmid",
+			"        else:",
+			"            kmin = kmid",
+			"        if kmax-kmin \u003c= 1:",
+			"            break",
+			"    return kmax # _Chai Wah Wu_, Jun 10 2025"
+		],
+		"xref": [
+			"Cf. A020652, A020653, A038566 - A038569, A093602, A182972, A182973 - A182976.",
+			"A054427 gives mapping to Stern-Brocot tree.",
+			"Cf. A037162."
+		],
+		"keyword": "nonn,frac,core,easy,nice,changed",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _Erich Friedman_"
+		],
+		"references": 41,
+		"revision": 87,
+		"time": "2026-10-21T00:03:25-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 36234,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,7,7,7,7,8,8,9,9,9,9,10,10,10,10,10,10,11,11,12,12,12,12,12,12,13,13,13,13,14,14,15,15,15,15,16,16,16,16,16,16,17,17,17,17,17,17,18,18,19,19,19,19,19,19,20,20,20,20",
+		"name": "Number of primes \u003c= n, if 1 is counted as a prime.",
+		"comment": [
+			"This sequence is the largest nondecreasing sequence a(n) such that a(Prime(n)-1) = n. - _Tanya Khovanova_, Jun 20 2007",
+			"Partial sums of A080339. - _Jaroslav Krizek_, Mar 23 2009",
+			"Let G(n) be the graph whose vertices represent integers 1 through n, and where vertices a and b are adjacent iff gcd(a,b)\u003e1. Then a(n) is the independence number of G(n). - _Aaron Dunigan AtLee_, May 23 2009",
+			"It appears that a(n) is the minimal index i for which binomial(k*prime(i), prime(i)) mod prime(i) = k. For example, binomial(11*prime(n), prime(n)) mod prime(n) produces the sequence 1,2,1,4,0,11,11,11,11 and a(11)=6. It also appears that binomial(k*prime(a(n)-1), prime(a(n)-1)) mod prime(a(n)-1) = 0 iff k is prime. - _Gary Detlefs_, Aug 05 2013",
+			"a(n) is the number of noncomposite numbers \u003c= n. The noncomposite number are in A008578. - _Omar E. Pol_, Aug 31 2013",
+			"Number of distinct terms in n-th row of the triangle in A080786. - _Reinhard Zumkeller_, Sep 10 2013"
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A036234/b036234.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A000720(n) + 1. - _Jaroslav Krizek_, Mar 23 2009",
+			"a(1)=1; a(n)= max[A061395(n), A061395(n-1)]. - _Jacques ALARDET_, Dec 28 2011"
+		],
+		"maple": [
+			"A036234 := proc(n)",
+			"        1+numtheory[pi](n) ;",
+			"end proc: # _R. J. Mathar_, Jan 28 2014"
+		],
+		"mathematica": [
+			"Table[PrimePi[n] + 1, {n, 100}] (* _Tanya Khovanova_, Jun 20 2007 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a036234 = (+ 1) . a000720  -- _Reinhard Zumkeller_, Sep 10 2013",
+			"(PARI) a(n)=primepi(n)+1 \\\\ _Charles R Greathouse IV_, Apr 29 2015"
+		],
+		"xref": [
+			"Cf. A000720, A008578, A061395, A080339, A147693."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_",
+		"references": 36,
+		"revision": 56,
+		"time": "2025-12-11T15:20:58-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 192512,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,7,7,7,7,8,8,8,8,8,8,9,9,10,10,10,10,11,11,11,11,11,11,11,11,12,12,12,12,13,13,14,14,14,14,15,15,15,15,15,15,16,16,16,16,16,16,16,16,17,17,17,17,17,17,18,18,18,18,19",
+		"name": "Number of ludic numbers (A003309) not greater than n.",
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A192512/b192512.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = #{A003309(k): 1\u003c=k\u003c=n} = Sum_{k=1..n} A192490(k)."
+		],
+		"mathematica": [
+			"a3309[nmax_] := a3309[nmax] = Module[{t = Range[2, nmax], k, r = {1}}, While[Length[t] \u003e 0, k = First[t]; AppendTo[r, k]; t = Drop[t, {1, -1, k}]]; r];",
+			"ludicQ[n_, nmax_] /; 1 \u003c= n \u003c= nmax := MemberQ[a3309[nmax], n];",
+			"nmax = 100;",
+			"b[n_] := Boole[ludicQ[n, nmax]];",
+			"Array[b, nmax] // Accumulate (* _Jean-François Alcover_, Dec 09 2021, after _Ray Chandler_ in A003309 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a192512 n = a192512_list !! (n-1)",
+			"a192512_list = scanl1 (+) $ map a192490 [1..]"
+		],
+		"xref": [
+			"Cf. A003309.",
+			"Cf. A192490 (first differences), A000720 (number of primes)."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Reinhard Zumkeller_, Jul 05 2011",
+		"references": 10,
+		"revision": 11,
+		"time": "2021-12-10T07:24:22-05:00",
+		"created": "2011-07-10T06:19:38-04:00"
+	},
+	{
+		"number": 126236,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11",
+		"name": "Maximum length of a codeword in Huffman encoding of n symbols, where the k-th symbol has frequency k.",
+		"link": [
+			"Cristina Ballantine, George Beck, Mircea Merca, and Bruce Sagan, \u003ca href=\"https://arxiv.org/abs/2409.11268\"\u003eElementary symmetric partitions\u003c/a\u003e, arXiv:2409.11268 [math.CO], 2024. See p. 20.",
+			"M. J. Fisher et al., \u003ca href=\"https://drive.google.com/file/d/1VOM9IqzgOM1xZeq_KpDcpYRsvDLAa8iV/view\"\u003eThe birank number of a graph\u003c/a\u003e, Congressus Numerant., 204 (2010), 173-180.",
+			"Kamila Szewczyk, \u003ca href=\"https://iczelia.net/blog/settling-a-2006-conjecture-on-huffman-codes/\"\u003eSettling a 2006 conjecture on Huffman codes\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Huffman_coding\"\u003eHuffman coding\u003c/a\u003e."
+		],
+		"formula": [
+			"Conjecture: a(n) = floor(log_2(n)) + floor(log_2(2n/3)). Equivalently, a(n) = a(n-1) + 1 if n has the form 2^k or 3*2^k, a(n) = a(n-1) otherwise. This is true at least for n up to 1000.",
+			"The conjecture is true (see Szewczyk link). - _Kamila Szewczyk_, Jul 13 2026"
+		],
+		"example": [
+			"A Huffman code for n=8 is (1-\u003e00000, 2-\u003e00001, 3-\u003e0001, 4-\u003e001, 5-\u003e010, 6-\u003e011, 7-\u003e10, 8-\u003e11). The longest codewords have length a(8)=5."
+		],
+		"xref": [
+			"Cf. A126014 and A126237. The minimum length of a codeword is in A126235."
+		],
+		"keyword": "nonn",
+		"offset": "2,2",
+		"author": "_Dean Hickerson_, Dec 21 2006",
+		"references": 3,
+		"revision": 40,
+		"time": "2026-07-20T00:15:19-04:00",
+		"created": "2007-01-12T03:00:00-05:00"
+	},
+	{
+		"number": 375815,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,6,7,7,7,7,7,8,8,8,8,8,8,9,9,9,9,9,10,10,10,10,10,10,11,10,11,11,11,11,11,12,12,12,12,12,12,12,12,13,12,13,13,13,13,13,13,14,14,14,14,14,14,14,14,14,15,14,15,15,15",
+		"name": "Lexicographically earliest sequence of positive integers such that for any n \u003e 0, Sum_{k = 1..n} 1/(a(k)*a(n+1-k)) \u003c= 1.",
+		"comment": [
+			"The variant with strict inequality (A375814) is finite; is this sequence infinite?"
+		],
+		"link": [
+			"Rémy Sigrist, \u003ca href=\"/A375815/b375815.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"The first terms, alongside the corresponding sums, are:",
+			"  n   a(n)  Sum {k=1..n} 1/(a(k)*a(n+1-k))",
+			"  --  ----  ------------------------------",
+			"   1     1  1",
+			"   2     2  1",
+			"   3     3  11/12",
+			"   4     3  1",
+			"   5     4  17/18",
+			"   6     4  35/36",
+			"   7     5  167/180",
+			"   8     5  14/15",
+			"   9     5  77/80",
+			"  10     5  119/120",
+			"  11     6  77/80",
+			"  12     6  29/30",
+			"  13     6  443/450",
+			"  14     7  3007/3150",
+			"  15     7  6011/6300"
+		],
+		"program": [
+			"(PARI) { for (n = 1, #a = vector(72), if (n==1, a[n] = 1, x = sum(k = 2, n-1, 1/(a[k]*a[n+1-k])); if (x \u003e= 1, break, a[n] = ceil(2/(a[1]*(1-x))););); print1 (a[n]\", \");); }"
+		],
+		"xref": [
+			"Cf. A375814, A375834."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Rémy Sigrist_, Aug 30 2024",
+		"references": 3,
+		"revision": 8,
+		"time": "2024-08-31T08:32:33-04:00",
+		"created": "2024-08-31T08:32:33-04:00"
+	},
+	{
+		"number": 61091,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,7,7,8,8,9,9,10,10,10,10,11,11,11,11,11,11,12,12,13,13,14,14,15,15,16,16,16,16,17,17,18,18,18,18,19,19,19,19,20,20,21,21,21,21,21,21,22,22,23,23,23,23,24,24,25,25,26,26,27,27,28,28,28",
+		"name": "Number of k with 1 \u003c= k \u003c= n relatively prime to phi(k).",
+		"reference": [
+			"Steven R. Finch, Mathematical Constants, Cambridge, 2003, pp. 115-119."
+		],
+		"link": [
+			"Seiichi Manyama, \u003ca href=\"/A061091/b061091.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Joel E. Cohen, \u003ca href=\"https://arxiv.org/abs/2508.08335\"\u003eConjectures about Primes and Cyclic Numbers\u003c/a\u003e, arXiv:2508.08335 [math.NT], 2025. See p. 2.",
+			"Paul Erdős, \u003ca href=\"https://www.renyi.hu/~p_erdos/1948-11.pdf\"\u003eSome asymptotic formulas in number theory\u003c/a\u003e, J. Indian Math. Soc. 12 (1948) 75-78.",
+			"Steven R. Finch, \u003ca href=\"http://www.people.fas.harvard.edu/~sfinch/constant/totient/totient.html\"\u003eEuler Totient Function Asymptotic Constants\u003c/a\u003e. [Broken link]",
+			"Steven R. Finch, \u003ca href=\"http://web.archive.org/web/20010603070928/http://www.mathsoft.com/asolve/constant/totient/totient.html\"\u003eEuler Totient Function Asymptotic Constants\u003c/a\u003e. [From the Wayback machine]",
+			"Paul Pollack, \u003ca href=\"https://doi.org/10.1090/proc/15658\"\u003eNumbers which are orders only of cyclic groups\u003c/a\u003e, Proceedings of the American Mathematical Society, Vol. 150, No. 2 (2022), pp. 515-524; \u003ca href=\"https://arxiv.org/abs/2007.09734\"\u003earXiv preprint\u003c/a\u003e, arXiv:2007.09734 [math.NT], 2020.",
+			"Imre Z. Ruzsa, \u003ca href=\"https://doi.org/10.1006/jnth.1999.2395\"\u003eErdős and the integers\u003c/a\u003e, J. Number Theory, Vol. 79, No. 1 (1999), 115-163."
+		],
+		"formula": [
+			"Limit_{n-\u003eoo} a(n) * log(log(log(n))) / n = 1/exp(gamma).",
+			"a(n) = Sum_{k=1..n} gcd(k, phi(k)) = 1.",
+			"a(1) = 1; a(n) = a(n-1) + A297086(n). - _Iain Fox_, Dec 25 2017"
+		],
+		"mathematica": [
+			"s[n_] := Boole[CoprimeQ[n, EulerPhi[n]]]; Accumulate[Array[s, 100]]  (* _Amiram Eldar_, Dec 10 2024 *)"
+		],
+		"program": [
+			"(PARI) a(n) = sum(k=1, n, gcd(k, eulerphi(k)) == 1) \\\\ _Charles R Greathouse IV_, Jan 29 2013 (corrected by _Iain Fox_, Dec 25 2017)",
+			"(PARI) list(lim) = {my(s = 0); for(k = 1, lim, s += gcd(k, eulerphi(k)) == 1; print1(s, \", \"));} \\\\ _Amiram Eldar_, Dec 10 2024"
+		],
+		"xref": [
+			"Partial sums of A297086.",
+			"Cf. A000010 (phi), A001620 (gamma), A003277, A073004, A080130."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,2",
+		"author": "_Frank Ellermann_, May 29 2001",
+		"references": 2,
+		"revision": 52,
+		"time": "2026-05-30T16:40:07-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 185195,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,7,7,7,7,7,7,8,8,9,9,9,9,9,9,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12,12,13,13,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,14,15,15,15,15,16,16,16,16,17,17,17,17",
+		"name": "Least k such that lambda(1) + lambda(2) +...+ lambda(k) \u003e= n.",
+		"comment": [
+			"Lambda is the function in A002322."
+		],
+		"link": [
+			"Robert Israel, \u003ca href=\"/A185195/b185195.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"a(3) = 3 because lambda(1) + lambda(2) + lambda(3) = 1+1+2 \u003e 3."
+		],
+		"maple": [
+			"with(numtheory):for n from 1 to 100 do:ii:=0:for k from 1 to 1000 while(ii=0) do: s:=sum(lambda(i),i=1..k):if s\u003e=n then ii:=1: printf(`%d, `,k):else fi:od:od:"
+		],
+		"mathematica": [
+			"a[n_] := (k = 1; While[ Total[ CarmichaelLambda[ Range[k]]] \u003c n, k++]; k); Table[ a[n], {n, 1, 77}]"
+		],
+		"xref": [
+			"Cf. A002322, A038567."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Michel Lagneau_, Jan 21 2012",
+		"references": 1,
+		"revision": 11,
+		"time": "2017-05-29T01:07:20-04:00",
+		"created": "2012-01-23T13:11:10-05:00"
+	},
+	{
+		"number": 198194,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12",
+		"name": "Greatest number k such that p(k) \u003c= n, p(k) being the number of unrestricted partitions of k.",
+		"comment": [
+			"Sort of \"InversePartitionsP\"."
+		],
+		"mathematica": [
+			"a[n_] := For[k=1, True, k++, If[PartitionsP[k]\u003en, Return[k-1]]]; Table[ a[n], {n, 100}]"
+		],
+		"program": [
+			"(PARI) a(n)=my(k=1);while(numbpart(k)\u003c=n,k++); k-1 \\\\ _Charles R Greathouse IV_, Jan 14 2013"
+		],
+		"xref": [
+			"Cf. A000041."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Jean-François Alcover_, Jan 14 2013",
+		"references": 1,
+		"revision": 42,
+		"time": "2016-03-02T04:40:32-05:00",
+		"created": "2013-01-14T10:02:10-05:00"
+	},
+	{
+		"number": 378760,
+		"data": "0,1,2,3,3,4,4,5,5,5,5,6,6,7,6,6,7,8,7,8,7,7,7,8,8,8,8,8,8,9,8,9,8,8,9,9,9,10,9,9,9,10,9,10,9,9,9,10,9,10,10,10,10,11,10,10,10,10,10,11,10,11,10,10,10,11,10,11,10,10,11,12,11,12,11,11,11,12,11,12,11,11,11,12,11,12,11,11,11,12,11,12,11,11,11,12,12,13,11,11",
+		"name": "Smallest sum b_1 + .. + b_k among the sequences of positive integers b_1, b_2, ..., b_k such that 1 + b_1*(1 + b_2*(...(1 + b_k) ... )) = n.",
+		"comment": [
+			"Among rooted trees with n vertices in which vertices at depth level i-1 all have b_i children each (generalized Bethe trees), a(n) is the smallest sum of those numbers of children.",
+			"There are A003238(n) trees of this type (and sequences of b_i)."
+		],
+		"link": [
+			"Matthieu Pluntz, \u003ca href=\"/A378760/b378760.txt\"\u003eTable of n, a(n) for n = 1..20000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1) = 0; a(n+1) = min_{k divides n} (k + a(n/k))."
+		],
+		"example": [
+			"a(5) = 3 is reached by b_1 = 2, b_2 = 1. 5 = 1 + b_1*(1 + b_2), 3 = b_1 + b_2."
+		],
+		"maple": [
+			"a:= proc(n) option remember; `if`(n=1, 0, min(",
+			"      seq((n-1)/d+a(d), d=numtheory[divisors](n-1))))",
+			"    end:",
+			"seq(a(n), n=1..100);  # _Alois P. Heinz_, Dec 06 2024"
+		],
+		"mathematica": [
+			"a[n_] := a[n] = If[n == 1, 0, Min[Table[(n-1)/d + a[d], {d, Divisors[n-1]}]]];",
+			"Table[a[n], {n, 1, 100}](* _Jean-François Alcover_, Jan 26 2025, after _Alois P. Heinz_ *)"
+		],
+		"program": [
+			"(R)",
+			"a = rep(0,N)",
+			"for(n in 1:(N-1)){",
+			"  divs = numbers::divisors(n)",
+			"  a[n+1] = min(divs + a[n/divs])",
+			"}"
+		],
+		"xref": [
+			"Cf. A003238."
+		],
+		"keyword": "easy,nonn",
+		"offset": "1,3",
+		"author": "_Matthieu Pluntz_, Dec 06 2024",
+		"references": 1,
+		"revision": 27,
+		"time": "2025-01-26T09:06:10-05:00",
+		"created": "2024-12-23T02:40:35-05:00"
+	},
+	{
+		"number": 389182,
+		"data": "1,2,3,3,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,9,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14,14,14,14,14,14",
+		"name": "Maximum cardinality of a subset of {1,...,n} in which all sums a+b of elements a\u003c=b are distinct except possibly one.",
+		"comment": [
+			"Many observed extremizing sets are expressible as S union (k - S) for a true Sidon set S and some integer k. Such extremizing sets take advantage of the fact that the exception sum (in this case, k) has no limit on the number of ways it can be expressed as a sum."
+		],
+		"link": [
+			"Alper Ferudun, \u003ca href=\"/A389182/b389182.txt\"\u003eTable of n, a(n) for n = 1..100\u003c/a\u003e",
+			"Thomas Bloom, \u003ca href=\"https://www.erdosproblems.com/864\"\u003eProblem 864\u003c/a\u003e, Erdős Problems.",
+			"Paul Erdős, \u003ca href=\"https://hal.science/hal-01108666/\"\u003eSome of my Forgotten problems in Number Theory\u003c/a\u003e, Hardy-Ramanujan Journal 15 (1992).",
+			"Paul Erdős and Róbert Freud, \u003ca href=\"https://doi.org/10.1016/0022-314X(91)90083-N\"\u003eOn sums of a Sidon-sequence\u003c/a\u003e, Journal of Number Theory 38.2 (1991): 196-205.",
+			"Erdős problems database contributors, \u003ca href=\"https://github.com/teorth/erdosproblems/issues/143\"\u003eIssue 143\u003c/a\u003e linking Erdős problems to the OEIS.",
+			"David Spencer, \u003ca href=\"https://github.com/davidspencer6174/erdos_problem_scripts/blob/master/erdos_864_output.txt\"\u003eExtremizing sets\u003c/a\u003e from N=1-69.",
+			"David Spencer, \u003ca href=\"https://github.com/davidspencer6174/erdos_problem_scripts/blob/master/erdos_864.py\"\u003eScript\u003c/a\u003e to compute extremizing sets."
+		],
+		"example": [
+			"For n = 3, an extremal set is {1,2,3}. 4 is an exception here as 1+3=2+2, but no other integer can be written as a sum of elements in two ways.",
+			"For n = 4, {1,2,3} is still an extremal set. {1,2,3,4} is not a valid set because 1+3=2+2=4, 1+4=2+3=5, and 2+4=3+3=6, so there is more than one exception.",
+			"For n = 7, {1,2,4,6,7} is an extremal set. In this case, the exception 8=1+7=2+6=4+4 is a sum in three ways, which is permitted."
+		],
+		"program": [
+			"(Python)",
+			"from collections import defaultdict",
+			"def a(n, nums_so_far = []):",
+			"    best = len(nums_so_far)",
+			"    for candidate in range(1 if nums_so_far == [] else nums_so_far[-1] + 1, n + 1):",
+			"        counts = defaultdict(int)",
+			"        new_nums = nums_so_far + [candidate]",
+			"        for ind, val_1 in enumerate(new_nums):",
+			"            for val_2 in new_nums[ind:]:",
+			"                counts[val_1 + val_2] += 1",
+			"        if sum(1 for value in counts.values() if value \u003e 1) \u003c= 1:",
+			"            best = max(best, a(n, new_nums))",
+			"    return best",
+			"print(', '.join([str(a(n)) for n in range(1, 20)]))"
+		],
+		"xref": [
+			"Cf. A143824 (case with no repeated sum value); A382395 (number of maximum sets in that case)."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_David Spencer_, Oct 23 2025",
+		"ext": [
+			"More terms from _Alper Ferudun_, Jul 12 2026"
+		],
+		"references": 1,
+		"revision": 27,
+		"time": "2026-07-16T23:50:56-04:00",
+		"created": "2025-10-28T22:30:09-04:00"
+	}
+]

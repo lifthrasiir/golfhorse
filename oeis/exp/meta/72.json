@@ -1,0 +1,54 @@
+[
+	{
+		"number": 3094,
+		"id": "M1652",
+		"data": "1,1,1,2,6,20,99,646,5974,71885,1052805,17449299,313372298,5942258308,117243822184,2385519362107",
+		"name": "Number of unlabeled connected planar simple graphs with n nodes.",
+		"comment": [
+			"Inverse Euler transform of A005470. - _Christian G. Bower_, May 16 2003",
+			"a(14) calculated using nauty with enhanced PREPRUNE functions to decrease search space by ~100x. - _Jeff Sponaugle_, Sep 11 2026"
+		],
+		"reference": [
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"R. J. Wilson, Introduction to Graph Theory, Academic Press, NY, 1972, p. 162."
+		],
+		"link": [
+			"Steven R. Finch, \u003ca href=\"https://doi.org/10.1017/9781316997741\"\u003eMathematical Constants II\u003c/a\u003e, Encyclopedia of Mathematics and Its Applications, Cambridge University Press, Cambridge, 2018.",
+			"E. Friedman, \u003ca href=\"/A000088/a000088a.gif\"\u003eIllustration of small graphs\u003c/a\u003e",
+			"Brendan McKay, \u003ca href=\"https://users.cecs.anu.edu.au/~bdm/data/graphs.html\"\u003ePlanar graphs\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"/transforms.txt\"\u003eTransforms\u003c/a\u003e",
+			"Jeff Sponaugle, \u003ca href=\"/A003094/a003094.txt\"\u003eVerification terms for a(14)\u003c/a\u003e",
+			"Peter Steinbach, \u003ca href=\"/A000088/a000088_17.pdf\"\u003eField Guide to Simple Graphs, Volume 1\u003c/a\u003e, Part 17 (For Volumes 1, 2, 3, 4 of this book see A000088, A008406, A000055, A000664, respectively.)",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PlanarConnectedGraph.html\"\u003ePlanar Connected Graph\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PlanarGraph.html\"\u003ePlanar Graph\u003c/a\u003e."
+		],
+		"example": [
+			"a(3) = 2 since the path o-o-o and the triangle are the two connected planar simple graphs on three nodes."
+		],
+		"mathematica": [
+			"a[n_Integer?NonNegative] := a[n] = Module[{m, s, g}, s = Subsets[Range[n], {2}]; m = Length[s]; g = Graph[Range[n], UndirectedEdge @@@ #] \u0026 /@ (Pick[s, #, 1] \u0026 /@ (IntegerDigits[#, 2, m] \u0026 /@ Range[0, 2^m - 1])); Length[DeleteDuplicates[Select[Select[g, ConnectedGraphQ], PlanarGraphQ], IsomorphicGraphQ]]]; Table[a[n], {n, 0, 6}] (* _Robert P. P. McKone_, Oct 14 2023 *)"
+		],
+		"program": [
+			"(nauty) geng -c $n | planarg -q | countg -q # _Georg Grasegger_, Jul 06 2023"
+		],
+		"xref": [
+			"Row sums of A049334.",
+			"The labeled version is A096332.",
+			"Cf. A005470, A126201."
+		],
+		"keyword": "nonn,nice,hard,more,core,changed",
+		"offset": "0,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _Brendan McKay_",
+			"a(12) from _Brendan McKay_, Dec 06 2014",
+			"a(13) from _Georg Grasegger_, Jul 06 2023",
+			"a(14) from _Jeff Sponaugle_, Sep 11 2026",
+			"a(15) from _Jeff Sponaugle_, Sep 21 2026"
+		],
+		"references": 33,
+		"revision": 103,
+		"time": "2026-10-09T21:06:10-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	}
+]

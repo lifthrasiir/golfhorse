@@ -1,0 +1,35 @@
+470 | --hash 2 --dig 9 --form 0
+472 | --hash 2 --dig 9 --form 1
+471 | --hash 2 --dig 9 --form 3 --init 2 --fwd
+468 | --hash 2 --dig 10 --form 0
+470 | --hash 2 --dig 10 --form 1
+472 | --hash 2 --dig 10 --form 3 --init 2 --fwd
+468 | --hash 2 --dig 11 --form 0
+470 | --hash 2 --dig 11 --form 1
+470 | --hash 2 --dig 11 --form 3 --init 2 --fwd
+472 | --hash 13 --dig 9 --form 0
+472 | --hash 13 --dig 9 --form 1
+468 | --hash 13 --dig 9 --form 3 --init 2 --fwd
+469 | --hash 13 --dig 10 --form 0
+470 | --hash 13 --dig 10 --form 1
+469 | --hash 13 --dig 10 --form 3 --init 2 --fwd
+469 | --hash 13 --dig 11 --form 0
+470 | --hash 13 --dig 11 --form 1
+468 | --hash 13 --dig 11 --form 3 --init 2 --fwd
+472 | --hash 14 --dig 9 --form 0
+474 | --hash 14 --dig 9 --form 1
+475 | --hash 14 --dig 9 --form 3 --init 2 --fwd
+469 | --hash 14 --dig 10 --form 0
+472 | --hash 14 --dig 10 --form 1
+472 | --hash 14 --dig 10 --form 3 --init 2 --fwd
+469 | --hash 14 --dig 11 --form 0
+472 | --hash 14 --dig 11 --form 1
+470 | --hash 14 --dig 11 --form 3 --init 2 --fwd
+470 | --hash 16 --k 6 --dig 9 --form 1
+472 | --hash 16 --k 6 --dig 9 --form 3 --init 2 --fwd
+471 | --hash 16 --k 7 --dig 9 --form 1
+471 | --hash 16 --k 7 --dig 9 --form 3 --init 2 --fwd
+470 | --hash 16 --k 8 --dig 9 --form 1
+472 | --hash 16 --k 8 --dig 9 --form 3 --init 2 --fwd
+471 | --hash 16 --k 9 --dig 9 --form 1
+471 | --hash 16 --k 9 --dig 9 --form 3 --init 2 --fwd

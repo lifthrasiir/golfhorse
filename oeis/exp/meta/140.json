@@ -1,0 +1,450 @@
+[
+	{
+		"number": 124,
+		"id": "M1041 N0391",
+		"data": "1,2,4,7,11,16,22,29,37,46,56,67,79,92,106,121,137,154,172,191,211,232,254,277,301,326,352,379,407,436,466,497,529,562,596,631,667,704,742,781,821,862,904,947,991,1036,1082,1129,1177,1226,1276,1327,1379",
+		"name": "Central polygonal numbers (the Lazy Caterer's sequence): n(n+1)/2 + 1; or, maximal number of pieces formed when slicing a pancake with n cuts.",
+		"comment": [
+			"These are Hogben's central polygonal numbers with the (two-dimensional) symbol",
+			"2",
+			".P",
+			"1 n",
+			"The first line cuts the pancake into 2 pieces. For n \u003e 1, the n-th line crosses every earlier line (avoids parallelism) and also avoids every previous line intersection, thus increasing the number of pieces by n. For 16 lines, for example, the number of pieces is 2 + 2 + 3 + 4 + 5 + ... + 16 = 137. These are the triangular numbers plus 1 (cf. A000217).",
+			"For n \u003e= 2, m = (n-1)(n-2)/2 + 1 is also the smallest number of edges such that all simple undirected graphs with n nodes and m edges are connected. - _Keith Briggs_, May 14 2004",
+			"Also maximal number of grandchildren of a binary vector of length n+2. E.g., a binary vector of length 6 can produce at most 11 different vectors when 2 bits are deleted.",
+			"This is also the order dimension of the (strong) Bruhat order on the finite Coxeter group B_{n+1}. - Nathan Reading (reading(AT)math.umn.edu), Mar 07 2002",
+			"Number of 132- and 321-avoiding permutations of {1,2,...,n+1}. - _Emeric Deutsch_, Mar 14 2002",
+			"For n \u003e= 1 a(n) is the number of terms in the expansion of (x+y)*(x^2+y^2)*(x^3+y^3)*...*(x^n+y^n). - Yuval Dekel (dekelyuval(AT)hotmail.com), Jul 28 2003",
+			"Also the number of terms in (1)(x+1)(x^2+x+1)...(x^n+...+x+1); see A000140.",
+			"Narayana transform (analog of the binomial transform) of vector [1, 1, 0, 0, 0, ...] = A000124; using the infinite lower Narayana triangle of A001263 (as a matrix), N; then N * [1, 1, 0, 0, 0, ...] = A000124. - _Gary W. Adamson_, Apr 28 2005",
+			"Number of interval subsets of {1, 2, 3, ..., n} (cf. A002662). - Jose Luis Arregui (arregui(AT)unizar.es), Jun 27 2006",
+			"Define a number of straight lines in the plane to be in general arrangement when (1) no two lines are parallel, (2) there is no point common to three lines. Then these are the maximal numbers of regions defined by n straight lines in general arrangement in the plane. - Peter C. Heinig (algorithms(AT)gmx.de), Oct 19 2006",
+			"Note that a(n) = a(n-1) + A000027(n-1). This has the following geometrical interpretation: Suppose there are already n-1 lines in general arrangement, thus defining the maximal number of regions in the plane obtainable by n-1 lines and now one more line is added in general arrangement. Then it will cut each of the n-1 lines and acquire intersection points which are in general arrangement. (See the comments on A000027 for general arrangement with points.) These points on the new line define the maximal number of regions in 1-space definable by n-1 points, hence this is A000027(n-1), where for A000027 an offset of 0 is assumed, that is, A000027(n-1) = (n+1)-1 = n. Each of these regions acts as a dividing wall, thereby creating as many new regions in addition to the a(n-1) regions already there, hence a(n) = a(n-1) + A000027(n-1). Cf. the comments on A000125 for an analogous interpretation. - Peter C. Heinig (algorithms(AT)gmx.de), Oct 19 2006",
+			"When constructing a zonohedron, one zone at a time, out of (up to) 3-d non-intersecting parallelepipeds, the n-th element of this sequence is the number of edges in the n-th zone added with the n-th \"layer\" of parallelepipeds. (Verified up to 10-zone zonohedron, the enneacontahedron.) E.g., adding the 10th zone to the enneacontahedron requires 46 parallel edges (edges in the 10th zone) by looking directly at a 5-valence vertex and counting visible vertices. - _Shel Kaphan_, Feb 16 2006",
+			"Binomial transform of (1, 1, 1, 0, 0, 0, ...) and inverse binomial transform of A072863: (1, 3, 9, 26, 72, 192, ...). - _Gary W. Adamson_, Oct 15 2007",
+			"If Y is a 2-subset of an n-set X then, for n \u003e= 3, a(n-3) is the number of (n-2)-subsets of X which do not have exactly one element in common with Y. - _Milan Janjic_, Dec 28 2007",
+			"Equals row sums of triangle A144328. - _Gary W. Adamson_, Sep 18 2008",
+			"It appears that a(n) is the number of distinct values among the fractions F(i+1)/F(j+1) as j ranges from 1 to n and, for each fixed j, i ranges from 1 to j, where F(i) denotes the i-th Fibonacci number. - _John W. Layman_, Dec 02 2008",
+			"a(n) is the number of subsets of {1,2,...,n} that contain at most two elements. - _Geoffrey Critzer_, Mar 10 2009",
+			"For n \u003e= 2, a(n) gives the number of sets of subsets A_1, A_2, ..., A_n of n = {1, 2, ..., n} such that Meet_{i = 1..n} A_i is empty and Sum_{j in [n]} (|Meet{i = 1..n, i != j} A_i|) is a maximum. - _Srikanth K S_, Oct 22 2009",
+			"The numbers along the left edge of Floyd's triangle. - _Paul Muljadi_, Jan 25 2010",
+			"Let A be the Hessenberg matrix of order n, defined by: A[1,j] = A[i,i]:=1, A[i,i-1] = -1, and A[i,j] = 0 otherwise. Then, for n \u003e= 1, a(n-1) = (-1)^(n-1)*coeff(charpoly(A,x),x). - _Milan Janjic_, Jan 24 2010",
+			"Also the number of deck entries of Euler's ship. See the Meijer-Nepveu link. - _Johannes W. Meijer_, Jun 21 2010",
+			"(1 + x^2 + x^3 + x^4 + x^5 + ...)*(1 + 2x + 3x^2 + 4x^3 + 5x^4 + ...) = (1 + 2x + 4x^2 + 7x^3 + 11x^4 + ...). - _Gary W. Adamson_, Jul 27 2010",
+			"The number of length n binary words that have no 0-digits between any pair of consecutive 1-digits. - _Jeffrey Liese_, Dec 23 2010",
+			"Let b(0) = b(1) = 1; b(n) = max(b(n-1)+n-1, b(n-2)+n-2) then a(n) = b(n+1). - _Yalcin Aktar_, Jul 28 2011",
+			"Also number of triangular numbers so far, for n \u003e 0: a(n) = a(n-1) + Sum(A010054(a(k)): 0 \u003c= k \u003c n), see also A097602, A131073. - _Reinhard Zumkeller_, Nov 15 2012",
+			"Also number of distinct sums of 1 through n where each of those can be + or -. E.g., {1+2,1-2,-1+2,-1-2} = {3,-1,1,-3} and a(2) = 4. - _Toby Gottfried_, Nov 17 2011",
+			"This sequence is complete because the sum of the first n terms is always greater than or equal to a(n+1)-1. Consequently, any nonnegative number can be written as a sum of distinct terms of this sequence. See A204009, A072638. - _Frank M Jackson_, Jan 09 2012",
+			"The sequence is the number of distinct sums of subsets of the nonnegative integers, and its first differences are the positive integers. See A208531 for similar results for the squares. - _John W. Layman_, Feb 28 2012",
+			"Apparently the number of Dyck paths of semilength n+1 in which the sum of the first and second ascents add to n+1. - _David Scambler_, Apr 22 2013",
+			"Without 1 and 2, a(n) equals the terminus of the n-th partial sum of sequence 1, 1, 2. Explanation: 1st partial sums of 1, 1, 2 are 1, 2, 4; 2nd partial sums are 1, 3, 7; 3rd partial sums are 1, 4, 11; 4th partial sums are 1, 5, 16, etc. - _Bob Selcoe_, Jul 04 2013",
+			"Equivalently, numbers of the form 2*m^2+m+1, where m = 0, -1, 1, -2, 2, -3, 3, ... . - _Bruno Berselli_, Apr 08 2014",
+			"For n \u003e= 2: quasi-triangular numbers; the almost-triangular numbers being A000096(n), n \u003e= 2. Note that 2 is simultaneously almost-triangular and quasi-triangular. - _Daniel Forgues_, Apr 21 2015",
+			"n points in general position determine \"n choose 2\" lines, so A055503(n) \u003c= a(n(n-1)/2). If n \u003e 3, the lines are not in general position and so A055503(n) \u003c a(n(n-1)/2). - _Jonathan Sondow_, Dec 01 2015",
+			"The digital root is period 9 (1, 2, 4, 7, 2, 7, 4, 2, 1), also the digital roots of centered 10-gonal numbers (A062786), for n \u003e 0, A133292. - _Peter M. Chema_, Sep 15 2016",
+			"Partial sums of A028310. - _J. Conrad_, Oct 31 2016",
+			"For n \u003e= 0, a(n) is the number of weakly unimodal sequences of length n over the alphabet {1, 2}. - _Armend Shabani_, Mar 10 2017",
+			"From _Eric M. Schmidt_, Jul 17 2017: (Start)",
+			"Number of sequences (e(1), ..., e(n+1)), 0 \u003c= e(i) \u003c i, such that there is no triple i \u003c j \u003c k with e(i) \u003c e(j) != e(k). [Martinez and Savage, 2.4]",
+			"Number of sequences (e(1), ..., e(n+1)), 0 \u003c= e(i) \u003c i, such that there is no triple i \u003c j \u003c k with e(i) \u003c e(j) and e(i) \u003c e(k). [Martinez and Savage, 2.4]",
+			"Number of sequences (e(1), ..., e(n+1)), 0 \u003c= e(i) \u003c i, such that there is no triple i \u003c j \u003c k with e(i) \u003e= e(j) != e(k). [Martinez and Savage, 2.4]",
+			"(End)",
+			"Numbers m such that 8m - 7 is a square. - _Bruce J. Nicholson_, Jul 24 2017",
+			"From _Klaus Purath_, Jan 29 2020: (Start)",
+			"The odd prime factors != 7 occur in an interval of p successive terms either never or exactly twice, while 7 always occurs only once. If a prime factor p appears in a(n) and a(m) within such an interval, then n + m == -1 (mod p). When 7 divides a(n), then 2*n == -1 (mod 7). a(n) is never divisible by the prime numbers given in A003625.",
+			"While all prime factors p != 7 can occur to any power, a(n) is never divisible by 7^2. The prime factors are given in A045373. The prime terms of this sequence are given in A055469.",
+			"(End)",
+			"From _Roger Ford_, May 10 2021: (Start)",
+			"a(n-1) is the greatest sum of arch lengths for the top arches of a semi-meander with n arches. An arch length is the number of arches covered + 1.",
+			"      /\\   The top arch has a length of 3.  /\\   The top arch has a length of 3.",
+			"     /  \\  Both bottom arches have a       //\\\\  The middle arch has a length of 2.",
+			"    //\\/\\\\ length of 1.                   ///\\\\\\ The bottom arch has a length of 1.",
+			"Example: for n = 4, a(4-1) = a(3) = 7     /\\",
+			"                                         //\\\\",
+			"                                     /\\ ///\\\\\\   1 + 3 + 2 + 1 = 7.  (End)",
+			"a(n+1) is the a(n)-th smallest positive integer that has not yet appeared in the sequence. - _Matthew Malone_, Aug 26 2021",
+			"For n\u003e 0, let the n-dimensional cube {0,1}^n be, provided with the Hamming distance, d. Given an element x in {0,1}^n, a(n) is the number of elements y in {0,1}^n such that d(x, y) \u003c= 2. Example: n = 4. (0,0,0,0), (1,0,0,0), (0,1,0,0), (0,0,1,0), (0,0,0,1), (0,0,1,1), (0,1,0,1), (0,1,1,0), (1,0,0,1), (1,0,1,0), (1,1,0,0) are at distance \u003c= 2 from (0,0,0,0), so a(4) = 11. - _Yosu Yurramendi_, Dec 10 2021",
+			"a(n) is the sum of the first three entries of row n of Pascal's triangle. - _Daniel T. Martin_, Apr 13 2022",
+			"a(n-1) is the number of Grassmannian permutations that avoid a pattern, sigma, where sigma is a pattern of size 3 with exactly one descent. For example, sigma is one of the patterns, {132, 213, 231, 312}. - _Jessica A. Tomasko_, Sep 14 2022",
+			"a(n+4) is the number of ways to tile an equilateral triangle of side length 2*n with smaller equilateral triangles of side length n and side length 1. For example, with n=2, there are 22 ways to tile an equilateral triangle of side length 4 with smaller ones of sides 2 and 1, including the one tiling with sixteen triangles of sides 1 and the one tiling with four triangles of sides 2. - _Ahmed ElKhatib_ and _Greg Dresden_, Aug 19 2024",
+			"Define a \"hatpin\" to be the planar graph consisting of a distinguished point (called the \"head\") and a semi-infinite line from that point. The maximum number of regions than can be formed by drawing n hatpins is a(n-1). See link for the case n = 4. - _N. J. A. Sloane_, Jun 25 2025",
+			"a(n) is the maximum number of regions into which the plane is divided by n circles passing through a single common point. - _Hung Yang Hsu_, Jul 08 2026"
+		],
+		"reference": [
+			"Robert B. Banks, Slicing Pizzas, Racing Turtles and Further Adventures in Applied Mathematics, Princeton Univ. Press, 1999. See p. 24.",
+			"Louis Comtet, Advanced Combinatorics, Reidel, 1974, p. 72, Problem 2.",
+			"John H. Conway and Richard K. Guy, The Book of Numbers, New York: Springer-Verlag, 1996. See p. 80.",
+			"Henry Ernest Dudeney, Amusements in Mathematics, Nelson, London, 1917, page 177.",
+			"Derrick Niederman, Number Freak, From 1 to 200 The Hidden Language of Numbers Revealed, A Perigee Book, NY, 2009, p. 83.",
+			"Michel Rigo, Formal Languages, Automata and Numeration Systems, 2 vols., Wiley, 2014. Mentions this sequence - see \"List of Sequences\" in Vol. 2.",
+			"Alain M. Robert, A Course in p-adic Analysis, Springer-Verlag, 2000; p. 213.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane, On single-deletion-correcting codes, in Codes and Designs (Columbus, OH, 2000), 273-291, Ohio State Univ. Math. Res. Inst. Publ., 10, de Gruyter, Berlin, 2002.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"Jacob Steiner, Einige Gesetze über die Theilung der Ebene und des Raumes, J. Reine Angew. Math., 1 (1826), 349-364. See Eq. (1). [Note that the title uses the old spelling of Teilung. This is not a typo. - _N. J. A. Sloane_, Mar 30 2026]",
+			"David Wells, The Penguin Dictionary of Curious and Interesting Numbers. Penguin Books, NY, 1986, Revised edition 1987. See p. 98.",
+			"William Allen Whitworth, DCC Exercises in Choice and Chance, Stechert, NY, 1945, p. 30.",
+			"A. M. Yaglom and I. M. Yaglom: Challenging Mathematical Problems with Elementary Solutions. Vol. I. Combinatorial Analysis and Probability Theory. New York: Dover Publications, Inc., 1987, p. 13, #44; solutions pp. 102-107 (First published: San Francisco: Holden-Day, Inc., 1964)."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A000124/b000124.txt\"\u003eTable of n, a(n) for n = 0..1000\u003c/a\u003e",
+			"David Applegate and N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/0907.0513\"\u003eThe Gift Exchange Problem\u003c/a\u003e, arXiv:0907.0513 [math.CO], 2009.",
+			"Jean-Luc Baril, \u003ca href=\"https://doi.org/10.37236/665\"\u003eClassical sequences revisited with permutations avoiding dotted pattern\u003c/a\u003e, Electronic Journal of Combinatorics, 18 (2011), #P178.",
+			"Jean-Luc Baril and Céline Moreira Dos Santos, \u003ca href=\"http://jl.baril.u-bourgogne.fr/pancake.pdf\"\u003ePizza-cutter's problem and Hamiltonian path\u003c/a\u003e, Mathematics Magazine (2019) Vol. 88, No. 1, 1-9.",
+			"Jean-Luc Baril, Sergey Kirgizov, and Vincent Vajnovszki, \u003ca href=\"https://arxiv.org/abs/1803.06706\"\u003eDescent distribution on Catalan words avoiding a pattern of length at most three\u003c/a\u003e, arXiv:1803.06706 [math.CO], 2018.",
+			"Jean-Luc Baril, Toufik Mansour, and Armen Petrossian, \u003ca href=\"http://jl.baril.u-bourgogne.fr/equival.pdf\"\u003eEquivalence classes of permutations modulo excedances\u003c/a\u003e, preprint, Journal of Combinatorics, Volume 5 (2014) Number 4.",
+			"Jean-Luc Baril and Armen Petrossian, \u003ca href=\"http://jl.baril.u-bourgogne.fr/equivaldescentrevue.pdf\"\u003eEquivalence classes of permutations modulo descents and left-to-right maxima\u003c/a\u003e, preprint, Pure Mathematics and Applications, Volume 25, Issue 1 (Sep 2015).",
+			"Andrew M. Baxter and Lara K. Pudwell, \u003ca href=\"http://faculty.valpo.edu/lpudwell/papers/AvoidingPairs.pdf\"\u003eAscent sequences avoiding pairs of patterns\u003c/a\u003e, preprint, The Electronic Journal of Combinatorics, Volume 22, Issue 1 (2015) Paper #P1.58.",
+			"Christian Bean, Anders Claesson, and Henning Ulfarsson, \u003ca href=\"https://arxiv.org/abs/1512.03226\"\u003eSimultaneous Avoidance of a Vincular and a Covincular Pattern of Length 3\u003c/a\u003e, arXiv preprint arXiv:1512.03226 [math.CO], 2017.",
+			"Henry Bottomley, \u003ca href=\"/A000124/a000124.gif\"\u003eIllustration of initial terms\u003c/a\u003e.",
+			"Alexander Burstein and Toufik Mansour, \u003ca href=\"https://arxiv.org/abs/math/0112281\"\u003eWords restricted by 3-letter generalized multipermutation patterns\u003c/a\u003e, arXiv:math/0112281 [math.CO], 2001.",
+			"Alexander Burstein and Toufik Mansour, \u003ca href=\"https://doi.org/10.1007/s000260300000\"\u003eWords restricted by 3-letter generalized multipermutation patterns\u003c/a\u003e, Annals. Combin., 7 (2003), 1-14.",
+			"Yurii S. Bystryk, Vitalii L. Denysenko, and Volodymyr I. Ostryk, \u003ca href=\"https://doi.org/10.13140/RG.2.2.16511.73129\"\u003eLune and Lens Sequences\u003c/a\u003e, ResearchGate preprint, 2024. See pp. 45, 56.",
+			"Peter M. Chema, \u003ca href=\"/A000124/a000124_1.pdf\"\u003eIllustration of first 22 terms as corners of a double square spiral with digital root.\u003c/a\u003e",
+			"David Coles, \u003ca href=\"https://web.archive.org/web/20221020155912/https://davcoles.tripod.com/\"\u003eTriangle Puzzle\u003c/a\u003e.",
+			"M. L. Cornelius, \u003ca href=\"/A006261/a006261_1.pdf\"\u003eVariations on a geometric progression\u003c/a\u003e, Mathematics in School, 4 (No. 3, May 1975), p. 32. (Annotated scanned copy)",
+			"Tom Crawford, \u003ca href=\"https://www.youtube.com/watch?v=CrvXpnYeKaw\"\u003e22 Slices of Pizza with Six Cuts\u003c/a\u003e, Tom Rocks Maths video (2022)",
+			"David O. H. Cutler, Jonas Karlsson, and Neil J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/2511.15864\"\u003eCutting a Pancake with an Exotic Knife\u003c/a\u003e, arXiv:2511.15864[math.CO], v3, April 19 2026.",
+			"Robert Dawson, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL21/Dawson/dawson6.html\"\u003eOn Some Sequences Related to Sums of Powers\u003c/a\u003e, J. Int. Seq., Vol. 21 (2018), Article 18.7.6.",
+			"Karl Dilcher and Kenneth B. Stolarsky, \u003ca href=\"https://doi.org/10.1007/s11139-014-9620-5\"\u003eNonlinear recurrences related to Chebyshev polynomials\u003c/a\u003e, The Ramanujan Journal, 2014, Online Oct. 2014, pp. 1-23. See Cor. 5.",
+			"Igor Dolinka, James East, and Robert D. Gray, \u003ca href=\"https://doi.org/10.1016/j.jalgebra.2016.09.018\"\u003eMotzkin monoids and partial Brauer monoids\u003c/a\u003e, Journal of Algebra, volume 471, February 2017, pages 251-298. Also preprint \u003ca href=\"https://arxiv.org/abs/1512.02279\"\u003earXiv:1512.02279\u003c/a\u003e [math.GR], 2015. See Table 5.",
+			"Matthew England, Russell Bradford, and James H. Davenport, \u003ca href=\"https://doi.org/10.1016/j.jsc.2019.07.019\"\u003eCylindrical algebraic decomposition with equational constraints\u003c/a\u003e, Journal of Symbolic Computation, Vol. 100 (2020), pp. 38-71; \u003ca href=\"https://arxiv.org/abs/1903.08999\"\u003earXiv preprint\u003c/a\u003e, arXiv:1903.08999 [cs.SC], 2019.",
+			"J. B. Gil and J. Tomasko, \u003ca href=\"https://doi.org/10.54550/ECA2022V2S4PP6\"\u003eRestricted Grassmannian permutations\u003c/a\u003e, ECA 2:4 (2022) Article S4PP6.",
+			"Sahir Gill, \u003ca href=\"https://doi.org/10.12988/ijma.2018.8537\"\u003eBounds for Region Containing All Zeros of a Complex Polynomial\u003c/a\u003e, International Journal of Mathematical Analysis (2018), Vol. 12, No. 7, 325-333.",
+			"Richard K. Guy, \u003ca href=\"/A000346/a000346.pdf\"\u003eLetter to N. J. A. Sloane\u003c/a\u003e.",
+			"Guo-Niu Han, \u003ca href=\"/A196265/a196265.pdf\"\u003eEnumeration of Standard Puzzles\u003c/a\u003e. [Cached copy]",
+			"M. F. Hasler, \u003ca href=\"/A000124/a000124.html\"\u003eInteractive illustration of A000124\u003c/a\u003e. [Sep 06 2017: The user can choose the slices to make, but the program can suggest a set of n slices which should yield the maximum number of pieces. For n slices this obviously requires 2n endpoints, or 2n+1 if they are equally spaced, so if there are not enough \"blobs\", their number is accordingly increased. This is the distinction between \"draw\" (done when you change the slices or number of blobs by hand) and \"suggest\" (propose a new set of slices).]",
+			"Phillip Tomas Heikoop, \u003ca href=\"https://digitalcommons.wpi.edu/mqp-all/6822\"\u003eDimensions of Matrix Subalgebras\u003c/a\u003e, Bachelor's Thesis, Worcester Polytechnic Institute, Massachusetts, 2019.",
+			"Lancelot Hogben, \u003ca href=\"https://archive.org/details/chanceandchoiceb029729mbp/page/n25\"\u003eChance and Choice by Cardpack and Chessboard\u003c/a\u003e, Vol. 1, Max Parrish and Co, London, 1950, p. 22.",
+			"Cheyne Homberger, \u003ca href=\"https://arxiv.org/abs/1410.2657\"\u003ePatterns in Permutations and Involutions: A Structural and Enumerative Approach\u003c/a\u003e, arXiv preprint 1410.2657 [math.CO], 2014.",
+			"Cheyne Homberger and Vincent Vatter, \u003ca href=\"https://doi.org/10.1016/j.jsc.2015.11.019\"\u003eOn the effective and automatic enumeration of polynomial permutation classes\u003c/a\u003e, Journal of Symbolic Computation, Vol. 76 (2016), pp. 84-96; \u003ca href=\"https://arxiv.org/abs/1308.4946\"\u003earXiv preprint\u003c/a\u003e, arXiv:1308.4946 [math.CO], 2013-2015.",
+			"INRIA Algorithms Project, \u003ca href=\"http://ecs.inria.fr/services/structure?nbr=386\"\u003eEncyclopedia of Combinatorial Structures 386\u003c/a\u003e",
+			"Milan Janjic, \u003ca href=\"https://old.pmf.unibl.org/wp-content/uploads/2017/10/enumfor.pdf\"\u003eTwo Enumerative Functions\u003c/a\u003e.",
+			"Milan Janjic, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL13/Janjic/janjic33.html\"\u003eHessenberg Matrices and Integer Sequences\u003c/a\u003e, J. Int. Seq. 13 (2010) # 10.7.8.",
+			"Myrto Kallipoliti, Robin Sulzgruber, and Eleni Tzanaki, \u003ca href=\"https://arxiv.org/abs/2006.06949\"\u003ePatterns in Shi tableaux and Dyck paths\u003c/a\u003e, arXiv:2006.06949 [math.CO], 2020.",
+			"Clark Kimberling, \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/VOL10/Kimberling/kimberling26.html\"\u003eComplementary Equations\u003c/a\u003e, Journal of Integer Sequences, Vol. 10 (2007), Article 07.1.4.",
+			"Clark Kimberling and John E. Brown, \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/VOL7/Kimberling/kimber67.html\"\u003ePartial Complements and Transposable Dispersions\u003c/a\u003e, J. Integer Seqs., Vol. 7, 2004.",
+			"Thomas Langley, Jeffrey Liese, and Jeffrey Remmel, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL14/Langley/langley2.html\"\u003eGenerating Functions for Wilf Equivalence Under Generalized Factor Order\u003c/a\u003e, J. Int. Seq. 14 (2011) # 11.4.2.",
+			"Kyu-Hwan Lee and Se-jin Oh, \u003ca href=\"https://arxiv.org/abs/1601.06685\"\u003eCatalan triangle numbers and binomial coefficients\u003c/a\u003e, arXiv:1601.06685 [math.CO], 2016-2017.",
+			"Derek Levin, Lara Pudwell, Manda Riehl and Andrew Sandberg, \u003ca href=\"http://faculty.valpo.edu/lpudwell/slides/georgetown_heaps.pdf\"\u003ePattern Avoidance on k-ary Heaps\u003c/a\u003e, Slides of Talk, 2014.",
+			"D. A. Lind, \u003ca href=\"https://www.fq.math.ca/Scanned/3-4/lind.pdf\"\u003eOn a class of nonlinear binomial sums\u003c/a\u003e, Fib. Quart., 3 (1965), 292-298.",
+			"Jim Loy, \u003ca href=\"http://web.archive.org/web/20121014155338/http://jimloy.com/puzz/cole.htm\"\u003eTriangle Puzzle\u003c/a\u003e.",
+			"Toufik Mansour, \u003ca href=\"http://arXiv.org/abs/math.CO/9909019\"\u003ePermutations avoiding a set of patterns from S_3 and a pattern from S_4\u003c/a\u003e, arXiv:math/9909019 [math.CO], 1999.",
+			"Megan A. Martinez and Carla D. Savage, \u003ca href=\"https://arxiv.org/abs/1609.08106\"\u003ePatterns in Inversion Sequences II: Inversion Sequences Avoiding Triples of Relations\u003c/a\u003e, arXiv:1609.08106 [math.CO], 2016-2018.",
+			"Johannes W. Meijer and Manuel Nepveu, \u003ca href=\"https://web.archive.org/web/20171111035806/https://www.ucbcba.edu.bo/wp-content/uploads/PDF/Acta-Nova/v4.n1.Meijer.pdf\"\u003eEuler's ship on the Pentagonal Sea\u003c/a\u003e, Acta Nova, Volume 4, No.1, December 2008. pp. 176-187.",
+			"Markus Moll, \u003ca href=\"https://arxiv.org/abs/1312.5136\"\u003eOn a family of random noble means substitutions\u003c/a\u003e, Dr. Math. Dissertation, Universität Bielefeld, 2013, arXiv:1312.5136 [math.DS], 2013.",
+			"Permutation Pattern Avoidance Library (PermPAL), \u003ca href=\"https://permpal.com/perms/basis/012_120/\"\u003eAv(123,231)\u003c/a\u003e",
+			"Simon Plouffe, \u003ca href=\"https://arxiv.org/abs/0911.4975\"\u003eApproximations de séries génératrices et quelques conjectures\u003c/a\u003e, Dissertation, Université du Québec à Montréal, 1992; arXiv:0911.4975 [math.NT], 2009.",
+			"Simon Plouffe, \u003ca href=\"/A000051/a000051_2.pdf\"\u003e1031 Generating Functions\u003c/a\u003e, Appendix to Thesis, Montreal, 1992",
+			"Derek J. Price, \u003ca href=\"https://www.jstor.org/stable/3609091\"\u003eSome unusual series occurring in n-dimensional geometry\u003c/a\u003e, Math. Gaz., Vol. 30, No. 290 (1946), pp. 149-150.",
+			"Lara Pudwell and Andrew Baxter, \u003ca href=\"http://faculty.valpo.edu/lpudwell/slides/pp2014_pudwell.pdf\"\u003eAscent sequences avoiding pairs of patterns\u003c/a\u003e, 2014.",
+			"Franck Ramaharo, \u003ca href=\"https://arxiv.org/abs/1712.06543\"\u003eEnumerating the states of the twist knot\u003c/a\u003e, arXiv:1712.06543 [math.CO], 2017.",
+			"Franck Ramaharo and Fanja Rakotondrajao, \u003ca href=\"https://arxiv.org/abs/1712.04026\"\u003eA state enumeration of the foil knot\u003c/a\u003e, arXiv:1712.04026 [math.CO], 2017.",
+			"Franck Ramaharo, \u003ca href=\"https://arxiv.org/abs/1902.08989\"\u003eA generating polynomial for the two-bridge knot with Conway's notation C(n,r)\u003c/a\u003e, arXiv:1902.08989 [math.CO], 2019.",
+			"Nathan Reading, \u003ca href=\"http://www4.ncsu.edu/~nreadin/papers/thesis.pdf\"\u003eOn the structure of Bruhat Order\u003c/a\u003e, Ph.D. dissertation, University of Minnesota, April 2002.",
+			"Nathan Reading, \u003ca href=\"http://www4.ncsu.edu/~nreadin/papers/dissective.pdf\"\u003eOrder Dimension, Strong Bruhat Order and Lattice Properties for Posets\u003c/a\u003e.",
+			"Nathan Reading, \u003ca href=\"http://doi.org/10.1023/A:1015287106470\"\u003eOrder Dimension, Strong Bruhat Order and Lattice Properties for Posets\u003c/a\u003e, Order, Vol. 19, no. 1 (2002), 73-100.",
+			"Herman P. Robinson, \u003ca href=\"/A000124/a000124.pdf\"\u003eLetter to N. J. A. Sloane, Aug 16 1971, with attachments\u003c/a\u003e.",
+			"Rodica Simion and Frank W. Schmidt, \u003ca href=\"https://doi.org/10.1016/S0195-6698(85)80052-4\"\u003eRestricted permutations\u003c/a\u003e, European J. Combin., 6, 383-406, 1985; see Example 3.5.",
+			"N. J. A. Sloane, \u003ca href=\"/A000124/a000124.jpg\"\u003eFour hatpins can divide the plane into a(3) = 7 regions.\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"http://neilsloane.com/doc/dijen.pdf\"\u003eOn single-deletion-correcting codes\u003c/a\u003e, 2002.",
+			"N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/2301.03149\"\u003e\"A Handbook of Integer Sequences\" Fifty Years Later\u003c/a\u003e, arXiv:2301.03149 [math.NT], 2023, p. 1.",
+			"Andrew James Turner and Julian Francis Miller, \u003ca href=\"http://andrewjamesturner.co.uk/files/YDS2014.pdf\"\u003eRecurrent Cartesian Genetic Programming Applied to Famous Mathematical Sequences\u003c/a\u003e, 2014.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/CircleDivisionbyLines.html\"\u003eCircle Division by Lines\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PermutationPattern.html\"\u003ePermutation Pattern\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PlaneDivisionbyLines.html\"\u003ePlane Division by Lines\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/SquareDivisionbyLines.html\"\u003eSquare Division by Lines\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/SubsetSum.html\"\u003eSubset Sum\u003c/a\u003e.",
+			"Thomas Wieder, The number of certain k-combinations of an n-set, \u003ca href=\"http://www.math.nthu.edu.tw/~amen/2008/2008.htm\"\u003eApplied Mathematics Electronic Notes\u003c/a\u003e, Vol. 8 (2008), pp. 45-52.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Floyd%27s_triangle\"\u003eFloyd's triangle\u003c/a\u003e.",
+			"A. M. Yaglom and I. M. Yaglom, \u003ca href=\"/A046127/a046127.jpg\"\u003eChallenging Mathematical Problems with Elementary Solutions. Vol. I\u003c/a\u003e, Annotated scan of pp. 102-103.",
+			"A. M. Yaglom and I. M. Yaglom, \u003ca href=\"/A046127/a046127_1.jpg\"\u003eChallenging Mathematical Problems with Elementary Solutions. Vol. I\u003c/a\u003e, Annotated scan of pp. 104-105.",
+			"A. M. Yaglom and I. M. Yaglom, \u003ca href=\"/A046127/a046127_2.jpg\"\u003eChallenging Mathematical Problems with Elementary Solutions. Vol. I\u003c/a\u003e, Annotated scan of pp. 106-107.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Ce#CENTRALCUBE\"\u003eIndex entries for sequences related to centered polygonal numbers\u003c/a\u003e.",
+			"\u003ca href=\"/index/Rec#order_03\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (3,-3,1)."
+		],
+		"formula": [
+			"G.f.: (1 - x + x^2)/(1 - x)^3. - _Simon Plouffe_ in his 1992 dissertation",
+			"a(n) = A108561(n+3, 2). - _Reinhard Zumkeller_, Jun 10 2005",
+			"G.f.: (1 - x^6)/((1 - x)^2*(1 - x^2)*(1 - x^3)). a(n) = a(-1 - n) for all n in Z. - _Michael Somos_, Sep 04 2006",
+			"Euler transform of length 6 sequence [ 2, 1, 1, 0, 0, -1]. - _Michael Somos_, Sep 04 2006",
+			"a(n+3) = 3*a(n+2) - 3*a(n+1) + a(n) and a(0) = 1, a(1) = 2, a(2) = 4. - _Artur Jasinski_, Oct 21 2008",
+			"a(n) = A000217(n) + 1.",
+			"a(n) = a(n-1) + n. E.g.f.:(1 + x + x^2/2)*exp(x). - _Geoffrey Critzer_, Mar 10 2009",
+			"a(n) = Sum_{k = 0..n + 1} binomial(n+1, 2(k - n)). - _Paul Barry_, Aug 29 2004",
+			"a(n) = binomial(n+2, 1) - 2*binomial(n+1, 1) + binomial(n+2, 2). - _Zerinvary Lajos_, May 12 2006",
+			"From _Thomas Wieder_, Feb 25 2009: (Start)",
+			"a(n) = Sum_{l_1 = 0..n + 1} Sum_{l_2 = 0..n}...Sum_{l_i = 0..n - i}...Sum_{l_n = 0..1} delta(l_1, l_2, ..., l_i, ..., l_n) where delta(l_1, l_2, ..., l_i, ..., l_n) = 0 if any l_i != l_(i+1) and l_(i+1) != 0 and delta(l_1, l_2, ..., l_i, ..., l_n) = 1 otherwise. (End)",
+			"a(n) = A034856(n+1) - A005843(n) = A000217(n) + A005408(n) - A005843(n). - _Jaroslav Krizek_, Sep 05 2009",
+			"a(n) = 2*a(n-1) - a(n-2) + 1. - _Eric Werley_, Jun 27 2011",
+			"E.g.f.: exp(x)*(1+x+(x^2)/2) = Q(0); Q(k) = 1+x/(1-x/(2+x-4/(2+x*(k+1)/Q(k+1)))); (continued fraction). - _Sergei N. Gladkovskii_, Nov 21 2011",
+			"a(n) = A014132(n, 1) for n \u003e 0. - _Reinhard Zumkeller_, Dec 12 2012",
+			"a(n) = 1 + floor(n/2) + ceiling(n^2/2) = 1 + A004526(n) + A000982(n). - _Wesley Ivan Hurt_, Jun 14 2013",
+			"a(n) = A228074(n+1, n). - _Reinhard Zumkeller_, Aug 15 2013",
+			"For n \u003e 0: A228446(a(n)) = 3. - _Reinhard Zumkeller_, Mar 12 2014",
+			"a(n) \u003e= A263883(n) and a(n(n-1)/2) \u003e= A055503(n). - _Jonathan Sondow_, Dec 01 2015",
+			"From _Ilya Gutkovskiy_, Jun 29 2016: (Start)",
+			"Dirichlet g.f.: (zeta(s-2) + zeta(s-1) + 2*zeta(s))/2.",
+			"Sum_{n \u003e= 0} 1/a(n) = 2*Pi*tanh(sqrt(7)*Pi/2)/sqrt(7) = A226985. (End)",
+			"a(n) = (n+1)^2 - A000096(n). - _Anton Zakharov_, Jun 29 2016",
+			"a(n) = A101321(1, n). - _R. J. Mathar_, Jul 28 2016",
+			"a(n) = 2*a(n-1) - binomial(n-1, 2) and a(0) = 1. - _Armend Shabani_, Mar 10 2017",
+			"a(n) = A002620(n+2) + A002620(n-1). - _Anton Zakharov_, May 11 2017",
+			"From _Klaus Purath_, Jan 29 2020: (Start)",
+			"a(n) = (Sum_{i=n-2..n+2} A000217(i))/5.",
+			"a(n) = (Sum_{i=n-2..n+2} A002378(i))/10.",
+			"a(n) = (Sum_{i=n..n+2} A002061(i)+1)/6.",
+			"a(n) = (Sum_{i=n-1..n+2} A000290(i)+2)/8.",
+			"a(n) = A060533(n-1) + 10, n \u003e 5.",
+			"a(n) = (A002378(n) + 2)/2.",
+			"a(n) = A152948(n+2) - 1.",
+			"a(n) = A152950(n+1) - 2.",
+			"a(n) = (A002061(n) + A002061(n+2))/4.",
+			"(End)",
+			"Sum_{n\u003e=0} (-1)^n/a(n) = A228918. - _Amiram Eldar_, Nov 20 2020",
+			"From _Amiram Eldar_, Feb 17 2021: (Start)",
+			"Product_{n\u003e=0} (1 + 1/a(n)) = cosh(sqrt(15)*Pi/2)*sech(sqrt(7)*Pi/2).",
+			"Product_{n\u003e=1} (1 - 1/a(n)) = 2*Pi*sech(sqrt(7)*Pi/2). (End)",
+			"a((n^2-3n+6)/2) + a((n^2-n+4)/2) = a(n^2-2n+6)/2. - _Charlie Marion_, Feb 14 2023"
+		],
+		"example": [
+			"a(3) = 7 because the 132- and 321-avoiding permutations of {1, 2, 3, 4} are 1234, 2134, 3124, 2314, 4123, 3412, 2341.",
+			"G.f. = 1 + 2*x + 4*x^2 + 7*x^3 + 11*x^4 + 16*x^5 + 22*x^6 + 29*x^7 + ..."
+		],
+		"maple": [
+			"A000124 := n-\u003e n*(n+1)/2+1;"
+		],
+		"mathematica": [
+			"FoldList[#1 + #2 \u0026, 1, Range@ 50] (* _Robert G. Wilson v_, Feb 02 2011 *)",
+			"(* Alternative: *)",
+			"Accumulate[Range[0, 60]] + 1 (* _Harvey P. Dale_, Mar 12 2013 *)",
+			"(* Alternative: *)",
+			"Select[Range[2000], IntegerQ[Sqrt[8 # - 7]] \u0026] (* _Vincenzo Librandi_, Apr 16 2014 *)",
+			"(* Alternative: *)",
+			"Table[PolygonalNumber[n] + 1, {n, 0, 52}] (* _Michael De Vlieger_, Jun 30 2016, Version 10.4 *)",
+			"(* Alternative: *)",
+			"LinearRecurrence[{3, -3, 1}, {1, 2, 4}, 53] (* _Jean-François Alcover_, Sep 23 2017 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = (n^2 + n) / 2 + 1}; /* _Michael Somos_, Sep 04 2006 */",
+			"(Haskell)",
+			"a000124 = (+ 1) . a000217",
+			"-- _Reinhard Zumkeller_, Oct 04 2012, Nov 15 2011",
+			"(Magma) [n: n in [0..1500] | IsSquare(8*n-7)]; // _Vincenzo Librandi_, Apr 16 2014",
+			"(GAP) List([0..60],n-\u003en*(n+1)/2+1); # _Muniru A Asiru_, Apr 11 2018",
+			"(Scala) (1 to 52).scanLeft(1)(_ + _) // _Alonso del Arte_, Feb 24 2019",
+			"(Python)",
+			"def a(n): return n*(n+1)//2 + 1",
+			"print([a(n) for n in range(53)]) # _Michael S. Branicky_, Aug 26 2021"
+		],
+		"xref": [
+			"Cf. A000096 (Maximal number of pieces that can be obtained by cutting an annulus with n cuts, for n \u003e= 1).",
+			"Slicing a cake: A000125, a bagel: A003600.",
+			"Partial sums =(A033547)/2, (A014206)/2.",
+			"The first 20 terms are also found in A025732 and A025739.",
+			"Cf. A002061, A002522, A016028, A055503, A072863, A144328, A177862, A263883, A000127, A005408, A006261, A016813, A058331, A080856, A086514, A161701, A161702, A161703, A161704, A161706, A161707, A161708, A161710, A161711, A161712, A161713, A161715, A051601, A228918.",
+			"Cf. also A055469 Quasi-triangular primes, A002620, A000217.",
+			"A row of the array in A386478."
+		],
+		"keyword": "nonn,core,easy,nice,changed",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_",
+		"references": 454,
+		"revision": 748,
+		"time": "2026-10-12T18:44:55-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 152947,
+		"data": "1,1,2,4,7,11,16,22,29,37,46,56,67,79,92,106,121,137,154,172,191,211,232,254,277,301,326,352,379,407,436,466,497,529,562,596,631,667,704,742,781,821,862,904,947,991,1036,1082,1129,1177,1226,1276,1327,1379",
+		"name": "a(n) = 1 + (n-2)*(n-1)/2.",
+		"comment": [
+			"The sequence is the sum of upward sloping terms in an infinite lower triangle with 1's in the leftmost column and the odd integers in all other columns. - _Gary W. Adamson_, Jan 29 2014",
+			"For n \u003e 1, if Kruskal's algorithm is run on a weighted connected graph of n nodes, then a(n) is the maximum number of iterations required to reach a spanning tree. - _Eric M. Schmidt_, Jun 04 2016",
+			"It can be observed that A152947/A000079, whose reduced numerators are A213671, is identical to its inverse binomial transform (except for signs); this shows that it is an \"autosequence\" (more precisely, an autosequence of the second kind). - _Jean-François Alcover_ (this remark is due to _Paul Curtz_), Jun 20 2016",
+			"Harnack's theorem (1876) states that the number of components of a plane algebraic curve of order n is at most a(n) and that this number can be achieved. For example, the zero set of a quadratic has at most 1 component (e.g. a circle); a cubic elliptic curve has at most 2 components. The number of topological arrangements (Hilbert's 16th problem) is only known for a few values of n. For quartics, a(4)=4 and there are 6 topological arrangements: 0 to 4 unnested ovals or 2 nested ovals. - _Robert McLachlan_, Aug 19 2024",
+			"a(n) is the number of permutations (cyclic or not) of length (n-1) that avoid both patterns 123 and 231. a(5) = 7: 1432, 2143, 3214, 4132, 4213, 4312, 4321. - _Alois P. Heinz_, Nov 20 2024",
+			"a(n+1) is the number of binary strings of length n with zero or two 0's and any number of 1's. For example, the a(9) = 29 length 8 strings are 11111111 and the 28 permutations of 00111111. - _Enrique Navarrete_, Oct 16 2025"
+		],
+		"link": [
+			"Shawn A. Broyles, \u003ca href=\"/A152947/b152947.txt\"\u003eTable of n, a(n) for n = 1..1000\u003c/a\u003e",
+			"Christian Bean, Bjarki Gudmundsson, and Henning Ulfarsson, \u003ca href=\"https://arxiv.org/abs/1705.04109\"\u003eAutomatic discovery of structural rules of permutation classes\u003c/a\u003e, arXiv:1705.04109 [math.CO], 2017.",
+			"Murat Ersen Berberler, Onur Ugurlu, and Gozde Kizilates, \u003ca href=\"https://dergipark.org.tr/tr/download/article-file/190823\"\u003eOn a Subroutine for Covering Zeros in Hungarian Algorithm\u003c/a\u003e, 2012. See p. 92 (Section 5.1).",
+			"Miklos Bona and Michael Cory, \u003ca href=\"https://arxiv.org/abs/1805.05196\"\u003eCyclic Permutations Avoiding Pairs of Patterns of Length Three\u003c/a\u003e, arXiv:1805.05196 [math.CO], 2018.",
+			"Hayat Cheballah, Samuele Giraudo, and Rémi Maurice, \u003ca href=\"https://arxiv.org/abs/1306.6605\"\u003eCombinatorial Hopf algebra structure on packed square matrices\u003c/a\u003e, arXiv preprint arXiv:1306.6605 [math.CO], 2013.",
+			"Michael Dairyko, Samantha Tyner, Lara Pudwell, and Casey Wynn, \u003ca href=\"https://doi.org/10.37236/2099\"\u003eNon-contiguous pattern avoidance in binary trees\u003c/a\u003e, Electron. J. Combin. 19(3) (2012), Art. 22, 21 pp. MR2967227.",
+			"Loïc Foissy, \u003ca href=\"https://arxiv.org/abs/2406.01120\"\u003eThe antipode of of [sic] a Com-PreLie Hopf algebra\u003c/a\u003e, arXiv:2406.01120 [math.CO], 2024. See p. 9.",
+			"D. A. Gudkov, \u003ca href=\"https://doi.org/10.1070/RM1974v029n04ABEH001288\"\u003eThe topology of real projective algebraic varieties\u003c/a\u003e, Russ. Math. Surv. 29 (1974), 1-79.",
+			"Toufik Mansour, Olivia Nabawanda, and Mark Shattuck, \u003ca href=\"https://arxiv.org/abs/2610.11271\"\u003eDistinct flattened partitions avoiding a pattern of length four\u003c/a\u003e, arXiv:2610.11271 [math.CO], 2026. See p. 19 (Table 2).",
+			"Lara Pudwell, \u003ca href=\"http://faculty.valpo.edu/lpudwell/slides/notredame.pdf\"\u003ePattern avoidance in trees\u003c/a\u003e (slides from a talk, mentions many sequences), 2012.",
+			"Franck Ramaharo, \u003ca href=\"https://arxiv.org/abs/1802.07701\"\u003eStatistics on some classes of knot shadows\u003c/a\u003e, arXiv:1802.07701 [math.CO], 2018.",
+			"Franck Ramaharo, \u003ca href=\"https://arxiv.org/abs/1805.10680\"\u003eA generating polynomial for the pretzel knot\u003c/a\u003e, arXiv:1805.10680 [math.CO], 2018.",
+			"\u003ca href=\"/index/Rec#order_03\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (3,-3,1)."
+		],
+		"formula": [
+			"a(n) = 1 + A000217(n-2) = A000124(n-2), n \u003e 1. - _R. J. Mathar_, Jan 03 2009",
+			"a(n) = a(n-1) + n - 2 for n\u003e1, a(1) = 1. - _Vincenzo Librandi_, Nov 26 2010",
+			"G.f.: -x*(1-2*x+2*x^2)/(x-1)^3. - _R. J. Mathar_, Nov 28 2010",
+			"From _Ilya Gutkovskiy_, Jun 04 2016: (Start)",
+			"E.g.f.: (4 - 2*x + x^2)*exp(x)/2 - 2.",
+			"Sum_{n\u003e=1} 1/a(n) = 2*Pi*tanh(sqrt(7)*Pi/2)/sqrt(7) + 1 = A226985 + 1. (End)",
+			"a(n) = 3*a(n-1) - 3*a(n-2) + a(n-3) for n\u003e3. - _Wesley Ivan Hurt_, Jun 20 2016",
+			"Sum_{n\u003e=1} (-1)^(n+1)/a(n) = 1 - A228918. - _Amiram Eldar_, Jan 08 2023"
+		],
+		"maple": [
+			"A152947:=n-\u003e1+(n-2)*(n-1)/2: seq(A152947(n), n=1..100); # _Wesley Ivan Hurt_, Jun 20 2016"
+		],
+		"mathematica": [
+			"Table[1 + (n^2 - 3n + 2)/2, {n, 50}] (* _Alonso del Arte_, Jan 30 2014 *)"
+		],
+		"program": [
+			"(SageMath) [1+binomial(n,2) for n in range(0, 54)] # _Zerinvary Lajos_, Mar 12 2009",
+			"(Magma) [1+(n-2)*(n-1)/2: n in [1..60]]; // _Klaus Brockhaus_, Nov 28 2010",
+			"(PARI) a(n)=1+(n-2)*(n-1)/2 \\\\ _Charles R Greathouse IV_, Oct 07 2015"
+		],
+		"xref": [
+			"Cf. A000124, A000217, A226985."
+		],
+		"keyword": "nonn,easy,changed",
+		"offset": "1,3",
+		"author": "_Vladimir Joseph Stephan Orlovsky_, Dec 15 2008",
+		"references": 34,
+		"revision": 159,
+		"time": "2026-10-11T22:53:49-04:00",
+		"created": "2009-01-09T03:00:00-05:00"
+	},
+	{
+		"number": 25732,
+		"data": "1,2,4,7,11,16,22,29,37,46,56,67,79,92,106,121,137,154,172,190,209,229,250,272,295,319,344,370,397,425,454,484,515,547,580,614,649,685,721,758,796,835,875,916,958,1001,1045,1090,1136,1183,1231,1280,1330,1381,1433",
+		"name": "Index of 8^n within the sequence of the numbers of the form 8^i*9^j.",
+		"comment": [
+			"Positions of zeros in A025682. - _R. J. Mathar_, Jul 06 2025"
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A025732/b025732.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"From _Amiram Eldar_, Nov 14 2025: (Start)",
+			"A025633(a(n)) = 8^n.",
+			"a(n) = 1 + Sum_{k=0..n} ceiling(k * c), where c = log_9(8) (A153756).",
+			"a(n) ~ c * n^2 / 2, where c is defined above. (End)"
+		],
+		"mathematica": [
+			"Accumulate[Table[Ceiling[n * Log[9, 8]], {n, 0, 60}]] + 1 (* _Amiram Eldar_, Nov 14 2025 *)"
+		],
+		"xref": [
+			"Cf. A001018, A025633, A025682, A153756."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,2",
+		"author": "_David W. Wilson_",
+		"ext": [
+			"Offset corrected by _Amiram Eldar_, Nov 14 2025"
+		],
+		"references": 2,
+		"revision": 22,
+		"time": "2025-11-14T08:42:03-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 25739,
+		"data": "1,2,4,7,11,16,22,29,37,46,56,67,79,92,106,121,137,154,172,191,211,232,253,275,298,322,347,373,400,428,457,487,518,550,583,617,652,688,725,763,802,842,883,925,967,1010,1054,1099,1145,1192,1240,1289,1339,1390,1442",
+		"name": "Index of 9^n within the sequence of the numbers of the form 9^i*10^j.",
+		"comment": [
+			"Positions of zeros in A025691. - _R. J. Mathar_, Jul 06 2025"
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A025739/b025739.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"From _Amiram Eldar_, Nov 14 2025: (Start)",
+			"A025635(a(n)) = 9^n.",
+			"a(n) = 1 + Sum_{k=0..n} ceiling(k * c), where c = log_10(9) (A104139).",
+			"a(n) ~ c * n^2 / 2, where c is defined above. (End)"
+		],
+		"mathematica": [
+			"Accumulate[Table[Ceiling[n * Log10[9]], {n, 0, 60}]] + 1 (* _Amiram Eldar_, Nov 14 2025 *)"
+		],
+		"xref": [
+			"Cf. A001019, A025635, A025691, A104139."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,2",
+		"author": "_David W. Wilson_",
+		"ext": [
+			"Offset corrected by _Amiram Eldar_, Nov 14 2025"
+		],
+		"references": 2,
+		"revision": 13,
+		"time": "2025-11-14T08:43:01-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 25716,
+		"data": "1,2,4,7,11,16,22,29,37,46,56,67,79,91,104,118,133,149,166,184,203,223,244,266,289,313,337,362,388,415,443,472,502,533,565,598,632,667,702,738,775,813,852,892,933,975,1018,1062,1107,1153,1200,1247,1295,1344,1394",
+		"name": "Index of 6^n within the sequence of the numbers of the form 6^i*7^j.",
+		"comment": [
+			"Positions of zeros in A025668. - _R. J. Mathar_, Jul 06 2025"
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A025716/b025716.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"From _Amiram Eldar_, Nov 13 2025: (Start)",
+			"A025626(a(n)) = 6^n.",
+			"a(n) = 1 + Sum_{k=0..n} ceiling(k * c), where c = log_7(6) (A153463).",
+			"a(n) ~ c * n^2 / 2, where c is defined above. (End)"
+		],
+		"mathematica": [
+			"Accumulate[Table[Ceiling[n * Log[7, 6]], {n, 0, 60}]] + 1 (* _Amiram Eldar_, Nov 13 2025 *)"
+		],
+		"xref": [
+			"Cf. A000400, A025626, A025668, A153463."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,2",
+		"author": "_David W. Wilson_",
+		"ext": [
+			"Offset corrected by _Amiram Eldar_, Nov 13 2025"
+		],
+		"references": 1,
+		"revision": 14,
+		"time": "2025-11-13T09:42:18-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 25725,
+		"data": "1,2,4,7,11,16,22,29,37,46,56,67,79,92,106,121,136,152,169,187,206,226,247,269,292,316,341,367,394,422,451,481,511,542,574,607,641,676,712,749,787,826,866,907,949,992,1036,1080,1125,1171,1218,1266,1315,1365,1416",
+		"name": "Index of 7^n within the sequence of the numbers of the form 7^i*8^j.",
+		"comment": [
+			"Positions of zeros in A025675. - _R. J. Mathar_, Jul 06 2025"
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A025725/b025725.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"From _Amiram Eldar_, Nov 13 2025: (Start)",
+			"A036566(a(n)) = 7^n.",
+			"a(n) = 1 + Sum_{k=0..n} ceiling(k * c), where c = log_8(7) (A153618).",
+			"a(n) ~ c * n^2 / 2, where c is defined above. (End)"
+		],
+		"mathematica": [
+			"Accumulate[Table[Ceiling[n * Log[8, 7]], {n, 0, 60}]] + 1 (* _Amiram Eldar_, Nov 13 2025 *)"
+		],
+		"xref": [
+			"Cf. A000420, A025675, A036566, A153618."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,2",
+		"author": "_David W. Wilson_",
+		"ext": [
+			"Offset corrected by _Amiram Eldar_, Nov 13 2025"
+		],
+		"references": 1,
+		"revision": 21,
+		"time": "2025-11-13T09:38:38-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	}
+]

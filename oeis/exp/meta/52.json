@@ -1,0 +1,639 @@
+[
+	{
+		"number": 8966,
+		"data": "1,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,0,1,0,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,0,1,1,0,0,0,1,0,1,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,1,0,1,1,0,0,1,1,1,0,0,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,0,0,0",
+		"name": "a(n) = 1 if n is squarefree, otherwise 0.",
+		"comment": [
+			"a(n) depends only on prime signature of n (cf. A212171). So a(24) = a(375) since 24 = 2^3*3 and 375 = 3*5^3 both have prime signature (3, 1).",
+			"The infinite lower triangular matrix with A008966 on the main diagonal and the rest zeros is the square of triangle A143255. - _Gary W. Adamson_, Aug 02 2008"
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A008966/b008966.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/MoebiusFunction.html\"\u003eMoebius Function\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"Dirichlet g.f.: zeta(s)/zeta(2s).",
+			"a(n) = abs(mu(n)), where mu is the Moebius function (A008683).",
+			"a(n) = 0^(bigomega(n) - omega(n)), where bigomega(n) and omega(n) are the numbers of prime factors of n with and without repetition (A001222, A001221, A046660). - _Reinhard Zumkeller_, Apr 05 2003",
+			"Multiplicative with p^e -\u003e 0^(e - 1), p prime and e \u003e 0. - _Reinhard Zumkeller_, Jul 15 2003",
+			"a(n) = 0^(A046951(n) - 1). - _Reinhard Zumkeller_, May 20 2007",
+			"a(n) = 1 - A107078(n). - _Reinhard Zumkeller_, Oct 03 2008",
+			"a(n) = floor(rad(n)/n), where rad() is A007947. - _Enrique Pérez Herrero_, Nov 13 2009",
+			"A175046(n) = a(n)*A073311(n). - _Reinhard Zumkeller_, Apr 05 2010",
+			"a(n) = floor(A000005(n^2)/A007425(n)). - _Enrique Pérez Herrero_, Apr 15 2010",
+			"a(A005117(n)) = 1; a(A013929(n)) = 0; a(n) = A013928(n + 1) - A013928(n). - _Reinhard Zumkeller_, Jul 05 2010",
+			"a(n) * A112526(n) = A063524(n). - _Reinhard Zumkeller_, Sep 16 2011",
+			"a(n) = mu(n) * lambda(n) = A008836(n) * A008683(n). - _Enrique Pérez Herrero_, Nov 29 2013",
+			"a(n) = Sum_{d|n} 2^omega(d)*mu(n/d). - _Geoffrey Critzer_, Feb 22 2015",
+			"a(n) = A085357(A156552(n)). - _Antti Karttunen_, Mar 06 2017",
+			"Limit_{n-\u003eoo} (1/n)*Sum_{j=1..n} a(j) = 6/Pi^2. - _Andres Cicuttin_, Aug 13 2017",
+			"a(1) = 1; a(n) = -Sum_{d|n, d \u003c n} (-1)^bigomega(n/d) * a(d). - _Ilya Gutkovskiy_, Mar 10 2021"
+		],
+		"maple": [
+			"A008966 := proc(n) if numtheory[issqrfree](n) then 1 ; else 0 ; end if; end proc: # _R. J. Mathar_, Mar 14 2011"
+		],
+		"mathematica": [
+			"A008966[n_] := Abs[MoebiusMu[n]]; Table[A008966[n], {n, 100}] (* _Enrique Pérez Herrero_, Apr 15 2010 *)",
+			"Table[If[SquareFreeQ[n],1,0],{n,100}] (* or *) Boole[SquareFreeQ/@ Range[ 100]] (* _Harvey P. Dale_, Feb 28 2015 *)"
+		],
+		"program": [
+			"(MuPAD) func(abs(numlib::moebius(n)), n):",
+			"(Magma) [ Abs(MoebiusMu(n)) : n in [1..100]];",
+			"(PARI) a(n)=if(n\u003c1,0,direuler(p=2,n,1+X))[n]",
+			"(PARI) a(n)=issquarefree(n) \\\\ _Michel Marcus_, Feb 22 2015",
+			"(Haskell)",
+			"a008966 = abs . a008683",
+			"-- _Reinhard Zumkeller_, Dec 13 2015, Dec 15 2014, May 27 2012, Jan 25 2012",
+			"(Python)",
+			"from sympy import factorint",
+			"def A008966(n): return int(max(factorint(n).values(),default=1)==1) # _Chai Wah Wu_, Apr 05 2023"
+		],
+		"xref": [
+			"Cf. A005117, A008836 (Dirichlet inverse), A013928 (partial sums).",
+			"Cf. A179211, A179212, A179213, A179214, A179215.",
+			"Cf. A073576, A087188.",
+			"Cf. A212171, A212793, A085357, A156552.",
+			"Parity of A002033.",
+			"Cf. A082020 (Dgf at s=2), A157289 (Dgf at s=3), A157290 (Dgf at s=4)."
+		],
+		"keyword": "easy,nonn,mult",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Deleted an unclear comment. - _N. J. A. Sloane_, May 30 2021"
+		],
+		"references": 348,
+		"revision": 121,
+		"time": "2026-08-03T15:25:10-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 161,
+		"data": "1,1,1,0,1,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,1,0,0,0,0,2,1,0,0,1,0,0,1,0,1,0,1,1,0,0,1,1,0,0,0,1,0,0,0,1,2,0,1,1,0,0,0,0,1,0,0,1,0,0,1,2,0,0,1,0,0,0,1,1,1,0,0,0,0,0,1,1,1,0,0,2,0,0,0,1,1,0,0,0,0,0,0,1,1,0,2,1,0,0,1,0,1,0",
+		"name": "Number of partitions of n into 2 squares.",
+		"comment": [
+			"Number of ways of writing n as a sum of 2 (possibly zero) squares when order does not matter.",
+			"Number of similar sublattices of square lattice with index n.",
+			"Let Pk = the number of partitions of n into k nonzero squares. Then we have A000161 = P0 + P1 + P2, A002635 = P0 + P1 + P2 + P3 + P4, A010052 = P1, A025426 = P2, A025427 = P3, A025428 = P4. - _Charles R Greathouse IV_, Mar 08 2010, amended by _M. F. Hasler_, Jan 25 2013",
+			"a(A022544(n))=0; a(A001481(n))\u003e0; a(A125022(n))=1; a(A118882(n))\u003e1. - _Reinhard Zumkeller_, Aug 16 2011",
+			"Number of occurrences of n in the triangle A069011. - _Flávio V. Fernandes_, Jan 09 2026"
+		],
+		"reference": [
+			"J. V. Uspensky and M. A. Heaslet, Elementary Number Theory, McGraw-Hill, NY, 1939, p. 339"
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A000161/b000161.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"B. K. Agarwala and F. C. Auluck, \u003ca href=\"/A000093/a000093.pdf\"\u003eStatistical mechanics and partitions into non-integral powers of integers\u003c/a\u003e, Proc. Camb. Phil. Soc., 47 (1951), 207-216. [Annotated scanned copy]",
+			"Henry Bottomley, \u003ca href=\"/A001481/a001481.gif\"\u003eIllustration of initial terms\u003c/a\u003e",
+			"R. T. Bumby, \u003ca href=\"http://www.math.rutgers.edu/~bumby/squares1.pdf\"\u003eSums of four squares\u003c/a\u003e, in Number theory (New York, 1991-1995), 1-8, Springer, New York, 1996.",
+			"J. H. Conway, E. M. Rains and N. J. A. Sloane, On the existence of similar sublattices, Canad. J. Math. 51 (1999), 1300-1306 (\u003ca href=\"http://neilsloane.com/doc/sim.txt\"\u003eAbstract\u003c/a\u003e, \u003ca href=\"http://neilsloane.com/doc/sim.pdf\"\u003epdf\u003c/a\u003e, \u003ca href=\"http://neilsloane.com/doc/sim.ps\"\u003eps\u003c/a\u003e).",
+			"Michael Gilleland, \u003ca href=\"/selfsimilar.html\"\u003eSome Self-Similar Integer Sequences\u003c/a\u003e",
+			"E. Grosswald, \u003ca href=\"https://doi.org/10.1007/978-1-4613-8566-0_8\"\u003eRepresentations of Integers as Sums of Squares\u003c/a\u003e, Springer-Verlag, NY, 1985, p. 84.",
+			"M. D. Hirschhorn, \u003ca href=\"https://doi.org/10.1016/S0012-365X(99)00159-4\"\u003eSome formulas for partitions into squares\u003c/a\u003e, Discrete Math, 211 (2000), pp. 225-228. [From _Ant King_, Oct 05 2010]",
+			"\u003ca href=\"/index/Su#sublatts\"\u003eIndex entries for sequences related to sublattices\u003c/a\u003e",
+			"\u003ca href=\"/index/Su#ssq\"\u003eIndex entries for sequences related to sums of squares\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = card { { a,b } c N | a^2+b^2 = n }. - _M. F. Hasler_, Nov 23 2007",
+			"Let f(n)= the number of divisors of n that are congruent to 1 modulo 4 minus the number of its divisors that are congruent to 3 modulo 4, and define delta(n) to be 1 if n is a perfect square and 0 otherwise. Then a(n)=1/2 (f(n)+delta(n)+delta(1/2 n)). - _Ant King_, Oct 05 2010",
+			"From _Vaclav Kotesovec_, Jan 14 2026: (Start)",
+			"G.f.: (EllipticTheta(3, 0, x)^2 + 2*EllipticTheta(3, 0, x) + 2*EllipticTheta(3, 0, x^2) + 3)/8. [after Hirschhorn]",
+			"Sum_{k=1..n} a(k) ~ Pi*n/8. (End)"
+		],
+		"example": [
+			"25 = 3^2+4^2 = 5^2, so a(25) = 2."
+		],
+		"maple": [
+			"A000161 := proc(n) local i,j,ans; ans := 0; for i from 0 to n do for j from i to n do if i^2+j^2=n then ans := ans+1 fi od od; RETURN(ans); end; [ seq(A000161(i), i=0..50) ];",
+			"A000161 := n -\u003e nops( numtheory[sum2sqr](n) ); # _M. F. Hasler_, Nov 23 2007"
+		],
+		"mathematica": [
+			"Length[PowersRepresentations[ #,2,2]] \u0026/@Range[0,150] (* _Ant King_, Oct 05 2010 *)",
+			"(* Alternative: *)",
+			"CoefficientList[Series[(EllipticTheta[3, 0, x]^2 + 2*EllipticTheta[3, 0, x] + 2*EllipticTheta[3, 0, x^2] + 3)/8, {x, 0, 100}], x] (* _Vaclav Kotesovec_, Jan 14 2026 *)"
+		],
+		"program": [
+			"(PARI) a(n)=sum(i=0,n,sum(j=0,i,if(i^2+j^2-n,0,1))) \\\\ for illustrative purpose",
+			"(PARI) A000161(n)=sum(k=sqrtint((n-1)\\2)+1,sqrtint(n),issquare(n-k^2)) \\\\ _Charles R Greathouse IV_, Mar 21 2014, improves earlier code by _M. F. Hasler_, Nov 23 2007",
+			"(PARI) A000161(n)=#sum2sqr(n) \\\\ See A133388 for sum2sqr(). - _M. F. Hasler_, May 13 2018",
+			"(Haskell)",
+			"a000161 n =",
+			"   sum $ map (a010052 . (n -)) $ takeWhile (\u003c= n `div` 2) a000290_list",
+			"a000161_list = map a000161 [0..]",
+			"-- _Reinhard Zumkeller_, Aug 16 2011",
+			"(Python)",
+			"from math import prod",
+			"from sympy import factorint",
+			"def A000161(n):",
+			"    f = factorint(n)",
+			"    return int(not any(e\u00261 for e in f.values())) + (((m:=prod(1 if p==2 else (e+1 if p\u00263==1 else (e+1)\u00261) for p, e in f.items()))+((((~n \u0026 n-1).bit_length()\u00261)\u003c\u003c1)-1 if m\u00261 else 0))\u003e\u003e1) if n else 1 # _Chai Wah Wu_, Sep 08 2022"
+		],
+		"xref": [
+			"Cf. A002654, A001481, A025427, A025428, A063725, A025426, A000290.",
+			"Cf. A000925, A247367.",
+			"Equivalent sequences for other numbers of squares: A010052 (1), A000164 (3), A002635 (4), A000174 (5).",
+			"Cf. A069011."
+		],
+		"keyword": "nonn,core,easy,nice",
+		"offset": "0,26",
+		"author": "_N. J. A. Sloane_",
+		"references": 67,
+		"revision": 98,
+		"time": "2026-07-11T08:05:42-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 14577,
+		"data": "1,1,0,1,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,1,1,0,0,0,1,1,0,0,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,0,1,0,0,0,1,1,0,1,1,0,0,0,1,1,0,0,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,1,1,0,0,0,1,1,0,0,1,0,0,0,1,1,0",
+		"name": "The regular paper-folding sequence (or dragon curve sequence). Alphabet {1,0}.",
+		"comment": [
+			"a(n) is the complement of the bit to the left of the least significant \"1\" in the binary expansion of n+1. E.g., n = 3, n+1 = 4 = 100_2, so a(3) = (complement of bit to left of 1) = 1. - _Robert L. Brown_, Nov 28 2001 [Adjusted to match offset by _N. J. A. Sloane_, Apr 15 2021]",
+			"To construct the sequence: start from 1,(..),0,(..),1,(..),0,(..),1,(..),0,(..),1,(..),0,... and fill undefined places with the sequence itself. - _Benoit Cloitre_, Jul 08 2007",
+			"This is the characteristic function of A091072 - 1. - _Gary W. Adamson_, Apr 11 2010",
+			"Turns (by 90 degrees) of the Heighway dragon which can be rendered as follows: [Init] Set n=0 and direction=0. [Draw] Draw a unit line (in the current direction). Turn left/right if a(n) is zero/nonzero respectively. [Next] Set n=n+1 and goto (draw). See fxtbook link below. - _Joerg Arndt_, Apr 15 2010",
+			"Sequence can be obtained by the L-system with rules L-\u003eL1R, R-\u003eL0R, 1-\u003e1, 0-\u003e0, starting with L, and then dropping all L's and R's (see example). - _Joerg Arndt_, Aug 28 2011",
+			"From _Gary W. Adamson_, Jun 20 2012: (Start)",
+			"One half of the infinite Farey tree can be mapped one-to-one onto A014577 since both sequences can be derived directly from the binary. First few terms are",
+			"   1,   1,   0,   1,   1,   0,   0,   1,   1,   1, ...",
+			"  1/2  2/3  1/3  3/4  3/5  2/5  1/4  4/5  5/7  5/8, ...",
+			"Infinite Farey tree fractions can be derived from the binary by appending a repeat of rightmost binary term to the right, then recording the number of runs to obtain the continued fraction representation. Example: 9 = 1001 which becomes 10011 which becomes [1,2,2] = 5/7. (End)",
+			"The sequence can be considered as a binomial transform operator for a target sequence S(n). Replace the first 1 in A014577 with the first term in S(n), then for successive \"1\" term in A014577, map the next higher term in S(n). If \"0\" in A014577, map the next lower term in S(n). Using the sequence S(n) = (1, 3, 5, 7, ...), we obtain (1), (3, 1), (3, 5, 3, 1), (3, 5, 7, 5, 3, 5, 3, 1), .... Then parse the terms into subsequences of 2^k terms, adding the terms in each string.  We obtain (1, 4, 12, 32, 80, ...), the binomial transform of (1, 3, 5, 7, ...). The 8-bit string has one 1, three 5's, three 7's and one 1) as expected, or (1, 3, 3, 1) dot (1, 3, 5, 7). - _Gary W. Adamson_, Jun 24 2012",
+			"From _Gary W. Adamson_, May 29 2013: (Start)",
+			"The sequence can be generated directly from the lengths of continued fraction representations of fractions in one half of the Stern-Brocot tree (fractions between 0 and 1):",
+			"   1/2",
+			"   1/3 2/3",
+			"   1/4 2/5 3/5 3/4",
+			"   1/5 2/7 3/8 3/7 4/7 5/8 5/7 4/5",
+			"   ...",
+			"and their corresponding continued fraction representations are:",
+			"   [2]",
+			"   [3] [1,2]",
+			"   [4] [2,2] [1,1,2] [1,3]",
+			"   [5] [3,2] [2,1,2] [2,3] [1,1,3] [1,1,1,2] [1,2,2] [1,4]",
+			"   ...",
+			"Record the lengths by rows then reverse rows, getting:",
+			"   1,",
+			"   2, 1,",
+			"   2, 3, 2, 1,",
+			"   2, 3, 4, 3, 2, 3, 2, 1,",
+			"   ...",
+			"start with \"1\" and if the next term is greater than the current term, record a 1, otherwise 0; getting the present sequence, the Harter-Heighway dragon curve.  (End)",
+			"The paper-folding word \"110110011100100111011000...\" can be created by concatenating the terms of a fixed point of the morphism or string substitution rule: 00 -\u003e 1000, 01 -\u003e 1001, 10 -\u003e 1100 \u0026 11 -\u003e 1101, beginning with \"11\". - _Robert G. Wilson v_, Jun 11 2015",
+			"From _Gary W. Adamson_, Jun 04 2021: (Start)",
+			"Since the Heighway dragon is composed of right angles, it can be mapped with unit trajectories (Right = 1, Left = (-1), Up = i and Down = -i) on the complex plane where i = sqrt(-1). The initial (0th) iterate is chosen in this case to be the unit line from (0,0) to (-1,0). Then follow the directions below as indicated, resulting in a reflected variant of the dragon curve shown at the Eric Weisstein link. The conjectured system of complex plane trajectories is:",
+			"  0   -1",
+			"  1   -1, i",
+			"  2   -1, i, 1, i",
+			"  3   -1, i, 1, i, 1, -i, 1, i",
+			"  4   -1, i, 1, i, 1, -i, 1, i, 1, -i, -1, -i, 1, -i, 1, i",
+			"  ...",
+			"The conjecture succeeds through the 4th iterate. It appears that to generate the (n+1)-th row, bring down the n-th row as the left half of row (n+1). For the right half of row (n+1), bring down the n-th row but change the signs of the first half of row n. For example, to get the complex plane instructions for the third iterate of the dragon curve, bring down (-1, i, 1, i) as the left half, and the right half is (1, -i, 1, i).  (End)",
+			"From _Gary W. Adamson_, Jun 09 2021: (Start)",
+			"Partial sums of the iterate trajectories produce a sequence of complex addresses for unit segments. Partial sums of row 4 are:  -1, (-1+i), i, 2i, (1+2i), (1+i), (2+i), (2+2i), (3+2i), (3+i), (2+i), 2, 3, (3-i), (4-i), 4. (zeros are omitted with terms of the form a+0i).  The reflected variant of the dragon curve has the 0th iterate from (0,0) to (1,0), and the respective addresses simply change the signs of the real terms.  (End)"
+		],
+		"reference": [
+			"J.-P. Allouche and J. Shallit, Automatic Sequences, Cambridge Univ. Press, 2003, pp. 155, 182.",
+			"Chandler Davis and Donald E. Knuth, Number Representations and Dragon Curves -- I and II, Journal of Recreational Mathematics, volume 3, number 2, April 1970, pages 66-81, and number 3, July 1970, pages 133-149. Reprinted in Donald E. Knuth, Selected Papers on Fun and Games, CSLI Publications, 2010, pages 571-614.",
+			"Michel Dekking, Michel Mendes France, and Alf van der Poorten, \"Folds\", The Mathematical Intelligencer, 4.3 (1982): 130-138 \u0026 front cover, and 4:4 (1982): 173-181 (printed in two parts).",
+			"Martin Gardner, Mathematical Magic Show, New York: Vintage, pp. 207-209 and 215-220, 1978.",
+			"Michel Rigo, Formal Languages, Automata and Numeration Systems, 2 vols., Wiley, 2014. Mentions this sequence - see \"List of Sequences\" in Vol. 2."
+		],
+		"link": [
+			"Ivan Panchenko, \u003ca href=\"/A014577/b014577.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"Ibrahim M. Alabdulmohsin, \u003ca href=\"https://doi.org/10.1007/978-3-319-74648-7_4\"\u003e\"Analytic Summability Theory\"\u003c/a\u003e, in Summability Calculus: A Comprehensive Theory of Fractional Finite Sums, Springer, Cham, pp 65-91.",
+			"Jean-Paul Allouche and Michel Mendès France, \u003ca href=\"https://webusers.imj-prg.fr/~jean-paul.allouche/allmendeshouches.pdf\"\u003eAutomata and Automatic Sequences\u003c/a\u003e, in: F. Axel and D. Gratias (eds), Beyond Quasicrystals. Centre de Physique des Houches, vol 3. Springer, Berlin, Heidelberg, pp. 293-367, 1995; DOI https://doi.org/10.1007/978-3-662-03130-8_11.",
+			"Jean-Paul Allouche and Michel Mendès France, \u003ca href=\"/A003842/a003842.pdf\"\u003eAutomata and Automatic Sequences\u003c/a\u003e, in: Axel F. and Gratias D. (eds), Beyond Quasicrystals. Centre de Physique des Houches, vol 3. Springer, Berlin, Heidelberg, pp. 293-367, 1995; DOI https://doi.org/10.1007/978-3-662-03130-8_11. [Local copy]",
+			"Joerg Arndt, \u003ca href=\"https://www.jjj.de/fxt/#fxtbook\"\u003eMatters Computational (The Fxtbook)\u003c/a\u003e, pp. 88-92; image of the dragon curve on p. 89.",
+			"Paul Barry, \u003ca href=\"https://arxiv.org/abs/2107.00442\"\u003eConjectures and results on some generalized Rueppel sequences\u003c/a\u003e, arXiv:2107.00442 [math.CO], 2021.",
+			"Michael Coons, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL15/Coons/coons3.html\"\u003eAn Irrationality Measure for Regular Paperfolding Numbers\u003c/a\u003e, Journal of Integer Sequences, Vol. 15 (2012), Article #12.1.6.",
+			"Danielle Cox and K. McLellan, \u003ca href=\"https://www.fq.math.ca/Papers1/55-2/CoxMcLellan021717.pdf\"\u003eA problem on generation sets containing Fibonacci numbers\u003c/a\u003e, Fib. Quart., 55 (No. 2, 2017), 105-113.",
+			"Chandler Davis and Donald E. Knuth, \u003ca href=\"/A005811/a005811.pdf\"\u003eNumber Representations and Dragon Curves\u003c/a\u003e, Journal of Recreational Mathematics, volume 3, number 2, April 1970, pages 66-81, and number 3, July 1970, pages 133-149. [Cached copy, with permission]",
+			"Alexey Garber, \u003ca href=\"https://arxiv.org/abs/1807.05627\"\u003eOn triangular paperfolding patterns\u003c/a\u003e, arXiv:1807.05627 [math.CO], 2018.",
+			"Franz Gahler and Johan Nilsson, \u003ca href=\"https://arxiv.org/abs/1408.4997\"\u003eSubstitution rules for higher-dimensional paperfolding structures\u003c/a\u003e, arXiv:1408.4997 [math.DS], 2014.",
+			"Andreas M. Hinz, Sandi Klavžar, Uroš Milutinović, and Ciril Petr, \u003ca href=\"https://doi.org/10.1007/978-3-0348-0237-6\"\u003eThe Tower of Hanoi - Myths and Maths\u003c/a\u003e, Birkhäuser 2013. See page 63. \u003ca href=\"http://tohbook.info\"\u003eBook's website\u003c/a\u003e",
+			"Eve Kivivuori, \u003ca href=\"https://hdl.handle.net/10138/562976\"\u003eImplementing, analyzing, and benchmarking the Relative Lempel-Ziv compression algorithm\u003c/a\u003e, Master's Thesis, Univ. Helsinki (Finland 2023).",
+			"Guy Melançon, Factorizing infinite words using Maple, \u003ca href=\"https://www.researchgate.net/publication/322200645_MapleTech_Volume_4_no_1_Spring_1997\"\u003eMapleTech journal\u003c/a\u003e, (14 Mb) vol. 4, no. 1, 1997, pp. 34-42, esp. p. 36.",
+			"Johan Nilsson, \u003ca href=\"https://arxiv.org/abs/2409.03068\"\u003eThe Pattern Complexity of the 2-Dimensional Paperfolding Sequence\u003c/a\u003e, arXiv:2409.03068 [math.CO], 2024. See p. 1.",
+			"Larry Riddle, \u003ca href=\"https://larryriddle.agnesscott.org/ifs/heighway/heighway.htm\"\u003eHeighway Dragon\u003c/a\u003e, Classic Iterated Function Systems.",
+			"Luke Schaeffer and Jeffrey Shallit, \u003ca href=\"https://doi.org/10.37236/5752\"\u003eClosed, Palindromic, Rich, Privileged, Trapezoidal, and Balanced Words in Automatic Sequences\u003c/a\u003e, Electronic Journal of Combinatorics 23(1) (2016), #P1.25.",
+			"Joshua E. S. Socolar and Joan M. Taylor, \u003ca href=\"https://arxiv.org/abs/1003.4279\"\u003eAn aperiodic hexagonal tile\u003c/a\u003e, arXiv:1003.4279 [math.CO], 2010.",
+			"László Tóth, \u003ca href=\"https://arxiv.org/abs/2508.04151\"\u003eEvaluating zeta(s) At Odd Positive Integers Using Automatic Dirichlet Series\u003c/a\u003e, arXiv:2508.04151 [math.NT], 2025.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/DragonCurve.html\"\u003eDragon curve\u003c/a\u003e.",
+			"Hans Zantema, \u003ca href=\"https://doi.org/10.1007/978-3-030-40608-0_18\"\u003eComplexity of Automatic Sequences\u003c/a\u003e, International Conference on Language and Automata Theory and Applications (LATA 2020): Language and Automata Theory and Applications, 260-271.",
+			"\u003ca href=\"/index/Ar#2-automatic\"\u003eIndex entries for 2-automatic sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Fo#fold\"\u003eIndex entries for sequences obtained by enumerating foldings\u003c/a\u003e.",
+			"\u003ca href=\"/index/Bi#binary\"\u003eIndex entries for sequences related to binary expansion of n\u003c/a\u003e."
+		],
+		"formula": [
+			"a(n) = (1+Jacobi(-1,n+1))/2 (cf. A034947). - _N. J. A. Sloane_, Jul 27 2012 [Adjusted to match offset by _Peter Munn_, Jul 01 2022]",
+			"Set a=1, b=0, S(0)=a, S(n+1) = S(n), a, F(S(n)), where F(x) reverses x and then interchanges a and b; sequence is limit S(infinity).",
+			"From _Ralf Stephan_, Jul 03 2003: (Start)",
+			"a(4*n) = 1, a(4*n+2) = 0, a(2*n+1) = a(n).",
+			"a(n) = 1 - A014707(n) = 2 - A014709(n) = A014710(n) - 1. (End)",
+			"Set a=1, b=0, S(0)=a, S(n+1)=S(n), a, M(S(n)), where M(S) is S but the bit in the middle position flipped. (Proof via isomorphism of both formulas to a modified string substitution.) - _Benjamin Heiland_, Dec 11 2011",
+			"a(n) = 1 if A005811(n+1) \u003e A005811(n), otherwise a(n) = 0. - _Gary W. Adamson_, Jun 20 2012",
+			"a((2*n+1)*2^p-1) = (n+1) mod 2, p \u003e= 0. - _Johannes W. Meijer_, Jan 28 2013",
+			"G.f. g(x) satisfies g(x) = x*g(x^2) + 1/(1-x^4). - _Robert Israel_, Jan 06 2015",
+			"a(n) = 1 - A065339(n+1) mod 2. - _Peter Munn_, Jun 29 2022",
+			"From _A.H.M. Smeets_, Mar 19 2023: (Start)",
+			"a(n) = 1 - A038189(n+1).",
+			"a(n) = A082410(n+2).",
+			"a(n) = 1 - A089013(n+1)",
+			"a(n) = (3 - A099545(n+1))/2.",
+			"a(n) = (A112347(n+1) + 1)/2.",
+			"a(n) = (A121238(n+1) + 1)/2.",
+			"a(n) = (A317335(n+1) + 2)/3. [Corrected by _Alper Ferudun_, Oct 19 2026]",
+			"a(n) = -(A317336(n+2) + 7)/3. (End) [Corrected by _Alper Ferudun_, Oct 19 2026]",
+			"Asymptotic mean: Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = 1/2. - _Amiram Eldar_, Sep 14 2024"
+		],
+		"example": [
+			"1 + x + x^3 + x^4 + x^7 + x^8 + x^9 + x^12 + x^15 + x^16 + x^17 + x^19 + ...",
+			"From _Joerg Arndt_, Aug 28 2011: (Start)",
+			"Generation via string substitution:",
+			"Start: L",
+			"Rules:",
+			"  L --\u003e L1R",
+			"  R --\u003e L0R",
+			"  0 --\u003e 0",
+			"  1 --\u003e 1",
+			"-------------",
+			"0:   (#=1)",
+			"  L",
+			"1:   (#=3)",
+			"  L1R",
+			"2:   (#=7)",
+			"  L1R1L0R",
+			"3:   (#=15)",
+			"  L1R1L0R1L1R0L0R",
+			"4:   (#=31)",
+			"  L1R1L0R1L1R0L0R1L1R1L0R0L1R0L0R",
+			"5:   (#=63)",
+			"  L1R1L0R1L1R0L0R1L1R1L0R0L1R0L0R1L1R1L0R1L1R0L0R0L1R1L0R0L1R0L0R",
+			"Drop all L and R to obtain 1101100111001001110110001100100",
+			"(End)"
+		],
+		"maple": [
+			"nmax:=98: for p from 0 to ceil(simplify(log[2](nmax))) do for n from 0 to ceil(nmax/(p+2))+1 do a((2*n+1)*2^p-1) := (n+1) mod 2 od: od: seq(a(n), n=0..nmax); # _Johannes W. Meijer_, Jan 28 2013",
+			"a014577 := proc(n) local p,s1,s2,i;",
+			"if n=0 then return(1); fi;",
+			"s1:=convert(n,base,2); s2:=nops(s1);",
+			"for i from 1 to s2 do if s1[i]=1 then p:=i; break; fi; od:",
+			"if p \u003c= s2-1 then 1-s1[p+1]; else 1; fi; end;",
+			"[seq(a014577(i),i=1..120)]; # _N. J. A. Sloane_, Apr 08 2021",
+			"# Alternative:",
+			"a:= n-\u003e 1-irem(iquo((n+1)/2^padic[ordp](n+1, 2), 2), 2):",
+			"seq(a(n), n=0..120);  # _Alois P. Heinz_, Apr 08 2021"
+		],
+		"mathematica": [
+			"a[n_] := Boole[EvenQ[((n+1)/2^IntegerExponent[n+1, 2]-1)/2]]; Table[a[n], {n, 0, 98}] (* _Jean-François Alcover_, Feb 16 2012, after _Gary W. Adamson_, updated Nov 21 2014 *)",
+			"Table[1-(((Mod[#1,2^(#2+2)]/2^#2)\u0026[n,IntegerExponent[n,2]])-1)/2,{n,1,100,1}] (* WolframAlpha compatible code; _Robert L. Brown_, Jan 06 2015 *)",
+			"MapThread[(a[x_/;IntegerQ[(x-#1)/4]]:= #2)\u0026,{{1,3},{1,0}}];a[x_/;IntegerQ[x/2]]:=a[x/2];a/@ Range[100] (* _Bradley Klee_, Aug 04 2015 *)",
+			"(1 + JacobiSymbol[-1, Range[100]])/2 (* _Paolo Xausa_, May 22 2024 *)",
+			"Array[Boole[BitAnd[#, BitAnd[#, -#]*2] == 0] \u0026, 100] (* _Paolo Xausa_, May 22 2024, after _Joerg Arndt_ C++ code *)"
+		],
+		"program": [
+			"(C++) /* code from the fxt library, about 5 CPU cycles per computation */",
+			"typedef unsigned long ulong;",
+			"bool bit_paper_fold(ulong k)",
+			"{",
+			"  ulong h = k \u0026 -k; /* == lowest_one(k) */",
+			"  k \u0026= (h\u003c\u003c1);",
+			"  return ( k==0 );",
+			"} /* _Joerg Arndt_, Apr 15 2010 */",
+			"(PARI) {a(n) = if( n%2, a(n\\2), 1 - (n/2%2))} /* _Michael Somos_, Feb 05 2012 */",
+			"(PARI) a(n)=1/2*(1+(-1)^(1/2*((n+1)/2^valuation(n+1,2)-1))) \\\\ _Ralf Stephan_, Sep 02 2013",
+			"(PARI) a(n)=!bittest(n+1,valuation(n+1,2)+1); \\\\ _Robert L. Brown_, Jul 07 2025",
+			"(Magma) [(1+KroneckerSymbol(-1,n))/2: n in [1..100]]; // _Vincenzo Librandi_, Aug 05 2015",
+			"(Magma) [Floor(1/2*(1+(-1)^(1/2*((n+1)/2^Valuation(n+1, 2)-1)))): n in [0..100]]; // _Vincenzo Librandi_, Aug 05 2015",
+			"(Python)",
+			"def A014577(n):",
+			"    s = bin(n+1)[2:]",
+			"    m = len(s)",
+			"    i = s[::-1].find('1')",
+			"    return 1-int(s[m-i-2]) if m-i-2 \u003e= 0 else 1 # _Chai Wah Wu_, Apr 08 2021"
+		],
+		"xref": [
+			"Essentially the same: A014707, A014709, A014710, A034947, A038189, A082410, A089013, A099545, A112347, A121238, A317335, A317336.",
+			"Cf. A059125, A065339, A005811, A220466, A088748, A091072, A343173 (first differences), A343174 (partial sums).",
+			"The two bisections are A000035 and the sequence itself.",
+			"See A343181 for prefixes of length 2^k-1."
+		],
+		"keyword": "nonn,easy,nice,changed",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_, _Eric W. Weisstein_",
+		"ext": [
+			"More terms from _Ralf Stephan_, Jul 03 2003"
+		],
+		"references": 62,
+		"revision": 346,
+		"time": "2026-10-19T23:56:32-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 359550,
+		"data": "0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1",
+		"name": "Characteristic function of A048103; From n \u003e= 1, a(n) is multiplicative with a(p^e) = 1 if p \u003e e, otherwise 0. a(0) = 0 by convention.",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A359550/b359550.txt\"\u003eTable of n, a(n) for n = 0..100000\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e."
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = [e \u003c p], where [ ] is the Iverson bracket.",
+			"a(n) = [A129251(n) == 0] = [A327936(n) == 1] = [A342007(n) == 1].",
+			"a(n) = 1 - A342023(n).",
+			"Sum_{k=1..n} a(k) ~ c * n, where c = Product_{p prime} (1 - 1/p^p) = 0.7219902344... . - _Amiram Eldar_, Jan 07 2023"
+		],
+		"example": [
+			"a(0) = 0 because 0 is a multiple of all numbers, including also all numbers of the form p^p, with p prime."
+		],
+		"mathematica": [
+			"f[p_, e_] := If[e \u003c p, 1, 0]; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100] (* _Amiram Eldar_, Jan 06 2023 *)"
+		],
+		"program": [
+			"(PARI) A359550(n) = if(!n,n,my(f = factor(n)); prod(k=1, #f~, (f[k, 2]\u003cf[k, 1])));",
+			"(PARI) A359550(n) = { my(pp); forprime(p=2, , pp = p^p; if(!(n%pp), return(0)); if(pp \u003e n, return(1))); }; \\\\ _Antti Karttunen_, Nov 13 2024",
+			"(Python)",
+			"from sympy import factorint",
+			"def A359550(n): return int(all(map(lambda d:d[0]\u003ed[1],factorint(n).items()))) # _Chai Wah Wu_, Jan 06 2023"
+		],
+		"xref": [
+			"Characteristic function of A048103.",
+			"Cf. A129251, A327936, A328308, A342007, A342023 (one's complement), A359546, A359551 (Dirichlet inverse), A368915 [= a(A003415(n))], A377868 [= a(A276085(n))], A377982 (partial sums)."
+		],
+		"keyword": "nonn,mult",
+		"offset": "0",
+		"author": "_Antti Karttunen_, Jan 06 2023",
+		"ext": [
+			"Term a(0)=0 prepended and name edited accordingly - _Antti Karttunen_, Nov 13 2024"
+		],
+		"references": 60,
+		"revision": 47,
+		"time": "2024-11-13T16:09:09-05:00",
+		"created": "2023-01-06T10:41:26-05:00"
+	},
+	{
+		"number": 24316,
+		"data": "0,0,1,0,0,1,0,0,1,1,0,0,1,0,1,0,1,1,0,0,1,1,0,1,0,0,1,2,0,0,1,0,1,0,1,1,0,0,2,1,0,0,1,0,1,1,0,2,0,0,0,1,1,1,1,0,1,1,0,0,1,1,1,0,0,1,1,0,2,1,0,0,2,0,0,0,0,3,0,1,1,0,0,1,1,0,1,1,0,1",
+		"name": "a(n) = s(1)*s(n) + s(2)*s(n-1) + ... + s(k)*s(n+1-k), where k = floor((n+1)/2), s = A023531.",
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A024316/b024316.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = Sum_{j=1..floor((n+1)/2)} A023531(j)*A023531(n-j+1). - _G. C. Greubel_, Jan 17 2022"
+		],
+		"mathematica": [
+			"A023531[n_]:= SquaresR[1, 8n+9]/2;",
+			"a[n_]:= a[n]= Sum[A023531[j]*A023531[n-j+1], {j, Floor[(n+1)/2]}];",
+			"Table[a[n], {n, 110}] (* _G. C. Greubel_, Jan 17 2022 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a024316 n = sum $ take (div (n + 1) 2) $ zipWith (*) zs $ reverse zs",
+			"            where zs = take n $ tail a023531_list",
+			"-- _Reinhard Zumkeller_, Feb 14 2015",
+			"(Magma)",
+			"A023531:= func\u003c n | IsIntegral( (Sqrt(8*n+9) - 3)/2 ) select 1 else 0 \u003e;",
+			"[ (\u0026+[A023531(j)*A023531(n-j+1): j in [1..Floor((n+1)/2)]]) : n in [1..110]]; // _G. C. Greubel_, Jan 17 2022",
+			"(SageMath)",
+			"def A023531(n):",
+			"    if ((sqrt(8*n+9) -3)/2).is_integer(): return 1",
+			"    else: return 0",
+			"[sum( A023531(j)*A023531(n-j+1) for j in (1..floor((n+1)/2)) ) for n in (1..110)] # _G. C. Greubel_, Jan 17 2022"
+		],
+		"xref": [
+			"Cf. A024312, A024313, A024314, A024315, A024317, A024318, A024319, A024320, A024321, A024322, A024323, A024324, A024325, A024326, A024327.",
+			"Cf. A023531."
+		],
+		"keyword": "nonn",
+		"offset": "1,28",
+		"author": "_Clark Kimberling_",
+		"references": 19,
+		"revision": 16,
+		"time": "2025-09-22T16:00:27-04:00",
+		"created": "1998-06-14T03:00:00-04:00"
+	},
+	{
+		"number": 295316,
+		"data": "1,1,1,0,1,1,1,1,0,1,1,0,1,1,1,0,1,0,1,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0,1,1,0,0,0,1,0,1,1,1,1,1,1,1,0,1,1,0,0,1,1,1,0,1,1,1,0,1,1,0,0,1,1,1,0,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,0,0,1,1,1",
+		"name": "a(n) = 1 if there are no even exponents in the prime factorization of n, 0 otherwise.",
+		"comment": [
+			"Characteristic function for A268335."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A295316/b295316.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e.",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e."
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = A000035(e).",
+			"a(1) = 1, for n \u003e 1, a(n) = A000035(A067029(n)) * a(A028234(n)).",
+			"a(n) = 1 iff A162641(n) = 0.",
+			"For n \u003e 1, a(n) = A267115(n) mod 2.",
+			"a(n) = A355825(A268385(n)).",
+			"Asymptotic mean: Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = A065463. - _Amiram Eldar_, Jul 23 2022",
+			"a(n) = A005361(n) mod 2. - _Ridouane Oudra_, May 12 2025"
+		],
+		"mathematica": [
+			"Array[Boole[AllTrue[FactorInteger[#][[All, -1]], OddQ]] \u0026, 120] (* _Michael De Vlieger_, Nov 23 2017 *)"
+		],
+		"program": [
+			"(PARI)",
+			"vecproduct(v) = { my(m=1); for(i=1,#v,m *= v[i]); m; };",
+			"A295316(n) = vecproduct(apply(e -\u003e (e%2), factorint(n)[, 2]));",
+			"(Scheme)",
+			";; With memoization-macro definec.",
+			"(definec (A295316 n) (if (= 1 n) n (if (even? (A067029 n)) 0 (A295316 (A028234 n)))))",
+			"(Python)",
+			"from sympy import factorint",
+			"def A295316(n): return int(all(map(lambda m:m\u00261,factorint(n).values()))) # _Chai Wah Wu_, Jan 04 2023"
+		],
+		"xref": [
+			"Cf. A000035, A065463, A072587 (positions of zeros), A268335 (of ones), A162641, A267115, A268385, A355825, A355936 (Dirichlet inverse).",
+			"Cf. also A033634, A293449, A005361."
+		],
+		"keyword": "nonn,mult",
+		"offset": "1",
+		"author": "_Antti Karttunen_, Nov 23 2017",
+		"references": 19,
+		"revision": 31,
+		"time": "2025-05-12T14:51:46-04:00",
+		"created": "2017-11-23T20:21:23-05:00"
+	},
+	{
+		"number": 85357,
+		"data": "1,1,1,0,1,1,0,0,1,1,1,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,0,0,1,1,1,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+		"name": "Common residues of binomial(3n,n)/(2n+1) modulo 2: relates ternary trees (A001764) to the infinite Fibonacci word (A003849).",
+		"comment": [
+			"The n-th runs of ones is given by: 3 - A003849(n) (infinite Fibonacci word) = A076662(n+1). Runs of zeros are given by: A085358 and are also directly related to the Fibonacci sequence. Coefficients of A(x)^3 are found in A085359.",
+			"a(n) = 0 iff some binary digit of n is 1 while the corresponding binary digit of 3*n is 0. - _Robert Israel_, Jul 12 2016",
+			"The Run Length Transform of [0,1,0,0,0,...], A063524, the characteristic function of 1. (See A227349 for the definition). - _Antti Karttunen_, Oct 15 2016"
+		],
+		"link": [
+			"Robert Israel, \u003ca href=\"/A085357/b085357.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"J.-P. Allouche, F. v. Haeseler, H.-O. Peitgen, A. Petersen and G. Skordev, \u003ca href=\"https://doi.org/10.1016/S0304-3975(96)00298-8\"\u003eAutomaticity of double sequences generated by one-dimensional linear cellular automata\u003c/a\u003e, Theoret. Comput. Sci. 186 (1997), 195-209.",
+			"J.-P. Allouche, F. v. Haeseler, H.-O. Peitgen and G. Skordev, \u003ca href=\"https://doi.org/10.1016/0166-218X(94)00132-W\"\u003eLinear cellular automata, finite automata and Pascal's triangle\u003c/a\u003e, Discrete Appl. Math. 66 (1996), 1-22.",
+			"R. Bacher and C. Reutenauer, \u003ca href=\"http://bookstore.ams.org/conm-592/12\"\u003eThe number of right ideals of given codimension over a finite field\u003c/a\u003e, in Noncommutative Birational Geometry, Representations and Combinatorics, edited by Arkady. Berenstein and Vladimir. Retakha, Contemporary Mathematics, Vol. 592, 2013.",
+			"Paul Tarau, \u003ca href=\"https://doi.org/10.1007/978-3-642-23283-1_15\"\u003eEmulating Primality with Multiset Representations of Natural Numbers\u003c/a\u003e, in Theoretical Aspects of Computing, ICTAC 2011, Lecture Notes in Computer Science, 2011, Volume 6916/2011, 218-238, DOI: 10.1007/978-3-642-23283-1_15.",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e",
+			"\u003ca href=\"/index/Ru#rlt\"\u003eIndex entries for sequences computed with run length transform\u003c/a\u003e"
+		],
+		"formula": [
+			"G.f.: 1 + x*A(x)^3 = A(x) (Mod 2); a(n) = A001764(n) (Mod 2).",
+			"a(n) = binomial(3n, n) (mod 2). Characteristic function of Fibbinary numbers (i.e. a(n)=1 iff n is in A003714). - _Benoit Cloitre_, Nov 15 2003",
+			"Recurrence: a(0) = 1, a(2n) = a(4n+1) = a(n), a(4n+3) = 0.",
+			"a(n-2) = A000256(n)(mod 2), for n\u003e2. - _John M. Campbell_, Jul 08 2016",
+			"a(n) = A000621(n+1)(mod 2). - _John M. Campbell_, Jul 15 2016",
+			"a(n) = A000625(n)(mod 2). - _John M. Campbell_, Jul 15 2016",
+			"a(n) = A008966(A005940(1+n)). [Follows from the Run Length Transform interpretation, see also A277010.] - _Antti Karttunen_, Oct 15 2016",
+			"a(n) = abs(A132971(n)) = abs(A008683(A005940(1+n))). - _Antti Karttunen_, May 30 2017"
+		],
+		"maple": [
+			"f:= proc(n) local L,Lp;",
+			"  L:= convert(n,base,2);",
+			"  Lp:= convert(3*n,base,2);",
+			"  if has(L-Lp[1..nops(L)],1) then 0 else 1 fi",
+			"end proc:",
+			"map(f, [$0..100]); # _Robert Israel_, Jul 12 2016"
+		],
+		"mathematica": [
+			"Table[Mod[Binomial[3 n, n], 2], {n, 0, 120}] (* _Michael De Vlieger_, Jul 08 2016 *)"
+		],
+		"program": [
+			"(Magma) [Binomial(3*n,n) mod 2: n in [0..100]]; // _Vincenzo Librandi_, Jul 09 2016",
+			"(PARI) A085357(n) = !bitand(n,n\u003c\u003c1); \\\\ _Antti Karttunen_, Aug 22 2019",
+			"(Python)",
+			"def A085357(n): return int(not n\u0026(n\u003c\u003c1)) # _Chai Wah Wu_, Jun 25 2025"
+		],
+		"xref": [
+			"Cf. A001764 (ternary trees), A085358 (runs of zeros), A076662 (runs of ones), A003849 (infinite Fibonacci word), A085359 (A(x)^3).",
+			"Cf. also A003714, A005940, A008966, A063524, A227349, A277010, A324964.",
+			"Absolute values of A132971."
+		],
+		"keyword": "nonn",
+		"offset": "0,1",
+		"author": "_Paul D. Hanna_, Jun 25 2003",
+		"references": 18,
+		"revision": 66,
+		"time": "2026-05-30T16:40:09-04:00",
+		"created": "2003-09-13T03:00:00-04:00"
+	},
+	{
+		"number": 328308,
+		"data": "1,1,1,1,0,1,1,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,1,0,1,0,0,0,1,1,1,0,1,1,0,0,1,1,0,0,1,1,1,0,0,1,1,0,1,0,0,0,1,0,0,0,1,1,1,0,1,1,0,0,1,1,1,0,0,1,1,0,1,0,0,0,1,1,1,0,0,1,1,0,1,0,0,0,1,0,0,0,1,1,0,0,1,1,0,0,1,0,1,0,1",
+		"name": "a(n) = 1 if k-th arithmetic derivative of n is zero for some k, otherwise 0.",
+		"comment": [
+			"Question: What is the asymptotic mean of this and related sequences like A368915? Compare also to A341996, A359543 and A359546."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A328308/b328308.txt\"\u003eTable of n, a(n) for n = 0..65537\u003c/a\u003e",
+			"Michael De Vlieger, \u003ca href=\"/A328308/a328308.png\"\u003eBitmap of a(n)\u003c/a\u003e, n = 0..2^24, 2048 X 2048 pixels, with 0 in white and 1 in black. Furnishes 4260302 terms of A099308.",
+			"Victor Ufnarovski and Bo Åhlander, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.html\"\u003eHow to Differentiate a Number\u003c/a\u003e, J. Integer Seq., Vol. 6 (2003), Article 03.3.4.",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e"
+		],
+		"formula": [
+			"For prime p, a(p) = 1, a(p^p * m) = 0, for all m \u003e= 1. a(4m) = 0 for m \u003e 0. - _Michael De Vlieger_, Jan 04 2023",
+			"From _Antti Karttunen_, Jan 06 2023: (Start)",
+			"a(0) = 1; and for n \u003e 0, a(n) = A359550(n) * a(A003415(n)). [Provided that Conjecture 3 given on page 5 of Ufnarovski and Åhlander 2003 paper holds, i.e., that map x -\u003e x' never forms nontrivial loops]",
+			"a(n) = 1 - A341999(n).",
+			"a(n) \u003e= A359543(n).",
+			"(End)",
+			"For all n \u003e 1, a(n) \u003c= A368915(n) \u003c= A359550(n). - _Antti Karttunen_, Jan 10 2024"
+		],
+		"mathematica": [
+			"w = {}; nn = 2^10; k = 1; While[Set[m, #^#] \u003c= nn \u0026[Prime[k]], AppendTo[w, m]; k++]; a3415[n_] := a3415[n] = Which[Abs@ n \u003c 2, 0, PrimeQ[n], 1, True, n Total[#2/#1 \u0026 @@@ FactorInteger[Abs@ n]]]{1, 1}~Join~Reap[Do[Which[PrimeQ[n], Sow[1], MemberQ[w, n], Sow[0], True, If[NestWhileList[a3415, n, And[! Divisible[#, 4], FreeQ[w, #]] \u0026, 1][[-1]] == 0, Sow[1], Sow[0]]], {n, 2, nn}]][[-1, -1]] (* _Michael De Vlieger_, Jan 04 2023 *)",
+			"(* 2nd program: generate m \u003c= 2^24 terms of the sequence from the bitmap above: *)",
+			"m = 10^3; Flatten[ImageData[Import[\"https://oeis.org/A328308/a328308.png\"], \"Bit\"]][[1 ;; m]] /. {0 -\u003e 1, 1 -\u003e 0} (* _Michael De Vlieger_, Jan 04 2023 *)"
+		],
+		"program": [
+			"(PARI)",
+			"A003415checked(n) = if(n\u003c=1, 0, my(f=factor(n), s=0); for(i=1, #f~, if(f[i,2]\u003e=f[i,1],return(0), s += f[i, 2]/f[i, 1])); (n*s));",
+			"A328308(n) = if(!n,1, while(n\u003e1, n = A003415checked(n)); (n));"
+		],
+		"xref": [
+			"Characteristic function of A099308.",
+			"Cf. A003415, A099309 (positions of zeros), A256750, A328306 [= a(A276086(n))], A328309 (partial sums), A341996, A341999 (one's complement), A342023, A351071, A359541 (inverse Möbius transform), A359543, A359546, A359550, A368915."
+		],
+		"keyword": "nonn",
+		"offset": "0",
+		"author": "_Antti Karttunen_, Oct 12 2019",
+		"references": 18,
+		"revision": 36,
+		"time": "2024-01-10T23:58:59-05:00",
+		"created": "2019-10-12T19:07:06-04:00"
+	},
+	{
+		"number": 233320,
+		"data": "1,1,1,1,0,1,1,0,0,1,1,1,0,1,1,1,0,3,3,0,1,1,0,0,10,0,0,1,1,1,0,23,23,0,1,1,1,0,11,62,0,62,11,0,1,1,0,0,170,0,0,170,0,0,1,1,1,0,441,939,0,939,441,0,1,1,1,0,41,1173,0,8342,8342,0,1173,41,0,1",
+		"name": "Number A(n,k) of tilings of a k X n rectangle using trominoes of any shape; square array A(n,k), n\u003e=0, k\u003e=0, read by antidiagonals.",
+		"comment": [
+			"Every row and column satisfies a linear recurrence. - _Peter Kagey_, Jul 17 2019"
+		],
+		"link": [
+			"Liang Kai, \u003ca href=\"/A233320/b233320.txt\"\u003eAntidiagonals n = 0..35, flattened\u003c/a\u003e (Antidiagonals 0..28 from Alois P. Heinz)",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Tromino\"\u003eTromino\u003c/a\u003e"
+		],
+		"formula": [
+			"A(n,k) = 0 \u003c=\u003e n*k mod 3 \u003e 0."
+		],
+		"example": [
+			"Square array A(n,k) begins:",
+			"  1, 1,  1,    1,   1,    1,       1, ...",
+			"  1, 0,  0,    1,   0,    0,       1, ...",
+			"  1, 0,  0,    3,   0,    0,      11, ...",
+			"  1, 1,  3,   10,  23,   62,     170, ...",
+			"  1, 0,  0,   23,   0,    0,     939, ...",
+			"  1, 0,  0,   62,   0,    0,    8342, ...",
+			"  1, 1, 11,  170, 939, 8342,   80092, ...",
+			"  1, 0,  0,  441,   0,    0,  614581, ...",
+			"  1, 0,  0, 1173,   0,    0, 5271923, ..."
+		],
+		"xref": [
+			"Columns (or rows) include: A000012, A001835, A134438, A233339, A233340, A233290, A233343, A269958, A215826, A269959, A269664.",
+			"Cf. A099390, A230031, A233427, A270061, A364457."
+		],
+		"keyword": "nonn,tabl",
+		"offset": "0,18",
+		"author": "_Alois P. Heinz_, Dec 07 2013",
+		"references": 17,
+		"revision": 43,
+		"time": "2025-03-25T12:17:09-04:00",
+		"created": "2013-12-07T16:41:19-05:00"
+	},
+	{
+		"number": 213729,
+		"data": "0,1,1,0,1,0,1,1,0,1,1,0,1,0,1,1,0,0,1,1,1,1,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,1,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1,0,1,1,1,1,1,1,0,0,1,1,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1",
+		"name": "Sequence A179016 reduced modulo 2.",
+		"comment": [
+			"It holds for all n\u003e=1 that a(n) = A179016(n)-A213723(A179016(n-1)) meaning that a(n) = 1 when the next node upwards in the infinite trunk of beanstalk sequence (A179016) is the larger of the two possible branches from A179016(n), and 0 when it is the smaller of the said branches. That is, this sequence tells whether A179016 proceeds \"left\" or \"right\" at each step.",
+			"If we were able to find the values of this sequence \"a priori\" (without needing the value of A179016 at the same point and taking modulo 2 from it), then A179016 could be computed in a more straightforward \"bottom-up manner\", as then we would have enough information to find the correct path in the binary tree of beanstalk up to the infinity."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A213729/b213729.txt\"\u003eTable of n, a(n) for n = 0..2493\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A000035(A179016(n))."
+		],
+		"program": [
+			"(Scheme) (define (A213729 n) (A000035 (A179016 n)))",
+			"(Scheme)",
+			";; Alternative definition:",
+			"(define (A213729v2 n) (if (zero? n) n (- (A179016 n) (A213723 (A179016 (-1+ n))))))"
+		],
+		"xref": [
+			"a(n) = A000035(A179016(n)). Binary complement of A213728. Cf. A213730, A213733. Run lengths: A218545."
+		],
+		"keyword": "nonn",
+		"offset": "0",
+		"author": "_Antti Karttunen_, Nov 01 2012",
+		"ext": [
+			"Offset changed from 1 to 0 by _Antti Karttunen_, Nov 05 2012"
+		],
+		"references": 14,
+		"revision": 29,
+		"time": "2025-04-23T18:09:53-04:00",
+		"created": "2012-11-02T11:58:12-04:00"
+	}
+]

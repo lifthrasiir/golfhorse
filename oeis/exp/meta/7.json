@@ -1,0 +1,588 @@
+[
+	{
+		"number": 35,
+		"id": "M0001",
+		"data": "0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0",
+		"name": "Period 2: repeat [0, 1]; a(n) = n mod 2; parity of n.",
+		"comment": [
+			"Least significant bit of n, lsb(n).",
+			"Also decimal expansion of 1/99.",
+			"Also the binary expansion of 1/3. - _Robert G. Wilson v_, Sep 01 2015",
+			"a(n) = A134451(n) mod 2. - _Reinhard Zumkeller_, Oct 27 2007 [Corrected by _Jianing Song_, Nov 22 2019]",
+			"Characteristic function of odd numbers: a(A005408(n)) = 1, a(A005843(n)) = 0. - _Reinhard Zumkeller_, Sep 29 2008",
+			"A102370(n) modulo 2. - _Philippe Deléham_, Apr 04 2009",
+			"Base b expansion of 1/(b^2-1) for any b \u003e= 2 is 0.0101... (A005563 has b^2-1). - _Rick L. Shepherd_, Sep 27 2009",
+			"Let A be the Hessenberg n X n matrix defined by: A[1,j] = j mod 2, A[i,i] := 1, A[i,i-1] = -1, and A[i,j] = 0 otherwise. Then, for n \u003e= 1, a(n) = (-1)^n*charpoly(A,1). - _Milan Janjic_, Jan 24 2010",
+			"From _R. J. Mathar_, Jul 15 2010: (Start)",
+			"The sequence is the principal Dirichlet character of the reduced residue system mod 2 or mod 4 or mod 8 or mod 16 ...",
+			"Associated Dirichlet L-functions are for example L(2,chi) = Sum_{n\u003e=1} a(n)/n^2 == A111003,",
+			"or L(3,chi) = Sum_{n\u003e=1} a(n)/n^3 = 1.05179979... = 7*A002117/8,",
+			"or L(4,chi) = Sum_{n\u003e=1} a(n)/n^4 = 1.014678... = A092425/96. (End)",
+			"Also parity of the nonnegative integers A001477. - _Omar E. Pol_, Jan 17 2012",
+			"a(n) = (4/n), where (k/n) is the Kronecker symbol. See the Eric Weisstein link. - _Wolfdieter Lang_, May 28 2013",
+			"Also the inverse binomial transform of A131577. - _Paul Curtz_, Nov 16 2016 [an observation forwarded by _Jean-François Alcover_]",
+			"The emanation sequence for the globe category. That is take the globe category, take the corresponding polynomial comonad, consider its carrier polynomial as a generating function, and take the corresponding sequence. - _David Spivak_, Sep 25 2020",
+			"For n \u003e 0, a(n) is the alternating sum of the product of n increasing and n decreasing odd factors. For example, a(4) = 1*7 - 3*5 + 5*3 - 7*1 and a(5) = 1*9 - 3*7 + 5*5 - 7*3 + 9*1. - _Charlie Marion_, Mar 24 2022"
+		],
+		"reference": [
+			"Konrad Knopp, Theory and application of infinite series, Blackie \u0026 Son Limited, London and Glasgow, 1954. See p. 14.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"David Wasserman, \u003ca href=\"/A000035/b000035.txt\"\u003eTable of n, a(n) for n = 0..1000\u003c/a\u003e",
+			"Paul Barry, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL8/Barry/barry84.html\"\u003eA Catalan Transform and Related Transformations on Integer Sequences\u003c/a\u003e, J. Int. Seq. 8 (2005), Art. 05.4.5.",
+			"F. Javier de Vega, \u003ca href=\"https://arxiv.org/abs/2003.13378\"\u003eAn extension of Furstenberg's theorem of the infinitude of primes\u003c/a\u003e, arXiv:2003.13378 [math.NT], 2020-2022.",
+			"Andreas M. Hinz and El-Mehdi Mehiri, \u003ca href=\"https://arxiv.org/abs/2605.16956\"\u003eThe Weighted Tower of Hanoi: Algebraic Structure, Phase Transitions, and Integer Sequences\u003c/a\u003e, arXiv:2605.16956 [math.CO], 2026. See p. 6.",
+			"Clark Kimberling, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL22/Kimberling/kimb9.html\"\u003eA Combinatorial Classification of Triangle Centers on the Line at Infinity\u003c/a\u003e, J. Int. Seq. 22 (2019), Art. 19.5.4.",
+			"Yash Puri and Thomas Ward, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL4/WARD/short.html\"\u003eArithmetic and growth of periodic orbits\u003c/a\u003e, J. Int. Seq. 4 (2001), Art. 01.2.1.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/DirichletGeneratingFunction.html\"\u003eDirichlet Generating Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/KroneckerSymbol.html\"\u003eKronecker Symbol\u003c/a\u003e.",
+			"A. K. Whitford, \u003ca href=\"https://www.fq.math.ca/Scanned/15-1/whitford-a.pdf\"\u003eBinet's Formula Generalized\u003c/a\u003e, Fibonacci Quarterly, 15(1) (1979), 21, 24, 29.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Fi#FIXEDPOINTS\"\u003eIndex entries for sequences that are fixed points of mappings\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e",
+			"\u003ca href=\"/index/Rec#order_02\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (0,1)."
+		],
+		"formula": [
+			"a(n) = (1 - (-1)^n)/2.",
+			"a(n) = n mod 2.",
+			"a(n) = 1 - a(n-1).",
+			"Multiplicative with a(p^e) = p mod 2. - _David W. Wilson_, Aug 01 2001",
+			"G.f.: x/(1-x^2). E.g.f.: sinh(x). - _Paul Barry_, Mar 11 2003",
+			"a(n) = (A000051(n) - A014551(n))/2. - Mario Catalani (mario.catalani(AT)unito.it), Aug 30 2003",
+			"a(n) = ceiling((-2)^(-n-1)). - _Reinhard Zumkeller_, Apr 19 2005",
+			"Dirichlet g.f.: (1-1/2^s)*zeta(s). - _R. J. Mathar_, Mar 04 2011",
+			"a(n) = ceiling(n/2) - floor(n/2). - _Arkadiusz Wesolowski_, Sep 16 2012",
+			"a(n) = ceiling( cos(Pi*(n-1))/2 ). - _Wesley Ivan Hurt_, Jun 16 2013",
+			"a(n) = floor((n-1)/2) - floor((n-2)/2). - _Mikael Aaltonen_, Feb 26 2015",
+			"Dirichlet g.f.: L(chi(2),s) with chi(2) the principal Dirichlet character modulo 2. - _Ralf Stephan_, Mar 27 2015",
+			"a(n) = 0^^n = 0^(0^(0...)) (n times), where we take 0^0 to be 1. - _Natan Arie Consigli_, May 02 2015",
+			"Euler transform and inverse Moebius transform of length 2 sequence [0, 1]. - _Michael Somos_, Feb 20 2024"
+		],
+		"example": [
+			"G.f. = x + x^3 + x^5 + x^7 + x^9 + x^11 + x^13 + x^15 + ... - _Michael Somos_, Feb 20 2024"
+		],
+		"maple": [
+			"A000035 := n-\u003en mod 2;",
+			"[ seq(i mod 2, i=0..100) ];"
+		],
+		"mathematica": [
+			"PadLeft[{},110,{0,1}] (* _Harvey P. Dale_, Sep 25 2011 *)"
+		],
+		"program": [
+			"(PARI) a(n)=n%2;",
+			"(PARI) a(n)=direuler(p=1,100,if(p==2,1,1/(1-X)))[n] /* _Ralf Stephan_, Mar 27 2015 */",
+			"(Haskell)",
+			"a000035 n = n `mod` 2  -- _James Spahlinger_, Oct 08 2012",
+			"(Haskell)",
+			"a000035_list = cycle [0,1]  -- _Reinhard Zumkeller_, Jan 06 2012",
+			"(Maxima) A000035(n):=mod(n,2)$",
+			"makelist(A000035(n),n,0,30); /* _Martin Ettl_, Nov 12 2012 */",
+			"(Scheme) (define (A000035 n) (mod n 2)) ;; For R6RS. Use modulo in older Schemes like MIT/GNU Scheme. - _Antti Karttunen_, Mar 21 2017",
+			"(Python)",
+			"def A000035(n): return n \u0026 1 # _Chai Wah Wu_, May 25 2022"
+		],
+		"xref": [
+			"Ones complement of A059841.",
+			"Cf. A053644 for most significant bit.",
+			"This is Guy Steele's sequence GS(1, 2) (see A135416).",
+			"Period k zigzag sequences: this sequence (k=2), A007877 (k=4), A260686 (k=6), A266313 (k=8), A271751 (k=10), A271832 (k=12), A279313 (k=14), A279319 (k=16), A158289 (k=18).",
+			"Cf. A154955 (Mobius transform), A131577 (binomial transform).",
+			"Cf. A111003 (Dgf at s=2), A233091 (Dgf at s=3), A300707 (Dgf at s=4).",
+			"Parity of A005811."
+		],
+		"keyword": "cons,core,easy,nonn,nice,mult",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 743,
+		"revision": 272,
+		"time": "2026-06-03T16:52:42-04:00",
+		"created": "1994-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 59841,
+		"data": "1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0",
+		"name": "Period 2: Repeat [1,0]. a(n) = 1 - (n mod 2); Characteristic function of even numbers.",
+		"comment": [
+			"When viewed as a triangular array, the row sum values are 0 1 1 1 2 3 3 3 4 5 5 5 6 ... (A004525).",
+			"This is the r=0 member of the r-family of sequences S_r(n) defined in A092184 where more information can be found.",
+			"Successive binomial transforms of this sequence: A011782, A007051, A007582, A081186, A081187, A081188, A081189, A081190, A060531, A081192.",
+			"Characteristic function of even numbers: a(A005843(n))=1, a(A005408(n))=0. - _Reinhard Zumkeller_, Sep 29 2008",
+			"This sequence is the Euler transformation of A185012. - _Jason Kimberley_, Oct 14 2011",
+			"a(n) is the parity of n+1. - _Omar E. Pol_, Jan 17 2012",
+			"Read as partial sequences, we get to A000975. - _Jon Perry_, Nov 11 2014",
+			"Elementary Cellular Automata rule 77 produces this sequence.  See Wolfram, Weisstein and Index links below. - _Robert Price_, Jan 30 2016",
+			"Column k = 1 of A051159. - _John Keith_, Jun 28 2021",
+			"When read as a constant: decimal expansion of 10/99, binary expansion of 2/3. - _Jason Bard_, Aug 25 2025"
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A059841/b059841.txt\"\u003eTable of n, a(n) for n = 0..1000\u003c/a\u003e",
+			"Paul Barry, \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/VOL8/Barry/barry84.html\"\u003eA Catalan Transform and Related Transformations on Integer Sequences\u003c/a\u003e, Journal of Integer Sequences, Vol. 8 (2005), Article 05.4.5.",
+			"Paul Barry, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL26/Barry/barry601.html\"\u003eOn Motzkin-Schröder Paths, Riordan Arrays, and Somos-4 Sequences\u003c/a\u003e, J. Int. Seq. (2023) Vol. 26, Art. 23.4.7.",
+			"Nadav Kohen, \u003ca href=\"https://www.proquest.com/openview/4544d73a9a0935be942fe4efcb5e6a22/1\"\u003eThe Automatic Study of Constant Term Sequences Modulo Prime Powers\u003c/a\u003e, Ph. D. Thesis, Indiana Univ. ProQuest (2025) 32282826. See p. 37.",
+			"Atsuto Seko, Atsushi Togo, and Isao Tanaka, \u003ca href=\"https://arxiv.org/abs/1901.02118\"\u003eGroup-theoretical high-order rotational invariants for structural representations: Application to linearized machine learning interatomic potential\u003c/a\u003e, arXiv:1901.02118 [physics.comp-ph], 2019.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ElementaryCellularAutomaton.html\"\u003eElementary Cellular Automaton\u003c/a\u003e",
+			"Stephen Wolfram, \u003ca href=\"https://wolframscience.com/nks/\"\u003eA New Kind of Science\u003c/a\u003e, 2002.",
+			"\u003ca href=\"/index/Ce#cell\"\u003eIndex entries for sequences related to cellular automata\u003c/a\u003e",
+			"\u003ca href=\"https://oeis.org/wiki/Index_to_Elementary_Cellular_Automata\"\u003eIndex to Elementary Cellular Automata\u003c/a\u003e",
+			"\u003ca href=\"/index/Rec#order_02\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (0,1).",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = 1 - A000035(n). - _M. F. Hasler_, Jan 13 2012",
+			"From _Paul Barry_, Mar 11 2003: (Start)",
+			"G.f.: 1/(1-x^2).",
+			"E.g.f.: cosh(x).",
+			"a(n) = (n+1) mod 2.",
+			"a(n) = 1/2 + (-1)^n/2. (End)",
+			"Additive with a(p^e) = 1 if p = 2, 0 otherwise.",
+			"a(n) = Sum_{k=0..n} (-1)^k*A038137(n, k). - _Philippe Deléham_, Nov 30 2006",
+			"a(n) = Sum_{k=1..n} (-1)^(n-k) for n \u003e 0. - _William A. Tedeschi_, Aug 05 2011",
+			"E.g.f.: cosh(x) = 1 + x^2/(Q(0) - x^2); Q(k) = 8k + 2 + x^2/(1 + (2k + 1)*(2k + 2)/Q(k + 1)); (continued fraction). - _Sergei N. Gladkovskii_, Nov 21 2011",
+			"E.g.f.: cosh(x) = 1/2*Q(0); Q(k) = 1 + 1/(1 - x^2/(x^2 + (2k + 1)*(2k + 2)/Q(k + 1))); (continued fraction). - _Sergei N. Gladkovskii_, Nov 21 2011",
+			"E.g.f.: cosh(x) = E(0)/(1-x) where E(k) = 1 - x/(1 - x/(x - (2*k+1)*(2*k+2)/E(k+1) )); (continued fraction). - _Sergei N. Gladkovskii_, Apr 05 2013",
+			"For the general case: the characteristic function of numbers that are not multiples of m is a(n) = floor((n-1)/m) - floor(n/m) + 1, m,n \u003e 0. - _Boris Putievskiy_, May 08 2013",
+			"a(n) = A000035(n+1) = A008619(n) - A110654(n). - _Wesley Ivan Hurt_, Jul 20 2013"
+		],
+		"example": [
+			"Triangle begins:",
+			"  1;",
+			"  0, 1;",
+			"  0, 1, 0;",
+			"  1, 0, 1, 0;",
+			"  1, 0, 1, 0, 1;",
+			"  0, 1, 0, 1, 0, 1;",
+			"  0, 1, 0, 1, 0, 1, 0;",
+			"  1, 0, 1, 0, 1, 0, 1, 0;",
+			"  1, 0, 1, 0, 1, 0, 1, 0, 1;",
+			"  0, 1, 0, 1, 0, 1, 0, 1, 0, 1;",
+			"  0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0;",
+			"  ..."
+		],
+		"maple": [
+			"seq(1-modp(n,2), n=0..150); # _Muniru A Asiru_, Apr 05 2018"
+		],
+		"mathematica": [
+			"CoefficientList[Series[1/(1 - x^2), {x, 0, 104}], x] (* or *)",
+			"Array[1/2 + (-1)^#/2 \u0026, 105, 0] (* _Michael De Vlieger_, Feb 19 2019 *)",
+			"Table[QBinomial[n, 1, -1], {n, 1, 74}] (* _John Keith_, Jun 28 2021 *)",
+			"PadRight[{},120,{1,0}] (* _Harvey P. Dale_, Mar 06 2023 *)"
+		],
+		"program": [
+			"(PARI) a(n)=(n+1)%2; \\\\ or 1-n%2 as in NAME.",
+			"(PARI) A059841(n)=!bittest(n,0) \\\\ _M. F. Hasler_, Jan 13 2012",
+			"(Haskell)",
+			"a059841 n = (1 -) . (`mod` 2)",
+			"a059841_list = cycle [1,0]",
+			"-- _Reinhard Zumkeller_, May 05 2012, Dec 30 2011",
+			"(Magma) [0^(n mod 2): n in  [0..100]]; // _Vincenzo Librandi_, Nov 09 2014",
+			"(Python)",
+			"def A059841(n): return 1 - (n \u0026 1) # _Chai Wah Wu_, May 25 2022"
+		],
+		"xref": [
+			"One's complement of A000035 (essentially the same, but shifted once).",
+			"Cf. A033999 (first differences), A008619 (partial sums), A004525, A011782 (binomial transf.), A000975.",
+			"Characteristic function of multiples of g: A000007 (g=0), A000012 (g=1), this sequence (g=2), A079978 (g=3), A121262 (g=4), A079998 (g=5), A079979 (g=6), A082784 (g=7)."
+		],
+		"keyword": "easy,nonn",
+		"offset": "0,1",
+		"author": "_Alford Arnold_, Feb 25 2001",
+		"ext": [
+			"Better definition from _M. F. Hasler_, Jan 13 2012",
+			"_Reinhard Zumkeller_'s Sep 29 2008 description added as a secondary name by _Antti Karttunen_, May 03 2022"
+		],
+		"references": 251,
+		"revision": 202,
+		"time": "2026-01-12T09:40:25-05:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 355741,
+		"data": "1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,1,0,1,0,2,0,2,0,1,0,2,0,1,0,2,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,2,0,1,0,1,0,2,0,2,0,1,0,1,0,2,0,1,0,1,0,1,0,2",
+		"name": "Number of ways to choose a sequence of prime factors, one of each prime index of n.",
+		"comment": [
+			"First differs from A355744 at a(169) = 4, A355744(169) = 3.",
+			"A prime index of n is a number m such that prime(m) divides n. The multiset of prime indices of n is row n of A112798."
+		],
+		"link": [
+			"Andrew Howroyd, \u003ca href=\"/A355741/b355741.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Cartesian_product\"\u003eCartesian product\u003c/a\u003e."
+		],
+		"formula": [
+			"Totally multiplicative with a(prime(k)) = A001221(k)."
+		],
+		"example": [
+			"The prime indices of 1131 are {2,6,10}, and the a(1131) = 4 choices are: {2,2,2}, {2,2,5}, {2,3,2}, {2,3,5}."
+		],
+		"mathematica": [
+			"primeMS[n_]:=If[n==1,{},Flatten[Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]];",
+			"Table[Times@@PrimeNu/@primeMS[n],{n,100}]"
+		],
+		"program": [
+			"(PARI) a(n) = { my(f=factor(n)); prod(i=1, #f~, my([p,e]=f[i,]); omega(primepi(p))^e) } \\\\ _Andrew Howroyd_, Nov 10 2025"
+		],
+		"xref": [
+			"Positions of 0's are A299174.",
+			"The version for all divisors is A355731, firsts A355732.",
+			"Choosing prime-power divisors gives A355742.",
+			"Positions of 1's are A355743.",
+			"Counting multisets instead of sequences gives A355744.",
+			"The weakly increasing case is A355745, all divisors A355735.",
+			"A001414 adds up distinct prime factors, counted by A001221.",
+			"A003963 multiplies together the prime indices of n.",
+			"A056239 adds up prime indices, row sums of A112798, counted by A001222.",
+			"A289509 lists numbers with relatively prime prime indices.",
+			"A324850 lists numbers divisible by the product of their prime indices.",
+			"Cf. A000720, A061395, A076610, A120383, A335433, A355733, A355737, A355739, A355746, A355747."
+		],
+		"keyword": "nonn,mult",
+		"offset": "1,13",
+		"author": "_Gus Wiseman_, Jul 18 2022",
+		"references": 90,
+		"revision": 13,
+		"time": "2025-11-10T17:16:02-05:00",
+		"created": "2022-07-19T08:04:16-04:00"
+	},
+	{
+		"number": 128174,
+		"data": "1,0,1,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1",
+		"name": "Transform, (1,0,1,...) in every column.",
+		"comment": [
+			"Inverse of the triangle = a tridiagonal matrix with (1,1,1,...) in the superdiagonal, (0,0,0,...) in the main diagonal and (-1,-1,-1,...) in the subdiagonal.",
+			"Riordan array (1/(1-x^2), x) with inverse (1-x^2,x). - _Paul Barry_, Sep 10 2008",
+			"The position of 1's in this sequence is equivalent to A246705, and the position of 0's is equivalent to A246706. - _Bernard Schott_, Jun 05 2019"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A128174/b128174.txt\"\u003eTable of n, a(n) for the first 100 rows, flattened\u003c/a\u003e"
+		],
+		"formula": [
+			"A lower triangular matrix transform, (1, 0, 1, ...) in every column; n terms of (1, 0, 1, ...) in odd rows; n terms of (0, 1, 0, ...) in even rows.",
+			"T(n,k) = [k\u003c=n]*(1+(-1)^(n-k))/2. - _Paul Barry_, Sep 10 2008",
+			"With offset n=1, k=0: Sum_{k=0..n} {T(n,k)*x^k} = A000035(n), A004526(n+1), A000975(n), A033113(n), A033114(n), A033115(n), A033116(n), A033117(n), A033118(n), A033119(n), A056830(n+1) for x=0,1,2,3,4,5,6,7,8,9,10 respectively. - _Philippe Deléham_, Oct 17 2011",
+			"T(n+1,1) = 1 - T(n,1); T(n+1,k) = T(n,k-1), 1 \u003c k \u003c= n+1. - _Reinhard Zumkeller_, Aug 01 2014"
+		],
+		"example": [
+			"First few rows of the triangle are:",
+			"  1;",
+			"  0, 1;",
+			"  1, 0, 1;",
+			"  0, 1, 0, 1;",
+			"  1, 0, 1, 0, 1; ..."
+		],
+		"maple": [
+			"A128174 := proc(n,k)",
+			"    if k \u003e n or k \u003c 1 then",
+			"        0;",
+			"    else",
+			"        modp(k+n+1,2) ;",
+			"    end if;",
+			"end proc: # _R. J. Mathar_, Aug 06 2016"
+		],
+		"mathematica": [
+			"a128174[r_] := Table[If[EvenQ[n+k], 1, 0], {n, 1, r}, {k, 1, n}]",
+			"TableForm[a128174[5]] (* triangle *)",
+			"Flatten[a128174[10]] (* data *) (* _Hartmut F. W. Hoft_, Mar 15 2017 *)",
+			"Table[(1+(-1)^(n-k))/2, {n,1,12}, {k,1,n}]//Flatten (* _G. C. Greubel_, Sep 26 2017 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a128174 n k = a128174_tabl !! (n-1) !! (k-1)",
+			"a128174_row n = a128174_tabl !! (n-1)",
+			"a128174_tabl = iterate (\\xs@(x:_) -\u003e (1 - x) : xs) [1]",
+			"-- _Reinhard Zumkeller_, Aug 01 2014",
+			"(PARI) for(n=1,12, for(k=1,n, print1((1+(-1)^(n-k))/2, \", \"))) \\\\ _G. C. Greubel_, Sep 26 2017",
+			"(Magma) [[(1+(-1)^(n-k))/2: k in [1..n]]: n in [1..12]]; // _G. C. Greubel_, Jun 05 2019",
+			"(SageMath) [[(1+(-1)^(n-k))/2 for k in (1..n)] for n in (1..12)] # _G. C. Greubel_, Jun 05 2019"
+		],
+		"xref": [
+			"Cf. A004526 (row sums)."
+		],
+		"keyword": "nonn,easy,tabl",
+		"offset": "1,1",
+		"author": "_Gary W. Adamson_, Feb 17 2007",
+		"references": 59,
+		"revision": 37,
+		"time": "2025-09-22T16:00:52-04:00",
+		"created": "2007-05-11T03:00:00-04:00"
+	},
+	{
+		"number": 355744,
+		"data": "1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,1,0,1,0,2,0,2,0,1,0,2,0,1,0,2,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,2,0,1,0,1,0,2,0,2,0,1,0,1,0,2,0,1,0,1,0,1,0,2",
+		"name": "Number of multisets that can be obtained by choosing a prime factor of each prime index of n.",
+		"comment": [
+			"First differs from A355741 at a(169) = 3, A355741(169) = 4.",
+			"A prime index of n is a number m such that prime(m) divides n. The multiset of prime indices of n is row n of A112798."
+		],
+		"link": [
+			"Andrew Howroyd, \u003ca href=\"/A355744/b355744.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Axiom_of_choice\"\u003eAxiom of choice\u003c/a\u003e."
+		],
+		"example": [
+			"The a(169) = 3 multisets are: {2,2}, {2,3}, {3,3}.",
+			"The a(507) = 3 multisets are: {2,2,2}, {2,2,3}, {2,3,3}."
+		],
+		"mathematica": [
+			"primeMS[n_]:=If[n==1,{},Flatten[Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]];",
+			"Table[Length[Union[Sort/@Tuples[primeMS/@primeMS[n]]]],{n,100}]"
+		],
+		"program": [
+			"(PARI) \\\\ a(507) -\u003e C([2,6,6]) -\u003e [8,12,18]",
+			"C(v)={my(R=[1]); for(i=1, #v, R=concat([e*R | e\u003c-f=factor(v[i])[,1]])); Set(R)}",
+			"a(n)={if(n%2==0, 0, if(n==1, 1, my(f=factor(n)); #C(concat(vector(#f~, i, primepi(f[i,1])*vector(f[i,2],j,1))))))} \\\\ _Andrew Howroyd_, Nov 21 2025"
+		],
+		"xref": [
+			"Choosing from all divisors gives A355733, firsts A355734.",
+			"Counting sequences instead of multisets gives A355741.",
+			"Choosing weakly increasing sequences of divisors gives A355745.",
+			"A001414 adds up distinct prime divisors, counted by A001221.",
+			"A003963 multiplies together the prime indices of n.",
+			"A056239 adds up prime indices, row sums of A112798, counted by A001222.",
+			"A324850 lists numbers divisible by the product of their prime indices.",
+			"A344606 counts alternating permutations of prime indices.",
+			"Cf. A000720, A076610, A120383, A289509, A335433, A340852, A355731, A355735, A355737, A355739, A355740."
+		],
+		"keyword": "nonn",
+		"offset": "1,13",
+		"author": "_Gus Wiseman_, Jul 18 2022",
+		"references": 56,
+		"revision": 10,
+		"time": "2025-11-22T00:07:26-05:00",
+		"created": "2022-07-19T08:04:12-04:00"
+	},
+	{
+		"number": 196563,
+		"data": "1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,2,1,2,1,2,1,2,1,2,1,1,0,1,0,1,0,1,0,1,0,2,1,2,1,2,1,2,1,2,1,1,0,1,0,1,0,1,0,1,0,2,1,2,1,2,1,2,1,2,1,1,0,1,0,1,0,1,0,1,0,2,1,2,1,2,1",
+		"name": "Number of even digits in decimal representation of n.",
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A196563/b196563.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"Zachary P. Bradshaw and Christophe Vignat, \u003ca href=\"https://arxiv.org/abs/2307.05565\"\u003eDubious Identities: A Visit to the Borwein Zoo\u003c/a\u003e, arXiv:2307.05565 [math.HO], 2023."
+		],
+		"formula": [
+			"a(n) = A055642(n) - A196564(n);",
+			"a(A014261(n)) = 0; a(A007928(n)) \u003e 0.",
+			"From _Hieronymus Fischer_, May 30 2012: (Start)",
+			"a(n) = Sum_{j=0..m} (1 + floor(n/(2*10^j)) - floor(n/(2*10^j) + (1/2))), where m=floor(log_10(n)).",
+			"a(10*n+k) = a(n) + a(k), 0\u003c=k\u003c10, n\u003e=1.",
+			"a(n) = a(floor(n/10))+a(n mod 10), n\u003e=10.",
+			"a(n) = Sum_{j=0..m} a(floor(n/10^j) mod 10), n\u003e=0.",
+			"a(A014263(n)) = 1 + floor(log_5(n-1)), n\u003e1.",
+			"G.f.: g(x) = 1 + (1/(1-x))*Sum_{j\u003e=0} x^(2*10^j)/(1+x^10^j). (End)"
+		],
+		"maple": [
+			"A196563 := proc(n)",
+			"        if n =0 then",
+			"                1;",
+			"        else",
+			"                convert(n,base,10) ;",
+			"                add(1-(d mod 2),d=%) ;",
+			"        end if:",
+			"end proc: # _R. J. Mathar_, Jul 13 2012"
+		],
+		"mathematica": [
+			"Table[Count[Mod[IntegerDigits[n],2],0][n],{n,0,100}] (* _Zak Seidov_, Oct 13 2015 *)",
+			"Table[Count[IntegerDigits[n],_?EvenQ],{n,0,120}] (* _Harvey P. Dale_, Feb 22 2020 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a196563 n = length [d | d \u003c- show n, d `elem` \"02468\"]",
+			"-- _Reinhard Zumkeller_, Feb 22 2012, Oct 04 2011",
+			"(PARI) a(n) = #select(x-\u003e(!(x%2)), if (n, digits(n), [0])); \\\\ _Michel Marcus_, Oct 14 2015",
+			"(Python)",
+			"def a(n): return sum(1 for d in str(n) if d in \"02468\")",
+			"print([a(n) for n in range(100)]) # _Michael S. Branicky_, May 15 2022"
+		],
+		"xref": [
+			"Cf. A014261, A014263, A027868, A046034, A055640, A055641, A055642, A061217, A102669-A102685, A122640, A196564."
+		],
+		"keyword": "nonn,base,easy",
+		"offset": "0,21",
+		"author": "_Reinhard Zumkeller_, Oct 04 2011",
+		"references": 55,
+		"revision": 43,
+		"time": "2025-02-16T01:01:54-05:00",
+		"created": "2011-10-04T11:31:45-04:00"
+	},
+	{
+		"number": 355745,
+		"data": "1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,1,0,0,0,2,0,2,0,1,0,2,0,1,0,2,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,1,0,1,0,1,0,2,0,2,0,1,0,1,0,2,0,1,0,1,0,1,0,2",
+		"name": "Number of ways to choose a prime factor of each prime index of n (with multiplicity, in weakly increasing order) such that the result is also weakly increasing.",
+		"comment": [
+			"First differs from A355741 and A355744 at n = 35.",
+			"A prime index of n is a number m such that prime(m) divides n. The multiset of prime indices of n is row n of A112798."
+		],
+		"link": [
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Cartesian_product\"\u003eCartesian product\u003c/a\u003e."
+		],
+		"example": [
+			"The prime indices of 1469 are {6,30}, and there are five valid choices: (2,2), (2,3), (2,5), (3,3), (3,5), so a(1469) = 5."
+		],
+		"mathematica": [
+			"primeMS[n_]:=If[n==1,{},Flatten[Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]];",
+			"Table[Length[Select[Tuples[Union/@primeMS/@primeMS[n]],LessEqual@@#\u0026]],{n,100}]"
+		],
+		"xref": [
+			"Allowing all divisors gives A355735, firsts A355736, reverse A355749.",
+			"Not requiring an increasing sequence gives A355741.",
+			"Choosing a multiset instead of sequence gives A355744.",
+			"A000005 counts divisors.",
+			"A001414 adds up distinct prime divisors, counted by A001221.",
+			"A003963 multiplies together the prime indices of n.",
+			"A056239 adds up prime indices, row sums of A112798, counted by A001222.",
+			"A120383 lists numbers divisible by all of their prime indices.",
+			"A324850 lists numbers divisible by the product of their prime indices.",
+			"A355731 chooses of a divisor of each prime index, firsts A355732.",
+			"A355733 chooses a multiset of divisors, firsts A355734.",
+			"Cf. A000720, A076610, A335433, A340852, A355737, A355739, A355740, A355742."
+		],
+		"keyword": "nonn",
+		"offset": "1,13",
+		"author": "_Gus Wiseman_, Jul 18 2022",
+		"references": 43,
+		"revision": 6,
+		"time": "2022-07-19T08:04:07-04:00",
+		"created": "2022-07-19T08:04:07-04:00"
+	},
+	{
+		"number": 260390,
+		"data": "1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0",
+		"name": "Infinite palindromic word (a(1),a(2),a(3),...) with initial word w(1) = (1,0) and midword sequence (a(n)); see Comments.",
+		"comment": [
+			"Below, w* denotes the reversal of a word w, and \"sequence\" and \"word\" are interchangable. An infinite word is palindromic if it has infinitely many initial subwords w such that w = w*.",
+			"Many infinite palindromic words (a(1),a(2),...) are determined by an initial word w and a midword sequence (m(1),m(2),...) of palindromes, as follows: for given w of length k, take w(1) = w = (a(1),a(2),...,a(k)). Form the palindrome w(2) = w(1)m(1)w(1)* by concatenating w(1), m(1), and w(1)*. Continue inductively; i.e., w(n+1) = w(n)m(n)w(n)* for all n \u003e= 1. Examples follow:",
+			"initial word    midword sequence   inf. palindr. word   |w(n)|",
+			"w(1) = 10         m(i) = a(i)         A260390          A083329",
+			"w(1) = 01         m(i) = a(i)         A260393          A083329",
+			"w(1) = 011        m(i) = a(i)         A260394          A000225",
+			"w(1) = 110        m(i) = a(i)         A260397          A000225",
+			"w(1) = 101        m(i) = a(i)         A035263          A000225",
+			"w(1) = 100        m(i) = a(i)         A260444          A000225",
+			"w(1) = 001        m(i) = a(i)         A260445          A000225",
+			"w(1) = 010        m(i) = a(i)         A260446          A000225",
+			"w(1) = 0          m(i) = i            A007814          A000225",
+			"w(1) = 123        m(i) = a(i)         A260449          A000225",
+			"w(1) = 132        m(i) = a(i)         A260450          A000225",
+			"w(1) = 231        m(i) = a(i)         A260451          A000225",
+			"w(1) = 213        m(i) = a(i)         A260452          A000225",
+			"w(1) = 321        m(i) = a(i)         A260453          A000225",
+			"w(1) = 312        m(i) = a(i)         A260454          A000225",
+			"w(1) = 0          (see A260455)       A260455          A081254 (conjectured)",
+			"w(1) = 1          (see A260456)       A260456          A081254 (conjectured)",
+			"As a sort of (obvious) converse of the above method for constructing infinite palindromic words, every such word is determined by an initial segment w(1) and a midword sequence (m(n)), where terms of the latter may be the empty word."
+		],
+		"link": [
+			"Clark Kimberling, \u003ca href=\"/A260390/b260390.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = 1 - A260393(n)."
+		],
+		"example": [
+			"w(1) = 10, the initial word.",
+			"w(2) = 10101 ( = 10+1+01, where + = concatenation)",
+			"w(3) = 10101010101 = w(2)+0+w(2)*",
+			"w(4) = w(3)+1+w(3)*"
+		],
+		"mathematica": [
+			"u[1] = {1, 0}; m[1] = {u[1][[1]]};",
+			"u[n_] := u[n] = Join[u[n - 1], m[n - 1], Reverse[u[n - 1]]];",
+			"Table[Length[u[n]], {n, 1, 20}]  (* A083329 *)",
+			"Flatten[Position[u[8], 0]]   (* A260391 *)",
+			"Flatten[Position[u[8], 1]]   (* A260392 *)"
+		],
+		"xref": [
+			"Cf. A083329, A260392, A260394."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1",
+		"author": "_Clark Kimberling_, Jul 31 2015",
+		"references": 27,
+		"revision": 7,
+		"time": "2015-08-13T04:05:13-04:00",
+		"created": "2015-08-13T04:05:13-04:00"
+	},
+	{
+		"number": 323239,
+		"data": "0,1,0,1,0,1,0,1,0,0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1,0,1,0,1,0,1,0,1,0,0,0,1,0,1,0,1,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,0,1,0,1,0,1",
+		"name": "a(n) = 1 if n is odd and squarefree, otherwise a(n) = 0.",
+		"comment": [
+			"Characteristic function of A056911.",
+			"Dirichlet inverse of A166698. - _Antti Karttunen_, Dec 19 2022"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A323239/b323239.txt\"\u003eTable of n, a(n) for n = 0..65537\u003c/a\u003e",
+			"Jon Maiga, \u003ca href=\"http://sequencedb.net/s/A323239\"\u003eComputer-generated formulas for A323239\u003c/a\u003e, Sequence Machine.",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e."
+		],
+		"formula": [
+			"a(n) = A000035(n) * A008966(n).",
+			"For n \u003e= 1:",
+			"a(n) = abs(A087003(n)) = abs(A099991(n)).",
+			"a(n) = A085405(A156552(n)).",
+			"Asymptotic mean: Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = 4/Pi^2 (A185199). - _Amiram Eldar_, Jul 24 2022",
+			"a(n) = A008683(n) * A166698(n).",
+			"From _Antti Karttunen_, Dec 19 2022: (Start)",
+			"Multiplicative with a(p^e) = 1 if p \u003e 2 and e = 1, otherwise 0.",
+			"a(n) = A000035(n) - A353569(n).",
+			"(End)",
+			"Dirichlet g.f.: zeta(s)/(zeta(2*s)*(1+1/2^s)). - _Amiram Eldar_, Dec 27 2022",
+			"a(n) = Sum_{d|n} A359548(d). [From Sequence Machine] - _Antti Karttunen_, Nov 22 2023"
+		],
+		"maple": [
+			"f:= n -\u003e charfcn[{true}](n::odd and numtheory:-issqrfree(n)):",
+			"map(f, [$0..200]); # _Robert Israel_, Jan 14 2019"
+		],
+		"mathematica": [
+			"Table[If[OddQ[n]\u0026\u0026SquareFreeQ[n],1,0],{n,0,120}] (* _Harvey P. Dale_, Feb 02 2021 *)"
+		],
+		"program": [
+			"(PARI) A323239(n) = ((n%2) \u0026\u0026 issquarefree(n));",
+			"(PARI) A323239(n) = { my(f = factor(n)); prod(k=1, #f~, (f[k,1]%2)*(1==f[k,2])); }; \\\\ _Antti Karttunen_, Dec 19 2022"
+		],
+		"xref": [
+			"Absolute values of A087003 and A099991.",
+			"Cf. A000035, A008683, A008966, A056911, A085405, A156552, A166698 (Dirichlet inverse), A185199, A322810, A353481, A353569, A353627.",
+			"Inverse Möbius transform of A359548."
+		],
+		"keyword": "nonn,mult",
+		"offset": "0",
+		"author": "_Antti Karttunen_, Jan 12 2019",
+		"ext": [
+			"Keyword:mult added by _Antti Karttunen_, Dec 19 2022"
+		],
+		"references": 26,
+		"revision": 36,
+		"time": "2023-11-24T08:55:56-05:00",
+		"created": "2019-01-12T20:46:24-05:00"
+	},
+	{
+		"number": 322389,
+		"data": "0,0,1,0,1,0,1,0,1,0,1,0,2,0,0,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0,1,0,0,0,0,0,2,0,2,0,1,0,2,0,0,0,2,0,1,0,0,0,1,0,0,0,1,0,1,0,2,0,1,0,2,0,1,0,0,0,2,0,2,0,0,0,0,0,2,0,1,0,1,0,0,0,2",
+		"name": "Vertex-connectivity of the integer partition with Heinz number n.",
+		"comment": [
+			"The Heinz number of an integer partition (y_1, ..., y_k) is prime(y_1) * ... * prime(y_k).",
+			"The vertex-connectivity of an integer partition is the minimum number of primes that must be divided out (and any parts then equal to 1 removed) so that the prime factorizations of the remaining parts form a disconnected (or empty) hypergraph."
+		],
+		"link": [
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/K-vertex-connected_graph\"\u003ek-vertex-connected graph\u003c/a\u003e"
+		],
+		"example": [
+			"The integer partition (6,4,3) with Heinz number 455 does not become disconnected or empty if 2 is divided out giving (3,3), or if 3 is divided out giving (4,2), but it does become disconnected or empty if both 2 and 3 are divided out giving (); so a(455) = 2.",
+			"195 is the Heinz number of (6,3,2), corresponding to the multiset partition {{1},{2},{1,2}}. Removing the vertex 1 gives {{2},{2}}, while removing 2 gives {{1},{1}}. These are both connected, so both vertices must be removed to obtain a disconnected or empty multiset partition; hence a(195) = 2."
+		],
+		"mathematica": [
+			"primeMS[n_]:=If[n==1,{},Flatten[Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]];",
+			"csm[s_]:=With[{c=Select[Tuples[Range[Length[s]],2],And[OrderedQ[#],UnsameQ@@#,Length[Intersection@@s[[#]]]\u003e0]\u0026]},If[c=={},s,csm[Sort[Append[Delete[s,List/@c[[1]]],Union@@s[[c[[1]]]]]]]]];",
+			"vertConn[y_]:=If[Length[csm[primeMS/@y]]!=1,0,Min@@Length/@Select[Subsets[Union@@primeMS/@y],Function[del,Length[csm[DeleteCases[DeleteCases[primeMS/@y,Alternatives@@del,{2}],{}]]]!=1]]];",
+			"Array[vertConn@*primeMS,100]"
+		],
+		"xref": [
+			"Cf. A003963, A013922, A056239, A095983, A112798, A302242, A304716, A305078, A305079, A322335, A322336, A322338, A322387, A322388, A322390."
+		],
+		"keyword": "nonn",
+		"offset": "1,13",
+		"author": "_Gus Wiseman_, Dec 05 2018",
+		"references": 19,
+		"revision": 5,
+		"time": "2018-12-06T06:52:10-05:00",
+		"created": "2018-12-06T06:52:10-05:00"
+	}
+]

@@ -1,0 +1,13 @@
+const {make}=require('./model.js');
+const vc=s=>s.replace(/[aeiouy]/g,'1').replace(/[^1]/g,'0');
+const ord='etaoinshrdlucmfwypvbgkjqxz';
+const ctx=(s,K)=>[K,1+s.slice(-1)+K,2+s.slice(-2)+K,3+s.slice(-3)+K,'w'+vc(s.slice(-4,-1))+s.slice(-1)+K,'D'+Math.min(s.length,4)+K,'v'+vc(s.slice(-3))+K,4+s.slice(-4)+K];
+const ev=o=>{globalThis.ACC={};const r=(make({ord,bis:(l,h)=>l,ctx,mix:K=>K.slice(0,2),...o})().bits/8).toFixed(1);return r+' '+JSON.stringify(Object.fromEntries(Object.entries(ACC).map(([k,v])=>[k,v|0])))};
+console.log('base',ev({}));
+console.log('nc2',ev({mk:(n,e,l)=>Math.min(n,2)+e}));
+console.log('nc1',ev({mk:(n,e,l)=>Math.min(n,1)+e}));
+console.log('last',ev({mk:(n,e,l)=>Math.min(n,3)+e+(n?ord[l]:'')}));
+console.log('last1',ev({mk:(n,e,l)=>Math.min(n,1)+e+(n?ord[l]:'')}));
+console.log('lastgrp',ev({mk:(n,e,l)=>Math.min(n,3)+e+(n?l>>2:'')}));
+console.log('lk last',ev({lk:(n,e,l)=>l<0?'':'x'}));
+console.log('lk e',ev({lk:(n,e,l)=>e}));

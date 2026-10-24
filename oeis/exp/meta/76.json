@@ -1,0 +1,319 @@
+[
+	{
+		"number": 38566,
+		"data": "1,1,1,2,1,3,1,2,3,4,1,5,1,2,3,4,5,6,1,3,5,7,1,2,4,5,7,8,1,3,7,9,1,2,3,4,5,6,7,8,9,10,1,5,7,11,1,2,3,4,5,6,7,8,9,10,11,12,1,3,5,9,11,13,1,2,4,7,8,11,13,14,1,3,5,7,9,11,13,15,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16",
+		"name": "Numerators in canonical bijection from positive integers to positive rationals \u003c= 1: arrange fractions by increasing denominator then by increasing numerator.",
+		"comment": [
+			"For denominators see A038567.",
+			"Row n has length A000010(n).",
+			"Also numerators in canonical bijection from positive integers to all positive rational numbers: arrange fractions in triangle in which in the n-th row the phi(n) numbers are the fractions i/j with gcd(i,j) = 1, i+j=n, i=1..n-1, j=n-1..1. n\u003e=2. Denominators (A020653) are obtained by reversing each row.",
+			"Also triangle in which n-th row gives phi(n) numbers between 1 and n that are relatively prime to n.",
+			"A038610(n) = least common multiple of n-th row. - _Reinhard Zumkeller_, Sep 21 2013",
+			"Row n has sum A023896(n). - _Jamie Morken_, Dec 17 2019",
+			"This irregular triangle gives in row n the smallest positive reduced residue system modulo n, for n \u003e= 1. If one takes 0 for n = 1 it becomes the smallest nonnegative residue system modulo n. - _Wolfdieter Lang_, Feb 29 2020"
+		],
+		"reference": [
+			"Richard Courant and Herbert Robbins. What Is Mathematics?, Oxford, 1941, pp. 79-80.",
+			"H. Lauwerier, Fractals, Princeton Univ. Press, p. 23.",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, page 163."
+		],
+		"link": [
+			"David Wasserman, \u003ca href=\"/A038566/b038566.txt\"\u003eTable of n, a(n) for n = 1..100001\u003c/a\u003e",
+			"Wolfdieter Lang, \u003ca href=\"/A038566/a038566.pdf\"\u003eRows of rationals, n=2..25.\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Ra#rational\"\u003eIndex entries for sequences related to enumerating the rationals\u003c/a\u003e",
+			"\u003ca href=\"/index/St#Stern\"\u003eIndex entries for sequences related to Stern's sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"The n-th \"clump\" consists of the phi(n) integers \u003c= n and prime to n.",
+			"a(n) = A002260(A169581(n)). - _Reinhard Zumkeller_, Dec 02 2009",
+			"a(n+1) = A020652(n) for n \u003e 1. - _Georg Fischer_, Oct 27 2020"
+		],
+		"example": [
+			"The beginning of the list of positive rationals \u003c= 1: 1/1, 1/2, 1/3, 2/3, 1/4, 3/4, 1/5, 2/5, 3/5, .... This is A038566/A038567.",
+			"The beginning of the triangle giving all positive rationals: 1/1; 1/2, 2/1; 1/3, 3/1; 1/4, 2/3, 3/2, 4/1; 1/5, 5/1; 1/6, 2/5, 3/4, 4/3, 5/2, 6/1; .... This is A020652/A020653, with A020652(n) = A038566(n+1). [Corrected by _M. F. Hasler_, Mar 06 2020]",
+			"The beginning of the triangle in which n-th row gives numbers between 1 and n that are relatively prime to n:",
+			"n\\k 1 2 3  4  5  6  7  8 9 10 11 12 13 14 15 16 17 18",
+			"1:  1",
+			"2:  1",
+			"3:  1 2",
+			"4:  1 3",
+			"5:  1 2 3  4",
+			"6:  1 5",
+			"7:  1 2 3  4  5  6",
+			"8:  1 3 5  7",
+			"9:  1 2 4  5  7  8",
+			"10: 1 3 7  9",
+			"11: 1 2 3  4  5  6  7  8 9 10",
+			"12: 1 5 7 11",
+			"13: 1 2 3  4  5  6  7  8 9 10 11 12",
+			"14: 1 3 5  9 11 13",
+			"15: 1 2 4  7  8 11 13 14",
+			"16: 1 3 5  7  9 11 13 15",
+			"17: 1 2 3  4  5  6  7  8 9 10 11 12 13 14 15 16",
+			"18: 1 5 7 11 13 17",
+			"19: 1 2 3  4  5  6  7  8 9 10 11 12 13 14 15 16 17 18",
+			"20: 1 3 7  9 11 13 17 19",
+			"... Reformatted. - _Wolfdieter Lang_, Jan 18 2017",
+			"------------------------------------------------------"
+		],
+		"maple": [
+			"s := proc(n) local i,j,k,ans; i := 0; ans := [ ]; for j while i\u003cn do for k to j do if gcd(j,k) = 1 then ans := [ op(ans),k ]; i := i+1 fi od od; RETURN(ans); end; s(100);"
+		],
+		"mathematica": [
+			"Flatten[Table[Flatten[Position[GCD[Table[Mod[j, w], {j, 1, w-1}], w], 1]], {w, 1, 100}], 2]",
+			"row[n_]:=Select[Range[n],GCD[n,#]==1 \u0026]; Array[row,17]//Flatten (* _Stefano Spezia_, Jul 20 2025 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a038566 n k = a038566_tabf !! (n-1) !! (k-1)",
+			"a038566_row n = a038566_tabf !! (n-1)",
+			"a038566_tabf=",
+			"   zipWith (\\v ws -\u003e filter ((== 1) . (gcd v)) ws) [1..] a002260_tabl",
+			"a038566_list = concat a038566_tabf",
+			"-- _Reinhard Zumkeller_, Sep 21 2013, Feb 23 2012",
+			"(PARI) first(n)=my(v=List(),i,j);while(i\u003cn,for(k=1,j,if(gcd(j,k)==1, listput(v,k);i++));j++);Vec(v) \\\\ _Charles R Greathouse IV_, Feb 07 2013",
+			"(PARI) row(n) = select(x-\u003egcd(n, x)==1, [1..n]); \\\\ _Michel Marcus_, May 05 2020",
+			"(SageMath)",
+			"def aRow(n):",
+			"    if n == 1: return 1",
+			"    return [k for k in ZZ(n).coprime_integers(n+1)]",
+			"print(flatten([aRow(n) for n in range(1, 18)])) # _Peter Luschny_, Aug 17 2020"
+		],
+		"xref": [
+			"Cf. A020652, A020653, A038566, A038567, A038568, A038569, A000010 (row lengths), A002088, A060837, A071970, A002260.",
+			"A054424 gives mapping to Stern-Brocot tree.",
+			"Row sums give rationals A111992(n)/A069220(n), n\u003e=1.",
+			"A112484 (primes, rows n \u003e=3)."
+		],
+		"keyword": "nonn,frac,core,nice,tabf",
+		"offset": "1,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _Erich Friedman_",
+			"Offset corrected by _Max Alekseyev_, Apr 26 2010"
+		],
+		"references": 101,
+		"revision": 88,
+		"time": "2025-07-20T13:13:06-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 20652,
+		"data": "1,1,2,1,3,1,2,3,4,1,5,1,2,3,4,5,6,1,3,5,7,1,2,4,5,7,8,1,3,7,9,1,2,3,4,5,6,7,8,9,10,1,5,7,11,1,2,3,4,5,6,7,8,9,10,11,12,1,3,5,9,11,13,1,2,4,7,8,11,13,14,1,3,5,7,9,11,13,15,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,1,5",
+		"name": "Numerators in canonical bijection from positive integers to positive rationals.",
+		"comment": [
+			"a(A002088(n)) = 1 for n \u003e 1. - _Reinhard Zumkeller_, Jul 29 2012",
+			"When read as an irregular table with each 1 entry starting a new row, then the n-th row consists of the set of multiplicative units of Z_{n+1}. These rows form a group under multiplication mod n. - _Tom Edgar_, Aug 20 2013",
+			"The pair of sequences A020652/A020653 is defined by ordering the positive fractions p/q (reduced to lowest terms) by increasing p+q, then increasing p: 1/1; 1/2, 2/1; 1/3, 3/1; 1/4, 2/3, 3/2, 4/1; 1/5, 5/1; 2/5, 3/4, 4/3, 5/2; etc. For given p+q, there are A000010(p+q) fractions, listed starting at index A002088(p+q-1). - _M. F. Hasler_, Mar 06 2020"
+		],
+		"reference": [
+			"S. Cook, Problem 511: An Enumeration Problem, Journal of Recreational Mathematics, Vol. 9:2 (1976-77), 137. Solution by the Problem Editor, JRM, Vol. 10:2 (1977-78), 122-123.",
+			"Richard Courant and Herbert Robbins. What Is Mathematics?, Oxford, 1941, pp. 79-80.",
+			"H. Lauwerier, Fractals, Princeton Univ. Press, p. 23."
+		],
+		"link": [
+			"David Wasserman, \u003ca href=\"/A020652/b020652.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e",
+			"Paul Yiu, \u003ca href=\"http://math.fau.edu/Yiu/RecreationalMathematics2003.pdf\"\u003eRecreational Mathematics\u003c/a\u003e, 24.3.1 Appendix: Two enumerations of the rational numbers in (0,1), page 633.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Ra#rational\"\u003eIndex entries for sequences related to enumerating the rationals\u003c/a\u003e",
+			"\u003ca href=\"/index/St#Stern\"\u003eIndex entries for sequences related to Stern's sequences\u003c/a\u003e"
+		],
+		"example": [
+			"Arrange positive fractions \u003c 1 by increasing denominator then by increasing numerator: 1/2, 1/3, 2/3, 1/4, 3/4, 1/5, 2/5, 3/5, 4/5, 1/6 ... (this is A020652/A038567). - _William Rex Marshall_, Dec 16 2010"
+		],
+		"maple": [
+			"with (numtheory): A020652 := proc (n) local sum, j, k; sum := 0: k := 2: while (sum \u003c n) do: sum := sum + phi(k): k := k + 1: od: sum := sum - phi(k-1): j := 1; while sum \u003c n do: if gcd(j,k-1) = 1 then sum := sum + 1: fi: j := j+1: od: RETURN (j-1): end: # Ulrich Schimke (ulrschimke(AT)aol.com), Nov 06 2001"
+		],
+		"mathematica": [
+			"Reap[Do[If[GCD[num, den] == 1, Sow[num]], {den, 1, 20}, {num, 1, den-1}] ][[2, 1]] (* _Jean-François Alcover_, Oct 22 2012 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a020652 n = a020652_list !! (n-1)",
+			"a020652_list = map fst [(u,v) | v \u003c- [1..], u \u003c- [1..v-1], gcd u v == 1]",
+			"-- _Reinhard Zumkeller_, Jul 29 2012",
+			"(PARI) a(n)=my(s,j=1,k=1);while(s\u003cn,s+=eulerphi(k++););s-=eulerphi(k);while(s\u003cn,if(gcd(j,k)==1,s++);j++);j-1 \\\\ _Charles R Greathouse IV_, Feb 07 2013",
+			"(Python)",
+			"from sympy import totient, gcd",
+			"def a(n):",
+			"    s=0",
+			"    k=2",
+			"    while s\u003cn:",
+			"        s+=totient(k)",
+			"        k+=1",
+			"    s-=totient(k - 1)",
+			"    j=1",
+			"    while s\u003cn:",
+			"        if gcd(j, k - 1)==1:",
+			"            s+=1",
+			"        j+=1",
+			"    return j - 1",
+			"print([a(n) for n in range(1, 101)]) # _Indranil Ghosh_, May 23 2017, after Ulrich Schimke's MAPLE code"
+		],
+		"xref": [
+			"Essentially the same as A038566, which is the main entry for this sequence.",
+			"Cf. A020653, A038567-A038569, A182972-A182976.",
+			"A054424 gives mapping to Stern-Brocot tree.",
+			"Cf. A037161."
+		],
+		"keyword": "nonn,frac,core,nice,tabf",
+		"offset": "1,3",
+		"author": "_David W. Wilson_",
+		"references": 33,
+		"revision": 60,
+		"time": "2024-05-12T13:08:29-04:00",
+		"created": "1996-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 329585,
+		"data": "0,1,1,2,1,3,1,2,3,4,1,5,1,6,1,3,5,7,1,8,1,3,7,9,1,10,1,5,7,11,1,5,8,12,1,13,1,4,11,14,1,7,9,15,1,4,13,16,1,17,1,18,1,9,11,19",
+		"name": "Irregular triangle read by rows: representative solutions of the congruences x^2 - 1 == 0 (mod m) or (inclusive) x^2 + 1 == 0 (mod m), for m \u003e= 1.",
+		"comment": [
+			"The length of row n is given by A329586.",
+			"These two congruences arise as special solutions of the complex congruence z^2 == +1 (mod m), for m \u003e= 1. In the present table all representative solutions are collected for z = a + b*i, with a*b = 0, i.e., real or pure imaginary solutions. One could record the solutions as (a, 0) and (0, b) for the first and second congruence, respectively. Only for m = 1 is a = b, namely 0. The other complex solutions z with nonvanishing a*b are collected in table A329587.",
+			"In the example section the nonnegative representative solutions are given. A solution x followed by a bar indicates that it solves the congruence x^2 == -1 (mod m). Pairs of solutions which are symmetric with respect to the middle of a row correspond to +x (first half of the solutions) and -x (second half), modulo m. For m = 2 the two congruences become identical, with one solution x = 1 == -1 (mod 2). They are however recorded as 1 (= (1, 0)) and 1| (= (0, 1)) corresponding to the two solutions z = 1 and z = i. But for counting of solutions for composite moduli the prime 2 is considered as having 1 solution.",
+			"E.g., n = 5: 1, 2|, 3|, 4 give the pair 1 and 4 == -1 (mod 5) solving the first congruence (the trivial two solutions), and 2 and 3 == -2 (mod 5) give the pair solving the second congruence.",
+			"The number of solutions S(m) given in A329586 is as follows: S(1) = 1, and S(2) = 2 (special), S(m) = 2^{r2(e2) + r1 + r3} + delta_{r2(e2),0} * delta_{r3,0} * 2^r1, for m \u003e= 3, where r1 = r1(m) and r3 = r3(m) are the number of odd primes in the radical of m (the set of distinct odd primes in m) congruent to 1 and 3 modulo 4, respectively, r2(e2) = 0, 1 and 2 if the power e2 of the even prime 2 is 0 (odd m case) or 1, 2 and \u003e= 3, respectively, and delta is the Kronecker symbol. The two terms refer to the first and second congruence. S(m) is always a nonnegative power of 2. This formula can be proved by starting with the standard theorem on congruences with composite moduli (e.g., Apostol, Theorem 5.28, pp, 118-119) and employing the lifting theorem for powers of primes given there as Theorem 5.30, p. 121. For the odd primes (A002144 and A002145) only part (a) of the theorem is needed, leading to a unique lifting of each solution with prime modulus from one power to the next higher one. For the even prime 2 one needs both alternatives of part (b). This leads from the two p = 2 solution +1 (== -1 (mod 2)) to be considered as (1, 0) and (0, 1) to the result: 2 solution for m = 2 (special case), 2 solutions for m = 2^2 (a twofold lifting for (1, 0), and (0,1) cannot be lifted to m = 4, due to case (b_2) of the theorem) and 4 solutions for 2^e2, with e2 \u003e= 3."
+		],
+		"reference": [
+			"T. M. Apostol, Introduction to Analytic Number Theory, Springer-Verlag, 1986"
+		],
+		"formula": [
+			"Row m of length A329586(m): Combined representative solutions of x^2 == +1 (mod m) or x^2 == -1 (mod m), sorted increasingly. The smallest nonnegative residue system modulo m is used: [0, 1, ..., m-1]. For the special m = 1 and m = 2 cases see the comment section."
+		],
+		"example": [
+			"The irregular triangle T(m, k) begins: (a bar after a number indicates a solution of x^2 == -1 (mod m))",
+			"m/k  1   2   3  4 ...          A329586(m)",
+			"-----------------------------------------",
+			"1:   0                             1",
+			"2:   1   1|                        2",
+			"3:   1   2                         2",
+			"4:   1   3                         2",
+			"5:   1   2|  3|  4              2 + 2 = 4",
+			"6:   1   5                         2",
+			"7:   1   6                         2",
+			"8:   1   3   5   7                 4",
+			"9:   1   8                         2",
+			"10:  1   3|  7|  9              2 + 2 = 4",
+			"11:  1  10                         2",
+			"12:  1   5   7  11                 4",
+			"13:  1   5|  8| 12              2 + 2 = 4",
+			"14:  1  13                         2",
+			"15:  1   4  11  14                 4",
+			"16:  1   7   9  15                 4",
+			"17:  1   4| 13| 16              2 + 2 = 4",
+			"18:  1  17                         2",
+			"19:  1  18                         2",
+			"20:  1   9  11  19                 4",
+			"...",
+			"-----------------------------------------",
+			"Number of solutions:",
+			"m = 2, 2 solutions (z = 1, z = i) (special case).",
+			"m = 6 = 2*3: r1 = 0, e2 = 1, r2(e2) = 0, r3 = 1, hence 2^1 + 0 = 2 solutions.",
+			"m = 13 == 1 (mod 4): r1 = 1, e2 = 0 = r2(e2), r3 = 0, hence 2^{0+1+0} + 1*1*2^1 = 2 + 2 = 4 solutions.",
+			"m = 20 = 2^2*5: e2 = 2, r2(e2) = 1, r1 = 1, r3 = 0, hence 2^{1+1+0} + 0*1*2^1 = 2^2 = 4 solutions of  x^2 == +1 (mod 20) only.",
+			"m = 120 = 2^3*3*5: e2 =3, r2(e2) = 2, r3 = 1, r1 = 1, hence 2^{2+1+1} + 0*0*2^1 = 2^4 = 16 solutions of x^2 == +1 (mod 120) only.",
+			"-----------------------------------------------------------------------------",
+			"The first instance with 8 solutions is",
+			"m = 24: 1  5  7  11  13  17  19  23.",
+			"The first instance with 8 solutions involving both congruences is",
+			"m = 65: 1  8| 14 18| 47|  51  57| 64.",
+			"The first instance with 16 solutions is",
+			"m = 120: 1, 11, 19, 29, 31, 41, 49, 59, 61, 71, 79, 89, 91, 101, 109, 119.",
+			"The first instance for even m with 16 solutions involving both congruences is",
+			"m = 2*5*13*17 = 2210: 1 47| 339 441 463| 781 837| 863| 1347| 1373| 1429 1747| 1769 1871 2163| 2209.",
+			"------------------------------------------------------------------------------"
+		],
+		"xref": [
+			"Cf. A002144, A002145, A327922,  A329586, A329587, A227091."
+		],
+		"keyword": "nonn,easy,tabf",
+		"offset": "1,4",
+		"author": "_Wolfdieter Lang_, Dec 14 2019",
+		"references": 4,
+		"revision": 19,
+		"time": "2020-02-13T05:38:51-05:00",
+		"created": "2019-12-31T06:41:41-05:00"
+	},
+	{
+		"number": 293248,
+		"data": "1,1,2,1,3,1,2,3,4,1,5,1,2,5,6,1,3,5,7,1,2,4,5,7,8,1,3,7,9,1,2,3,4,7,8,9,10,1,5,7,11,1,2,5,6,7,8,11,12,1,3,5,3,4,9,11,13,1,2,4,11,13,14,1,3,5,11,13,15,1,2,3,4,5,6,11,12,13,14,15,16",
+		"name": "Let S be the sequence of rational numbers generated by these rules: 1 is in S, and if u/v is in S (with gcd(u, v) = 1), then (u+1)/v and u/(v+1) are in S, and duplicates are deleted as they occur; a(n) = the denominator of the n-th term of S.",
+		"comment": [
+			"See A293247 for the corresponding numerators, and additional comments."
+		],
+		"link": [
+			"Rémy Sigrist, \u003ca href=\"/A293248/b293248.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Rémy Sigrist, \u003ca href=\"/A293248/a293248.gp.txt\"\u003ePARI program for A293248\u003c/a\u003e"
+		],
+		"example": [
+			"S(1) = 1 by definition; so a(1) = 1.",
+			"(1+1)/1 = 2 has not yet occurred; so S(2) = 2 and a(2) = 1.",
+			"1/(1+1) = 1/2 has not yet occurred; so S(3) = 1/2 and a(3) = 2.",
+			"(2+1)/1 = 3 has not yet occurred; so S(4) = 3 and a(4) = 1.",
+			"2/(1+1) = 1 has already occurred."
+		],
+		"program": [
+			"(PARI) See Links section."
+		],
+		"xref": [
+			"Cf. A293247."
+		],
+		"keyword": "nonn,frac",
+		"offset": "1,3",
+		"author": "_Rémy Sigrist_, Oct 03 2017",
+		"references": 3,
+		"revision": 9,
+		"time": "2017-10-05T09:54:32-04:00",
+		"created": "2017-10-04T14:09:23-04:00"
+	},
+	{
+		"number": 96107,
+		"data": "1,1,2,1,3,1,2,3,4,1,5,1,6,1,3,5,7,1,8,1,3,7,9,1,2,3,4,5,6,7,8,9,10,1,5,7,11,1,5,8,12,1,13,1,2,4,7,8,11,13,14,1,3,5,7,9,11,13,15,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,1,17,1,7,8,11,12,18,1,3,7,9,11,13,17,19,1,8",
+		"name": "Triangle read by rows: row n lists cubic residues modulo n.",
+		"comment": [
+			"Row n has A087692(n) terms. - _Robert Israel_, Jan 04 2015"
+		],
+		"example": [
+			"1;",
+			"1,2;",
+			"1,3;",
+			"1,2,3,4;",
+			"1,5;",
+			"1,6;",
+			"1,3,5,7;",
+			"1,8;",
+			"1,3,7,9;",
+			"Row 5 contains 1,2,3,4 because (in mod 5)  1^3 = 1, 3^3 = 2, 2^3 = 3, and 4^3 = 4. - _Geoffrey Critzer_, Jan 07 2015"
+		],
+		"maple": [
+			"for n from 2 to 30 do",
+			"  op({seq(`if`(igcd(i,n)=1,i^3 mod n,NULL),i=1..n-1)})",
+			"# if using Maple 11 or earlier, replace this by",
+			"#   op(sort(convert({seq(`if`(igcd(i,n)=1,i^3 mod n,NULL),i=1..n-1)},list)))",
+			"od; # _Robert Israel_, Jan 04 2015"
+		],
+		"mathematica": [
+			"Table[Select[Range[n],",
+			"   CoprimeQ[#, n] \u0026\u0026 IntegerQ[PowerMod[#, 1/3, n]] \u0026], {n, 1, 20}] // Grid",
+			"(* _Geoffrey Critzer_, Jan 04 2015 *)"
+		],
+		"program": [
+			"(PARI) maybecubegcd1(n) = { for(x=2,n, b=floor(x-1); a=vector(b+1); for(y=1,b, z=y^3%x; if(z\u003c\u003e0, a[y]=z; ) ); s=vecsort(a); c=1; for(j=2,b+1, if(s[j]\u003c\u003es[j-1], c++; if(gcd(s[j],x)==1,print1(s[j]\",\")) ) ); ) }"
+		],
+		"xref": [
+			"Cf. A087692, A096087."
+		],
+		"keyword": "nonn,tabf",
+		"offset": "2,3",
+		"author": "_Cino Hilliard_, Jul 22 2004",
+		"ext": [
+			"Edited by _Don Reble_, May 07 2006"
+		],
+		"references": 1,
+		"revision": 34,
+		"time": "2018-09-05T08:28:16-04:00",
+		"created": "2004-09-22T03:00:00-04:00"
+	}
+]

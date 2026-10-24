@@ -1,0 +1,275 @@
+[
+	{
+		"number": 4018,
+		"id": "M3218",
+		"data": "1,4,4,0,4,8,0,0,4,4,8,0,0,8,0,0,4,8,4,0,8,0,0,0,0,12,8,0,0,8,0,0,4,0,8,0,4,8,0,0,8,8,0,0,0,8,0,0,0,4,12,0,8,8,0,0,0,0,8,0,0,8,0,0,4,16,0,0,8,0,0,0,4,8,8,0,0,0,0,0,8,4,8,0,0,16,0,0,0,8,8,0,0,0,0,0,0,8,4,0,12,8",
+		"name": "Theta series of square lattice (or number of ways of writing n as a sum of 2 squares). Often denoted by r(n) or r_2(n).",
+		"comment": [
+			"Number of points in square lattice on the circle of radius sqrt(n). Equivalently, number of Gaussian integers of norm n (cf. Conway-Sloane, p. 106).",
+			"Let b(n)=A004403(n), then Sum_{k=1..n} a(k)*b(n-k) = 1. - _John W. Layman_",
+			"Theta series of D_2 lattice.",
+			"Number 6 of the 74 eta-quotients listed in Table I of Martin (1996).",
+			"Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q) (A010054), chi(q) (A000700).",
+			"The zeros in this sequence correspond to those integers with an equal number of 4k+1 and 4k+3 divisors, or equivalently to those that have at least one 4k+3 prime factor with an odd exponent (A022544). - _Ant King_, Mar 12 2013",
+			"If A(q) = 1 + 4*q + 4*q^2 + 4*q^4 + 8*q^5 + ... denotes the o.g.f. of this sequence then the function F(q) := 1/4*(A(q^2) - A(q^4)) = ( Sum_{n \u003e= 0} q^(2*n+1)^2 )^2 is the o.g.f. for counting the ways a positive integer n can be written as the sum of two positive odd squares. - _Peter Bala_, Dec 13 2013",
+			"Expansion coefficients of (2/Pi)*K, with the real quarter period K of elliptic functions, as series of the Jacobi nome q, due to (2/Pi)*K = theta_3(0,q)^2. See, e.g., Whittaker-Watson, p. 486. - _Wolfdieter Lang_, Jul 15 2016",
+			"Sum_{k=0..n} a(k) = A057655(n). _Robert G. Wilson v_, Dec 22 2016",
+			"Limit_{n-\u003eoo} (Sum_{k=1..n} a(k)/k - Pi*log(n)) = A062089: Sierpinski's constant. - _Robert G. Wilson v_, Dec 22 2016 [Corrected by _Eric W. Weisstein_, Oct 13 2026]",
+			"The mean value of a(n) is Pi, see A057655 for more details. - _M. F. Hasler_, Mar 20 2017"
+		],
+		"reference": [
+			"L. Comtet, Advanced Combinatorics, Reidel, 1974, p. 162, #16 (7), r(n).",
+			"J. H. Conway and N. J. A. Sloane, \"Sphere Packings, Lattices and Groups\", Springer-Verlag, p. 106.",
+			"Elena Deza and Michel Marie Deza, Figurate numbers, World Scientific Publishing (2012), page 435.",
+			"N. J. Fine, Basic Hypergeometric Series and Applications, Amer. Math. Soc., 1988; p. 78, Eq. (32.23).",
+			"E. Grosswald, Representations of Integers as Sums of Squares. Springer-Verlag, NY, 1985, p. 15, p. 32, Lemma 2 (with the proof), p. 116, (9.10) first formula.",
+			"G. H. Hardy, Ramanujan: twelve lectures on subjects suggested by his life and work, Cambridge, University Press, 1940, p. 133.",
+			"G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers. 3rd ed., Oxford Univ. Press, 1954, p. 240, r(n).",
+			"Ross Honsberger, Ingenuity in Mathematics, Random House, 1970, pp. 61-66.",
+			"W. König and J. Sprekels, Karl Weierstraß (1815-1897), Springer Spektrum, Wiesbaden, 2016, p. 186-187 and p. 280-281.",
+			"C. D. Olds, A. Lax and G. P. Davidoff, The Geometry of Numbers, Math. Assoc. Amer., 2000, p. 51.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, pages 244-245.",
+			"E. T. Whittaker and G. N. Watson, A Course of Modern Analysis, fourth edition, reprinted, 1958, Cambridge at the University Press."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A004018/b004018.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"G. E. Andrews, R. Lewis and Z.-G. Liu, \u003ca href=\"https://doi.org/10.1112/blms/33.1.25\"\u003eAn identity relating a theta series to a sum of Lambert series\u003c/a\u003e, Bull. London Math. Soc., 33 (2001), 25-31.",
+			"H. H. Chan and C. Krattenthaler, \u003ca href=\"https://arxiv.org/abs/math/0407061\"\u003eRecent progress in the study of representations of integers as sums of squares\u003c/a\u003e, arXiv:math/0407061 [math.NT], 2004.",
+			"S. Cooper and M. Hirschhorn, \u003ca href=\"https://math.colgate.edu/~integers/e9/e9.Abstract.html\"\u003eA combinatorial proof of a result from number theory\u003c/a\u003e, Integers 4 (2004), #A09.",
+			"Sela Fried, \u003ca href=\"/A004018/a004018.pdf\"\u003eEvaluations of several series in the base e^Pi\u003c/a\u003e, 2025.",
+			"Michael Gilleland, \u003ca href=\"/selfsimilar.html\"\u003eSome Self-Similar Integer Sequences\u003c/a\u003e",
+			"J. W. L. Glaisher, \u003ca href=\"https://books.google.com/books?id=bLs9AQAAMAAJ\u0026amp;pg=RA1-PA1\"\u003eOn the representations of a number as the sum of two, four, six, eight, ten, and twelve squares\u003c/a\u003e, Quart. J. Math. 38 (1907), 1-62. (This sequence is called rho, see page 6)",
+			"M. D. Hirschhorn, \u003ca href=\"https://web.maths.unsw.edu.au/~mikeh/webpapers/paper58.pdf\"\u003eJacobi's Two-Square Theorem and Related Identities\u003c/a\u003e",
+			"M. D. Hirschhorn, \u003ca href=\"https://web.maths.unsw.edu.au/~mikeh/webpapers/paper67.pdf\"\u003eArithmetic Consequences of Jacobi's Two-Squares Theorem\u003c/a\u003e",
+			"M. D. Hirschhorn, \u003ca href=\"https://doi.org/10.1016/j.disc.2004.08.045\"\u003eThe number of representations of a number by various forms\u003c/a\u003e, Discrete Mathematics 298 (2005), 205-211.",
+			"Jacobi-Legendre letters, \u003ca href=\"https://gdz.sub.uni-goettingen.de/id/PPN243919689_0080\"\u003eCorrespondance mathématique entre Legendre et Jacobi\u003c/a\u003e, J. Reine Angew. Math. 80 (1875) 205-279, letter of September 9, 1828, p. 240-243, formula for 2K/Pi on p. 242.",
+			"Christian Kassel and Christophe Reutenauer, \u003ca href=\"https://arxiv.org/abs/1505.07229v3\"\u003eThe zeta function of the Hilbert scheme of n points on a two-dimensional torus\u003c/a\u003e, arXiv:1505.07229v3 [math.AG], 2015. [Note that a later version of this paper has a different title and different contents, and the number-theoretical part of the paper was moved to the publication which is next in this list.]",
+			"Christian Kassel and Christophe Reutenauer, \u003ca href=\"https://arxiv.org/abs/1610.07793\"\u003eComplete determination of the zeta function of the Hilbert scheme of n points on a two-dimensional torus\u003c/a\u003e, arXiv:1610.07793 [math.NT], 2016.",
+			"Christian Kassel and Christophe Reutenauer, \u003ca href=\"https://arxiv.org/abs/1603.06357\"\u003eThe Fourier expansion of eta(z)eta(2z)eta(3z)/eta(6z)\u003c/a\u003e, arXiv:1603.06357 [math.NT], 2016.",
+			"M. Kontsevich and D. Zagier, \u003ca href=\"https://www.ihes.fr/~maxim/TEXTS/Periods.pdf\"\u003ePeriods\u003c/a\u003e, Institut des Hautes Etudes Scientifiques 2001 IHES/M/01/22. Published in B. Engquist and W. Schmid, editors, Mathematics Unlimited - 2001 and Beyond, 2 vols., Springer-Verlag, 2001, pp. 771-808, section 2.3. Example 3.",
+			"Y. Martin, \u003ca href=\"https://doi.org/10.1090/S0002-9947-96-01743-6\"\u003eMultiplicative eta-quotients\u003c/a\u003e, Trans. Amer. Math. Soc. 348 (1996), no. 12, 4825-4856, see page 4852 Table I.",
+			"G. Nebe and N. J. A. Sloane, \u003ca href=\"https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/D2.html\"\u003eHome page for this lattice\u003c/a\u003e",
+			"Michael Penn, \u003ca href=\"https://www.youtube.com/watch?v=n29Zy7tFgtw\"\u003eHow many ways can we write n as the sum of two squares?\u003c/a\u003e, YouTube video, 2025.",
+			"F. Richman, \u003ca href=\"https://web.archive.org/web/20191227100258/http://math.fau.edu/Richman/gausdisk.htm\"\u003eCounting Gaussian integers in a disk\u003c/a\u003e",
+			"Grant Sanderson, \u003ca href=\"https://www.youtube.com/watch?v=NaL_Cb42WyY\"\u003ePi hiding in prime regularities\u003c/a\u003e, 3Blue1Brown video (2017).",
+			"N. J. A. Sloane et al., \u003ca href=\"https://oeis.org/wiki/Binary_Quadratic_Forms_and_OEIS\"\u003eBinary Quadratic Forms and OEIS\u003c/a\u003e (Index to related sequences, programs, references)",
+			"Michael Somos, \u003ca href=\"/A030203/a030203.txt\"\u003eIndex to Yves Martin's list of 74 multiplicative eta-quotients and their A-numbers\u003c/a\u003e",
+			"Michael Somos, \u003ca href=\"/A010815/a010815.txt\"\u003eIntroduction to Ramanujan theta functions\u003c/a\u003e",
+			"G. Villemin, \u003ca href=\"https://diconombre.fr/Wwwgvmm/Addition/NoSoCaPr.htm#De1a15\"\u003eSommes de 2 carrés\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Barnes-WallLattice.html\"\u003eBarnes-Wall Lattice\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/MoebiusTransform.html\"\u003eMoebius Transform\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RamanujanThetaFunctions.html\"\u003eRamanujan Theta Functions\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/SumofSquaresFunction.html\"\u003eSum of Squares Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ThetaSeries.html\"\u003eTheta Series\u003c/a\u003e.",
+			"Zach Wissner-Gross a.k.a. The Riddler, \u003ca href=\"https://fivethirtyeight.com/features/can-you-climb-your-way-to-victory\"\u003eRiddler Express: Can You Climb Your Way To Victory?\u003c/a\u003e, FiveThirtyEight, Sep 24 2021.",
+			"G. Xiao, \u003ca href=\"https://wims.univ-cotedazur.fr/~wims/en_tool~number~twosquares.en.html\"\u003eTwo squares\u003c/a\u003e",
+			"\u003ca href=\"/index/Su#ssq\"\u003eIndex entries for sequences related to sums of squares\u003c/a\u003e",
+			"\u003ca href=\"/index/Ge#Glaisher\"\u003eIndex entries for sequences mentioned by Glaisher\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"Expansion of theta_3(q)^2 = (Sum_{n=-oo..+oo} q^(n^2))^2 = Product_{m\u003e=1} (1-q^(2*m))^2 * (1+q^(2*m-1))^4; convolution square of A000122.",
+			"Factor n as n = p1^a1 * p2^a2 * ... * q1^b1 * q2^b2 * ... * 2^c, where the p's are primes == 1 (mod 4) and the q's are primes == 3 (mod 4). Then a(n) = 0 if any b is odd, otherwise a(n) = 4*(1 + a1)*(1 + a2)*...",
+			"G.f. = s(2)^10/(s(1)^4*s(4)^4), where s(k) := subs(q=q^k, eta(q)) and eta(q) is Dedekind's function, cf. A010815. [Fine]",
+			"a(n) = 4*A002654(n), n \u003e 0.",
+			"Expansion of eta(q^2)^10 / (eta(q) * eta(q^4))^4 in powers of q. - _Michael Somos_, Jul 19 2004",
+			"Expansion of ( phi(q)^2 + phi(-q)^2 ) / 2 in powers of q^2 where phi() is a Ramanujan theta function.",
+			"G.f. A(x) satisfies 0 = f(A(x), A(x^2), A(x^4)) where f(u, v, w) = (u - v)^2 - (v - w) * 4 * w. - _Michael Somos_, Jul 19 2004",
+			"Euler transform of period 4 sequence [4, -6, 4, -2, ...]. - _Michael Somos_, Jul 19 2004",
+			"Moebius transform is period 4 sequence [4, 0, -4, 0, ...]. - _Michael Somos_, Sep 17 2007",
+			"G.f. is a period 1 Fourier series which satisfies f(-1 / (4 t)) = 2 (t/i) f(t) where q = exp(2 Pi i t).",
+			"The constant sqrt(Pi)/Gamma(3/4)^2 produces the first 324 terms of the sequence when expanded in base exp(Pi), 450 digits of the constant are necessary. - _Simon Plouffe_, Mar 03 2011",
+			"a(n) = A004531(4*n). a(n) = 2*A105673(n), if n\u003e0.",
+			"Let s = 16*q*(E1*E4^2/E2^3)^8 where Ek = Product_{n\u003e=1} (1-q^(k*n)) (s=k^2 where k is elliptic k), then the g.f. is hypergeom([+1/2, +1/2], [+1], s) (expansion of 2/Pi*ellipticK(k) in powers of q). - _Joerg Arndt_, Aug 15 2011",
+			"Dirichlet g.f. Sum_{n\u003e=1} a(n)/n^s = 4*zeta(s)*L_(-4)(s), where L is the D.g.f. of the (shifted) A056594. [Raman. J. 7 (2003) 95-127]. - _R. J. Mathar_, Jul 02 2012",
+			"a(n) = floor(1/(n+1)) + 4*floor(cos(Pi*sqrt(n))^2) - 4*floor(cos(Pi*sqrt(n/2))^2) + 8*Sum_{i=1..floor(n/2)} floor(cos(Pi*sqrt(i))^2)*floor(cos(Pi*sqrt(n-i))^2). - _Wesley Ivan Hurt_, Jan 09 2013",
+			"From _Wolfdieter Lang_, Aug 01 2016: (Start)",
+			"A Jacobi identity: theta_3(0, q)^2 = 1 + 4*Sum_{r\u003e=0} (-1)^r*q^(2*r+1)/(1 - q^(2*r+1)). See, e.g., the Grosswald reference (p. 15, p. 116, but p. 32, Lemma 2 with the proof, has the typo r \u003e= 1 instead of r \u003e= 0 in the sum, also in the proof). See the link with the Jacobi-Legendre letter.",
+			"Identity used by Weierstraß (see the König-Sprekels book, p. 187, eq. (5.12) and p. 281, with references, but there F(x) from (5.11) on p. 186 should start with nu =1 not 0): theta_3(0, q)^2 = 1 + 4*Sum_{n\u003e=1} q^n/(1 + q^(2*n)). Proof: similar to the one of the preceding Jacobi identity. (End)",
+			"a(n) = (4/n)*Sum_{k=1..n} A186690(k)*a(n-k), a(0) = 1. - _Seiichi Manyama_, May 27 2017",
+			"G.f.: Theta_3(q)^2 = hypergeometric([1/2, 1/2],[1],lambda(q)), with lambda(q) = Sum_{j\u003e=1} A115977(j)*q^j. See the Kontsevich and Zagier link, with Theta -\u003e Theta_3, z -\u003e 2*z and q -\u003e q^2. - _Wolfdieter Lang_, May 27 2018",
+			"Conjecture: Sum_{k\u003e=0} a(k) / exp(k*Pi) = Pi^(1/2)/Gamma(3/4)^2 = A175574. - _Simon Plouffe_, Sep 09 2025",
+			"Plouffe's conjecture is true (see Fried link). - _Sela Fried_, Dec 01 2025",
+			"Limit_{k-\u003eoo} (1/k)*Sum_{i=0..k-1} a(i) = Pi (see Honsberger). - _Stefano Spezia_, Feb 15 2026"
+		],
+		"example": [
+			"G.f. = 1 + 4*q + 4*q^2 + 4*q^4 + 8*q^5 + 4*q^8 + 4*q^9 + 8*q^10 + 8*q^13 + 4*q^16 + 8*q^17 + 4*q^18 + 8*q^20 + 12*q^25 + 8*q^26 + ... . - _John Cannon_, Dec 30 2006"
+		],
+		"maple": [
+			"(sum(x^(m^2),m=-10..10))^2;",
+			"# Alternative:",
+			"A004018list := proc(len) series(JacobiTheta3(0, x)^2, x, len+1);",
+			"seq(coeff(%, x, j), j=0..len-1) end:",
+			"t1 := A004018list(102);",
+			"r2 := n -\u003e t1[n+1]; # _Peter Luschny_, Oct 02 2018"
+		],
+		"mathematica": [
+			"SquaresR[2,Range[0,110]] (* _Harvey P. Dale_, Oct 10 2011 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SquaresR[ 2, n]; (* _Michael Somos_, Nov 15 2011 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ EllipticTheta[ 3, 0, q]^2, {q, 0, n}]; (* _Michael Somos_, Nov 15 2011 *)",
+			"(* Alternative: *)",
+			"a[ n_] := With[{m = InverseEllipticNomeQ @ q}, SeriesCoefficient[ EllipticK[ m] / (Pi/2), {q, 0, n}]]; (* _Michael Somos_, Jun 10 2014 *)",
+			"(* Alternative: *)",
+			"a[ n_] := If[ n \u003c 1, Boole[n == 0], 4 Sum[ KroneckerSymbol[-4, d], {d, Divisors@n}]]; (* _Michael Somos_, May 17 2015 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ QPochhammer[ q^2]^10/(QPochhammer[ q] QPochhammer[ q^4])^4, {q, 0, n}]; (* _Michael Somos_, May 17 2015 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = polcoeff( 1 + 4 * sum( k=1, n, x^k / (1 + x^(2*k)), x * O(x^n)), n)}; /* _Michael Somos_, Mar 14 2003 */",
+			"(PARI) {a(n) = if( n\u003c1, n==0, 4 * sumdiv( n, d, (d%4==1) - (d%4==3)))}; /* _Michael Somos_, Jul 19 2004 */",
+			"(PARI) {a(n) = if( n\u003c1, n==0, 2 * qfrep([ 1, 0; 0, 1], n)[n])}; /* _Michael Somos_, May 13 2005 */",
+			"(PARI) a(n)=if(n==0,return(1)); my(f=factor(n)); 4*prod(i=1,#f~, if(f[i,1]%4==1, f[i,2]+1, if(f[i,2]%2 \u0026\u0026 f[i,1]\u003e2, 0, 1))) \\\\ _Charles R Greathouse IV_, Sep 02 2015",
+			"(Magma) Basis( ModularForms( Gamma1(4), 1), 100) [1]; /* _Michael Somos_, Jun 10 2014 */",
+			"(SageMath)",
+			"Q = DiagonalQuadraticForm(ZZ, [1]*2)",
+			"Q.representation_number_list(102) # _Peter Luschny_, Jun 20 2014",
+			"(Julia) # JacobiTheta3 is defined in A000122.",
+			"A004018List(len) = JacobiTheta3(len, 2)",
+			"A004018List(102) |\u003e println # _Peter Luschny_, Mar 12 2018",
+			"(Python)",
+			"from sympy import factorint",
+			"def a(n):",
+			"    if n == 0: return 1",
+			"    an = 4",
+			"    for pi, ei in factorint(n).items():",
+			"       if pi%4 == 1: an *= ei+1",
+			"       elif pi%4 == 3 and ei%2: return 0",
+			"    return an",
+			"print([a(n) for n in range(102)]) # _Michael S. Branicky_, Sep 24 2021",
+			"(Python)",
+			"from math import prod",
+			"from sympy import factorint",
+			"def A004018(n): return prod(1 if p==2 else (e+1 if p\u00263==1 else (e+1)\u00261) for p, e in factorint(n).items())\u003c\u003c2 if n else 1 # _Chai Wah Wu_, Jul 07 2022, corrected Jun 21 2024."
+		],
+		"xref": [
+			"Row d=2 of A122141 and of A319574, 2nd column of A286815.",
+			"Partial sums - 1 give A014198.",
+			"A071385 gives records; A071383 gives where records occur.",
+			"Cf. A001481, A004020, A005883, A057655 (partial sums), A057961, A057962, A002654, A104271, A105673, A175574."
+		],
+		"keyword": "nonn,easy,nice,core,changed",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_",
+		"references": 139,
+		"revision": 288,
+		"time": "2026-10-14T09:41:14-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 104794,
+		"data": "1,-4,4,0,4,-8,0,0,4,-4,8,0,0,-8,0,0,4,-8,4,0,8,0,0,0,0,-12,8,0,0,-8,0,0,4,0,8,0,4,-8,0,0,8,-8,0,0,0,-8,0,0,0,-4,12,0,8,-8,0,0,0,0,8,0,0,-8,0,0,4,-16,0,0,8,0,0,0,4,-8,8,0,0,0,0,0,8",
+		"name": "Expansion of theta_4(q)^2 in powers of q.",
+		"comment": [
+			"Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q) (A010054), chi(q) (A000700).",
+			"Quadratic AGM theta functions: a(q) (see A004018), b(q) (A104794), c(q) (A005883).",
+			"In the Arithmetic-Geometric Mean, if a = theta_3(q)^2, b = theta_4(q)^2 then a' := (a+b)/2 = theta_3(q^2)^2, b' := sqrt(a*b) = theta_4(q^2)^2."
+		],
+		"reference": [
+			"M. Abramowitz and I. A. Stegun, eds., Handbook of Mathematical Functions, National Bureau of Standards Applied Math. Series 55, 1964 (and various reprintings), p. 576.",
+			"J. M. Borwein and P. B. Borwein, Pi and the AGM, Wiley, 1987."
+		],
+		"link": [
+			"Seiichi Manyama, \u003ca href=\"/A104794/b104794.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"https://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972.",
+			"Michael Somos, \u003ca href=\"/A010815/a010815.txt\"\u003eIntroduction to Ramanujan theta functions\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RamanujanThetaFunctions.html\"\u003eRamanujan Theta Functions\u003c/a\u003e"
+		],
+		"formula": [
+			"Expansion of phi(-q)^2 = 2 * phi(q^2)^2 - phi(q)^2 = (phi(q) - 2*phi(q^4))^2 = f(-q)^3 / psi(q) = phi(-q^2)^4 / phi(q)^2 = psi(-q)^4 / psi(q^2)^2 = psi(q)^2 * chi(-q)^6 in powers of q where phi(), psi(), chi(), f() are Ramanujan theta functions.",
+			"Expansion of (1-k^2)^(1/2) K(k^2) / (Pi/2) in powers of q where q is Jacobi's nome, k is the elliptic modulus and K() is the complete elliptic integral of the first kind.",
+			"Expansion of  K(k^2) / (Pi/2) in powers of -q where q is Jacobi's nome, k is the elliptic modulus and K() is the complete elliptic integral of the first kind. - _Michael Somos_, Jun 08 2015",
+			"Expansion of eta(q)^4 / eta(q^2)^2 in powers of q.",
+			"Euler transform of period 2 sequence [ -4, -2, ...].",
+			"G.f. A(x) satisfies 0 = f(A(x), A(x^2), A(x^4)) where f(u, v, w) = v * (u^2 + v^2) - 2*u*w^2.",
+			"G.f. A(x) satisfies 0 = f(A(x), A(x^2), A(x^3), A(x^6)) where f(u1, u2, u3, u6) = u1^2 - 2*u1*u3 + 4*u2*u6 - 3*u3^2.",
+			"Moebius transform is period 8 sequence [ -4, 8, 4, 0, -4, -8, 4, 0, ...].",
+			"G.f. is a period 1 Fourier series which satisfies f(-1 / (8 t)) = 16 (t/i) g(t) where q = exp(2 Pi i t) and g() is the g.f. for A008441.",
+			"G.f.: theta_4(q)^2 = (Sum_{k in Z} (-q)^(k^2))^2 = (Product_{k\u003e0} (1 - q^(2*k)) * (1 - q^(2*k - 1))^2)^2.",
+			"G.f.: 1 + 4 * Sum_{k\u003e0} (-x)^k / (1 + x^(2*k)). - _Michael Somos_, Jun 08 2015",
+			"a(4*n + 3) = 0. a(n) = (-1)^n * A004018(n) = (-1)^n * a(2*n). a(4*n + 1) = -4 * A008441(n). a(n) = -4 * A113652(n) unless n=0. a(6*n + 2) = 4 * A122865(n). a(6*n + 4) = 4 * A122856(n). a(8*n + 1) = -4 * A113407(n). a(8*n + 5) = -8 * A053692(n). [Corrected by _Alper Ferudun_, Oct 23 2026]",
+			"a(n) = a(9*n) = A204531(8*n) = A246950(8*n) = A256014(9*n) = A258210(9*n). - _Michael Somos_, Jun 08 2015 [Corrected by _Alper Ferudun_, Oct 23 2026]",
+			"Convolution inverse of A001934. Convolution with A000729 is A227695. - _Michael Somos_, Jun 08 2015",
+			"G.f.: 2 * Sum_{k in Z} (-1)^k * x^(k*(k + 1)/2) / (1 + x^k). - _Michael Somos_, Nov 05 2015",
+			"a(0) = 1, a(n) = -(4/n)*Sum_{k=1..n} A002131(k)*a(n-k) for n \u003e 0. - _Seiichi Manyama_, May 02 2017",
+			"G.f.: exp(2*Sum_{k\u003e=1} (sigma(k) - sigma(2*k))*x^k/k). - _Ilya Gutkovskiy_, Sep 19 2018",
+			"Conjecture: Sum_{k\u003e=0} a(k) / exp(k*Pi) = (1/2)*Pi^(1/2)*sqrt(2)/Gamma(3/4)^2 = A014549. - _Simon Plouffe_, Sep 09 2025"
+		],
+		"example": [
+			"G.f. = 1 - 4*q + 4*q^2 + 4*q^4 - 8*q^5 + 4*q^8 - 4*q^9 + 8*q^10 - 8*q^13 + ..."
+		],
+		"mathematica": [
+			"a[ n_] := SeriesCoefficient[ EllipticTheta[ 4, 0, q]^2, {q, 0, n}];",
+			"(* Alternative: *)",
+			"a[ n_] := With[ {m = InverseEllipticNomeQ @ q}, SeriesCoefficient[ Sqrt[1 - m] EllipticK[m] / (Pi/2), {q, 0, n}]];",
+			"(* Alternative: *)",
+			"a[ n_] := With[ {m = InverseEllipticNomeQ @ q}, SeriesCoefficient[ (1 - m)^(1/4) EllipticK[m] / (Pi/2), {q, 0, 2 n}]];",
+			"(* Alternative: *)",
+			"a[ n_] := With[ {m = InverseEllipticNomeQ @ -q}, SeriesCoefficient[ EllipticK[ m] / (Pi/2), {q, 0, n}]]; (* _Michael Somos_, Jun 06 2015 *)",
+			"(* Alternative: *)",
+			"a[ n_] := If[ n \u003c 1, Boole[n == 0], (-1)^n 4 DivisorSum[ n, KroneckerSymbol[ -4, #] \u0026]]; (* _Michael Somos_, Jun 06 2015 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = if( n\u003c1, n==0, (-1)^n * 4 * sumdiv(n, d, (d%4==1) - (d%4==3)))};",
+			"(PARI) {a(n) = my(A); if( n\u003c0, 0, A = x * O(x^n); polcoeff( eta(x + A)^4 / eta(x^2 + A)^2, n ))};",
+			"(PARI) {a(n) = if( n\u003c0, 0, polcoeff( 1 + 4 * sum( k=1, n, (-x)^k / (1 + x^(2*k)), x * O(x^n)), n))};",
+			"(Magma) A := Basis( ModularForms( Gamma1(8), 1), 100); A[1] - 4*A[2] + 4*A[3]; /* _Michael Somos_, Jan 31 2015 */",
+			"(Julia) # JacobiTheta4 is defined in A002448.",
+			"A104794List(len) = JacobiTheta4(len, 2)",
+			"A104794List(102) |\u003e println # _Peter Luschny_, Mar 12 2018"
+		],
+		"xref": [
+			"Cf. A000203, A000729, A001934, A002131, A004018, A008441, A014549, A053692, A113407, A113652, A122856, A122865, A204531, A227695, A246950, A256014, A258210."
+		],
+		"keyword": "sign,changed",
+		"offset": "0,2",
+		"author": "_Michael Somos_, Mar 26 2005",
+		"references": 15,
+		"revision": 62,
+		"time": "2026-10-23T15:32:33-04:00",
+		"created": "2005-04-09T03:00:00-04:00"
+	},
+	{
+		"number": 253185,
+		"data": "1,-4,4,0,4,-8,0,0,4,-4,8,0,0,-8,0,0,4,-8,4,0,8,0,0,-4,16,-28,8,-16,32,-8,0,-16,20,-32,8,0,36,-8,0,-16,40,-24,0,-32,0,-8,4,-16,64,-36,28,-32,40,-8,16,-32,32,-32,8,-48,32,-8,16,-64,52,-16,32,0",
+		"name": "Expansion of (phi(-q) * phi(-q^23))^2 in powers of q where phi() is a Ramanujan theta function.",
+		"comment": [
+			"Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q) (A010054), chi(q) (A000700).",
+			"a(n) differs from A104794(n) = (-1)^n*A004018(n) from a(23) = -4 on. - _M. F. Hasler_, Mar 08 2018"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A253185/b253185.txt\"\u003eTable of n, a(n) for n = 0..1000\u003c/a\u003e",
+			"Michael Somos, \u003ca href=\"/A010815/a010815.txt\"\u003eIntroduction to Ramanujan theta functions\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RamanujanThetaFunctions.html\"\u003eRamanujan Theta Functions\u003c/a\u003e"
+		],
+		"formula": [
+			"Expansion of (eta(q) * eta(q^23))^4 / (eta(q^2) * eta(q^46))^2 in powers of q.",
+			"Euler transform of a period 46 sequence.",
+			"G.f. is a period 1 Fourier series which satisfies f(-1 / (46 t)) = 368 (t/i)^2 g(t) where q = exp(2 Pi i t) and g() is the g.f. for A253183.",
+			"G.f.: (Sum_{k in Z} q^k^2)^2 * (Sum_{k in Z} q^(23*k^2))^2."
+		],
+		"example": [
+			"G.f. = 1 - 4*q + 4*q^2 + 4*q^4 - 8*q^5 + 4*q^8 - 4*q^9 + 8*q^10 - 8*q^13 + ..."
+		],
+		"mathematica": [
+			"a[ n_] := SeriesCoefficient[ (QPochhammer[ q] QPochhammer[ q^23])^4 / (QPochhammer[ q^2] QPochhammer[ q^46])^2, {q, 0, n}];"
+		],
+		"program": [
+			"(PARI) {a(n) = my(A); if( n\u003c0, 0, A = x * O(x^n); polcoeff( (eta(x + A) * eta(x^23 + A))^4 / (eta(x^2 + A) * eta(x^46 + A))^2, n))};",
+			"(PARI) {A253185(n,o=O('x^(n+1)))= polcoeff(((eta('x+o)*eta('x^23+o))^2/(eta('x^2+o)*eta('x^46+o)))^2, n)} \\\\ Writing the g.f. as a square makes the code more than 2 x faster. Using 'x prevents erroneous results in case x is used elsewhere. - _M. F. Hasler_, Mar 08 2018",
+			"(PARI) A253185_vec(N)={my(q='q+O('q^N)); Vec((eta(q) * eta(q^23))^4 / (eta(q^2) * eta(q^46))^2)} \\\\ _Joerg Arndt_, Mar 09 2018"
+		],
+		"xref": [
+			"Cf. A104794, A253183."
+		],
+		"keyword": "sign",
+		"offset": "0,2",
+		"author": "_Michael Somos_, Mar 24 2015",
+		"references": 1,
+		"revision": 32,
+		"time": "2025-02-16T08:33:24-05:00",
+		"created": "2015-03-24T00:21:58-04:00"
+	}
+]

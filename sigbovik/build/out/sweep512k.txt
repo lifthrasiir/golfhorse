@@ -1,0 +1,6 @@
+--hash 0 --dig 12 => 469
+--hash 0 --dig 12 --form 1 => 468
+--hash 2 --dig 9 => 470
+--hash 2 --dig 10 => 468
+--hash 2 --dig 11 => 468
+--hash 2 --dig 10 --form 1 => 470

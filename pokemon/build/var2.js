@@ -1,0 +1,12 @@
+module.exports={
+ mixL5:[["(L<6?L:6)","(L<5?L:5)"]],
+ mixL8:[["(L<6?L:6)","(L<8?L:8)"]],
+ mixK1:[["c=K[0]+(L<6?L:6)","c=K[0]+(L<6?L:6)+s.slice(-1)"]],
+ mixKL:[["c=K[0]+(L<6?L:6)","c=K.slice(0,2)+(L<6?L:6)"]],
+ bias:[["L].map","L,1].map"]],
+ fst:[["L].map","L,s[0]+L].map"]],
+ last1L:[["L].map","L,L+s.slice(-1)].map"]],
+ o2L:[["L].map","L,L+s.slice(-2)].map"]],
+ sk:[["L].map","L,s[L-2]].map"]],
+ w2:[["w=g[c=K[0]+(L<6?L:6)]=g[c]||x.map(_=>.3)","w=g[c=K[0]+(L<6?L:6)]=g[c]||x.map(_=>.15);v=g[c=K+s.slice(-1)]=g[c]||x.map(_=>.15)"],["t+=w[j]*c","t+=(w[j]+v[j])*c"],["w[j]-=(b-p)*q[j]/70","v[j]=w[j]-=(b-p)*q[j]/70"]],
+};

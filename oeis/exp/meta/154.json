@@ -1,0 +1,167 @@
+[
+	{
+		"number": 959,
+		"id": "M2616 N1035",
+		"data": "1,3,7,9,13,15,21,25,31,33,37,43,49,51,63,67,69,73,75,79,87,93,99,105,111,115,127,129,133,135,141,151,159,163,169,171,189,193,195,201,205,211,219,223,231,235,237,241,259,261,267,273,283,285,289,297,303",
+		"name": "Lucky numbers.",
+		"comment": [
+			"An interesting general discussion of the phenomenon of 'random primes' (generalizing the lucky numbers) occurs in Hawkins (1958). Heyde (1978) proves that Hawkins' random primes do not only almost always satisfy the Prime Number Theorem but also the Riemann Hypothesis. - Alf van der Poorten, Jun 27 2002",
+			"Bui and Keating establish an asymptotic formula for the number of k-difference twin primes, and more generally to all l-tuples, of Hawkins primes, a probabilistic model of the Eratosthenes sieve. The formula for k = 1 was obtained by Wunderlich [Acta Arith. 26 (1974), 59 - 81]. - _Jonathan Vos Post_, Mar 24 2009. (This is quoted from the abstract of the Bui-Keating (2006) article, _Joerg Arndt_, Jan 04 2014)",
+			"It appears that a 1's line is formed, as in the Gilbreath's conjecture, if we use 2 (or 4), 3, 5 (differ of 7), 9, 13, 15, 21, 25, ... instead of A000959 1, 3, 7, 9, 13, 15, 21, 25, ... - _Eric Desbiaux_, Mar 25 2010",
+			"The Mersenne primes 2^p - 1 (= A000668, p in A000043) are in this sequence for p = 2, 3, 5, 7, 13, 17, and 19, but not for the following exponents p = 31, 61, and 89. - _M. F. Hasler_, May 06 2025"
+		],
+		"reference": [
+			"Martin Gardner, Gardner's Workout, Chapter 21 \"Lucky Numbers and 2187\" pp. 149-156 A. K. Peters MA 2002.",
+			"Richard K. Guy, Unsolved Problems in Number Theory, C3.",
+			"C. S. Ogilvy, Tomorrow's Math. 2nd ed., Oxford Univ. Press, 1972, p. 99.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"M. L. Stein and P. R. Stein, Tables of the Number of Binary Decompositions of All Even Numbers Less Than 200,000 into Prime Numbers and Lucky Numbers. Report LA-3106, Los Alamos Scientific Laboratory of the University of California, Los Alamos, NM, Sep 1964.",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, page 116.",
+			"David Wells, The Penguin Dictionary of Curious and Interesting Numbers. Penguin Books, NY, 1986, 114."
+		],
+		"link": [
+			"Hugo van der Sanden, \u003ca href=\"/A000959/b000959.txt\"\u003eTable of n, a(n) for n = 1..200000\u003c/a\u003e (terms 1..10000 from T. D. Noe, terms 10001..30981 from R. J. Mathar)",
+			"José Juan Barco, \u003ca href=\"/A000959/a000959.c.txt\"\u003eHighly efficient C implementation with O(n log n) time and O(n) space (n bits) using hierarchical Fenwick trees and bitmaps to optimize memory access. Based on: J. Bille, I. Larsen, I. L. Gørtz et al., \"Succinct Partial Sums and Fenwick Trees,\" ESA 2017.\u003c/a\u003e",
+			"José Juan Barco, \u003ca href=\"/A000959/a000959.hs.txt\"\u003eVery fast O(n log n) sequence generating program in Haskell\u003c/a\u003e",
+			"H. M. Bui and J. P. Keating, \u003ca href=\"https://doi.org/10.1016/j.jnt.2005.11.015\"\u003eOn twin primes associated with the Hawkins random sieve\u003c/a\u003e, J. Number Theory 119(2) (2006), 284-296.",
+			"H. M. Bui and J. P. Keating, \u003ca href=\"https://arxiv.org/abs/math/0607196\"\u003eOn twin primes associated with the Hawkins random sieve\u003c/a\u003e, arXiv:math/0607196 [math.NT], 2006-2010.",
+			"Vema Gardiner, R. Lazarus, N. Metropolis, and S. Ulam, \u003ca href=\"https://www.jstor.org/stable/3029719\"\u003eOn certain sequences of integers defined by sieves\u003c/a\u003e, Math. Mag., 29 (1956), 117-122. doi:10.2307/3029719; Zbl 0071.27002.",
+			"Martin Gardner, \u003ca href=\"https://doi.org/10.1007/BF03024427\"\u003eLucky numbers and 2187\u003c/a\u003e, Math. Intellig., 19(2) (1997), 26-29.",
+			"David Hawkins, \u003ca href=\"https://www.jstor.org/stable/3029322\"\u003eThe random sieve\u003c/a\u003e, Math. Mag. 31 (1958), 1-3.",
+			"D. Hawkins and W. E. Briggs, \u003ca href=\"https://www.jstor.org/stable/3029213\"\u003eThe lucky number theorem\u003c/a\u003e, Math. Mag. 31 (1958), 81-84.",
+			"C. C. Heyde, \u003ca href=\"https://doi.org/10.1214/aop/1176995433\"\u003eA Log Log Improvement to the Riemann Hypothesis for the Hawkins Random Sieve\u003c/a\u003e, Ann. Probability, 6 (1978), 850-875.",
+			"Ivars Peterson and MathTrek, \u003ca href=\"http://web.archive.org/web/20130401223634/http://www.maa.org/mathland/mathtrek1.html\"\u003eMartin Gardner's Lucky Numbers\u003c/a\u003e (archived on Archive.org).",
+			"Ivars Peterson, \u003ca href=\"http://archive.wikiwix.com/cache/?url=http://www.sciencenews.org/sn_arc97/9_6_97/mathland.htm\u0026amp;title=\"\u003eMartin Gardner's Lucky Numbers\u003c/a\u003e (archived on Wikiwix.com)",
+			"Popular Computing (Calabasas, CA), \u003ca href=\"/A003309/a003309.pdf\"\u003eSieves: Problem 43\u003c/a\u003e, Vol. 2 (No. 13, Apr 1974), pp. 6-7. This is Sieve #7. [Annotated and scanned copy]",
+			"Carlo Sanna, \u003ca href=\"https://arxiv.org/abs/2604.07142\"\u003eExplicit inequalities for the nth lucky number\u003c/a\u003e, arXiv:2604.07142 [math.NT], 2026.",
+			"Walter Schneider, \u003ca href=\"http://web.archive.org/web/20070509185315/http://www.wschnei.de/number-theory/lucky-numbers.html\"\u003eLucky Numbers\u003c/a\u003e, personal web site \"Mathews: the Archive of Recreational Mathematics\" (no more available: snapshot on web.archive.org as of May 2007), updated Dec 24, 2002.",
+			"Torsten Sillke, \u003ca href=\"http://www.mathematik.uni-bielefeld.de/~sillke/SEQUENCES/series013\"\u003eS. M. Ulam's Lucky Numbers\u003c/a\u003e",
+			"Hugo van der Sanden, \u003ca href=\"http://crypt.org/hv/maths/lucky_1e8.bz2\"\u003eLucky numbers up to 1e8\u003c/a\u003e. [Broken link]",
+			"G. Villemin's Almanach of Numbers, \u003ca href=\"http://villemin.gerard.free.fr/Wwwgvmm/Iteration/Chanceux.htm\"\u003eNombre Chanceux\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/LuckyNumber.html\"\u003eLucky number\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Lucky_number\"\u003eLucky number\u003c/a\u003e.",
+			"David W. Wilson, \u003ca href=\"/A000959/a000959.txt\"\u003eFast space-efficient sequence generating program in C++\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Lu#lucky_numbers\"\u003eIndex entries for sequences related to lucky numbers\u003c/a\u003e",
+			"\u003ca href=\"/index/Si#sieve\"\u003eIndex entries for sequences generated by sieves\u003c/a\u003e [From _Reinhard Zumkeller_, Oct 15 2008]"
+		],
+		"formula": [
+			"Start with the natural numbers. Delete every 2nd number, leaving 1 3 5 7 ...; the 2nd number remaining is 3, so delete every 3rd number, leaving 1 3 7 9 13 15 ...; now delete every 7th number, leaving 1 3 7 9 13 ...; now delete every 9th number; etc.",
+			"a(n) = A254967(n-1, n-1). - _Reinhard Zumkeller_, Feb 11 2015",
+			"a(n) = A258207(n,n). [Where A258207 is a square array constructed from the numbers remaining after each step described above.] - _Antti Karttunen_, Aug 06 2015",
+			"A145649(a(n)) = 1; complement of A050505. - _Reinhard Zumkeller_, Oct 15 2008",
+			"Other identities from _Antti Karttunen_, Feb 26 2015: (Start)",
+			"For all n \u003e= 1, A109497(a(n)) = n.",
+			"For all n \u003e= 1, a(n) = A000040(n) + A032600(n).",
+			"For all n \u003e= 2, a(n) = A255553(A000040(n)). (End)"
+		],
+		"maple": [
+			"## luckynumbers(n) returns all lucky numbers from 1 to n. ## Try n=10^5 just for fun. luckynumbers:=proc(n) local k, Lnext, Lprev; Lprev:=[$1..n]; for k from 1 do if k=1 or k=2 then Lnext:= map(w-\u003e Lprev[w],remove(z -\u003e z mod Lprev[2] = 0,[$1..nops(Lprev)])); if nops(Lnext)=nops(Lprev) then break fi; Lprev:=Lnext; else Lnext:= map(w-\u003e Lprev[w],remove(z -\u003e z mod Lprev[k] = 0,[$1..nops(Lprev)])); if nops(Lnext)=nops(Lprev) then break fi; Lprev:=Lnext; fi; od; return Lnext; end: # _Walter Kehowski_, Jun 05 2008; typo fixed by _Robert Israel_, Nov 19 2014",
+			"# Alternative:",
+			"A000959List := proc(mx) local i, L, n, r;",
+			"L:= [seq(2*i+1, i=0..mx)]:",
+			"for n from 2 while n \u003c nops(L) do",
+			"  r:= L[n];",
+			"  L:= subsop(seq(r*i=NULL, i=1..nops(L)/r), L);",
+			"od: L end:",
+			"A000959List(10^3); # _Robert Israel_, Nov 19 2014"
+		],
+		"mathematica": [
+			"luckies = 2*Range@200 - 1; f[n_] := Block[{k = luckies[[n]]}, luckies = Delete[luckies, Table[{k}, {k, k, Length@luckies, k}]]]; Do[f@n, {n, 2, 30}]; luckies (* _Robert G. Wilson v_, May 09 2006 *)",
+			"(* Alternative: *)",
+			"sieveMax = 10^6; luckies = Range[1, sieveMax, 2]; sieve[n_] := Module[{k = luckies[[n]]}, luckies = Delete[luckies, Table[{i}, {i, k, Length[luckies], k}]]]; n = 1; While[luckies[[n]] \u003c Length[luckies], n++; sieve[n]]; luckies",
+			"(* Alternative: *)",
+			"L = Table[2*i + 1, {i, 0, 10^3}]; For[n = 2, n \u003c Length[L], r = L[[n++]]; L = ReplacePart[L, Table[r*i -\u003e Nothing, {i, 1, Length[L]/r}]]]; L (* _Jean-François Alcover_, Mar 15 2016, after _Robert Israel_ *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a000959 n = a000959_list !! (n-1)",
+			"a000959_list =  1 : sieve 2 [1,3..] where",
+			"   sieve k xs = z : sieve (k + 1) (lucky xs) where",
+			"      z = xs !! (k - 1 )",
+			"      lucky ws = us ++ lucky vs where",
+			"            (us, _:vs) = splitAt (z - 1) ws",
+			"-- _Reinhard Zumkeller_, Dec 05 2011",
+			"(Haskell) -- Also see links.",
+			"(C++) // See Wilson link, Nov 14 2012",
+			"(PARI) A000959_upto(nMax)={my(v=vectorsmall(nMax\\2,k,2*k-1),i=1,q);while(v[i++]\u003c=#v,v=vecextract(v,2^#v-1-(q=1\u003c\u003cv[i])^(#v\\v[i])\\(q-1)\u003c\u003c(v[i]-1) ));v} \\\\ _M. F. Hasler_, Sep 22 2013, improved Jan 20 2020",
+			"(Python)",
+			"def lucky(n):",
+			"    L = list(range(1, n + 1, 2))",
+			"    j = 1",
+			"    while j \u003c= len(L) - 1 and L[j] \u003c= len(L):",
+			"        del L[L[j]-1::L[j]]",
+			"        j += 1",
+			"    return L",
+			"# _Robert FERREOL_, Nov 19 2014, corrected by _F. Chapoton_, Mar 29 2020, performance improved by _Ely Golden_, Aug 18 2022",
+			"(Scheme)",
+			"(define (A000959 n) ((rowfun_n_for_A000959sieve n) n)) ;; Code for rowfun_n_for_A000959sieve given in A255543.",
+			";; _Antti Karttunen_, Feb 26 2015"
+		],
+		"xref": [
+			"Main diagonal of A258207.",
+			"Column 1 of A255545. (cf. also arrays A255543, A255551).",
+			"Cf. A050505 (complement).",
+			"Cf. A145649 (characteristic function).",
+			"Cf. A137164-A137185, A039672, A045954, A249876.",
+			"Cf. A031883 (first differences), A254967 (iterated absolute differences), see also A054978.",
+			"Cf. A109497 (works as a left inverse function).",
+			"The Gilbreath transform is A054978 - see also A362460, A362461, A362462.",
+			"Cf. also A000040, A003309, A032600, A219178, A255553, A264940, A265859."
+		],
+		"keyword": "nonn,easy,nice,core",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Entry updated by _N. J. A. Sloane_, Mar 07 2008"
+		],
+		"references": 312,
+		"revision": 260,
+		"time": "2026-07-18T16:31:22-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 258208,
+		"data": "1,1,3,1,3,5,1,3,7,7,1,3,7,9,9,1,3,7,9,13,11,1,3,7,9,13,15,13,1,3,7,9,13,15,19,15,1,3,7,9,13,15,21,21,17,1,3,7,9,13,15,21,25,25,19,1,3,7,9,13,15,21,25,27,27,21,1,3,7,9,13,15,21,25,31,31,31,23,1,3,7,9,13,15,21,25,31,33,33,33,25,1,3,7,9,13,15,21,25,31,33,37,37,37,27,1,3,7,9,13,15,21,25,31,33,37,43,43,39,29",
+		"name": "Transpose of array A258207 which gives the numbers remaining after the stage n of Lucky sieve.",
+		"comment": [
+			"See comments in A258207."
+		],
+		"link": [
+			"\u003ca href=\"/index/Si#sieve\"\u003eIndex entries for sequences generated by sieves\u003c/a\u003e"
+		],
+		"example": [
+			"The top left corner of the array:",
+			"   1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1",
+			"   3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3",
+			"   5,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7",
+			"   7,  9,  9,  9,  9,  9,  9,  9,  9,  9,  9,  9",
+			"   9, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13",
+			"  11, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15",
+			"  13, 19, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21",
+			"  15, 21, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25",
+			"  17, 25, 27, 31, 31, 31, 31, 31, 31, 31, 31, 31",
+			"  19, 27, 31, 33, 33, 33, 33, 33, 33, 33, 33, 33",
+			"  21, 31, 33, 37, 37, 37, 37, 37, 37, 37, 37, 37",
+			"  23, 33, 37, 43, 43, 43, 43, 43, 43, 43, 43, 43",
+			"  ..."
+		],
+		"program": [
+			"(Scheme)",
+			"(define (A258208 n) (A258207bi (A004736 n) (A002260 n)))",
+			";; Other code as in A258207."
+		],
+		"xref": [
+			"Transpose of A258207.",
+			"Main diagonal: A000959 (the Lucky numbers)."
+		],
+		"keyword": "nonn,tabl",
+		"offset": "1,3",
+		"author": "_Antti Karttunen_, Jul 27 2015",
+		"references": 2,
+		"revision": 9,
+		"time": "2015-08-02T17:52:58-04:00",
+		"created": "2015-08-02T17:52:58-04:00"
+	}
+]

@@ -1,0 +1,153 @@
+[
+	{
+		"number": 1097,
+		"data": "3,5,7,11,13,17,19,29,31,41,43,59,61,71,73,101,103,107,109,137,139,149,151,179,181,191,193,197,199,227,229,239,241,269,271,281,283,311,313,347,349,419,421,431,433,461,463,521,523,569,571,599,601,617,619,641,643",
+		"name": "Twin primes.",
+		"comment": [
+			"Union of A001359 and A006512.",
+			"The only twin primes that are Fibonacci numbers are 3, 5 and 13 [MacKinnon]. - _Emeric Deutsch_, Apr 24 2005",
+			"Brun (1919): Even if there are infinitely many twin primes, the series of all twin prime reciprocals does converges to [Brun's constant] (A065421). Clement (1949): For every n \u003e 1, (n, n+2) are twin primes if and only if 4((n-1)! + 1) == -n (mod n(n+2)). - _Stefan Steinerberger_, Dec 04 2005",
+			"A164292(a(n)) = 1. - _Reinhard Zumkeller_, Mar 29 2010",
+			"The 100355-digit numbers 65516468355 * 2^333333 +- 1 are currently the largest known twin prime pair. They were discovered by Twin Prime Search and Primegrid in August 2009. - _Paul Muljadi_, Mar 07 2011",
+			"For every n \u003e 2, the pair (n, n+2) is a twin prime if and only if ((n-1)!!)^4 == 1 (mod n*(n+2)). - _Thomas Ordowski_, Aug 15 2016",
+			"The term \"twin primes\" (\"primzahlzwillinge\", in German) was coined by the German mathematician Paul Gustav Samuel Stäckel (1862-1919) in 1916. Brun (1919) used the same term in French (\"nombres premiers jumeaux\"). Glaisher (1878) and Hardy and Littlewood (1923) used the term \"prime-pairs\". The term \"twin primes\" in English was used by Dantzig (1930). - _Amiram Eldar_, May 20 2023"
+		],
+		"reference": [
+			"Tobias Dantzig, Number: The Language of Science, Macmillan, 1930.",
+			"Paulo Ribenboim, The New Book of Prime Number Records, Springer-Verlag, 1996, pp. 259-265.",
+			"David Wells, The Penguin Dictionary of Curious and Interesting Numbers. Penguin Books, NY, 1986, Revised edition 1987. See p. 132."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A001097/b001097.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"https://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972, p. 870.",
+			"Viggo Brun, La série 1/5 + 1/7 + 1/11 + 1/13 + 1/17 + 1/19 + 1/29 + 1/31 + 1/41 + 1/43 + 1/59 + 1/61 + ... où les dénominateurs sont \"nombres premiers jumeaux\" est convergente ou finie, Bull Sci. Math. 43 (1919), \u003ca href=\"https://gallica.bnf.fr/ark:/12148/bpt6k96292009/f104.image\"\u003e100-104\u003c/a\u003e and \u003ca href=\"https://gallica.bnf.fr/ark:/12148/bpt6k96292009/f128.image\"\u003e124-128\u003c/a\u003e.",
+			"J. P. Delahaye, \u003ca href=\"http://web.archive.org/web/20130718051125/http://www.lifl.fr/~delahaye/SIME/JPD/PLS_Nb_premiers_jumeaux.pdf\"\u003ePremiers jumeaux: frères ennemis?\u003c/a\u003e [Twin primes: Enemy Brothers?], Pour la science, No. 260 (Juin 1999), 102-106.",
+			"Harvey Dubner, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL8/Dubner/dubner71.html\"\u003eTwin Prime Statistics\u003c/a\u003e, Journal of Integer Sequences, Vol. 8 (2005), Article 05.4.2.",
+			"J. C. Evard, \u003ca href=\"http://web.archive.org/web/20110726012847/http://www.math.utoledo.edu/~jevard/Page012.htm\"\u003eTwin primes and their applications\u003c/a\u003e. [Cached copy on the Wayback Machine]",
+			"J. C. Evard, \u003ca href=\"/A077800/a077800.html\"\u003eTwin primes and their applications\u003c/a\u003e. [Local cached copy]",
+			"J. C. Evard, \u003ca href=\"/A077800/a077800.pdf\"\u003eTwin primes and their applications\u003c/a\u003e. [Pdf file of cached copy]",
+			"J. W. L. Glaisher, \u003ca href=\"https://archive.org/details/messengermathem04glaigoog/page/n38/mode/2up\"\u003eAn enumeration of prime-pairs\u003c/a\u003e, Messenger of Mathematics, Vol. 8 (1878), pp. 28-33.",
+			"Andrew Granville, \u003ca href=\"https://dms.umontreal.ca/~andrew/PDF/BaltimoreLecture.pdf\"\u003ePrimes in intervals of bounded length\u003c/a\u003e, Joint Math Meeting, Current Events Bulletin, Baltimore, Friday, Jan 17 2014.",
+			"G. H. Hardy and J. E. Littlewood, \u003ca href=\"https://doi.org/10.1007/BF02403921\"\u003eSome problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes\u003c/a\u003e, Acta Mathematica, Vol. 44, No. 1 (1923), pp. 1-70; \u003ca href=\"https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/5327-11511_2006_Article_BF02403921.pdf\"\u003ealternative link\u003c/a\u003e.",
+			"Nick MacKinnon, \u003ca href=\"https://www.jstor.org/stable/2695779\"\u003eProblem 10844\u003c/a\u003e, Amer. Math. Monthly 109, (2002), p. 78.",
+			"James Maynard, \u003ca href=\"https://www.jstor.org/stable/24522956\"\u003eSmall gaps between primes\u003c/a\u003e, Annals of Mathematics, Second series, Vol. 181, No. 1 (2015), pp. 383-413; \u003ca href=\"https://arxiv.org/abs/1311.4600\"\u003earXiv preprint\u003c/a\u003e, arXiv:1311.4600 [math.NT], 2013-2019.",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com\"\u003eDeterminacion geometrica de los numeros primos y perfectos\u003c/a\u003e.",
+			"D. H. J. Polymath, \u003ca href=\"https://arxiv.org/abs/1402.0811\"\u003eNew equidistribution estimates of Zhang type, and bounded gaps between primes\u003c/a\u003e, arXiv:1402.0811 [math.NT], 2014.",
+			"D. H. J. Polymath, \u003ca href=\"https://arxiv.org/abs/1407.4897\"\u003eVariants of the Selberg sieve, and bounded intervals containing many primes\u003c/a\u003e, arXiv:1407.4897 [math.NT], 2014.",
+			"Paul Stäckel, \u003ca href=\"https://archiv.ub.uni-heidelberg.de/volltextserver/12465/\"\u003eDie Darstellung der geraden Zahlen als Summen von zwei Primzahlen\u003c/a\u003e, Sitzungsberichte der Heidelberger Akademie der Wissenschaften, Mathematisch-naturwissenschaftliche Klasse (in German), Abt. A, Bd. 10 (1916), pp. 1-47. See p. 22.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/TwinPrimes.html\"\u003eTwin Primes\u003c/a\u003e.",
+			"Yitang Zhang, \u003ca href=\"https://doi.org/10.4007/annals.2014.179.3.7\"\u003eBounded gaps between primes\u003c/a\u003e, Annals of Mathematics, Volume 179, Issue 3 (2014), Pages 1121-1174.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Pri#gaps\"\u003eIndex entries for primes, gaps between\u003c/a\u003e."
+		],
+		"maple": [
+			"A001097 := proc(n)",
+			"    option remember;",
+			"    if n = 1 then",
+			"        3;",
+			"    else",
+			"        for a from procname(n-1)+1 do",
+			"            if isprime(a) and ( isprime(a-2) or isprime(a+2) ) then",
+			"                return a;",
+			"            end if;",
+			"        end do:",
+			"    end if;",
+			"end proc: # _R. J. Mathar_, Feb 19 2015"
+		],
+		"mathematica": [
+			"Select[ Prime[ Range[120]], PrimeQ[ # - 2] || PrimeQ[ # + 2] \u0026] (* _Robert G. Wilson v_, Jun 09 2005 *)",
+			"(* Alternative: *)",
+			"Union[Flatten[Select[Partition[Prime[Range[200]],2,1],#[[2]]-#[[1]] == 2\u0026]]] (* _Harvey P. Dale_, Aug 19 2015 *)"
+		],
+		"program": [
+			"(PARI) isA001097(n) = (isprime(n) \u0026\u0026 (isprime(n+2) || isprime(n-2))) \\\\ _Michael B. Porter_, Oct 29 2009",
+			"(PARI) a(n)=if(n==1,return(3));my(p);forprime(q=3,default(primelimit), if(q-p==2 \u0026\u0026 (n-=2)\u003c0, return(if(n==-1,q,p)));p=q) \\\\ _Charles R Greathouse IV_, Aug 22 2012",
+			"(PARI) list(lim)=my(v=List([3]),p=5); forprime(q=7,lim, if(q-p==2, listput(v,p); listput(v,q)); p=q); if(p+2\u003elim \u0026\u0026 isprime(p+2), listput(v,p)); Vec(v) \\\\ _Charles R Greathouse IV_, Mar 17 2017",
+			"(Haskell)",
+			"a001097 n = a001097_list !! (n-1)",
+			"a001097_list = filter ((== 1) . a164292) [1..]",
+			"-- _Reinhard Zumkeller_, Feb 03 2014, Nov 27 2011",
+			"(Python)",
+			"from sympy import nextprime",
+			"from itertools import islice",
+			"def agen(): # generator of terms",
+			"    yield 3",
+			"    p, q = 5, 7",
+			"    while True:",
+			"        if q - p == 2: yield from [p, q]",
+			"        p, q = q, nextprime(q)",
+			"print(list(islice(agen(), 58))) # _Michael S. Branicky_, Apr 30 2022"
+		],
+		"xref": [
+			"Cf. A070076, A001359, A006512, A164292. See A077800 for another version."
+		],
+		"keyword": "nonn,core,nice,changed",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_, Mar 15 1996",
+		"references": 283,
+		"revision": 168,
+		"time": "2026-10-12T23:31:52-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 4051,
+		"data": "2,3,5,7,11,13,17,19,29,31,41,43,59,67,73,83,89,97,113,131,137,251,257,283,307,337,499,521,593,733,761,857,1033,1051,1753,2129,2203,2251,2699,2777,4099,4177,4339,6563,6569,6577,6689,8219,8273,8609,10657,14753",
+		"name": "Primes of the form 2^a + 3^b.",
+		"comment": [
+			"Are a(3)=5, a(5)=11 and a(7)=17 the only cases with two ways of representation: {5=2^2+3^0=2^1+3^1, 11=2^3+3^1=2^1+3^2, 17=2^4+3^0=2^3+3^2}? - _Zak Seidov_, Feb 24 2015"
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A004051/b004051.txt\"\u003eTable of n, a(n) for n=1..1000\u003c/a\u003e",
+			"Zak Seidov, \u003ca href=\"/A004051/a004051.txt\"\u003eCorresponding values of a and b.\u003c/a\u003e"
+		],
+		"mathematica": [
+			"nMax = 15000; Union[Select[2^First[#] + 3^Last[#] \u0026 /@ Tuples[{Range[0, Log[2, nMax]], Range[0, Log[3, nMax]]}], # \u003c= nMax \u0026\u0026 PrimeQ[#] \u0026]]  (* _Harvey P. Dale_, Mar 13 2011 *)"
+		],
+		"program": [
+			"(MATLAB) n = 0; for a = 0:30 p1 = 2^a; for b = 0:19; p2 = 3^b; p3 = p1 + p2; if isprime(p3) n = n + 1; c(n) = p3; end; end; end; c = sort(c); k = size(c, 2); for i = 2:k if c(i-1) == c(i) c(i-1) = 0 end; end; c = sort(c); c = sym(c) % _Lei Zhou_, Jan 26 2005",
+			"(Haskell)",
+			"a004051 n = a004051_list !! (n-1)",
+			"a004051_list = filter ((== 1) . a010051'') a004050_list",
+			"-- _Reinhard Zumkeller_, May 20 2015"
+		],
+		"xref": [
+			"Cf. A010051, subsequence of A004050."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 9,
+		"revision": 28,
+		"time": "2016-04-25T12:04:59-04:00",
+		"created": "1996-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 171821,
+		"data": "2,3,5,7,11,13,17,19,29,31,41,43,59,61,71,73,101,103,107,109,137,139,149,151,179,181,191,193,197,199,227,229,239,241,269,271,281,283,311,313,347,349,419,421,431,433,461,463,521,523,569,571,599,601,617,619,641",
+		"name": "2 together with twin primes.",
+		"comment": [
+			"Primes of the form p-1, p-2 and p+2 for p prime. - _Juri-Stepan Gerasimov_, Apr 30 2010",
+			"Numbers n such that A283265(n) = 0. - _Mats Granvik_, Mar 18 2017"
+		],
+		"link": [
+			"Michael De Vlieger, \u003ca href=\"/A171821/b171821.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"mathematica": [
+			"Union@ Flatten@ Select[Partition[#, 2, 1] \u0026@ Prime@ Range@ 117, First@ Differences@ # \u003c= 2 \u0026] (* _Michael De Vlieger_, Mar 18 2017 *)"
+		],
+		"xref": [
+			"Cf. A283265.",
+			"Essentially the same as A077800 and A001097."
+		],
+		"keyword": "nonn,less",
+		"offset": "1,1",
+		"author": "_Juri-Stepan Gerasimov_, Dec 19 2009",
+		"ext": [
+			"Entries checked by _D. S. McNeil_, Nov 26 2010"
+		],
+		"references": 5,
+		"revision": 21,
+		"time": "2025-10-22T04:24:42-04:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	}
+]

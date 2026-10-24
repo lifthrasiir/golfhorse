@@ -1,0 +1,11 @@
+const {run}=require('./cm4.js');const {O,LN}=require('./cm2.js');const T=require('fs').readFileSync(process.argv[2]||__dirname+'/../src/p6.js','utf8');
+const lc=s=>LN(s).slice(0,2)+'|'+O(1)(s);const P=(s,c)=>[c,'P'+O(1)(s)];
+const up=(n,b)=>{n[0]*=.9;n[1]*=.9;n[b]++};
+const base={a:1/6,lr:1/99,w0:.15,sel:P,nsel:2,up};
+const B=s=>[...[0,1,2,3,4,5].map(j=>O(j)(s)),lc(s)];
+const sh=k=>s=>s.slice(-k).replace(/\d/g,0);
+const V={ref:{...base,ctx:B}};
+for(const k of [8,12,16,24,32])V['sh'+k]={...base,ctx:s=>[...B(s),sh(k)(s)]};
+V.numlen={...base,ctx:s=>{const m=s.match(/(\d*)\D(\d*)$/);return [...B(s),m?m[1].length+'_'+m[2].length:'']}};
+const ks=(process.argv[3]||Object.keys(V).join()).split(',');
+for(const k of ks)console.log(k,run(T,V[k]).bytes.toFixed(1));

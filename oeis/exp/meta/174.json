@@ -1,0 +1,449 @@
+[
+	{
+		"number": 1358,
+		"id": "M3274 N1323",
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,46,49,51,55,57,58,62,65,69,74,77,82,85,86,87,91,93,94,95,106,111,115,118,119,121,122,123,129,133,134,141,142,143,145,146,155,158,159,161,166,169,177,178,183,185,187",
+		"name": "Semiprimes (or biprimes): products of two primes.",
+		"comment": [
+			"Numbers of the form p*q where p and q are primes, not necessarily distinct.",
+			"These numbers are sometimes called semiprimes or 2-almost primes.",
+			"Numbers n such that Omega(n) = 2 where Omega(n) = A001222(n) is the sum of the exponents in the prime decomposition of n.",
+			"Complement of A100959; A064911(a(n)) = 1. - _Reinhard Zumkeller_, Nov 22 2004",
+			"The graph of this sequence appears to be a straight line with slope 4. However, the asymptotic formula shows that the linearity is an illusion and in fact a(n)/n ~ log(n)/log(log(n)) goes to infinity. See also the graph of A066265 = number of semiprimes \u003c 10^n.",
+			"For numbers between 33 and 15495, semiprimes are more plentiful than any other k-almost prime. See A125149.",
+			"Numbers that are divisible by exactly 2 prime powers (not including 1). - _Jason Kimberley_, Oct 02 2011",
+			"The (disjoint) union of A006881 and A001248. - _Jason Kimberley_, Nov 11 2015",
+			"An equivalent definition of this sequence is a'(n) = smallest composite number which is not divided by any smaller composite number a'(1),...,a'(n-1). - _Meir-Simchah Panzer_, Jun 22 2016",
+			"The above characterization can be simplified to \"Composite numbers not divisible by a smaller term.\" This shows that this is the equivalent of primes computed via Eratosthenes's sieve, but starting with the set of composite numbers (i.e., complement of 1 union primes) instead of all positive integers \u003e 1. It's easy to see that iterating the method (using Eratosthenes's sieve each time on the remaining numbers, complement of the previously computed set) yields numbers with bigomega = k for k = 0, 1, 2, 3, ..., i.e., {1}, A000040, this, A014612, etc. - _M. F. Hasler_, Apr 24 2019",
+			"For all n except n = 2, a(n) is a deficient number. - _Amrit Awasthi_, Sep 10 2024",
+			"It is reasonable to assume that the \"comforting numbers\" which John T. Williams found in Chapter 3 of Milne's book \"The House at Pooh Corner\" are these semiprimes. Winnie-the-Pooh wonders whether he has 14 or 15 honey pots and concludes: \"It's sort of comforting.\" To arrange a semiprime number of honey pots in a rectangular way, let's say on a shelf, with the larger divisor parallel to the wall, there is only one solution and this is for a simple mind like Winnie-the-Pooh comforting. - _Ruediger Jehn_, Dec 12 2024"
+		],
+		"reference": [
+			"Archimedeans Problems Drive, Eureka, 17 (1954), 8.",
+			"Raymond Ayoub, An Introduction to the Analytic Theory of Numbers, Amer. Math. Soc., 1963; Chapter II, Problem 60.",
+			"Edmund Landau, Handbuch der Lehre von der Verteilung der Primzahlen, Vol. 1, Teubner, Leipzig; third edition: Chelsea, New York (1974). See p. 211.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"John T. Williams, Pooh and the Philosophers, Dutton Books, 1995."
+		],
+		"link": [
+			"N. J. A. Sloane, \u003ca href=\"/A001358/b001358.txt\"\u003eTable of n, a(n) for n = 1..20000\u003c/a\u003e (first 10000 terms from T. D. Noe)",
+			"Dragos Crisan and Radek Erban, \u003ca href=\"https://math.colgate.edu/~integers/v122/v122.pdf\"\u003eOn the counting function of semiprimes\u003c/a\u003e, INTEGERS, Vol. 21 (2021), #A122.",
+			"Daniel A. Goldston, Sidney W. Graham, János Pintz and Cem Yıldırım, \u003ca href=\"https://www.jstor.org/stable/40302739\"\u003eSmall gaps between primes or almost primes\u003c/a\u003e, Transactions of the American Mathematical Society, Vol. 361, No. 10 (2009), pp. 5285-5330, \u003ca href=\"https://arxiv.org/abs/math/0506067\"\u003earXiv preprint\u003c/a\u003e, arXiv:math/0506067 [math.NT], 2005.",
+			"Richard K. Guy, \u003ca href=\"/A002186/a002186.pdf\"\u003eLetters to N. J. A. Sloane, June-August 1968\u003c/a\u003e",
+			"Sh. T. Ishmukhametov and F. F. Sharifullina, \u003ca href=\"https://kpfu.ru/portal/docs/F1021095055/e05_08.pdf\"\u003eOn distribution of semiprime numbers\u003c/a\u003e, Izvestiya Vysshikh Uchebnykh Zavedenii. Matematika, 2014, No. 8, pp. 53-59. \u003ca href=\"https://doi.org/10.3103/S1066369X14080052\"\u003eEnglish translation\u003c/a\u003e, Russian Mathematics, Vol. 58, No. 8 (2014), pp. 43-48, \u003ca href=\"https://www.researchgate.net/publication/272041598_On_distribution_of_semiprime_numbers\"\u003ealternative link\u003c/a\u003e.",
+			"Donovan Johnson, Jonathan Vos Post, and Robert G. Wilson v, \u003ca href=\"/A001358/a001358_1.txt\"\u003eSelected n and a(n)\u003c/a\u003e. (2.5 MB)",
+			"Dixon Jones, \u003ca href=\"https://www.jstor.org/stable/2689283\"\u003eQuickie 593\u003c/a\u003e, Mathematics Magazine, Vol. 47, No. 3, May 1974, p. 167.",
+			"Edmund Landau, Handbuch der Lehre von der Verteilung der Primzahlen, \u003ca href=\"http://name.umdl.umich.edu/ABV2766.0001.001\"\u003evol. 1\u003c/a\u003e and \u003ca href=\"http://name.umdl.umich.edu/ABV2766.0002.001\"\u003evol. 2\u003c/a\u003e, Leipzig, Berlin, B. G. Teubner, 1909. See Vol. 1, p. 211.",
+			"Xianmeng Meng, \u003ca href=\"https://doi.org/10.1016/j.jnt.2005.04.013\"\u003eOn sums of three integers with a fixed number of prime factors\u003c/a\u003e, Journal of Number Theory, Vol. 114, No. 1 (2005), pp. 37-65.",
+			"Michael Penn, \u003ca href=\"https://www.youtube.com/watch?v=EzdZd05StY4\"\u003eWhat makes a number \"good\"?\u003c/a\u003e, YouTube video, 2022.",
+			"Carlos Rivera, \u003ca href=\"https://www.primepuzzles.net/conjectures/conj_108.htm\"\u003eConjecture 108: On the counting function of semiprimes\u003c/a\u003e, The Prime Puzzles \u0026 Problems Connection.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Semiprime.html\"\u003eSemiprime\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/AlmostPrime.html\"\u003eAlmost Prime\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Almost_prime\"\u003eAlmost prime\u003c/a\u003e.",
+			"Robert G. Wilson v, \u003ca href=\"/A001358/a001358.txt\"\u003eSubsequences at various powers of 10.\u003c/a\u003e",
+			"Chai Wah Wu, \u003ca href=\"https://math.colgate.edu/~integers/z95/z95.pdf\"\u003eAlgorithms for Complementary Sequences\u003c/a\u003e, Integers (2025) Vol. 25, Art. No. A95. See p. 24.",
+			"\u003ca href=\"/index/Su#ssq\"\u003eIndex to sequences related to sums of cubes\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) ~ n*log(n)/log(log(n)) as n -\u003e infinity [Landau, p. 211], [Ayoub].",
+			"Recurrence: a(1) = 4; for n \u003e 1, a(n) = smallest composite number which is not a multiple of any of the previous terms. - _Amarnath Murthy_, Nov 10 2002",
+			"A174956(a(n)) = n. - _Reinhard Zumkeller_, Apr 03 2010",
+			"a(n) = A088707(n) - 1. - _Reinhard Zumkeller_, Feb 20 2012",
+			"Sum_{n\u003e=1} 1/a(n)^s = (1/2)*(P(s)^2 + P(2*s)), where P is the prime zeta function [arXiv:0803.0900]. - _Enrique Pérez Herrero_, Jun 24 2012",
+			"sigma(a(n)) + phi(a(n)) - mu(a(n)) = 2*a(n) + 1. mu(a(n)) = ceiling(sqrt(a(n))) - floor(sqrt(a(n))). - _Wesley Ivan Hurt_, May 21 2013",
+			"mu(a(n)) = -Omega(a(n)) + omega(a(n)) + 1, where mu is the Moebius function (A008683), Omega is the count of prime factors with repetition, and omega is the count of distinct prime factors. - _Alonso del Arte_, May 09 2014",
+			"a(n) = A078840(2,n). - _R. J. Mathar_, Jan 30 2019",
+			"A100484 UNION A046315. - _R. J. Mathar_, Apr 19 2023",
+			"Conjecture: a(n)/n ~ (log(n)/log(log(n)))*(1-(M/log(log(n)))) as n -\u003e oo, where M is Mertens's constant (A077761). - _Alain Rocchelli_, Feb 02 2025",
+			"Sum 1/a(n)^2 = A117543.  - _R. J. Mathar_, Sep 15 2026"
+		],
+		"example": [
+			"From _Gus Wiseman_, May 27 2021: (Start)",
+			"The sequence of terms together with their prime factors begins:",
+			"   4 = 2*2     46 = 2*23     91 = 7*13    141 = 3*47",
+			"   6 = 2*3     49 = 7*7      93 = 3*31    142 = 2*71",
+			"   9 = 3*3     51 = 3*17     94 = 2*47    143 = 11*13",
+			"  10 = 2*5     55 = 5*11     95 = 5*19    145 = 5*29",
+			"  14 = 2*7     57 = 3*19    106 = 2*53    146 = 2*73",
+			"  15 = 3*5     58 = 2*29    111 = 3*37    155 = 5*31",
+			"  21 = 3*7     62 = 2*31    115 = 5*23    158 = 2*79",
+			"  22 = 2*11    65 = 5*13    118 = 2*59    159 = 3*53",
+			"  25 = 5*5     69 = 3*23    119 = 7*17    161 = 7*23",
+			"  26 = 2*13    74 = 2*37    121 = 11*11   166 = 2*83",
+			"  33 = 3*11    77 = 7*11    122 = 2*61    169 = 13*13",
+			"  34 = 2*17    82 = 2*41    123 = 3*41    177 = 3*59",
+			"  35 = 5*7     85 = 5*17    129 = 3*43    178 = 2*89",
+			"  38 = 2*19    86 = 2*43    133 = 7*19    183 = 3*61",
+			"  39 = 3*13    87 = 3*29    134 = 2*67    185 = 5*37",
+			"(End)"
+		],
+		"maple": [
+			"A001358 := proc(n) option remember; local a; if n = 1 then 4; else for a from procname(n-1)+1 do if numtheory[bigomega](a) = 2 then return a; end if; end do: end if; end proc:",
+			"seq(A001358(n), n=1..120) ; # _R. J. Mathar_, Aug 12 2010"
+		],
+		"mathematica": [
+			"Select[Range[200], Plus@@Last/@FactorInteger[#] == 2 \u0026] (* _Zak Seidov_, Jun 14 2005 *)",
+			"(* Alternative: *)",
+			"Select[Range[200], PrimeOmega[#]==2\u0026] (* _Harvey P. Dale_, Jul 17 2011 *)"
+		],
+		"program": [
+			"(PARI) select( isA001358(n)={bigomega(n)==2}, [1..199]) \\\\ _M. F. Hasler_, Apr 09 2008; added select() Apr 24 2019",
+			"(PARI) list(lim)=my(v=List(),t);forprime(p=2, sqrt(lim), t=p;forprime(q=p, lim\\t, listput(v,t*q))); vecsort(Vec(v)) \\\\ _Charles R Greathouse IV_, Sep 11 2011",
+			"(PARI) A1358=List(4); A001358(n)={while(#A1358\u003cn, my(t=A1358[#A1358]); until(bigomega(t++)==2,); listput(A1358,t)); A1358[n]} \\\\ _M. F. Hasler_, Apr 24 2019",
+			"(Haskell)",
+			"a001358 n = a001358_list !! (n-1)",
+			"a001358_list = filter ((== 2) . a001222) [1..]",
+			"(Magma) [n: n in [2..200] | \u0026+[d[2]: d in Factorization(n)] eq 2]; // _Bruno Berselli_, Sep 09 2015",
+			"(Python)",
+			"from sympy import factorint",
+			"def ok(n): return sum(factorint(n).values()) == 2",
+			"print([k for k in range(1, 190) if ok(k)]) # _Michael S. Branicky_, Apr 30 2022",
+			"(Python)",
+			"from math import isqrt",
+			"from sympy import primepi, prime",
+			"def A001358(n):",
+			"    def f(x): return int(n+x-sum(primepi(x//prime(k))-k+1 for k in range(1, primepi(isqrt(x))+1)))",
+			"    m, k = n, f(n)",
+			"    while m != k:",
+			"        m, k = k, f(k)",
+			"    return m # _Chai Wah Wu_, Jul 23 2024"
+		],
+		"xref": [
+			"Cf. A064911 (characteristic function).",
+			"Cf. A048623, A048639, A000040 (primes), A014612 (products of 3 primes), A014613, A014614, A072000 (\"pi\" for semiprimes), A065516 (first differences).",
+			"Cf. A077554, A077555, A002024, A072966, A100592, A014673, A068318, A061299, A087718, A089994, A089995, A096916, A096932, A106550, A106554, A108541, A108542, A126663, A131284, A138510, A138511, A072931, A088183, A171963, A237040 (semiprimes of form n^3 + 1).",
+			"Sequences listing r-almost primes, that is, the n such that A001222(n) = r: A000040 (r=1), this sequence (r=2), A014612 (r=3), A014613 (r=4), A014614 (r=5), A046306 (r=6), A046308 (r=7), A046310 (r=8), A046312 (r=9), A046314 (r=10), A069272 (r=11), A069273 (r=12), A069274 (r=13), A069275 (r=14), A069276 (r=15), A069277 (r=16), A069278 (r=17), A069279 (r=18), A069280 (r=19), A069281 (r=20).",
+			"These are the Heinz numbers of length-2 partitions, counted by A004526.",
+			"The squarefree case is A006881 with odd/even terms A046388/A100484 (except 4).",
+			"Including primes gives A037143.",
+			"The odd/even terms are A046315/A100484.",
+			"Partial sums are A062198.",
+			"The prime factors are A084126/A084127.",
+			"Grouping by greater factor gives A087112.",
+			"The product/sum/difference of prime indices is A087794/A176504/A176506.",
+			"Positions of even/odd terms are A115392/A289182.",
+			"The terms with relatively prime/divisible prime indices are A300912/A318990.",
+			"Factorizations using these terms are counted by A320655.",
+			"The prime indices are A338898/A338912/A338913.",
+			"Grouping by weight (sum of prime indices) gives A338904, with row sums A024697.",
+			"The terms with even/odd weight are A338906/A338907.",
+			"The terms with odd/even prime indices are A338910/A338911.",
+			"The least/greatest term of weight n is A339114/A339115.",
+			"Cf. A014342, A098350, A112141, A320732, A332765, A339003/A339004, A339116."
+		],
+		"keyword": "nonn,easy,nice,core",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_, _R. K. Guy_",
+		"ext": [
+			"More terms from _James Sellers_, Aug 22 2000"
+		],
+		"references": 1802,
+		"revision": 299,
+		"time": "2026-09-15T05:18:42-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 157931,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,38,39,46,49,55,58,62,69,74,82,85,86,91,94,106,111,115,118,122,129,133,134,141,142,146,158,159,166,169,178,183,194,201,202,206,213,214,218,226,235,253,254,259,262,265,274,278",
+		"name": "Numbers that are both the sum and the product of two primes.",
+		"comment": [
+			"Assuming the Goldbach conjecture, this is A001358 intersect (A005843 union A052147), since an odd number n is the sum of two primes iff n-2 is prime. - _N. J. A. Sloane_, Mar 14 2009",
+			"The first few terms of A001358: Semiprimes, not members of A157931 are: 35, 51, 57, 65, 77, 87, 93, 95, ..., . - _Robert G. Wilson v_, Mar 15 2009"
+		],
+		"link": [
+			"Donovan Johnson, \u003ca href=\"/A157931/b157931.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e (first 1096 terms from Robert G. Wilson v)",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/GoldbachConjecture.html\"\u003eGoldbach Conjecture\u003c/a\u003e",
+			"\u003ca href=\"/index/Go#Goldbach\"\u003eIndex entries for sequences related to Goldbach conjecture\u003c/a\u003e"
+		],
+		"formula": [
+			"A014091 INTERSECT A001358. - _R. J. Mathar_, Mar 15 2009"
+		],
+		"example": [
+			"For the numbers up to 100, the solutions are 4 = (2+2) = (2*2); 6 = (3+3) = (2*3); 9 = (2+7) = (3*3); 10 = (3+7) = (2*5); 14 = (3+11) = (2*7); 15 = (2+13) = (3*5); 21 = (2+19) = (3*7); 22 = (3+19) = (2*11); 25 = (2+23) = (5*5); 26 = (3+23) = (2*13); 33 = (2+31) = (3*11); 34 = (3+31) = (2*17); 38 = (7+31) = (2*19); 39 = (2+37) = (3*13); 46 = (3+43) = (2*23); 49 = (2+47) = (7*7); 55 = (2+53) = (5*11); 58 = (5+53) = (2*29); 62 = (3+59) = (2*31); 69 = (2+67) = (3*23); 74 = (3+71) = (2*37); 82 = (3+79) = (2*41); 85 = (2+83) = (5*17); 86 = (3+83) = (2*43); 91 = (2+89) = (7*13); 94 = (5+89) = (2*47)."
+		],
+		"maple": [
+			"isA014091 := proc(n) for i from 1 do p := ithprime(i) ; if p \u003e n/2 then RETURN(false); fi; if isprime(n-p) then RETURN(true) ; fi; od: end: isA001358 := proc(n) RETURN(numtheory[bigomega](n) = 2) ; end: for n from 4 to 500 do if isA001358(n) and isA014091(n) then printf(\"%d,\",n) ; fi; od: # _R. J. Mathar_, Mar 15 2009"
+		],
+		"mathematica": [
+			"fQ[n_] := Block[{k = 2}, While[k \u003c n, If[ PrimeQ[n - k], Break[]]; k = NextPrime@k]; k + 1 \u003c n]; semiPrimeQ[n_] := Plus @@ Last /@ FactorInteger@n == 2; Select[ Range@ 295, fQ@# \u0026\u0026 semiPrimeQ@# \u0026] (* _Robert G. Wilson v_, Mar 15 2009 *)",
+			"Select[Union[Flatten[Table[Prime[i] + Prime[j], {i, 50}, {j, 50}]]], PrimeOmega[#] == 2 \u0026] (* _Alonso del Arte_, Feb 08 2013 *)",
+			"Union[Select[Total/@Tuples[Prime[Range[60]],2],PrimeOmega[#]==2\u0026]] (* _Harvey P. Dale_, Jul 27 2015 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a157931 n = a157931_list !! (n-1)",
+			"a157931_list = filter ((== 1) . a064911) a014091_list",
+			"-- _Reinhard Zumkeller_, Oct 15 2014"
+		],
+		"xref": [
+			"Cf. A001358, A005843, A052147, A062721.",
+			"Cf. A043326 Numbers n such that n is a product of two different primes and n - 2 is prime, A062721 Numbers n such that n is a product of two primes and n - 2 is prime. - _Zak Seidov_, Mar 15 2009",
+			"Cf. A014091, A064911, A100962."
+		],
+		"keyword": "easy,nonn,nice",
+		"offset": "1,1",
+		"author": "William Weeks (dach(AT)kuci.org), Mar 09 2009",
+		"ext": [
+			"Edited by _N. J. A. Sloane_, Mar 14 2009",
+			"Extended by _R. J. Mathar_ and _Robert G. Wilson v_, Mar 15 2009"
+		],
+		"references": 11,
+		"revision": 25,
+		"time": "2026-06-03T18:08:11-04:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	},
+	{
+		"number": 108574,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,38,39,46,49,51,57,58,62,65,69,74,82,85,86,87,91,93,94,106,111,118,121,122,123,129,133,134,141,142,145,146,158,159,166,169,177,178,183,185,194,201,202,205,206,213,214,217,218,219,226,237,249,254,259,262,265,267,274,278,289,291,298,301,302,303,305,309,314,321,326,327,334,339,341,346,358,361,362,365,381,382,386,393,394,398,411,417,422,427,445,446,447,451,453,454,458,466,469,471,478,481,482,485,489,501,502,505,511,514,519,526,529,537,538,542,543,545,553,554,561",
+		"name": "Range of A000790 (primary pretenders).",
+		"comment": [
+			"All terms except for the last term, 561, are semiprimes (A001358). Semiprimes up to 559 that are not here: 35, 55, 77, 95, 115, 119, 143, 155, 161, 187, 203, 209, 215, 221, 235, 247, 253, 287, 295, 299, 319, 323, 329, 335, 355, 371, 377, 391, 395, 403, 407, 413, 415, 437, 473, 493, 497, 515, 517, 527, 533, 535, 551, 559. - _Zak Seidov_, Jan 08 2015",
+			"The LCM of all terms is 23# * 277# (where # denotes the primorial function A034386), the period of A000790, and therefore also of the related sequence b(n) = gcd(A000790(n), n). - _M. F. Hasler_, Feb 16 2018",
+			"Range of A295997. - _Thomas Ordowski_, Feb 27 2018",
+			"These numbers k \u003c 561 are semiprimes k = pq such that p-1 | q-1, where primes p \u003c= q. Equivalent condition is p-1 | k-1. - _Thomas Ordowski_, Aug 18 2018",
+			"This shows that all even semiprimes \u003c 561 are in this sequence. The odd semiprimes not in this sequence are the semiprimes (equivalently: all terms but 275, 455, 475, 539) less than 561 in A267999 (which equals A121707 up to 695). - _M. F. Hasler_, Nov 09 2018"
+		],
+		"link": [
+			"J. H. Conway, R. K. Guy, W. A. Schneeberger and N. J. A. Sloane, \u003ca href=\"http://neilsloane.com/doc/primary.html\"\u003eThe Primary Pretenders\u003c/a\u003e, Acta Arith. 78 (1997), 307-313.",
+			"J. H. Conway, R. K. Guy, W. A. Schneeberger and N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/math/0207180\"\u003eThe Primary Pretenders\u003c/a\u003e, arXiv:math/0207180 [math.NT], 2002."
+		],
+		"mathematica": [
+			"pp[n_] := For[c = 4, True, c = If[PrimeQ[c+1], c+2, c+1], If[PowerMod[n, c, c] == Mod[n, c], Return[c]]];seq[n_] := seq[n] = Table[pp[k], {k, 0, 2^n}] // Union; seq[10]; seq[n = 11]; While[ Print[\"n = \", n, \" more terms: \", Complement[seq[n], seq[n-1]]]; seq[n] != seq[n-1], n++]; A108574 = seq[n] (* _Jean-François Alcover_, Oct 18 2013 *)"
+		],
+		"program": [
+			"(PARI) my(A=List(561)); forprime(q=2,561\\2, forprime(p=2,min(q,561\\q), (q-1)%(p-1)|| listput(A, p*q))); A108574=Set(A) \\\\ _M. F. Hasler_, Nov 09 2018"
+		],
+		"xref": [
+			"Cf. A000790, A001358, A295997."
+		],
+		"keyword": "fini,full,nonn",
+		"offset": "1,1",
+		"author": "_David W. Wilson_, Jun 10 2005",
+		"references": 6,
+		"revision": 36,
+		"time": "2018-11-09T21:22:12-05:00",
+		"created": "2005-07-19T03:00:00-04:00"
+	},
+	{
+		"number": 108764,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,46,49,51,55,57,58,62,65,69,77,82,85,87,91,93,94,95,115,118,119,121,123,133,141,142,143,145,155,161,169,177,187,203,205,209,213,217,221,235,247,253,287,289,295,299",
+		"name": "Products of exactly two supersingular primes (A002267).",
+		"comment": [
+			"There are exactly 15 supersingular primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59 and 71 (A002267). The supersingular primes are exactly the set of primes that divide the group order of the Monster group.",
+			"Peter Luschny's link shows how this sequence may be connected to Schinzel-Sierpinski conjecture and the Calkin-Wilf tree."
+		],
+		"reference": [
+			"E. Dijkstra, Selected Writings on Computing, Springer, 1982, p. 232.",
+			"Ogg, A. P. \"Modular Functions.\" In The Santa Cruz Conference on Finite Groups. Held at the University of California, Santa Cruz, Calif., 1979 (Ed. B. Cooperstein and G. Mason). Providence, RI: Amer. Math. Soc., pp. 521-532, 1980.",
+			"Silverman, J. H. The Arithmetic of Elliptic Curves II. New York: Springer-Verlag, 1994."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A108764/b108764.txt\"\u003eTable of n, a(n) for n = 1..120\u003c/a\u003e",
+			"N. Calkin and H. S. Wilf, \u003ca href=\"http://www.math.upenn.edu/~wilf/website/recounting.pdf\"\u003eRecounting the rationals\u003c/a\u003e, Amer. Math. Monthly, 107 (No. 4, 2000), pp. 360-363.",
+			"Matthew M. Conroy, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL4/CONROY/conroy.html\"\u003eA sequence related to a conjecture of Schinzel\u003c/a\u003e, J. Integ. Seqs. Vol. 4 (2001), #01.1.7.",
+			"J. H. Conway and S. P. Norton, \u003ca href=\"http://blms.oxfordjournals.org/content/11/3/308.extract\"\u003eMonstrous Moonshine\u003c/a\u003e, Bull. Lond. Math. Soc. 11 (1979) 308-339.",
+			"J. H. Conway, R. K. Guy, W. A. Schneeberger and N. J. A. Sloane, \u003ca href=\"http://neilsloane.com/doc/primary.html\"\u003eThe Primary Pretenders\u003c/a\u003e, Acta Arith. 78 (1997), 307-313.",
+			"P. D. T. A. Elliott, \u003ca href=\"http://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002212722\"\u003eThe multiplicative group of rationals generated by the shifted primes. I.\u003c/a\u003e, J. Reine Angew. Math. 463 (1995), 169-216.",
+			"P. D. T. A. Elliott, \u003ca href=\"https://doi.org/10.1515/crll.2000.017\"\u003eThe multiplicative group of rationals generated by the shifted primes. II.\u003c/a\u003e J. Reine Angew. Math. 519 (2000), 59-71.",
+			"Peter Luschny, \u003ca href=\"https://oeis.org/wiki/User:Peter_Luschny/SchinzelSierpinskiConjectureAndCalkinWilfTree\"\u003eThe Schinzel-Sierpinski conjecture and the Calkin-Wilf tree\u003c/a\u003e.",
+			"A. Schinzel and W. Sierpinski, \u003ca href=\"http://matwbn.icm.edu.pl/ksiazki/aa/aa4/aa432.pdf\"\u003eSur certaines hypotheses concernant les nombres premiers\u003c/a\u003e, Acta Arithmetica 4 (1958), 185-208; erratum 5 (1958) p. 259.",
+			"Eric Weisstein et al., \u003ca href=\"https://mathworld.wolfram.com/SupersingularPrime.html\"\u003eSupersingular Prime.\u003c/a\u003e"
+		],
+		"formula": [
+			"{a(n)} = {p*q: p in A002267 and q in A002267}."
+		],
+		"example": [
+			"1207 = 17 * 71, 3337 = 47 * 71."
+		],
+		"mathematica": [
+			"Union[ Times @@@ Tuples[{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71}, 2]] (*_Robert G. Wilson v_, Feb 11 2011 *)"
+		],
+		"xref": [
+			"Cf. A001358, A002267."
+		],
+		"keyword": "easy,fini,full,nonn",
+		"offset": "1,1",
+		"author": "_Jonathan Vos Post_, Jun 17 2005",
+		"references": 3,
+		"revision": 27,
+		"time": "2026-05-30T16:40:25-04:00",
+		"created": "2005-07-19T03:00:00-04:00"
+	},
+	{
+		"number": 129336,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,46,49,51,55,57,58,106,111,115,118,119,121,122,123,129,133,134,141,142,143,145,146,155,158,159,201,202,203,205,206,209,213,214,215,217,218,219,221,226,235,237,247",
+		"name": "Digital clock semiprimes.",
+		"comment": [
+			"Semiprime analog of A050246. Semiprimes possible on a 24-hour digital clock, with no seconds. The largest value is a(414) = 2359 = 7 * 337 because 23:59 is the largest 4-digit number that appears on a 24-hour digital clock."
+		],
+		"link": [
+			"Nathaniel Johnston, \u003ca href=\"/A129336/b129336.txt\"\u003eTable of n, a(n) for n = 1..414\u003c/a\u003e (full sequence)",
+			"Randall Munroe, \u003ca href=\"http://xkcd.com/247/\"\u003eFactoring the Time\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ClockPrime.html\"\u003eClock Prime\u003c/a\u003e"
+		],
+		"example": [
+			"253 is in the sequence because (see the comic) a character looks at a digital clock reading 2:53 and says: \"253 is 11 x 23.\" That clock-time is a semiprime."
+		],
+		"maple": [
+			"with(numtheory): for h from 0 to 23 do for m from 0 to 59 do t:=100*h+m: if(bigomega(t)=2)then printf(\"%d, \",t): fi: od: od: # _Nathaniel Johnston_, May 17 2011"
+		],
+		"xref": [
+			"Cf. A001358, A050246, A118848, A118849, A118850."
+		],
+		"keyword": "base,easy,fini,full,nonn",
+		"offset": "1,1",
+		"author": "_Jonathan Vos Post_, May 27 2007",
+		"references": 3,
+		"revision": 16,
+		"time": "2025-02-16T08:33:05-05:00",
+		"created": "2007-11-10T03:00:00-05:00"
+	},
+	{
+		"number": 176540,
+		"data": "1,4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,46,49,51,55,57,58,62,65,69,74,77,82,85,86,87,91,93,94,95,106,111,115,118,119,121,122,123,129,133,134,141,142,143,145,146,155,158,159,161,166,169,177,178,183,185,187",
+		"name": "1 together with the semiprimes.",
+		"comment": [
+			"The products of two noncomposite numbers that do not contain prime numbers."
+		],
+		"mathematica": [
+			"Join[{1},Select[Range[200],PrimeOmega[#]==2\u0026]] (* _Harvey P. Dale_, Dec 31 2015 *)"
+		],
+		"xref": [
+			"Cf. A001358, A037143."
+		],
+		"keyword": "nonn,less",
+		"offset": "1,2",
+		"author": "_Juri-Stepan Gerasimov_, Apr 19 2010",
+		"ext": [
+			"Definition and comment swapped by _Michel Marcus_, Aug 09 2014"
+		],
+		"references": 2,
+		"revision": 16,
+		"time": "2025-09-12T14:39:48-04:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	},
+	{
+		"number": 351096,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,38,39,46,49,51,55,58,62,69,74,77,82,85,86,87,91,94,95,106,111,115,118,119,121,122,123,129,133,134,141,142,143,146,155,158,159,161,166,169,178,183,185,187,194,201,202,203,206,213,214,215,218,221,226,235,247,249,253",
+		"name": "Semiprimes that are the arithmetic derivative (A003415) of some number.",
+		"program": [
+			"(PARI)",
+			"A002620(n) = ((n^2)\u003e\u003e2);",
+			"A003415(n) = if(n\u003c=1, 0, my(f=factor(n)); n*sum(i=1, #f~, f[i, 2]/f[i, 1]));",
+			"isA351096(n) = if(2!=bigomega(n), 0, for(k=1,A002620(n),if(A003415(k)==n,return(1))); (0));"
+		],
+		"xref": [
+			"Complement of A351095 in A001358. Subsequence of A239433.",
+			"Cf. A003415, A189441."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_Antti Karttunen_, Feb 03 2022",
+		"references": 2,
+		"revision": 6,
+		"time": "2022-02-03T16:45:20-05:00",
+		"created": "2022-02-03T16:45:20-05:00"
+	},
+	{
+		"number": 226526,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,46,69,1497,259465,4852747709,3429487924785490781,305153651313989042415043589313598477,21932475414742921908206321699222250910796483151080020353252738457741771",
+		"name": "Slowest-growing sequence of semiprimes where 1/(sp+1) sums to 1 without actually reaching it.",
+		"comment": [
+			"The semiprime analogous to A181503.",
+			"Because the semiprimes are sparser than the primes in the beginning, the sequence contains more of the lesser semiprimes than the analogous sequence of primes. In fact, one has to get to the seventeenth semiprime before it, 49,is not present, whereas in A181503, one only has to get to the sixth prime before it, 13, is not present.",
+			"If you change 1/(a(n)+1) to simply 1/a(n) the sequence becomes: 4, 6, 9, 10, 14, 15, 21, 22, 25, 26, 33, 34, 355, 16627, 76723511, 17218740226618333, 374886275842473712491638217368219, 9036922116709843444667289331349853231276337589593114741410804131,...."
+		],
+		"example": [
+			"1/(4+1) + 1/(6+1) + 1/(9+1) + ... + 1/(46+1) + 1/(69+1) is still less than 1. Instead of 1/69, if one were to use any semiprime between 46 and 69, the sum would then exceed 1."
+		],
+		"mathematica": [
+			"semiPrimeQ[n_] := Plus @@ Last /@ FactorInteger@ n == 2 (* For those who have Mmca v or later, you could use PrimeOmega@ n == 2 *) NextSemiPrime[n_, k_: 1] := Block[{c = 0, sgn = Sign[k]}, sp = n + sgn; While[c \u003c Abs[k], While[ PrimeOmega[sp] != 2, If[sgn \u003c 0, sp--, sp++]]; If[sgn \u003c 0, sp--, sp++]; c++]; sp + If[sgn \u003c 0, 1, -1]]; a[n_] := a[n] = Block[{sm = Sum[1/(a[i] + 1), {i, n - 1}]}, NextSemiPrime[ Max[a[n - 1], Floor[1/(1 - sm)]]]]; a[0] = 1; Do[ Print[{n, a[n] // Timing}], {n, 25}]"
+		],
+		"xref": [
+			"Cf. A181503, A226527."
+		],
+		"keyword": "nonn,hard",
+		"offset": "1,1",
+		"author": "_Aaron Meyerowitz_, _Jonathan Vos Post_, and _Robert G. Wilson v_, Jun 09 2013",
+		"references": 1,
+		"revision": 15,
+		"time": "2025-12-19T19:17:00-05:00",
+		"created": "2013-06-13T13:20:56-04:00"
+	},
+	{
+		"number": 264815,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,35,39,49,51,55,62,65,74,77,85,91,93,111,119,121,142,143,146,155,158,169,185,187,194,202,213,214,217,219,221,226,237,259,262,289,291,298,302,303,314,321,334,339,341,355",
+		"name": "Semirps: a semirp (or semi-r-p) is a semiprime r*p with r and p both reversed primes.",
+		"comment": [
+			"A semiprime (A001358) is the product of two prime, not necessarily distinct. A semiprime is in this list if those two primes (A000040) are reversed primes (A004087).",
+			"Since A007500 is the intersection of A000040 and A004087, this sequence is also the sorted list of all r*p with r and p in A007500."
+		],
+		"link": [
+			"Danny Rorabaugh, \u003ca href=\"/A264815/b264815.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"[A007500]^2, sorted."
+		],
+		"example": [
+			"9 is in the list because 9 = 3*3 is a semiprime and reverse(3) = 3 is prime.",
+			"143 is in the list because 143 = 11*13 is a semiprime and both reverse(11) = 11 and reverse(13) = 31 are prime."
+		],
+		"mathematica": [
+			"With[{nn=250},Take[Union[Times@@@Select[Tuples[IntegerReverse/@Prime[Range[nn]],2],AllTrue[#,PrimeQ]\u0026]],60]] (* _Harvey P. Dale_, Apr 27 2025 *)"
+		],
+		"program": [
+			"(SageMath)",
+			"reverse = lambda n: sum([10^i*int(str(n)[i]) for i in range(len(str(n)))])",
+			"def is_semirp(n):",
+			"  F = factor(n)",
+			"  if sum([f[1] for f in F])==2:",
+			"    r, p = F[0][0], F[-1][0]",
+			"    if is_prime(reverse(r)) and is_prime(reverse(p)): return True",
+			"[a for a in range(1,356) if is_semirp(a)] # _Danny Rorabaugh_, Nov 25 2015"
+		],
+		"xref": [
+			"Cf. A001358, A006567, A007500, A097393, A109019, A115670."
+		],
+		"keyword": "nonn,base",
+		"offset": "1,1",
+		"author": "_Danny Rorabaugh_, Nov 25 2015",
+		"references": 1,
+		"revision": 25,
+		"time": "2025-09-22T16:01:23-04:00",
+		"created": "2015-11-26T00:29:06-05:00"
+	},
+	{
+		"number": 103607,
+		"data": "4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,49,51,55,57,58,62,65,74,77,82,85,86,87,91,93,94,95,106,111,115,118,119,121,122,123,129,133,134,141,142,143,145,146,155,158,159,161,166,169,177,178,183,185,187",
+		"name": "Write down the semiprimes but omit any semiprime (such as 46 or 69) that is the concatenation of consecutive semiprimes.",
+		"comment": [
+			"The complement of this sequence is the sequence of semiprimes which are concatenations of successive semiprimes.",
+			"Note that this sequence is not analogous to A119615 for two reasons. In A119615 partial concatenation is taken into account, i.e., the terms 7, 11 prevent 71 to be included, while here only full concatenation is considered (hence 58, 62 do not forbid 86). Moreover in A119615 the terms to be concatenated are those in the sequence itself, while here are all the semiprimes. - _Giovanni Resta_, Jun 16 2016"
+		],
+		"example": [
+			"46 is not a term because concatenate(sp(1),sp(2)) = 46 = 2 * 23.",
+			"69 is not a term because concatenate(sp(2),sp(3)) = 69 = 3 * 23.",
+			"469 is not a term because concatenate(sp(1),sp(2),sp(3)) = 469 = 7 * 67.",
+			"1415 is not a term because concatenate(sp(5),sp(6)) = 1415 = 5 * 283.",
+			"2122 is not a term because concatenate(sp(7),sp(8)) = 2122 = 2 * 1061.",
+			"3839 is not a term because concatenate(sp(14),sp(15)) = 3839 = 11 * 349.",
+			"469101415 is not a term because concatenate(sp(1),sp(2),sp(3),sp(4),sp(5),sp(6)) = 469101415 = 5 * 93820283.",
+			"Where sp(i) is A001358(i)."
+		],
+		"xref": [
+			"Cf. A001358, A048991, A119615."
+		],
+		"keyword": "base,easy,nonn",
+		"offset": "1,1",
+		"author": "_Jonathan Vos Post_, Jun 07 2006",
+		"ext": [
+			"Name edited by _Giovanni Resta_, Jun 16 2016"
+		],
+		"references": 0,
+		"revision": 15,
+		"time": "2024-09-01T03:56:36-04:00",
+		"created": "2005-04-09T03:00:00-04:00"
+	}
+]

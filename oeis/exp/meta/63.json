@@ -1,0 +1,679 @@
+[
+	{
+		"number": 1055,
+		"id": "M0095 N0032",
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,5,1,4,1,4,2,2,1,7,2,2,3,4,1,5,1,7,2,2,2,9,1,2,2,7,1,5,1,4,4,2,1,12,2,4,2,4,1,7,2,7,2,2,1,11,1,2,4,11,2,5,1,4,2,5,1,16,1,2,4,4,2,5,1,12,5,2,1,11,2,2,2,7,1,11,2,4,2,2,2,19,1,4,4,9,1,5,1",
+		"name": "The multiplicative partition function: number of ways of factoring n with all factors greater than 1 (a(1) = 1 by convention).",
+		"comment": [
+			"From _David W. Wilson_, Feb 28 2009: (Start)",
+			"By a factorization of n we mean a multiset of integers \u003e 1 whose product is n.",
+			"For example, 6 is the product of 2 such multisets, {2, 3} and {6}, so a(6) = 2.",
+			"Similarly 8 is the product of 3 such multisets, {2, 2, 2}, {2, 4} and {8}, so a(8) = 3.",
+			"1 is the product of 1 such multiset, namely the empty multiset {}, whose product is by definition the multiplicative identity 1. Hence a(1) = 1. (End)",
+			"a(n) = # { k | A064553(k) = n }. - _Reinhard Zumkeller_, Sep 21 2001; _Benoit Cloitre_ and _N. J. A. Sloane_, May 15 2002",
+			"Number of members of A025487 with n divisors. - _Matthew Vandermast_, Jul 12 2004",
+			"See sequence A162247 for a list of the factorizations of n and a program for generating the factorizations for any n. - _T. D. Noe_, Jun 28 2009",
+			"So a(n) gives the number of different prime signatures that can be found among the integers that have n divisors. - _Michel Marcus_, Nov 11 2015",
+			"For n \u003e 0, also the number of integer partitions of n with product n, ranked by A301987. For example, the a(12) = 4 partitions are: (12), (6,2,1,1,1,1), (4,3,1,1,1,1,1), (3,2,2,1,1,1,1,1). See also A380218. In general, A379666(m,n) = a(n) for any m \u003e= n. - _Gus Wiseman_, Feb 07 2025"
+		],
+		"reference": [
+			"M. Abramowitz and I. A. Stegun, eds., Handbook of Mathematical Functions, National Bureau of Standards Applied Math. Series 55, 1964 (and various reprintings), p. 844.",
+			"S. R. Finch, Mathematical Constants, Cambridge, 2003, pp. 292-295.",
+			"Amarnath Murthy and Charles Ashbacher, Generalized Partitions and Some New Ideas on Number Theory and Smarandache Sequences, Hexis, Phoenix; USA 2005. See Section 1.4.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"G. Tenenbaum, Introduction to analytic and probabilistic number theory, Cambridge University Press, 1995, p. 198, exercise 9 (in the third edition 2015, p. 296, exercise 211)."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A001055/b001055.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"http://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972.",
+			"D. Beckwith, \u003ca href=\"https://www.jstor.org/stable/2589410\"\u003eProblem 10669\u003c/a\u003e, Amer. Math. Monthly 105 (1998), p. 559.",
+			"R. E. Canfield, P. Erdős and C. Pomerance, \u003ca href=\"https://doi.org/10.1016/0022-314X(83)90002-1\"\u003eOn a Problem of Oppenheim concerning \"Factorisatio Numerorum\"\u003c/a\u003e, J. Number Theory 17 (1983), 1-28.",
+			"R. E. Canfield, P. Erdős and C. Pomerance, \u003ca href=\"http://renyi.hu/~p_erdos/1983-11.pdf\"\u003eOn a Problem of Oppenheim concerning \"Factorisatio Numerorum\"\u003c/a\u003e, J. Number Theory 17 (1983), 1-28. [A second link to the same paper.]",
+			"Cao Hui-Zhong and Ku Tung-Hsin, \u003ca href=\"http://www.math.bas.bg/infres/MathBalk/MB-04/MB-04-325-328.pdf\"\u003eOn the Enumeration Function of Multiplicative Partitions\u003c/a\u003e, Math. Balkanica, Vol. 4 (1990), Fasc. 3-4.",
+			"Marc Chamberland, Colin Johnson, Alice Nadeau, and Bingxi Wu, \u003ca href=\"https://doi.org/10.37236/2977\"\u003eMultiplicative Partitions\u003c/a\u003e, Electronic Journal of Combinatorics, 20(2) (2013), #P57.",
+			"S. R. Finch, \u003ca href=\"/A001055/a001055.pdf\"\u003eKalmar's composition constant\u003c/a\u003e, Jun 05 2003. [Cached copy, with permission of the author]",
+			"Shamik Ghosh, \u003ca href=\"https://arxiv.org/abs/0811.3479\"\u003eCounting number of factorizations of a natural number\u003c/a\u003e, arXiv:0811.3479 [cs.DM], 2008.",
+			"R. K. Guy and R. J. Nowakowski, \u003ca href=\"https://www.jstor.org/stable/2975272\"\u003eMonthly unsolved problems\u003c/a\u003e, 1969-1995, Amer. Math. Monthly, 102 (1995), 921-926.",
+			"John F. Hughes and J. O. Shallit, \u003ca href=\"https://www.jstor.org/stable/2975729\"\u003eOn the Number of Multiplicative Partitions\u003c/a\u003e, American Mathematical Monthly 90(7) (1983), 468-471.",
+			"Florian Luca, Anirban Mukhopadhyay and Kotyada Srinivas, \u003ca href=\"https://arxiv.org/abs/0807.0986\"\u003eOn the Oppenheim's \"factorisatio numerorum\" function\u003c/a\u003e, arXiv:0807.0986 [math.NT], 2008.",
+			"Pankaj Jyoti Mahanta, \u003ca href=\"https://arxiv.org/abs/2010.07353\"\u003eOn the number of partitions of n whose product of the summands is at most n\u003c/a\u003e, arXiv:2010.07353 [math.CO], 2020.",
+			"Amarnath Murthy, \u003ca href=\"http://www.gallup.unm.edu/~smarandache/murthy11.htm\"\u003eGeneralization of Partition Function (Introducing the Smarandache Factor Partition)\u003c/a\u003e [Broken link]",
+			"Amarnath Murthy and Charles Ashbacher, \u003ca href=\"http://fs.unm.edu/MurthyBook.pdf\"\u003eGeneralized Partitions and Some New Ideas on Number Theory and Smarandache Sequences\u003c/a\u003e, Hexis, Phoenix; USA 2005. See Section 1.4.",
+			"Paul Pollack, \u003ca href=\"https://doi.org/10.1090/S0002-9939-2012-11254-7\"\u003eOn the parity of the number of multiplicative partitions and related problems\u003c/a\u003e, Proc. Amer. Math. Soc. 140 (2012), 3793-3803.",
+			"Marko Riedel, \u003ca href=\"http://math.stackexchange.com/questions/629406/how-can-we-compute-the-multiplicative-partition-function\"\u003eCalculating the multiplicative partition function in Maple with the Polya Enumeration Theorem\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/UnorderedFactorization.html\"\u003eUnordered Factorization\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Multiplicative_partition\"\u003eMultiplicative Partition Function\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"The asymptotic behavior of this sequence was studied by Canfield, Erdős \u0026 Pomerance and Luca, Mukhopadhyay, \u0026 Srinivas. - _Jonathan Vos Post_, Jul 07 2008",
+			"Dirichlet g.f.: Product_{k\u003e=2} 1/(1 - 1/k^s).",
+			"If n = p^k for a prime p, a(n) = partitions(k) = A000041(k).",
+			"Since the sequence a(n) is the right diagonal of A066032, the given recursive formula for A066032 applies (see Maple program). - _Reinhard Zumkeller_ and Ulrich Schimke (ulrschimke(AT)aol.com)",
+			"a(A002110(n)) = A000110(n).",
+			"a(p^k*q^k) = A002774(k) if p and q are distinct primes. - _R. J. Mathar_, Jun 06 2024",
+			"a(n) = A028422(n) + 1. - _Gus Wiseman_, Feb 07 2025",
+			"From _M. F. Hasler_, May 27 2026: (Start)",
+			"a(n) \u003e 1 iff n is composite.",
+			"a(p1 * p2 * ... * pK) = A000110(K) if p1 \u003c p2 \u003c ... \u003c pK are K distinct primes.",
+			"a(n) = a(A046523(n)) (= a(m) if m has the same prime signature as n, cf. A118914). (End)"
+		],
+		"example": [
+			"1: 1, a(1) = 1",
+			"2: 2, a(2) = 1",
+			"3: 3, a(3) = 1",
+			"4: 4 = 2*2, a(4) = 2",
+			"6: 6 = 2*3, a(6) = 2",
+			"8: 8 = 2*4 = 2*2*2, a(8) = 3",
+			"etc."
+		],
+		"maple": [
+			"with(numtheory):",
+			"T := proc(n::integer, m::integer)",
+			"        local A, summe, d:",
+			"        if isprime(n) then",
+			"                if n \u003c= m then",
+			"                        return 1;",
+			"                end if:",
+			"                return 0 ;",
+			"        end if:",
+			"        A := divisors(n) minus {n, 1}:",
+			"        for d in A do",
+			"                if d \u003e m then",
+			"                        A := A minus {d}:",
+			"                end if:",
+			"        end do:",
+			"        summe := add(T(n/d,d),d=A) ;",
+			"        if n \u003c=m then",
+			"                summe := summe + 1:",
+			"        end if:",
+			"        summe ;",
+			"end proc:",
+			"A001055 := n -\u003e T(n, n):",
+			"[seq(A001055(n), n=1..100)]; # _Reinhard Zumkeller_ and Ulrich Schimke (ulrschimke(AT)aol.com)"
+		],
+		"mathematica": [
+			"c[1, r_] := c[1, r]=1; c[n_, r_] := c[n, r] = Module[{ds, i}, ds = Select[Divisors[n], 1 \u003c # \u003c= r \u0026]; Sum[c[n/ds[[i]], ds[[i]]], {i, 1, Length[ds]}]]; a[n_] := c[n, n]; a/@Range[100] (* c[n, r] is the number of factorizations of n with factors \u003c= r. - _Dean Hickerson_, Oct 28 2002 *)",
+			"(* Alternative: *)",
+			"T[_, 1] = T[1, _] = 1;",
+			"T[n_, m_] := T[n, m] = DivisorSum[n, Boole[1 \u003c # \u003c= m] * T[n/#, #]\u0026];",
+			"a[n_] := T[n, n];",
+			"a /@ Range[100] (* _Jean-François Alcover_, Jan 03 2020 *)"
+		],
+		"program": [
+			"(PARI) /* factorizations of n with factors \u003c= m (n,m positive integers) */",
+			"fcnt(n,m) = {local(s);s=0;if(n == 1,s=1,fordiv(n,d,if(d \u003e 1 \u0026 d \u003c= m,s=s+fcnt(n/d,d))));s}",
+			"A001055(n) = fcnt(n,n) \\\\ _Michael B. Porter_, Oct 29 2009",
+			"(PARI) \\\\ code using Dirichlet g.f., based on Somos's code for A007896",
+			"{a(n) = my(A, v, w, m);",
+			"if(",
+			"n\u003c1, 0,",
+			"\\\\ define unit vector v = [1, 0, 0, ...] of length n",
+			"v = vector(n, k, k==1);",
+			"for(k=2, n,",
+			"m = #digits(n, k) - 1;",
+			"\\\\ expand 1/(1-x)^k out far enough",
+			"A = (1 - x)^ -1 + x * O(x^m);",
+			"\\\\ w = zero vector of length n",
+			"w = vector(n);",
+			"\\\\ convert A to a vector",
+			"for(i=0, m, w[k^i] = polcoeff(A, i));",
+			"\\\\ build the answer",
+			"v = dirmul(v, w)",
+			");",
+			"v[n]",
+			")",
+			"};",
+			"\\\\ produce the sequence",
+			"vector(100,n,a(n)) \\\\ _N. J. A. Sloane_, May 26 2014",
+			"(PARI) A001055_first(N)={my(v=vector(N, k, k==1)); for(n=2, N, v+=dirmul(v, vector(N, k, (k\u003e1) \u0026\u0026 n^valuation(k,n)==k)) ); v} \\\\ _Max Alekseyev_, Jul 16 2014, edited by _M. F. Hasler_, May 27 2026",
+			"(PARI)",
+			"A001055(n) = { my(f = factor(max(n,2))[,2], var(n) = eval(Str(\"x\"n)),",
+			"    o = prod(i=1,#f,1/(1-var(i))+O(var(i)^(f[i]+1)))-1,",
+			"    s(p,f,n) = for(i=1,#f,my(v=var(i));p=subst(p+O(v^(1+f[i]\\n)),v,v^n)); p,",
+			"    p = exp(sum(i=1,vecmax(f),s(o,f,i)/i)));",
+			"  for(i=1,#f,p=polcoef(p,f[i],var(i))); p } \\\\ due to _Christian Sievers_, edited by _M. F. Hasler_, May 27 2026",
+			"(Haskell)",
+			"a001055 = (map last a066032_tabl !!) . (subtract 1)",
+			"-- _Reinhard Zumkeller_, Oct 01 2012",
+			"(Python)",
+			"from sympy import divisors, isprime",
+			"def T(n, m):",
+			"    if isprime(n): return 1 if n\u003c=m else 0",
+			"    A=filter(lambda d: d\u003c=m, divisors(n)[1:-1])",
+			"    s=sum(T(n//d, d) for d in A)",
+			"    return s + 1 if n\u003c=m else s",
+			"def a(n): return T(n, n)",
+			"print([a(n) for n in range(1, 106)]) # _Indranil Ghosh_, Aug 19 2017",
+			"(Java)",
+			"public class MultiPart {",
+			"    public static void main(String[] argV) {",
+			"        for (int i=1;i\u003c=100;++i) System.out.println(1+getDivisors(2,i));",
+			"    }",
+			"    public static int getDivisors(int min,int n) {",
+			"        int total = 0;",
+			"        for (int i=min;i\u003cn;++i)",
+			"            if (n%i==0 \u0026\u0026 n/i\u003e=i) { ++total; if (n/i\u003ei) total+=getDivisors(i,n/i); }",
+			"        return total;",
+			"    }",
+			"} \\\\ _Scott R. Shannon_, Aug 21 2019"
+		],
+		"xref": [
+			"A045782 gives the range of a(n).",
+			"For records see A033833, A033834.",
+			"Cf. A002033, A045778 (strict version), A050322, A050336, A064553, A064554, A064555, A077565, A051731, A005171, A097296, A190938, A216599, A216600, A216601, A216602.",
+			"Row sums of A316439 (for n\u003e1).",
+			"Cf. A096276 (partial sums).",
+			"The additive version is A000041 (integer partitions), strict A000009.",
+			"Row sums of A318950.",
+			"A002865 counts partitions into parts \u003e 1.",
+			"A069016 counts distinct sums of factorizations.",
+			"A319000 counts partitions by product and sum, row sums A319916.",
+			"A379666 (transpose A380959) counts partitions by sum and product, without 1's A379668, strict A379671.",
+			"Cf. A003963, A057567, A057568 (strict A379733), A114324, A301987, A319005, A379734."
+		],
+		"keyword": "nonn,nice,core,changed",
+		"offset": "1,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Incorrect assertion about asymptotic behavior deleted by _N. J. A. Sloane_, Jun 08 2009",
+			"Keyword \"easy\" deleted by _N. J. A. Sloane_, May 23 2026"
+		],
+		"references": 862,
+		"revision": 209,
+		"time": "2026-10-15T14:23:28-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 317141,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,5,1,4,1,4,2,2,1,6,2,2,3,4,1,5,1,7,2,2,2,8,1,2,2,7,1,5,1,4,4,2,1,10,2,4,2,4,1,7,2,7,2,2,1,9,1,2,4,11,2,5,1,4,2,5,1,12,1,2,4,4,2,5,1,11,5,2,1,10,2",
+		"name": "In the ranked poset of integer partitions ordered by refinement, number of integer partitions coarser (greater) than or equal to the integer partition with Heinz number n.",
+		"comment": [
+			"The Heinz number of an integer partition (y_1, ..., y_k) is prime(y_1) * ... * prime(y_k)."
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A317141/b317141.txt\"\u003eTable of n, a(n) for n = 1..65536\u003c/a\u003e"
+		],
+		"example": [
+			"The a(24) = 6 partitions coarser than or equal to (2111) are (2111), (311), (221), (32), (41), (5), with Heinz numbers 24, 20, 18, 15, 14, 11."
+		],
+		"maple": [
+			"g:= l-\u003e `if`(l=[], {[]}, (t-\u003e map(sort, map(x-\u003e",
+			"        [seq(subsop(i=x[i]+t, x), i=1..nops(x)),",
+			"        [x[], t]][], g(subsop(-1=[][], l)))))(l[-1])):",
+			"a:= n-\u003e nops(g(map(i-\u003e numtheory[pi](i[1])$i[2], ifactors(n)[2]))):",
+			"seq(a(n), n=1..100);  # _Alois P. Heinz_, Jul 22 2018"
+		],
+		"mathematica": [
+			"primeMS[n_]:=If[n==1,{},Flatten[Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]];",
+			"sps[{}]:={{}};sps[set:{i_,___}]:=Join@@Function[s,Prepend[#,s]\u0026/@sps[Complement[set,s]]]/@Cases[Subsets[set],{i,___}];",
+			"mps[set_]:=Union[Sort[Sort/@(#/.x_Integer:\u003eset[[x]])]\u0026/@sps[Range[Length[set]]]];",
+			"ptncaps[ptn_]:=Union[Sort/@Apply[Plus,mps[ptn],{2}]];",
+			"Table[Length[ptncaps[primeMS[n]]],{n,100}]"
+		],
+		"xref": [
+			"Cf. A002846, A056239, A213427, A215366, A265947, A296150, A296150, A299201, A300383, A317142, A317143."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Jul 22 2018",
+		"references": 64,
+		"revision": 11,
+		"time": "2018-07-23T09:15:18-04:00",
+		"created": "2018-07-23T09:12:05-04:00"
+	},
+	{
+		"number": 33273,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,4,1,4,1,4,2,2,1,6,2,2,3,4,1,5,1,5,2,2,2,7,1,2,2,6,1,5,1,4,4,2,1,8,2,4,2,4,1,6,2,6,2,2,1,9,1,2,4,6,2,5,1,4,2,5,1,10,1,2,4,4,2,5,1,8,4,2,1,9,2,2,2,6,1,9,2,4,2,2,2,10,1,4,4,7,1,5,1,6",
+		"name": "Number of nonprime divisors of n.",
+		"link": [
+			"Ray Chandler, \u003ca href=\"/A033273/b033273.txt\"\u003eTable of n, a(n) for n=1..100000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A000005(n) - A001221(n).",
+			"a((n)) = n and a(m) \u003c\u003e n for m \u003c A055079(n). - _Reinhard Zumkeller_, Dec 16 2013",
+			"G.f.: Sum_{k\u003e=1} (x^k - x^prime(k))/((1 - x^k)*(1 - x^prime(k))). - _Ilya Gutkovskiy_, Jan 17 2017",
+			"Dirichlet g.f.: zeta(s)*(zeta(s)-primezeta(s)). - _Benedict W. J. Irwin_, Jul 11 2018",
+			"Sum_{k=1..n} a(k) ~ n*log(n) - n*log(log(n)) + (2*gamma - 1 - B)*n, where gamma is Euler's constant (A001620) and B is Mertens's constant (A077761). - _Amiram Eldar_, Nov 27 2022"
+		],
+		"mathematica": [
+			"Table[Length[Select[Divisors[n], ! PrimeQ[#] \u0026]], {n, 104}] (* _Jayanta Basu_, May 23 2013 *)",
+			"Table[DivisorSigma[0, n] - PrimeNu[n], {n, 100}] (* _Vincenzo Librandi_, May 17 2017 *)",
+			"Table[Count[Divisors[n],_?CompositeQ],{n,110}]+1 (* Requires Mathematica version 10 or later *) (* _Harvey P. Dale_, Jun 11 2019 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a033273 = length . filter ((== 0) . a010051) . a027750_row",
+			"-- _Reinhard Zumkeller_, Dec 16 2013",
+			"(PARI) a(n) = numdiv(n) - omega(n); \\\\ _Michel Marcus_, Apr 28 2016",
+			"(Magma) [NumberOfDivisors(n) - #PrimeDivisors(n): n in [1..150]]; // _Vincenzo Librandi_, May 17 2017"
+		],
+		"xref": [
+			"Cf. A000005, A001221, A010051, A027750.",
+			"Cf. A055079, A059992, A180040.",
+			"Cf. A001620, A077761."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _Reinhard Zumkeller_, Sep 02 2003",
+			"Corrected error in offset. - _Jaroslav Krizek_, May 04 2009",
+			"Extended by _Ray Chandler_, Aug 07 2010"
+		],
+		"references": 35,
+		"revision": 47,
+		"time": "2023-12-07T00:17:14-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 34836,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,4,1,4,1,4,2,2,1,6,2,2,3,4,1,5,1,5,2,2,2,8,1,2,2,6,1,5,1,4,4,2,1,9,2,4,2,4,1,6,2,6,2,2,1,10,1,2,4,7,2,5,1,4,2,5,1,12,1,2,4,4,2,5,1,9,4,2,1,10,2,2,2,6,1,10,2,4,2,2,2,12,1,4,4,8",
+		"name": "Number of ways to write n as n = x*y*z with 1 \u003c= x \u003c= y \u003c= z.",
+		"comment": [
+			"Number of boxes with integer edge lengths and volume n.",
+			"Starts the same as, but is different from, A033273. First values of n such that a(n) differs from A033273(n) are 36,48,60,64,72,80,84,90,96,100. - _Benoit Cloitre_, Nov 25 2002",
+			"a(n) depends only on the signature of n; the sorted exponents of n. For instance, a(12) and a(18) are the same because both 12 and 18 have signature (1,2). - _T. D. Noe_, Nov 02 2011",
+			"Number of 3D grids of n congruent cubes, in a box, modulo rotation (cf. A007425 and A140773 for boxes instead of cubes; cf. A038548 for the 2D case). - _Manfred Boergens_, Apr 06 2021"
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A034836/b034836.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Dorin Andrica and Eugen J. Ionascu, \u003ca href=\"https://doi.org/10.2478/auom-2014-0001\"\u003eOn the number of polynomials with coefficients in [n]\u003c/a\u003e, An. Şt. Univ. Ovidius Constanţa, Vol. 22, No. 1 (2013), pp. 13-23.",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e."
+		],
+		"formula": [
+			"From _Ton Biegstraaten_, Jan 04 2016: (Start)",
+			"Given a number n, let s(1),...,s(m) be the signature list of n, and a(n) the resulting number in the sequence.",
+			"Then np = Product_{k=1..m} binomial(2+s(k),2) is the total number of products solely based on the combination of exponents. The multiplicity of powers is not taken into account (e.g., all combinations of 1,2,4 (6 times) but (2,2,2) only once). See next formulas to compute corrections for 3rd and 2nd powers.",
+			"Let ntp = Product_{k=1..m} (floor((s(k) - s(k) mod(3))/s(k))) if the number is a 3rd power or not resulting in 1 or 0.",
+			"Let nsq = Product_{k=1..m} (floor(s(k)/2) + 1) is the number of squares.",
+			"Conjecture: a(n) = (np + 3*(nsq - ntp) + 5*ntp)/6 = (np + 3*nsq + 2*ntp)/6.",
+			"Example: n = 1728; s = [3,6]; np = 10*28 = 280; nsq = 2*4 = 8; ntp = 1 so a(1728)=51 (as in the b-file). (End)",
+			"a(n) \u003e= A226378(n) for all n \u003e= 1. - _Antti Karttunen_, Aug 30 2017",
+			"From _Bernard Schott_, Dec 12 2021: (Start)",
+			"a(n) = 1 iff n = 1 or n is prime (A008578).",
+			"a(n) = 2 iff n is semiprime (A001358) (see examples). (End)",
+			"a(n) = (2 * A010057(n) + A007425(n) + 3 * A046951(n))/6 (Andrica and Ionascu, 2013, p. 19, eq. 11). - _Amiram Eldar_, Apr 19 2024"
+		],
+		"example": [
+			"a(12) = 4 because we can write 12 = 1*1*12 = 1*2*6 = 1*3*4 = 2*2*3.",
+			"a(36) = 8 because we can write 36 = 1*1*36 = 1*2*18 = 1*3*12 = 1*4*9 = 1*6*6 = 2*2*9 = 2*3*6 = 3*3*4.",
+			"For n = p*q, p \u003c q primes: a(n) = 2 because we can write n = 1*1*pq = 1*p*q.",
+			"For n = p^2, p prime: a(n) = 2 because we can write n = 1*1*p^2 = 1*p*p."
+		],
+		"maple": [
+			"f:=proc(n) local t1,i,j,k; t1:=0; for i from 1 to n do for j from i to n do for k from j to n do if i*j*k = n then t1:=t1+1; fi; od: od: od: t1; end;",
+			"# Alternative:",
+			"A034836:=proc(n)",
+			"   local a,b,i;",
+			"   a:=0;",
+			"   b:=(l,x,h)-\u003el\u003c=x and x\u003c=h;",
+			"   for i in select(`\u003c=`,NumberTheory:-Divisors(n),iroot(n,3)) do",
+			"      a:=a+nops(select[2](b,i,NumberTheory:-Divisors(n/i),isqrt(n/i)))",
+			"   od;",
+			"   return a",
+			"end proc;",
+			"seq(A034836(n),n=1..100); # _Felix Huber_, Oct 02 2024"
+		],
+		"mathematica": [
+			"Table[c=0; Do[If[i\u003c=j\u003c=k \u0026\u0026 i*j*k==n,c++],{i,t=Divisors[n]},{j,t},{k,t}]; c,{n,100}] (* _Jayanta Basu_, May 23 2013 *)",
+			"(* Alternative: Similar to the first Mathematica code but with fewer steps in Do[..] *)",
+			"b=0; d=Divisors[n]; r=Length[d];",
+			"Do[If[d[[h]] d[[i]] d[[j]]==n, b++], {h, r}, {i, h, r}, {j, i, r}]; b (* _Manfred Boergens_, Apr 06 2021 *)",
+			"(* Alternative: *)",
+			"a[1] = 1; a[n_] := Module[{e = FactorInteger[n][[;; , 2]]}, If[IntegerQ[Surd[n, 3]], 1/3, 0] + (Times @@ ((e + 1)*(e + 2)/2))/6 + (Times @@ (Floor[e/2] + 1))/2]; Array[a, 100] (* _Amiram Eldar_, Apr 19 2024 *)"
+		],
+		"program": [
+			"(PARI) A038548(n)=sumdiv(n, d, d*d\u003c=n) /* \u003c== rhs from A038548 (_Michael Somos_) */",
+			"a(n)=sumdiv(n, d, if(d^3\u003c=n, A038548(n/d) - sumdiv(n/d, d0, d0\u003cd))) \\\\ _Rick L. Shepherd_, Aug 27 2006",
+			"(PARI) a(n) = {my(e = factor(n)[,2]); (2 * ispower(n, 3) + vecprod(apply(x -\u003e (x+1)*(x+2)/2, e)) + 3 * vecprod(apply(x -\u003e x\\2 + 1, e))) / 6;} \\\\ _Amiram Eldar_, Apr 19 2024",
+			"(Python)",
+			"from functools import lru_cache",
+			"@lru_cache",
+			"def a(n, k=3, m=1):",
+			"    if k == 1: return 1 if n \u003e= m else 0",
+			"    return sum(",
+			"        a(n//x, k-1, x) for x in range(m, round(n**(1/k))+1) if n%x == 0",
+			")  # _Jwalin Bhatt_, May 12 2026",
+			"(Python)",
+			"from math import prod, comb",
+			"from sympy import factorint",
+			"def A034836(n):",
+			"    f = factorint(n).values()",
+			"    return (prod(comb(e+2,2) for e in f)+3*prod((e\u003e\u003e1)+1 for e in f)+((not any(e%3 for e in f))\u003c\u003c1))//6 # _Chai Wah Wu_, May 28 2026"
+		],
+		"xref": [
+			"See also: writing n = x*y (A038548, unordered, A000005, ordered), n = x*y*z (this sequence, unordered, A007425, ordered), n = w*x*y*z (A007426, ordered)",
+			"Cf. A001358, A008578, A010057, A046951, A088432, A088433, A088434.",
+			"Differs from A033273 and A226378 for the first time at n=36."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Erich Friedman_",
+		"ext": [
+			"Definition simplified by _Jonathan Sondow_, Oct 03 2013"
+		],
+		"references": 34,
+		"revision": 96,
+		"time": "2026-05-29T01:04:03-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 292886,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,4,1,4,1,4,2,2,1,7,2,2,3,4,1,5,1,6,2,2,2,8,1,2,2,7,1,5,1,4,4,2,1,11,2,4,2,4,1,7,2,7,2,2,1,11,1,2,4,7,2,5,1,4,2,5,1,15,1,2,4,4,2,5,1,11,4,2,1,11,2",
+		"name": "Number of knapsack factorizations of n.",
+		"comment": [
+			"A knapsack factorization is a finite multiset of positive integers greater than one such that every distinct submultiset has a different product.",
+			"The sequence giving the number of factorizations of n is described as \"the multiplicative partition function\" (see A001055), so knapsack factorizations are a multiplicative generalization of knapsack partitions. - _Gus Wiseman_, Oct 24 2017"
+		],
+		"link": [
+			"Vincenzo Librandi, \u003ca href=\"/A292886/b292886.txt\"\u003eTable of n, a(n) for n = 1..2000\u003c/a\u003e"
+		],
+		"example": [
+			"The a(36) = 8 factorizations are 2*2*3*3, 2*2*9, 2*18, 3*3*4, 3*12, 4*9, 6*6, 36. The factorization 2*3*6 is not knapsack."
+		],
+		"mathematica": [
+			"postfacs[n_]:=If[n\u003c=1,{{}},Join@@Table[Map[Prepend[#,d]\u0026,Select[postfacs[n/d],Min@@#\u003e=d\u0026]],{d,Rest[Divisors[n]]}]];",
+			"Table[Length[Select[postfacs[n],UnsameQ@@Times@@@Union[Subsets[#]]\u0026]],{n,100}]"
+		],
+		"xref": [
+			"Cf. A001055, A045778, a(p^n) = A108917(n), A162247, A259936, A275972, A281116."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Sep 26 2017",
+		"references": 33,
+		"revision": 15,
+		"time": "2017-10-29T02:35:50-04:00",
+		"created": "2017-10-01T00:06:46-04:00"
+	},
+	{
+		"number": 317791,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,5,1,4,1,4,2,2,1,7,2,2,3,4,1,3,1,7,2,2,2,7,1,2,2,7,1,3,1,4,4,2,1,12,2,4,2,4,1,7,2,7,2,2,1,9,1,2,4,11,2,3,1,4,2,3,1,16,1,2,4,4,2,3,1,12,5,2,1,9,2,2,2",
+		"name": "Number of non-isomorphic multiset partitions of the multiset of prime indices of n (row n of A112798).",
+		"comment": [
+			"A prime index of n is a number m such that prime(m) divides n.",
+			"a(n) depends only on prime signature of n (cf. A025487).  - _Antti Karttunen_, Dec 03 2018",
+			"Are any terms of the complement known? In particular, does this sequence contain 6? - _Gus Wiseman_, Oct 21 2022"
+		],
+		"link": [
+			"Andrew Howroyd, \u003ca href=\"/A317791/b317791.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e (terms 1..1000 from Gus Wiseman)",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"For all n, a(n) \u003c= A001055(n). - _Antti Karttunen_, Dec 01 2018",
+			"If n is squarefree with k prime factors, or if n = p^k for p prime, we have a(n) = A000041(k).",
+			"a(n) = A318285(A181819(n)). - _Andrew Howroyd_, Jan 17 2023"
+		],
+		"example": [
+			"Non-isomorphic representatives of the a(42) = 3 multiset partitions are {{1,2,4}}, {{1},{2,4}}, {{1},{2},{4}}.",
+			"Non-isomorphic representatives of the a(60) = 9 multiset partitions:",
+			"  {1123},",
+			"  {1}{123}, {2}{113}, {11}{23}, {12}{13},",
+			"  {1}{1}{23}, {1}{2}{13}, {2}{3}{11},",
+			"  {1}{1}{2}{3}.",
+			"Missing from this list are {3}{112} and {1}{3}{12}, which are isomorphic to {2}{113} and {1}{2}{13} respectively.",
+			"For n = 180 = 2^2 * 3^2 * 5, there are A001055(180) = 26 different factorizations to one or more factors larger than 1. Of these 18 are such that by swapping 2 and 3 in each factor of that factorization the result is another, different factorization of 180, while the other 8 cases are such that 2 \u003c-\u003e 3 swap doesn't change the factorization. Thus a(180) = 18/2 + 8 = 17. - _Antti Karttunen_, Dec 03 2018"
+		],
+		"mathematica": [
+			"sps[{}]:={{}};sps[set:{i_,___}]:=Join@@Function[s,Prepend[#,s]\u0026/@sps[Complement[set,s]]]/@Cases[Subsets[set],{i,___}];",
+			"mps[set_]:=Union[Sort[Sort/@(#/.x_Integer:\u003eset[[x]])]\u0026/@sps[Range[Length[set]]]];",
+			"sysnorm[{}] := {};sysnorm[m_]:=If[Union@@m!=Range[Max@@Flatten[m]],sysnorm[m/.Rule@@@Table[{(Union@@m)[[i]],i},{i,Length[Union@@m]}]],First[Sort[sysnorm[m,1]]]];sysnorm[m_,aft_]:=If[Length[Union@@m]\u003c=aft,{m},With[{mx=Table[Count[m,i,{2}],{i,Select[Union@@m,#\u003e=aft\u0026]}]},Union@@(sysnorm[#,aft+1]\u0026/@Union[Table[Map[Sort,m/.{par+aft-1-\u003eaft,aft-\u003epar+aft-1},{0,1}],{par,First/@Position[mx,Max[mx]]}]])]];",
+			"primeMS[n_]:=If[n==1,{},Flatten[Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]];",
+			"Table[Length[Union[sysnorm/@mps[primeMS[n]]]],{n,100}]"
+		],
+		"xref": [
+			"Cf. A001055, A007716, A045778, A056239, A112798, A281116, A317533, A317757, A318285."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Aug 07 2018",
+		"ext": [
+			"Terms corrected by _Gus Wiseman_, Dec 04 2018"
+		],
+		"references": 30,
+		"revision": 28,
+		"time": "2023-01-17T21:24:42-05:00",
+		"created": "2018-08-08T07:53:49-04:00"
+	},
+	{
+		"number": 347460,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,4,1,4,1,4,2,2,1,6,2,2,3,4,1,5,1,5,2,2,2,7,1,2,2,6,1,5,1,4,4,2,1,8,2,4,2,4,1,5,2,6,2,2,1,10,1,2,4,6,2,5,1,4,2,5,1,10,1,2,4,4,2,5,1,8,4,2,1,10,2,2",
+		"name": "Number of distinct possible alternating products of factorizations of n.",
+		"comment": [
+			"We define the alternating product of a sequence (y_1,...,y_k) to be Product_i y_i^((-1)^(i-1)).",
+			"A factorization of n is a weakly increasing sequence of positive integers \u003e 1 with product n."
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A347460/b347460.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"The a(n) alternating products for n = 1, 4, 8, 12, 24, 30, 36, 48, 60, 120:",
+			"  1  4  8    12   24   30    36   48    60    120",
+			"     1  2    3    6    10/3  9    12    15    30",
+			"        1/2  3/4  8/3  5/6   4    16/3  20/3  40/3",
+			"             1/3  2/3  3/10  1    3     15/4  15/2",
+			"                  3/8  2/15  4/9  3/4   12/5  24/5",
+			"                  1/6        1/4  1/3   3/5   10/3",
+			"                             1/9  3/16  5/12  5/6",
+			"                                  1/12  4/15  8/15",
+			"                                        3/20  3/10",
+			"                                        1/15  5/24",
+			"                                              2/15",
+			"                                              3/40",
+			"                                              1/30"
+		],
+		"mathematica": [
+			"facs[n_]:=If[n\u003c=1,{{}},Join@@Table[Map[Prepend[#,d]\u0026,Select[facs[n/d],Min@@#\u003e=d\u0026]],{d,Rest[Divisors[n]]}]];",
+			"altprod[q_]:=Product[q[[i]]^(-1)^(i-1),{i,Length[q]}];",
+			"Table[Length[Union[altprod/@facs[n]]],{n,100}]"
+		],
+		"xref": [
+			"Positions of 1's are 1 and A000040.",
+			"Positions of 2's appear to be A001358.",
+			"Positions of 3's appear to be A030078.",
+			"Dominates A038548, the version for reverse-alternating product.",
+			"Counting only integers gives A046951.",
+			"The even-length case is A072670.",
+			"The version for partitions (not factorizations) is A347461, reverse A347462.",
+			"The odd-length case is A347708.",
+			"The length-3 case is A347709.",
+			"A001055 counts factorizations (strict A045778, ordered A074206).",
+			"A056239 adds up prime indices, row sums of A112798.",
+			"A103919 counts partitions by sum and alternating sum (reverse: A344612).",
+			"A108917 counts knapsack partitions, ranked by A299702.",
+			"A276024 counts distinct positive subset-sums of partitions, strict A284640.",
+			"A292886 counts knapsack factorizations, by sum A293627.",
+			"A299701 counts distinct subset-sums of prime indices, positive A304793.",
+			"A301957 counts distinct subset-products of prime indices.",
+			"A304792 counts distinct subset-sums of partitions.",
+			"Cf. A002033, A119620, A143823, A325770, A339846, A339890, A347437, A347438, A347439, A347440, A347442, A347456."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Oct 06 2021",
+		"references": 22,
+		"revision": 12,
+		"time": "2026-10-08T16:23:15-04:00",
+		"created": "2021-10-27T22:22:45-04:00"
+	},
+	{
+		"number": 323438,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,5,1,3,1,4,2,2,1,7,2,2,3,4,1,4,1,7,2,2,2,8,1,2,2,7,1,4,1,4,4,2,1,12,2,3,2,4,1,5,2,7,2,2,1,10,1,2,4,11,2,4,1,4,2,4,1,13,1,2,3,4,2,4,1,12,5,2,1,10,2",
+		"name": "Number of ways to fill a Young diagram with the prime indices of n such that all rows and columns are weakly increasing.",
+		"comment": [
+			"A prime index of n is a number m such that prime(m) divides n. The multiset of prime indices of n is row n of A112798."
+		],
+		"link": [
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Young_tableau\"\u003eYoung tableau\u003c/a\u003e"
+		],
+		"formula": [
+			"Sum_{A056239(n) = k} a(k) = A323450(n)."
+		],
+		"example": [
+			"The a(96) = 19 tableaux:",
+			"  111112",
+			".",
+			"  111   1111   1112   11111   11112",
+			"  112   12     11     2       1",
+			".",
+			"  11   111   111   112   1111   1112",
+			"  11   11    12    11    1      1",
+			"  12   2     1     1     2      1",
+			".",
+			"  11   11   111   112",
+			"  11   12   1     1",
+			"  1    1    1     1",
+			"  2    1    2     1",
+			".",
+			"  11   12",
+			"  1    1",
+			"  1    1",
+			"  1    1",
+			"  2    1",
+			".",
+			"  1",
+			"  1",
+			"  1",
+			"  1",
+			"  1",
+			"  2"
+		],
+		"mathematica": [
+			"primeMS[n_]:=If[n==1,{},Flatten[Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]];",
+			"facs[n_]:=If[n\u003c=1,{{}},Join@@Table[Map[Prepend[#,d]\u0026,Select[facs[n/d],Min@@#\u003e=d\u0026]],{d,Rest[Divisors[n]]}]];",
+			"ptnplane[n_]:=Union[Map[primeMS,Join@@Permutations/@facs[n],{2}]];",
+			"Table[Length[Select[ptnplane[y],And[And@@LessEqual@@@#,And@@(LessEqual@@@Transpose[PadRight[#]/.(0-\u003eInfinity)])]\u0026]],{y,100}]"
+		],
+		"xref": [
+			"Cf. A000085, A000219, A003293, A056239, A112798, A114736, A117433, A138178, A299968, A323300, A323430, A323436, A323438, A323450."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Jan 16 2019",
+		"references": 13,
+		"revision": 5,
+		"time": "2019-01-17T09:57:46-05:00",
+		"created": "2019-01-17T09:57:46-05:00"
+	},
+	{
+		"number": 343652,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,4,1,4,1,4,2,2,1,6,2,2,3,4,1,5,1,5,2,2,2,8,1,2,2,6,1,5,1,4,4,2,1,8,2,4,2,4,1,6,2,6,2,2,1,10,1,2,4,6,2,5,1,4,2,5,1,12,1,2,4,4,2,5,1,8,4,2,1,10,2,2",
+		"name": "Number of maximal pairwise coprime sets of divisors of n.",
+		"comment": [
+			"Also the number of maximal pairwise coprime sets of divisors \u003e 1 of n. For example, the a(n) sets for n = 12, 30, 36, 60, 120 are:",
+			"  {6}    {30}     {6}    {30}     {30}",
+			"  {12}   {2,15}   {12}   {60}     {60}",
+			"  {2,3}  {3,10}   {18}   {2,15}   {120}",
+			"  {3,4}  {5,6}    {36}   {3,10}   {2,15}",
+			"         {2,3,5}  {2,3}  {3,20}   {3,10}",
+			"                  {2,9}  {4,15}   {3,20}",
+			"                  {3,4}  {5,6}    {3,40}",
+			"                  {4,9}  {5,12}   {4,15}",
+			"                         {2,3,5}  {5,6}",
+			"                         {3,4,5}  {5,12}",
+			"                                  {5,24}",
+			"                                  {8,15}",
+			"                                  {2,3,5}",
+			"                                  {3,4,5}",
+			"                                  {3,5,8}"
+		],
+		"formula": [
+			"a(n) = A343660(n) + A005361(n)."
+		],
+		"example": [
+			"The a(n) sets for n = 12, 30, 36, 60, 120:",
+			"  {1,6}    {1,30}     {1,6}    {1,30}     {1,30}",
+			"  {1,12}   {1,2,15}   {1,12}   {1,60}     {1,60}",
+			"  {1,2,3}  {1,3,10}   {1,18}   {1,2,15}   {1,120}",
+			"  {1,3,4}  {1,5,6}    {1,36}   {1,3,10}   {1,2,15}",
+			"           {1,2,3,5}  {1,2,3}  {1,3,20}   {1,3,10}",
+			"                      {1,2,9}  {1,4,15}   {1,3,20}",
+			"                      {1,3,4}  {1,5,6}    {1,3,40}",
+			"                      {1,4,9}  {1,5,12}   {1,4,15}",
+			"                               {1,2,3,5}  {1,5,6}",
+			"                               {1,3,4,5}  {1,5,12}",
+			"                                          {1,5,24}",
+			"                                          {1,8,15}",
+			"                                          {1,2,3,5}",
+			"                                          {1,3,4,5}",
+			"                                          {1,3,5,8}"
+		],
+		"mathematica": [
+			"fasmax[y_]:=Complement[y,Union@@Most@*Subsets/@y];",
+			"Table[Length[fasmax[Select[Subsets[Divisors[n]],CoprimeQ@@#\u0026]]],{n,100}]"
+		],
+		"xref": [
+			"The case of pairs is A063647.",
+			"The case of triples is A066620.",
+			"The non-maximal version counting empty sets and singletons is A225520.",
+			"The non-maximal version with no 1's is A343653.",
+			"The non-maximal version is A343655.",
+			"The version for subsets of {1..n} is A343659.",
+			"The case without 1's or singletons is A343660.",
+			"A018892 counts pairwise coprime unordered pairs of divisors.",
+			"A048691 counts pairwise coprime ordered pairs of divisors.",
+			"A048785 counts pairwise coprime ordered triples of divisors.",
+			"A084422, A187106, A276187, and A320426 count pairwise coprime sets.",
+			"A100565 counts pairwise coprime unordered triples of divisors.",
+			"A305713 counts pairwise coprime non-singleton strict partitions.",
+			"A324837 counts minimal subsets of {1...n} with least common multiple n.",
+			"A325683 counts maximal Golomb rulers.",
+			"A326077 counts maximal pairwise indivisible sets.",
+			"Cf. A005361, A007359, A051026, A062319, A067824, A074206, A146291, A285572, A325859, A326359, A326496, A326675, A343654."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Apr 25 2021",
+		"references": 13,
+		"revision": 16,
+		"time": "2021-04-28T07:41:16-04:00",
+		"created": "2021-04-28T07:41:16-04:00"
+	},
+	{
+		"number": 218320,
+		"data": "1,1,1,2,1,2,1,3,2,2,1,4,1,2,2,5,1,4,1,4,2,2,1,7,2,2,3,4,1,5,1,6,2,2,2,9,1,2,2,7,1,5,1,4,4,2,1,11,2,4,2,4,1,7,2,7,2,2,1,11,1,2,4,9,2,5,1,4,2,5,1,15,1,2,4,4,2,5,1,11,5,2,1,11,2",
+		"name": "Number of ways to write n as n = a*b*c*d with 1 \u003c= a \u003c= b \u003c= c \u003c= d \u003c= n.",
+		"comment": [
+			"Starts the same as, but is different from A001055. First values of n such that a(n) differs from A001055(n) are 32, 48, 64, 72, 80, ... .",
+			"The value of a is the same for all numbers n with the same prime signature.  For prime p we have a(p^n) = A001400(n), the number of partitions of n into at most 4 parts. - _Alois P. Heinz_, Nov 03 2012"
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A218320/b218320.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"a(12) = 4 because we can write 12 = 1*1*1*12 = 1*1*2*6 = 1*1*3*4 = 1*2*2*3."
+		],
+		"maple": [
+			"for n from 1 to 90 do:t1:=0: for a from 1 to n do: for b from a to n do :for c from b to n do : for d from c to n do :if a*b*c*d = n then t1:=t1+1: else fi: od: od: od: od:printf(`%d, `,t1):od:",
+			"# Alternative:",
+			"with(numtheory):",
+			"b:= proc(n, i, t) option remember;",
+			"      `if`(n=1, 1, `if`(t=1, `if`(n\u003c=i, 1, 0),",
+			"       add(b(n/d, d, t-1), d=select(x-\u003ex\u003c=i, divisors(n)))))",
+			"    end:",
+			"a:= proc(n) local l, m;",
+			"      l:= sort(ifactors(n)[2], (x, y)-\u003e x[2]\u003ey[2]);",
+			"      m:= mul(ithprime(i)^l[i][2], i=1..nops(l));",
+			"      b(m, m, 4)",
+			"    end:",
+			"seq(a(n), n=1..100);  # _Alois P. Heinz_, Nov 03 2012"
+		],
+		"mathematica": [
+			"b[n_, i_, t_] := b[n, i, t] = If[n==1, 1, If[t==1, If[n \u003c= i, 1, 0], Sum[b[n/d, d, t-1], {d, Select[Divisors[n], # \u003c= i\u0026]}]]];",
+			"a[n_] := (l = Sort[FactorInteger[n], #1[[2]] \u003e #2[[2]]\u0026]; m = Times @@ Power @@@ l; b[m, m, 4]);",
+			"Array[a, 100] (* _Jean-François Alcover_, Mar 22 2017, after _Alois P. Heinz_ *)"
+		],
+		"xref": [
+			"Cf. A001055, A034836."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Michel Lagneau_, Oct 25 2012",
+		"references": 11,
+		"revision": 17,
+		"time": "2026-03-14T14:22:58-04:00",
+		"created": "2012-10-29T14:31:49-04:00"
+	}
+]

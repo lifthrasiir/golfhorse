@@ -1,0 +1,69 @@
+[
+	{
+		"number": 2322,
+		"id": "M0298 N0110",
+		"data": "1,1,2,2,4,2,6,2,6,4,10,2,12,6,4,4,16,6,18,4,6,10,22,2,20,12,18,6,28,4,30,8,10,16,12,6,36,18,12,4,40,6,42,10,12,22,46,4,42,20,16,12,52,18,20,6,18,28,58,4,60,30,6,16,12,10,66,16,22,12,70,6,72,36,20,18,30,12,78,4,54",
+		"name": "Reduced totient function psi(n): least k such that x^k == 1 (mod n) for all x prime to n; also known as the Carmichael lambda function (exponent of unit group mod n); also called the universal exponent of n.",
+		"comment": [
+			"a(n) is the largest order of any element in the multiplicative group modulo n. - _Joerg Arndt_, Mar 19 2016",
+			"Largest period of repeating digits of 1/n written in different bases (i.e., largest value in each row of square array A066799 and least common multiple of each row). - _Henry Bottomley_, Dec 20 2001"
+		],
+		"reference": [
+			"D. H. Lehmer, Guide to Tables in the Theory of Numbers. Bulletin No. 105, National Research Council, Washington, DC, 1941, pp. 7-10.",
+			"W. J. LeVeque, Topics in Number Theory. Addison-Wesley, Reading, MA, 2 vols., 1956, Vol. 1, p. 53.",
+			"Kenneth H. Rosen, Elementary Number Theory and Its Applications, Addison-Wesley, 1984, page 269.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A002322/b002322.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"L. Blum, M. Blum, and M. Shub, \u003ca href=\"https://doi.org/10.1137/0215025\"\u003eA simple unpredictable pseudorandom number generator\u003c/a\u003e, SIAM J. Comput. 15 (1986), no. 2, 364-383. see p. 377.",
+			"P. J. Cameron and D. A. Preece, \u003ca href=\"https://webspace.maths.qmul.ac.uk/p.j.cameron/csgnotes/lambda.pdf\"\u003eNotes on primitive lambda-roots\u003c/a\u003e",
+			"R. D. Carmichael, \u003ca href=\"https://doi.org/10.1090/S0002-9904-1910-01892-9\"\u003eNote on a new number theory function\u003c/a\u003e, Bull. Amer. Math. Soc. 16 (1909-10), 232-238.",
+			"A. Cauchy, Mémoire sur la résolution des équations indéterminées du premier degré en nombres entiers, \u003ca href=\"http://gallica.bnf.fr/ark:/12148/bpt6k90204r/f12.image.r\"\u003eOeuvres Complètes\u003c/a\u003e. Gauthier-Villars, Paris, 1882-1938, Series (2), Vol. 12, pp. 9-47.",
+			"A. de Vries, \u003ca href=\"http://math-it.org/Mathematik/Zahlentheorie/Zahl/ZahlApplet.html\"\u003eThe prime factors of an integer(along with Euler's phi and Carmichael's lambda functions)\u003c/a\u003e, Applet",
+			"Paul Erdős, Carl Pomerance, and Eric Schmutz, \u003ca href=\"http://www.math.dartmouth.edu/~carlp/PDF/lambda.pdf\"\u003eCarmichael's lambda function\u003c/a\u003e, Acta Arithmetica 58 (1991), pp. 363-385.",
+			"J.-H. Evertse and E. van Heyst, \u003ca href=\"https://doi.org/10.1007/3-540-46877-3_8\"\u003eWhich new RSA signatures can be computed from some given RSA signatures?\u003c/a\u003e, Proceedings of Eurocrypt '90, Lect. Notes Comput. Sci., 473, Springer-Verlag, pp. 84-97, see page 86.",
+			"J. M. Grau and A. M. Oller-Marcén, \u003ca href=\"https://arxiv.org/abs/1311.3522\"\u003eOn the congruence sum_{j=1}^{n-1} j^{k(n-1)} == -1 (mod n); k-strong Giuga and k-Carmichael numbers\u003c/a\u003e, arXiv preprint arXiv:1311.3522 [math.NT], 2013.",
+			"Romeo Meštrović, \u003ca href=\"https://arxiv.org/abs/1305.1867\"\u003eGeneralizations of Carmichael numbers I,\u003c/a\u003e arXiv:1305.1867v1 [math.NT], May 04 2013.",
+			"P. Pollack, \u003ca href=\"https://web.archive.org/web/20130509125813/http://alpha01.dm.unito.it/personalpages/cerruti/ac/notes.pdf\"\u003eAnalytic and Combinatorial Number Theory\u003c/a\u003e Course Notes, p. 80.",
+			"Benjamin Schreyer, \u003ca href=\"https://arxiv.org/abs/2409.03799\"\u003eRigged Horse Numbers and their Modular Periodicity\u003c/a\u003e, arXiv:2409.03799 [math.CO], 2024. See p. 12.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/CarmichaelFunction.html\"\u003eCarmichael Function\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Carmichael_function\"\u003eCarmichael function\u003c/a\u003e",
+			"Wolfram Research, \u003ca href=\"http://functions.wolfram.com/NumberTheoryFunctions/CarmichaelLambda/03/02\"\u003eFirst 50 values of Carmichael lambda(n)\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"If M = 2^e*P1^e1*P2^e2*...*Pk^ek, lambda(2^e) = 2^(e-1) if e=1 or 2, = 2^(e-2) if e \u003e 2; lambda(M) = lcm(lambda(2^e), (P1-1)*P1^(e1-1), (P2-1)*P2^(e2-1), ..., (Pk-1)*Pk^(ek-1)).",
+			"a(n) = lcm_{k=1..A001221(n)} A207193(A095874(A027748(n,k)^A124010(n,k))). - _Reinhard Zumkeller_, Feb 16 2012"
+		],
+		"maple": [
+			"with(numtheory); A002322 := lambda; [seq(lambda(n), n=1..100)];"
+		],
+		"mathematica": [
+			"Table[CarmichaelLambda[k], {k, 50}] (* _Artur Jasinski_, Apr 05 2008 *)"
+		],
+		"program": [
+			"(Magma) [1] cat [ CarmichaelLambda(n) : n in [2..100]];",
+			"(PARI) A002322(n)= lcm( apply( f -\u003e (f[1]-1)*f[1]^(f[2]-1-(f[1]==2 \u0026\u0026 f[2]\u003e2)), Col(factor(n)))) \\\\ _M. F. Hasler_, Jul 05 2009",
+			"(PARI) a(n)=lcm(znstar(n)[2]) \\\\ _Charles R Greathouse IV_, Aug 04 2012",
+			"(Haskell)",
+			"a002322 n = foldl lcm 1 $ map (a207193 . a095874) $",
+			"                          zipWith (^) (a027748_row n) (a124010_row n)",
+			"-- _Reinhard Zumkeller_, Feb 16 2012",
+			"(Python)",
+			"from sympy import reduced_totient",
+			"def A002322(n): return reduced_totient(n) # _Chai Wah Wu_, Feb 24 2021"
+		],
+		"xref": [
+			"Cf. A011773, A002174, A002616, A034380, A061258, A062373, A141258, A162578 (partial sums), A218342."
+		],
+		"keyword": "nonn,core,easy,nice",
+		"offset": "1,3",
+		"author": "_N. J. A. Sloane_",
+		"references": 346,
+		"revision": 137,
+		"time": "2026-08-30T09:48:18-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	}
+]

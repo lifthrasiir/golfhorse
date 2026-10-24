@@ -1,0 +1,613 @@
+[
+	{
+		"number": 120,
+		"id": "M0105 N0041",
+		"data": "0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,2,3,3,4,3,4,4,5,3,4,4,5,4,5,5,6,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,2,3,3,4,3,4,4,5,3,4,4,5,4,5,5,6,2,3,3,4,3,4,4,5,3",
+		"name": "Ones-counting sequence: number of 1's in binary expansion of n (or the binary weight of n).",
+		"comment": [
+			"The binary weight of n is also called Hamming weight of n. [The term \"Hamming weight\" was named after the American mathematician Richard Wesley Hamming (1915-1998). - _Amiram Eldar_, Jun 16 2021]",
+			"a(n) is also the largest integer such that 2^a(n) divides binomial(2n, n) = A000984(n). - _Benoit Cloitre_, Mar 27 2002",
+			"To construct the sequence, start with 0 and use the rule: If k \u003e= 0 and a(0), a(1), ..., a(2^k-1) are the first 2^k terms, then the next 2^k terms are a(0) + 1, a(1) + 1, ..., a(2^k-1) + 1. - _Benoit Cloitre_, Jan 30 2003",
+			"An example of a fractal sequence. That is, if you omit every other number in the sequence, you get the original sequence. And of course this can be repeated. So if you form the sequence a(0 * 2^n), a(1 * 2^n), a(2 * 2^n), a(3 * 2^n), ... (for any integer n \u003e 0), you get the original sequence. - Christopher.Hills(AT)sepura.co.uk, May 14 2003",
+			"The n-th row of Pascal's triangle has 2^k distinct odd binomial coefficients where k = a(n) - 1. - _Lekraj Beedassy_, May 15 2003",
+			"Fixed point of the morphism 0 -\u003e 01, 1 -\u003e 12, 2 -\u003e 23, 3 -\u003e 34, 4 -\u003e 45, etc., starting from a(0) = 0. - _Robert G. Wilson v_, Jan 24 2006",
+			"a(n) is the number of times n appears among the mystery calculator sequences: A005408, A042964, A047566, A115419, A115420, A115421. - _Jeremy Gardiner_, Jan 25 2006",
+			"a(n) is the number of solutions of the Diophantine equation 2^m*k + 2^(m-1) + i = n, where m \u003e= 1, k \u003e= 0, 0 \u003c= i \u003c 2^(m-1); a(5) = 2 because only (m, k, i) = (1, 2, 0) [2^1*2 + 2^0 + 0 = 5] and (m, k, i) = (3, 0, 1) [2^3*0 + 2^2 + 1 = 5] are solutions. - _Hieronymus Fischer_, Jan 31 2006",
+			"The first appearance of k, k \u003e= 0, is at a(2^k-1). - _Robert G. Wilson v_, Jul 27 2006",
+			"Sequence is given by T^(infinity)(0) where T is the operator transforming any word w = w(1)w(2)...w(m) into T(w) = w(1)(w(1)+1)w(2)(w(2)+1)...w(m)(w(m)+1). I.e., T(0) = 01, T(01) = 0112, T(0112) = 01121223. - _Benoit Cloitre_, Mar 04 2009",
+			"For n \u003e= 2, the minimal k for which a(k(2^n-1)) is not multiple of n is 2^n + 3. - _Vladimir Shevelev_, Jun 05 2009",
+			"Triangle inequality: a(k+m) \u003c= a(k) + a(m). Equality holds if and only if C(k+m, m) is odd. - _Vladimir Shevelev_, Jul 19 2009",
+			"a(k*m) \u003c= a(k) * a(m). - _Robert Israel_, Sep 03 2023",
+			"The number of occurrences of value k in the first 2^n terms of the sequence is equal to binomial(n, k), and also equal to the sum of the first n - k + 1 terms of column k in the array A071919. Example with k = 2, n = 7: there are 21 = binomial(7,2) = 1 + 2 + 3 + 4 + 5 + 6 2's in a(0) to a(2^7-1). - Brent Spillner (spillner(AT)acm.org), Sep 01 2010, simplified by _R. J. Mathar_, Jan 13 2017",
+			"Let m be the number of parts in the listing of the compositions of n as lists of parts in lexicographic order, a(k) = n - length(composition(k)) for all k \u003c 2^n and all n (see example); A007895 gives the equivalent for compositions into odd parts. - _Joerg Arndt_, Nov 09 2012",
+			"From _Daniel Forgues_, Mar 13 2015: (Start)",
+			"Just tally up row k (binary weight equal k) from 0 to 2^n - 1 to get the binomial coefficient C(n,k). (See A007318.)",
+			"     0   1       3               7                              15",
+			"  0: O | . | .   . | .   .   .   . | .   .   .   .   .   .   .   . |",
+			"  1:   | O | O   . | O   .   .   . | O   .   .   .   .   .   .   . |",
+			"  2:   |   |     O |     O   O   . |     O   O   .   O   .   .   . |",
+			"  3:   |   |       |             O |             O       O   O   . |",
+			"  4:   |   |       |               |                             O |",
+			"Due to its fractal nature, the sequence is quite interesting to listen to.",
+			"(End)",
+			"The binary weight of n is a particular case of the digit sum (base b) of n. - _Daniel Forgues_, Mar 13 2015",
+			"The mean of the first n terms is 1 less than the mean of [a(n+1),...,a(2n)], which is also the mean of [a(n+2),...,a(2n+1)]. - _Christian Perfect_, Apr 02 2015",
+			"a(n) is also the largest part of the integer partition having viabin number n. The viabin number of an integer partition is defined in the following way. Consider the southeast border of the Ferrers board of the integer partition and consider the binary number obtained by replacing each east step with 1 and each north step, except the last one, with 0. The corresponding decimal form is, by definition, the viabin number of the given integer partition. \"Viabin\" is coined from \"via binary\". For example, consider the integer partition [2, 2, 2, 1]. The southeast border of its Ferrers board yields 10100, leading to the viabin number 20. - _Emeric Deutsch_, Jul 20 2017",
+			"a(n) is also known as the population count of the binary representation of n. - _Chai Wah Wu_, May 19 2020",
+			"If on an odd term one goes forward one step and on an even term one turns right by 60 degrees, this sequence will draw a Koch fractal made of triangles. Turning by 180 degrees or going forward and turning by 60 degrees draws the classical Koch curve without triangles. Using opposite parities gives the same result, just rotated. - _M. F. Hasler_, Apr 30 2026"
+		],
+		"reference": [
+			"Jean-Paul Allouche and Jeffrey Shallit, Automatic Sequences, Cambridge Univ. Press, 2003, p. 119.",
+			"Miklos Bona, Introduction to Enumerative and Analytic Combinatorics, CRC Press, 2025, p. 10.",
+			"Donald E. Knuth, The Art of Computer Programming, vol. 4A, Combinatorial Algorithms, Section 7.1.3, Problem 41, p. 589. - _N. J. A. Sloane_, Aug 03 2012",
+			"Manfred R. Schroeder, Fractals, Chaos, Power Laws. W.H. Freeman, 1991, p. 383.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"N. J. A. Sloane, \u003ca href=\"/A000120/b000120.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"Franklin T. Adams-Watters, and Frank Ruskey, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL12/Ruskey2/ruskey14.html\"\u003eGenerating Functions for the Digital Sum and Other Digit Counting Sequences\u003c/a\u003e, JIS, Vol. 12 (2009), Article 09.5.6.",
+			"J.-P. Allouche, \u003ca href=\"http://math.colgate.edu/~integers/graham2/graham2.Abstract.html\"\u003eOn an Inequality in a 1970 Paper of R. L. Graham\u003c/a\u003e, INTEGERS 21A (2021), #A2.",
+			"Jean-Paul Allouche and Jeffrey Shallit, \u003ca href=\"https://doi.org/10.1016/0304-3975(92)90001-V\"\u003eThe ring of k-regular sequences\u003c/a\u003e, Theoretical Computer Sci., Vol. 98 (1992), pp. 163-197. (\u003ca href=\"http://www.cs.uwaterloo.ca/~shallit/Papers/as0.ps\"\u003ePS file on author's web page.\u003c/a\u003e)",
+			"Jean-Paul Allouche, Jeffrey Shallit and Jonathan Sondow, \u003ca href=\"https://arxiv.org/abs/math/0512399\"\u003eSummation of Series Defined by Counting Blocks of Digits\u003c/a\u003e, arXiv:math/0512399 [math.NT], 2005-2006.",
+			"Jean-Paul Allouche, Jeffrey Shallit and Jonathan Sondow, \u003ca href=\"https://doi.org/10.1016/j.jnt.2006.06.001\"\u003eSummation of series defined by counting blocks of digits\u003c/a\u003e, J. Number Theory, Vol. 123 (2007), pp. 133-143.",
+			"Richard Bellman and Harold N. Shapiro, \u003ca href=\"https://www.jstor.org/stable/1969281\"\u003eOn a problem in additive number theory\u003c/a\u003e, Annals Math., Vol. 49, No. 2 (1948), pp. 333-340. - _N. J. A. Sloane_, Mar 12 2009",
+			"C. Cobeli and A. Zaharescu, \u003ca href=\"https://doi.org/10.1080/10236198.2014.940337\"\u003eA game with divisors and absolute differences of exponents\u003c/a\u003e, Journal of Difference Equations and Applications, Vol. 20, #11 (2014) pp. 1489-1501, DOI: 10.1080/10236198.2014.940337. Also available as \u003ca href=\"https://arxiv.org/abs/1411.1334\"\u003earXiv:1411.1334 [math.NT]\u003c/a\u003e, 2014. See delta_n.",
+			"Jean Coquet, \u003ca href=\"https://doi.org/10.1016/0022-314X(86)90067-3\"\u003ePower sums of digital sums\u003c/a\u003e, J. Number Theory, Vol. 22, No. 2 (1986), pp. 161-176.",
+			"F. M. Dekking, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL26/Dekking/dek25.html\"\u003eThe Thue-Morse Sequence in Base 3/2\u003c/a\u003e, J. Int. Seq., Vol. 26 (2023), Article 23.2.3.",
+			"Karl Dilcher and Larry Ericksen, \u003ca href=\"https://doi.org/10.37236/4822\"\u003eHyperbinary expansions and Stern polynomials\u003c/a\u003e, Elec. J. Combin, Vol. 22 (2015), #P2.24.",
+			"Josef Eschgfäller and Andrea Scarpante, \u003ca href=\"https://arxiv.org/abs/1603.08500\"\u003eDichotomic random number generators\u003c/a\u003e, arXiv:1603.08500 [math.CO], 2016.",
+			"Emmanuel Ferrand, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL10/Ferrand/ferrand8.html\"\u003eDeformations of the Taylor Formula\u003c/a\u003e, Journal of Integer Sequences, Vol. 10 (2007), Article 07.1.7.",
+			"Steven R. Finch, Pascal Sebah and Zai-Qiao Bai, \u003ca href=\"http://arXiv.org/abs/0802.2654\"\u003eOdd Entries in Pascal's Trinomial Triangle\u003c/a\u003e, arXiv:0802.2654 [math.NT], 2008.",
+			"Philippe Flajolet, Peter Grabner, Peter Kirschenhofer, Helmut Prodinger and Robert F. Tichy, \u003ca href=\"http://algo.inria.fr/flajolet/Publications/FlGrKiPrTi94.pdf\"\u003eMellin Transforms And Asymptotics: Digital Sums\u003c/a\u003e, Theoret. Computer Sci., Vol. 123, No. 2 (1994), pp. 291-314.",
+			"Michael Gilleland, \u003ca href=\"/selfsimilar.html\"\u003eSome Self-Similar Integer Sequences\u003c/a\u003e.",
+			"P. J. Grabner, P. Kirschenhofer, H. Prodinger and R. F. Tichy, \u003ca href=\"https://doi.org/10.1007/978-94-011-2058-6_25\"\u003eOn the moments of the sum-of-digits function\u003c/a\u003e, Applications of Fibonacci numbers, Vol. 5 (St. Andrews, 1992), Kluwer Acad. Publ., Dordrecht, 1993, 263-271.",
+			"Ronald L. Graham, \u003ca href=\"https://doi.org/10.1111/j.1749-6632.1970.tb56468.x\"\u003eOn primitive graphs and optimal vertex assignments\u003c/a\u003e, Internat. Conf. Combin. Math. (New York, 1970), Annals of the NY Academy of Sciences, Vol. 175, 1970, pp. 170-186.",
+			"Khodabakhsh Hessami Pilehrood and Tatiana Hessami Pilehrood, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL13/Pilehrood/pilehrood2.html\"\u003eVacca-Type Series for Values of the Generalized Euler Constant Function and its Derivative\u003c/a\u003e, J. Integer Sequences, Vol. 13 (2010), Article 10.7.3.",
+			"Nick Hobson, \u003ca href=\"/A000120/a000120.py.txt\"\u003ePython program for this sequence\u003c/a\u003e.",
+			"Kathy Q. Ji and Herbert S. Wilf, \u003ca href=\"https://arxiv.org/abs/math/0611465\"\u003eExtreme Palindromes\u003c/a\u003e, arXiv:math/0611465 [math.CO], 2006.",
+			"Guy Louchard and Helmut Prodinger, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL16/Prodinger/prodinger29.html\"\u003eThe Largest Missing Value in a Composition of an Integer and Some Allouche-Shallit-Type Identities\u003c/a\u003e, J. Int. Seq., Vol. 16 (2013), Article 13.2.2.",
+			"J.-L. Mauclaire and Leo Murata, \u003ca href=\"https://doi.org/10.3792/pjaa.59.274\"\u003eOn q-additive functions, I\u003c/a\u003e, Proc. Japan Acad. Ser. A Math. Sci., Vol. 59, No. 6 (1983), pp. 274-276.",
+			"J.-L. Mauclaire and Leo Murata, \u003ca href=\"https://doi.org/10.3792/pjaa.59.441\"\u003eOn q-additive functions, II\u003c/a\u003e, Proc. Japan Acad. Ser. A Math. Sci., Vol. 59, No. 9 (1983), pp. 441-444.",
+			"M. D. McIlroy, \u003ca href=\"https://doi.org/10.1137/0203020\"\u003eThe number of 1's in binary integers: bounds and extremal properties\u003c/a\u003e, SIAM J. Comput., Vol. 3 (1974), pp. 255-261.",
+			"Kerry Mitchell, \u003ca href=\"https://archive.bridgesmathart.org/2013/bridges2013-403.pdf\"\u003eSpirolateral-Type Images from Integer Sequences\u003c/a\u003e, Bridges 2013.",
+			"Sam Northshield, \u003ca href=\"https://www.jstor.org/stable/10.4169/000298910X496714\"\u003eStern's Diatomic Sequence 0,1,1,2,1,3,2,3,1,4,...\u003c/a\u003e, Amer. Math. Month., Vol. 117, No. 7 (2010), pp. 581-598.",
+			"Theophanes E. Raptis, \u003ca href=\"https://arxiv.org/abs/1805.06301\"\u003eFinite Information Numbers through the Inductive Combinatorial Hierarchy\u003c/a\u003e, arXiv:1805.06301 [physics.gen-ph], 2018.",
+			"Carlo Sanna, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL15/Sanna/sanna3.html\"\u003eOn Arithmetic Progressions of Integers with a Distinct Sum of Digits\u003c/a\u003e, Journal of Integer Sequences, Vol. 15 (2012), Article 12.8.1. - _N. J. A. Sloane_, Dec 29 2012",
+			"Nanci Smith, \u003ca href=\"https://www.fq.math.ca/Scanned/4-4/elementary4-4.pdf\"\u003eProblem B-82\u003c/a\u003e, Fib. Quart., Vol. 4, No. 4 (1966), pp. 374-375.",
+			"Jonathan Sondow, \u003ca href=\"https://doi.org/10.1007/978-0-387-68361-4_23\"\u003eNew Vacca-type rational series for Euler's constant and its \"alternating\" analog ln 4/Pi\u003c/a\u003e, arXiv:\u003ca href=\"https://arxiv.org/abs/math/0508042\"\u003emath/0508042\u003c/a\u003e [math.NT] 2005; Additive Number Theory, D. and G. Chudnovsky, eds., Springer, 2010, pp. 331-340.",
+			"Ralf Stephan, \u003ca href=\"/somedcgf.html\"\u003eSome divide-and-conquer sequences with (relatively) simple ordinary generating functions\u003c/a\u003e, 2004.",
+			"Ralf Stephan, \u003ca href=\"/A079944/a079944.ps\"\u003eTable of generating functions\u003c/a\u003e.",
+			"Ralf Stephan, \u003ca href=\"https://arxiv.org/abs/math/0307027\"\u003eDivide-and-conquer generating functions. I. Elementary sequences\u003c/a\u003e, arXiv:math/0307027 [math.CO], 2003.",
+			"Kenneth B. Stolarsky, \u003ca href=\"https://doi.org/10.1137/0132060\"\u003ePower and exponential sums of digital sums related to binomial coefficient parity\u003c/a\u003e, SIAM J. Appl. Math., Vol. 32 (1977), pp. 717-730. See B(n). - _N. J. A. Sloane_, Apr 05 2014",
+			"J. R. Trollope, \u003ca href=\"https://www.jstor.org/stable/2687954\"\u003eAn explicit expression for binary digital sums\u003c/a\u003e, Math. Mag., Vol. 41, No. 1 (1968), pp. 21-25.",
+			"Robert Walker, \u003ca href=\"http://robertinventor.com/ftswiki/Self_Similar_Sloth_Canon_Number_Sequences\"\u003eSelf Similar Sloth Canon Number Sequences\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Binary.html\"\u003eBinary\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/DigitCount.html\"\u003eDigit Count\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/Stolarsky-HarborthConstant.html\"\u003eStolarsky-Harborth Constant\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/DigitSum.html\"\u003eDigit Sum\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Hamming_weight\"\u003eHamming weight\u003c/a\u003e.",
+			"Wolfram Research, \u003ca href=\"http://functions.wolfram.com/NumberTheoryFunctions/DigitCount/31/01/ShowAll.html\"\u003eNumbers in Pascal's triangle\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Bi#binary\"\u003eIndex entries for sequences related to binary expansion of n\u003c/a\u003e",
+			"\u003ca href=\"/index/Coi#Colombian\"\u003eIndex entries for Colombian or self numbers and related sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Fi#FIXEDPOINTS\"\u003eIndex entries for sequences that are fixed points of mappings\u003c/a\u003e"
+		],
+		"formula": [
+			"a(0) = 0, a(2*n) = a(n), a(2*n+1) = a(n) + 1.",
+			"a(0) = 0, a(2^i) = 1; otherwise if n = 2^i + j with 0 \u003c j \u003c 2^i, a(n) = a(j) + 1.",
+			"G.f.: Product_{k \u003e= 0} (1 + y*x^(2^k)) = Sum_{n \u003e= 0} y^a(n)*x^n. - _N. J. A. Sloane_, Jun 04 2009",
+			"a(n) = a(n-1) + 1 - A007814(n) = log_2(A001316(n)) = 2n - A005187(n) = A070939(n) - A023416(n). - _Henry Bottomley_, Apr 04 2001; corrected by _Ralf Stephan_, Apr 15 2002",
+			"a(n) = log_2(A000984(n)/A001790(n)). - _Benoit Cloitre_, Oct 02 2002",
+			"For n \u003e 0, a(n) = n - Sum_{k=1..n} A007814(k). - _Benoit Cloitre_, Oct 19 2002",
+			"a(n) = n - Sum_{k\u003e=1} floor(n/2^k) = n - A011371(n). - _Benoit Cloitre_, Dec 19 2002",
+			"G.f.: (1/(1-x)) * Sum_{k\u003e=0} x^(2^k)/(1+x^(2^k)). - _Ralf Stephan_, Apr 19 2003",
+			"a(0) = 0, a(n) = a(n - 2^floor(log_2(n))) + 1. Examples: a(6) = a(6 - 2^2) + 1 = a(2) + 1 = a(2 - 2^1) + 1 + 1 = a(0) + 2 = 2; a(101) = a(101 - 2^6) + 1 = a(37) + 1 = a(37 - 2^5) + 2 = a(5 - 2^2) + 3 = a(1 - 2^0) + 4 = a(0) + 4 = 4; a(6275) = a(6275 - 2^12) + 1 = a(2179 - 2^11) + 2 = a(131 - 2^7) + 3 = a(3 - 2^1) + 4 = a(1 - 2^0) + 5 = 5; a(4129) = a(4129 - 2^12) + 1 = a(33 - 2^5) + 2 = a(1 - 2^0) + 3 = 3. - _Hieronymus Fischer_, Jan 22 2006",
+			"A fixed point of the mapping 0 -\u003e 01, 1 -\u003e 12, 2 -\u003e 23, 3 -\u003e 34, 4 -\u003e 45, ... With f(i) = floor(n/2^i), a(n) is the number of odd numbers in the sequence f(0), f(1), f(2), f(3), f(4), f(5), ... - _Philippe Deléham_, Jan 04 2004",
+			"Let floor_pow4(n) denote n rounded down to the next power of four, floor_pow4(n) = 4 ^ floor(log4 n). Then a(0) = 0, a(1) = 1, a(2) = 1, a(3) = 2, a(n) = a(floor(n / floor_pow4(n))) + a(n % floor_pow4(n)). - Stephen K. Touset (stephen(AT)touset.org), Apr 04 2007",
+			"a(n) = n - Sum_{k=2..n} Sum_{j|n, j \u003e= 2} (floor(log_2(j)) - floor(log_2(j-1))). - _Hieronymus Fischer_, Jun 18 2007",
+			"a(n) = A138530(n, 2) for n \u003e 1. - _Reinhard Zumkeller_, Mar 26 2008",
+			"a(A077436(n)) = A159918(A077436(n)); a(A000290(n)) = A159918(n). - _Reinhard Zumkeller_, Apr 25 2009",
+			"a(n) = A063787(n) - A007814(n). - _Gary W. Adamson_, Jun 04 2009",
+			"a(n) = A007814(C(2n, n)); for n \u003e= 1, a(n) = 1 + A007814(C(2n-1, n)). - _Vladimir Shevelev_, Jul 20 2009",
+			"For odd m \u003e= 1, a((4^m-1)/3) = a((2^m+1)/3) + (m-1)/2 (mod 2). - _Vladimir Shevelev_, Sep 03 2010",
+			"a(n) - a(n-1) = { 1 - a(n-1) if and only if A007814(n) = a(n-1), 1 if and only if A007814(n) = 0, -1 for all other A007814(n) }. - Brent Spillner (spillner(AT)acm.org), Sep 01 2010",
+			"a(A001317(n)) = 2^a(n). - _Vladimir Shevelev_, Oct 25 2010",
+			"a(n) = A139351(n) + A139352(n) = Sum_k {A030308(n, k)}. - _Philippe Deléham_, Oct 14 2011",
+			"From _Hieronymus Fischer_, Jun 10 2012: (Start)",
+			"a(n) = Sum_{j = 1..m+1} (floor(n/2^j + 1/2) - floor(n/2^j)), where m = floor(log_2(n)).",
+			"General formulas for the number of digits \u003e= d in the base p representation of n, where 1 \u003c= d \u003c p: a(n) = Sum_{j = 1..m+1} (floor(n/p^j + (p-d)/p) - floor(n/p^j)), where m=floor(log_p(n)); g.f.: g(x) = (1/(1-x))*Sum_{j\u003e=0} (x^(d*p^j) - x^(p*p^j))/(1-x^(p*p^j)). (End)",
+			"a(n) = A213629(n, 1) for n \u003e 0. - _Reinhard Zumkeller_, Jul 04 2012",
+			"a(n) = A240857(n,n). - _Reinhard Zumkeller_, Apr 14 2014",
+			"a(n) = log_2(C(2*n,n) - (C(2*n,n) AND C(2*n,n)-1)). - _Gary Detlefs_, Jul 10 2014",
+			"Sum_{n \u003e= 1} a(n)/2n(2n+1) = (gamma + log(4/Pi))/2 = A344716, where gamma is Euler's constant A001620; see Sondow 2005, 2010 and Allouche, Shallit, Sondow 2007. - _Jonathan Sondow_, Mar 21 2015",
+			"For any integer base b \u003e= 2, the sum of digits s_b(n) of expansion base b of n is the solution of this recurrence relation: s_b(n) = 0 if n = 0 and s_b(n) = s_b(floor(n/b)) + (n mod b). Thus, a(n) satisfies: a(n) = 0 if n = 0 and a(n) = a(floor(n/2)) + (n mod 2). This easily yields a(n) = Sum_{i = 0..floor(log_2(n))} (floor(n/2^i) mod 2). From that one can compute a(n) = n - Sum_{i = 1..floor(log_2(n))} floor(n/2^i). - _Marek A. Suchenek_, Mar 31 2016",
+			"Sum_{k\u003e=1} a(k)/2^k = 2 * Sum_{k \u003e= 0} 1/(2^(2^k)+1) = 2 * A051158. - _Amiram Eldar_, May 15 2020",
+			"Sum_{k\u003e=1} a(k)/(k*(k+1)) = A016627 = log(4). - _Bernard Schott_, Sep 16 2020",
+			"a(m*(2^n-1)) \u003e= n. Equality holds when 2^n-1 \u003e= A000265(m), but also in some other cases, e.g., a(11*(2^2-1)) = 2 and a(19*(2^3-1)) = 3. - _Pontus von Brömssen_, Dec 13 2020",
+			"G.f.: A(x) satisfies A(x) = (1+x)*A(x^2) + x/(1-x^2). - _Akshat Kumar_, Nov 04 2023"
+		],
+		"example": [
+			"Using the formula a(n) = a(floor(n / floor_pow4(n))) + a(n mod floor_pow4(n)):",
+			"  a(4) = a(1) + a(0) = 1,",
+			"  a(8) = a(2) + a(0) = 1,",
+			"  a(13) = a(3) + a(1) = 2 + 1 = 3,",
+			"  a(23) = a(1) + a(7) = 1 + a(1) + a(3) = 1 + 1 + 2 = 4.",
+			"_Gary W. Adamson_ points out (Jun 03 2009) that this can be written as a triangle:",
+			"  0,",
+			"  1,",
+			"  1,2,",
+			"  1,2,2,3,",
+			"  1,2,2,3,2,3,3,4,",
+			"  1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,",
+			"  1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,2,3,3,4,3,4,4,5,3,4,4,5,4,5,5,6,",
+			"  1,2,2,3,2,3,...",
+			"where the rows converge to A063787.",
+			"From _Joerg Arndt_, Nov 09 2012: (Start)",
+			"Connection to the compositions of n as lists of parts (see comment):",
+			"  [ #]:   a(n)  composition",
+			"  [ 0]:   [0]   1 1 1 1 1",
+			"  [ 1]:   [1]   1 1 1 2",
+			"  [ 2]:   [1]   1 1 2 1",
+			"  [ 3]:   [2]   1 1 3",
+			"  [ 4]:   [1]   1 2 1 1",
+			"  [ 5]:   [2]   1 2 2",
+			"  [ 6]:   [2]   1 3 1",
+			"  [ 7]:   [3]   1 4",
+			"  [ 8]:   [1]   2 1 1 1",
+			"  [ 9]:   [2]   2 1 2",
+			"  [10]:   [2]   2 2 1",
+			"  [11]:   [3]   2 3",
+			"  [12]:   [2]   3 1 1",
+			"  [13]:   [3]   3 2",
+			"  [14]:   [3]   4 1",
+			"  [15]:   [4]   5",
+			"(End)"
+		],
+		"maple": [
+			"A000120 := proc(n) local w,m,i; w := 0; m := n; while m \u003e 0 do i := m mod 2; w := w+i; m := (m-i)/2; od; w; end: wt := A000120;",
+			"# Alternative:",
+			"A000120 := n -\u003e add(i, i=convert(n,base,2)): # _Peter Luschny_, Feb 03 2011",
+			"# Alternative:",
+			"with(Bits): p:=n-\u003eilog2(n-And(n,n-1)): seq(p(binomial(2*n,n)),n=0..200); # _Gary Detlefs_, Jan 27 2019"
+		],
+		"mathematica": [
+			"Table[DigitCount[n, 2, 1], {n, 0, 105}]",
+			"(* Alternative: *)",
+			"Nest[Flatten[# /. # -\u003e {#, # + 1}] \u0026, {0}, 7] (* _Robert G. Wilson v_, Sep 27 2011 *)",
+			"(* Alternative: *)",
+			"Table[Plus @@ IntegerDigits[n, 2], {n, 0, 104}]",
+			"(* Alternative: *)",
+			"Nest[Join[#, # + 1] \u0026, {0}, 7] (* _IWABUCHI Yu(u)ki_, Jul 19 2012 *)",
+			"(* Alternative: *)",
+			"Log[2, Nest[Join[#, 2#] \u0026, {1}, 14]] (* gives 2^14 term, _Carlos Alves_, Mar 30 2014 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = if( n\u003c0, 0, 2*n - valuation((2*n)!, 2))};",
+			"(PARI) {a(n) = if( n\u003c0, 0, subst(Pol(binary(n)), x ,1))};",
+			"(PARI) {a(n) = if( n\u003c1, 0, a(n\\2) + n%2)}; /* _Michael Somos_, Mar 06 2004 */",
+			"(PARI) a(n)=my(v=binary(n));sum(i=1,#v,v[i]) \\\\ _Charles R Greathouse IV_, Jun 24 2011",
+			"(PARI) a(n)=norml2(binary(n)) \\\\ better use {A000120=hammingweight}. - _M. F. Hasler_, Oct 09 2012, edited Feb 27 2020",
+			"(PARI) a(n)=hammingweight(n) \\\\ _Michel Marcus_, Oct 19 2013",
+			"(Common Lisp) (defun floor-to-power (n pow) (declare (fixnum pow)) (expt pow (floor (log n pow)))) (defun enabled-bits (n) (if (\u003c n 4) (n-th n (list 0 1 1 2)) (+ (enabled-bits (floor (/ n (floor-to-power n 4)))) (enabled-bits (mod n (floor-to-power n 4)))))) ; Stephen K. Touset (stephen(AT)touset.org), Apr 04 2007",
+			"(Fortran) c See link in A139351",
+			"(Haskell)",
+			"import Data.Bits (Bits, popCount)",
+			"a000120 :: (Integral t, Bits t) =\u003e t -\u003e Int",
+			"a000120 = popCount",
+			"a000120_list = 0 : c [1] where c (x:xs) = x : c (xs ++ [x,x+1])",
+			"-- _Reinhard Zumkeller_, Aug 26 2013, Feb 19 2012, Jun 16 2011, Mar 07 2011",
+			"(Haskell)",
+			"a000120 = concat r",
+			"    where r = [0] : (map.map) (+1) (scanl1 (++) r)",
+			"-- _Luke Palmer_, Feb 16 2014",
+			"(SageMath)",
+			"def A000120(n):",
+			"    if n \u003c= 1: return Integer(n)",
+			"    return A000120(n//2) + n%2",
+			"[A000120(n) for n in range(105)]  # _Peter Luschny_, Nov 19 2012",
+			"(SageMath) def A000120(n) : return sum(n.digits(2)) # _Eric M. Schmidt_, Apr 26 2013",
+			"(Python) def A000120(n): return bin(n).count('1') # _Chai Wah Wu_, Sep 03 2014",
+			"(Python)",
+			"import numpy as np",
+			"A000120 = np.array([0], dtype=\"uint8\")",
+			"for bitrange in range(25): A000120 = np.append(A000120, np.add(A000120, 1))",
+			"print([A000120[n] for n in range(0, 105)]) # _Karl-Heinz Hofmann_, Nov 07 2022",
+			"(Python) def A000120(n): return n.bit_count() # Requires Python 3.10 or higher. - _Pontus von Brömssen_, Nov 08 2022",
+			"(Python) # Also see links.",
+			"(Scala) (0 to 127).map(Integer.bitCount(_)) // _Alonso del Arte_, Mar 05 2019",
+			"(Magma) [Multiplicity(Intseq(n, 2), 1): n in [0..104]]; // _Marius A. Burtea_, Jan 22 2020",
+			"(Magma) [\u0026+Intseq(n, 2):n in [0..104]]; // _Marius A. Burtea_, Jan 22 2020"
+		],
+		"xref": [
+			"The basic sequences concerning the binary expansion of n are this one, A000788, A000069, A001969, A023416, A059015, A007088.",
+			"Partial sums see A000788. For run lengths see A131534. See also A001792, A010062.",
+			"Number of 0's in n: A023416 and A080791.",
+			"a(n) mod 2 gives the Morse-Thue sequence A010060.",
+			"a(n) = n - A011371(n).",
+			"Sum of digits of n written in bases 2-16: this sequence, A053735, A053737, A053824, A053827, A053828, A053829, A053830, A007953, A053831, A053832, A053833, A053834, A053835, A053836.",
+			"Cf. A001620, A344716, A007814, A063787.",
+			"This is Guy Steele's sequence GS(3, 4) (see A135416).",
+			"Cf. A055640, A055641, A102669-A102685, A117804, A122840, A122841, A160093, A160094, A196563, A196564 (for base 10).",
+			"Cf. A230952 (boustrophedon transform).",
+			"Cf. A070939 (length of binary representation of n)."
+		],
+		"keyword": "nonn,easy,core,nice,hear,look,base",
+		"offset": "0,4",
+		"author": "_N. J. A. Sloane_",
+		"references": 2168,
+		"revision": 516,
+		"time": "2026-07-27T14:54:00-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 48881,
+		"data": "0,0,1,0,1,1,2,0,1,1,2,1,2,2,3,0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,1,2,2,3,2,3,3,4,2,3",
+		"name": "a(n) = A000120(n+1) - 1 = wt(n+1) - 1.",
+		"comment": [
+			"Highest power of 2 dividing n-th Catalan number (A000108).",
+			"a(n) = 0 iff n = 2^k - 1, k=0,1,...",
+			"Appears to be number of binary left-rotations (iterations of A006257) to reach fixed point of form 2^k-1. Right-rotation analog is A063250. This would imply that for n \u003e= 0, a(n)=f(n), recursively defined to be 0 for n=0, otherwise as f( ( (1-n)(1-p)(1-s) - (1-n-p-s) ) / 2) + p (s+1) / 2, where p = n mod 2 and s = - signum(n) (f(n\u003c0) is A000120(-n)). - _Marc LeBrun_, Jul 11 2001",
+			"Let f(0) = 01, f(1) = 12, f(2) = 23, f(3) = 34, f(4) = 45, etc. Sequence gives concatenation of 0, f(0), f(f(0)), f(f(f(0))), ... Also f(f(...f(0)...)) converges to A000120. - _Philippe Deléham_, Aug 14 2003",
+			"C(n, k) is the number of occurrence of k in the n-th group of terms in this sequence read by rows: {0}; {0, 1}; {0, 1, 1, 2}; {0, 1, 1, 2, 1, 2, 2, 3}; {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4 }; ... - _Philippe Deléham_, Jan 01 2004",
+			"Highest power of 2 dividing binomial(n,floor(n/2)). - _Benoit Cloitre_, Oct 20 2003",
+			"2^a(n) are numerators in the Maclaurin series for (sin x)^2. - _Jacob A. Siehler_, Nov 11 2009",
+			"Conjecture: a(n) is the sum of digits of the n-th word in A076478, for n \u003e= 1; has been confirmed for n up to 20000. - _Clark Kimberling_, Jul 14 2021"
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A048881/b048881.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"R. Alter and K. K. Kubota, \u003ca href=\"https://doi.org/10.1016/0097-3165(73)90072-1\"\u003ePrime and Prime Power Divisibility of Catalan Numbers\u003c/a\u003e, J. Comb. Th. A 15 (1973) pp. 243-256.",
+			"E. Deutsch and B. E. Sagan, \u003ca href=\"https://arxiv.org/abs/math/0407326\"\u003eCongruences for Catalan and Motzkin numbers and related sequences\u003c/a\u003e, arXiv:math/0407326 [math.CO], 2004; J. Num. Theory 117 (2006), 191-215."
+		],
+		"formula": [
+			"Writing n as 2^m+k with -1 \u003c= k \u003c 2^m-1, then a(n) = A000120(k+1). - _Henry Bottomley_, Mar 28 2000",
+			"a(n) = k if 2^k divides A000108(n) but 2^(k+1) does not divide A000108(n).",
+			"a(2*n) = a(n-1)+1, a(2*n+1) = a(n). - _Vladeta Jovovic_, Oct 10 2002",
+			"G.f.: (1/(x-x^2)) * (x^2/(1-x) - Sum_{k\u003e=1} x^(2^k)/(1-x^(2^k))). - _Ralf Stephan_, Apr 13 2002",
+			"a(n) = A000120(A129760(n+1)). - _Reinhard Zumkeller_, Jun 30 2010",
+			"a(n+k) = A240857(n,k), 0 \u003c= k \u003c= n; in particular: a(n) = A240857(n,0). - _Reinhard Zumkeller_, Apr 14 2014",
+			"a(n) = (n+1)*2 - A101925(n+1). - _Gleb Ivanov_, Jan 12 2022"
+		],
+		"example": [
+			"From _Omar E. Pol_, Mar 08 2011: (Start)",
+			"Sequence can be written in the following form (irregular triangle):",
+			"  0,",
+			"  0,1,",
+			"  0,1,1,2,",
+			"  0,1,1,2,1,2,2,3,",
+			"  0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,",
+			"  0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,5,",
+			"  ...",
+			"Row sums are A001787.",
+			"(End)"
+		],
+		"maple": [
+			"A048881 := proc(n)",
+			"    A000120(n+1)-1 ;",
+			"end proc:",
+			"seq(A048881(n),n=0..200) ; # _R. J. Mathar_, Mar 12 2018"
+		],
+		"mathematica": [
+			"a[n_] := IntegerExponent[ CatalanNumber[n], 2]; Table[a[n], {n, 0, 104}] (* _Jean-François Alcover_, Jun 21 2013 *)",
+			"(* Alternative: *)",
+			"a[n_] := DigitSum[n+1, 2] - 1; Array[a, 105, 0] (* _Amiram Eldar_, Oct 17 2026 *)"
+		],
+		"program": [
+			"(PARI) { a(n) = if( n\u003c0, 0, n++; n /= 2^valuation(n,2); subst( Pol( binary( n ) ), x, 1) - 1 ) } /* _Michael Somos_, Aug 23 2007 */",
+			"(PARI) {a(n) = if( n\u003c0, 0, valuation( (2*n)! / n! / (n+1)!, 2 ) ) } /* _Michael Somos_, Aug 23 2007 */",
+			"(PARI) a(n) = hammingweight(n+1) - 1; \\\\ _Michel Marcus_, Nov 15 2022",
+			"(Haskell)",
+			"a048881 n = a048881_list !! n",
+			"a048881_list = c [0] where c (x:xs) = x : c (xs ++ [x,x+1])",
+			"-- _Reinhard Zumkeller_, Mar 07 2011",
+			"(Python)",
+			"def A048881(n): return (n+1).bit_count()-1 # _Chai Wah Wu_, Nov 15 2022"
+		],
+		"xref": [
+			"Cf. A000120, A006257, A007318, A063250.",
+			"First differences of A078903."
+		],
+		"keyword": "nonn,easy,changed",
+		"offset": "0,7",
+		"author": "_Wolfdieter Lang_",
+		"ext": [
+			"Entry revised by _N. J. A. Sloane_, Jun 07 2009"
+		],
+		"references": 45,
+		"revision": 88,
+		"time": "2026-10-17T08:05:04-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 243924,
+		"data": "0,1,1,2,1,2,2,3,1,2,2,3,3,3,4,2,2,2,3,3,3,4,4,4,4,5,3,3,3,3,3,4,4,4,4,5,5,5,5,5,6,4,4,4,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,8,6,6,6",
+		"name": "Irregular triangular array of taxicab norms of Gaussian integers in array G generated as at Comments.",
+		"comment": [
+			"An array G of Gaussian integers is generated as follows: (row 1) = (0), and for n \u003e=2, row n consists of the numbers  x+1 and then i*x, where duplicates are deleted as they occur.  Every Gaussian integer occurs exactly once in G.  The taxicab norm of a Gaussian integer b+c*i is the taxicab distance (also known as Manhattan distance) from 0 to b+c*i, given by |b|+|c|.  The norms of numbers in row n are given here in nondecreasing order. Conjecture: the number of numbers in row n is 4n-13 for n \u003e= 5."
+		],
+		"link": [
+			"Clark Kimberling, \u003ca href=\"/A243924/b243924.txt\"\u003eTable of n, a(n) for n = 1..2000\u003c/a\u003e"
+		],
+		"example": [
+			"First 6 rows of G:",
+			"0",
+			"1",
+			"2 .. i",
+			"3 .. 2i .. i+1 ... -1",
+			"4 .. 3i .. 1+2i .. -2 .. i+2 .. -1+i . -i",
+			"5 .. 4i .. 1+3i .. -3 .. 2+2i . -2+i . -2i . i+3 . -1+2i . -1-i . 1-i",
+			"The corresponding taxicab norms follow:",
+			"0",
+			"1",
+			"1 2",
+			"1 2 2 3",
+			"2 2 1 3 3 3 4",
+			"3 3 2 3 2 4 2 4 4 4 5",
+			"Each row is then arranged in nondecreasing order:",
+			"0",
+			"1",
+			"1 2",
+			"1 2 2 3",
+			"1 2 2 3 3 3 4",
+			"2 2 2 3 3 3 4 4 4 4 5"
+		],
+		"mathematica": [
+			"z = 10; g[1] = {0}; f1[x_] := x + 1; f2[x_] := I*x; h[1] = g[1];",
+			"b[n_] := b[n] = DeleteDuplicates[Union[f1[g[n - 1]], f2[g[n - 1]]]];",
+			"h[n_] := h[n] = Union[h[n - 1], g[n - 1]];",
+			"g[n_] := g[n] = Complement [b[n], Intersection[b[n], h[n]]]",
+			"Table[g[n], {n, 1, z}] (* the array G *)",
+			"v = Table[Abs[Re[g[n]]] + Abs[Im[g[n]]], {n, 1, z}]",
+			"w = Map[Sort, v] (* A243924, rows *)",
+			"w1 = Flatten[w]  (* A243924, sequence *)"
+		],
+		"xref": [
+			"Cf. A233694, A226080."
+		],
+		"keyword": "nonn,easy,tabf",
+		"offset": "1,4",
+		"author": "_Clark Kimberling_, Jun 17 2014",
+		"references": 4,
+		"revision": 11,
+		"time": "2014-06-19T11:17:55-04:00",
+		"created": "2014-06-19T11:16:14-04:00"
+	},
+	{
+		"number": 179868,
+		"data": "0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,0,1,2,2,3,2,3,3,0,2,3,3,0,3,0,0,1,1,2,2,3,2,3,3,0,2,3,3,0,3,0,0,1,2,3,3,0,3,0,0,1,3,0,0,1,0,1,1,2,1,2,2,3,2,3,3,0,2,3,3,0,3,0,0,1,2,3,3,0,3,0,0,1,3,0,0,1,0,1,1,2,2,3,3,0,3",
+		"name": "(Number of 1's in the binary expansion of n) mod 4.",
+		"comment": [
+			"This is the generalized Thue-Morse sequence t_4 (Allouche and Shallit, p. 335)."
+		],
+		"reference": [
+			"J.-P. Allouche and J. Shallit, Automatic Sequences, Cambridge Univ. Press, 2003."
+		],
+		"link": [
+			"Michael De Vlieger, \u003ca href=\"/A179868/b179868.txt\"\u003eTable of n, a(n) for n = 0..8191\u003c/a\u003e",
+			"Jeffrey Shallit, \u003ca href=\"https://arxiv.org/abs/2609.05780\"\u003eAn infinite walk in N^16, using only unit steps, with no three collinear points\u003c/a\u003e, arXiv:2609.05780 [math.CO], 2026. See p. 3."
+		],
+		"formula": [
+			"a(n) = A010873(A000120(n))."
+		],
+		"mathematica": [
+			"Nest[ Flatten[ # /. {0 -\u003e {0, 1}, 1 -\u003e {1, 2}, 2 -\u003e {2, 3}, 3 -\u003e {3, 0}}] \u0026, {0}, 7] (* _Robert G. Wilson v_, May 17 2014 *)",
+			"(* Alternative: *)",
+			"Table[Mod[DigitCount[n,2,1],4],{n,0,110}] (* _Harvey P. Dale_, Jul 24 2016 *)"
+		],
+		"program": [
+			"(PARI) a(n)=hammingweight(n)%4 \\\\ _Charles R Greathouse IV_, May 09 2016"
+		],
+		"xref": [
+			"Cf. A000120, A010873, A010060 (mod 2), A071858 (mod 3)."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,4",
+		"author": "_N. J. A. Sloane_, Jan 11 2011",
+		"references": 3,
+		"revision": 29,
+		"time": "2026-09-14T12:19:25-04:00",
+		"created": "2010-07-31T03:00:00-04:00"
+	},
+	{
+		"number": 265262,
+		"data": "1,1,2,0,1,1,2,0,1,1,2,1,2,2,3,0,1,1,2,0,1,1,2,0,1,1,2,1,2,2,3,0,1,1,2,0,1,1,2,1,2,2,3,1,2,2,3,0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,0,1,1,2,0,1,1,2,0,1,1,2,0,1,1,2,0,1,1,2,0,1,1,2",
+		"name": "The tree of hemitropic sequences read by rows, arising from an Erdős-Turán conjecture.",
+		"comment": [
+			"Let A be a subset of the set N of nonnegative integers. Let pA(n) be the number of pairs (x, y) of elements of A such that n = x + y and x \u003c= y. The sequence pA = [pA(0), pA(1), ... , pA(n), ... ] is called the profile of A. A Sidon set is a subset A whose profile has only 0's and 1's.",
+			"An [order 2 additive] basis of N is a subset A whose profile has no 0's. Erdős and Turán conjectured that the profile of a basis is always unbounded (see the Erdős and Turán link). The conjecture is, up till now, still undecided.",
+			"The tree below displays the infinite sequences [1, pA(2), ... ], associated to the profiles pA = [1, 1, pA(2), ... ] of all the subsets A of N to which 0 and 1 belong. Those are the so-called hemitropic sequences. The Erdős-Turán conjecture would not hold if (and only if) the tree contained an infinite bounded branch with no 0's.",
+			"The length of the n-th row is 2^n. The right leaf of a node is equal to the left leaf + 1."
+		],
+		"link": [
+			"Michel Marcus, \u003ca href=\"/A265262/b265262.txt\"\u003eTable of n, a(n) for n = 0..8190\u003c/a\u003e",
+			"P. Erdős and P. Turán, \u003ca href=\"https://www.renyi.hu/~p_erdos/1941-01.pdf\"\u003eOn a problem of Sidon in additive number theory, and on some related problems\u003c/a\u003e, J. Lond. Math. Soc. 16 (1941), 212-215.",
+			"Labib Haddad, \u003ca href=\"https://arxiv.org/abs/1507.05849\"\u003eSome peculiarities of order 2 bases of N and the Erdos-Turan conjecture\u003c/a\u003e, arXiv:1507.05849 [math.NT], 2015 (see The binary tree of hemitropic sequences chapter).",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Tur%C3%A1n_conjecture_on_additive_bases\"\u003eErdős-Turán conjecture on additive bases\u003c/a\u003e."
+		],
+		"formula": [
+			"For each k\u003e=0, let u(k)=1 if k is in A, u(k)=0 is k is not in A. Then pA(n) = Sum_{k=0..floor(n/2)} u(k)*u(n-k). See formula (5) on p. 8 and p. 28 in Haddad link."
+		],
+		"example": [
+			"First few levels of the tree:",
+			"                         1;",
+			"             1,                      2;",
+			"       0,          1,          1,          2;",
+			"    0,    1,    1,    2,    1,    2,    2,    3;",
+			"  0, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1, 2, 1, 2, 2, 3;",
+			"  ...",
+			"First few rows of the irregular array:",
+			"  1;",
+			"  1, 2;",
+			"  0, 1, 1, 2;",
+			"  0, 1, 1, 2, 1, 2, 2, 3;",
+			"  0, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1, 2, 1, 2, 2, 3;",
+			"  ..."
+		],
+		"maple": [
+			"with(ListTools):",
+			"v:=n-\u003eReverse( convert(n,base,2)):",
+			"m:=n-\u003enops(v(n)):",
+			"c:=n-\u003e v(n)[m(n)] + sum(v(n)[k]*v(n)[m(n)-k],k=1..floor(m(n)/2)):",
+			"d:= h-\u003e[seq(c(n),n=2^h..2^(h+1)-1)]: # the h-th row",
+			"f:= p-\u003e[seq(c(n),n=1..p)]: # the first p terms"
+		],
+		"program": [
+			"(PARI) f(t,n,va) = 1+ sum(k=1, n+1, va[k]*t^k);",
+			"row(n) = {if (n==0, vc = [1], vc = []; for (ni = 2^n, 2^(n+1)-1, b = binary(ni); ft = f(t, n, b); pt = (f(t, n, b)^2 + f(t^2, n, b))/2; vc = concat(vc, polcoeff(pt, n+1)););); vc;}",
+			"tabf(nn) = for (n=0, nn, vrow = row(n); for (k=1, #vrow, print1(vrow[k], \", \")); print());"
+		],
+		"xref": [
+			"Cf. A004137, A066062, A217793."
+		],
+		"keyword": "nonn,tabf",
+		"offset": "0,3",
+		"author": "_Labib Haddad_ and _Michel Marcus_, Dec 06 2015",
+		"references": 3,
+		"revision": 34,
+		"time": "2025-12-07T16:38:59-05:00",
+		"created": "2015-12-08T13:42:02-05:00"
+	},
+	{
+		"number": 354582,
+		"data": "0,1,1,2,1,2,2,3,1,2,2,3,2,2,3,4,1,2,2,3,2,3,2,4,2,2,3,3,3,3,4,5,1,2,2,3,2,3,3,4,2,3,3,4,3,2,3,5,2,2,3,3,3,3,2,4,3,3,4,3,4,4,5,6,1,2,2,3,2,3,3,4,2,3,3,4,2,3,4,5,2,3,2,4,3,4,3",
+		"name": "Number of distinct contiguous constant subsequences (or partial runs) in the k-th composition in standard order.",
+		"comment": [
+			"The k-th composition in standard order (graded reverse-lexicographic, A066099) is obtained by taking the set of positions of 1's in the reversed binary expansion of k, prepending 0, taking first differences, and reversing again. This gives a bijective correspondence between nonnegative integers and integer compositions."
+		],
+		"example": [
+			"Composition number 981 in standard order is (1,1,1,2,2,2,1), with partial runs (1), (2), (1,1), (2,2), (1,1,1), (2,2,2), so a(981) = 6.",
+			"As a triangle:",
+			"  1",
+			"  1 2",
+			"  1 2 2 3",
+			"  1 2 2 3 2 2 3 4",
+			"  1 2 2 3 2 3 2 4 2 2 3 3 3 3 4 5",
+			"  1 2 2 3 2 3 3 4 2 3 3 4 3 2 3 5 2 2 3 3 3 3 2 4 3 3 4 3 4 4 5 6"
+		],
+		"mathematica": [
+			"stc[n_]:=Differences[Prepend[Join@@ Position[Reverse[IntegerDigits[n,2]],1],0]]//Reverse;",
+			"pre[y_]:=NestWhileList[Most,y,Length[#]\u003e1\u0026];",
+			"Table[Length[Union[Join@@pre/@Split[stc[n]]]],{n,0,100}]"
+		],
+		"xref": [
+			"The version for partitions is A001222, full A001221.",
+			"If we allow any constant subsequence we get A063787.",
+			"If we allow any contiguous subsequence we get A124771.",
+			"Positions of first appearances are A126646.",
+			"The version for binary indices is A330036, full A005811.",
+			"If we allow any subsequence we get A334299.",
+			"The full version is A351014, firsts A351015.",
+			"The version for run-sums of partitions is A353861, full A353835.",
+			"Counting distinct sums of partial runs gives A354907, full A353849.",
+			"A066099 lists all compositions in standard order.",
+			"A124767 counts runs in standard compositions.",
+			"A238279 and A333755 count compositions by number of runs.",
+			"A353852 ranks compositions with all distinct run-sums, counted by A353850.",
+			"A353853-A353859 pertain to composition run-sum trajectory.",
+			"A353932 lists run-sums of standard compositions, rows ranked by A353847.",
+			"Cf. A000120, A003242, A029837, A175413, A274174, A333381, A333489, A353832, A353860, A353864."
+		],
+		"keyword": "nonn,tabf",
+		"offset": "0,4",
+		"author": "_Gus Wiseman_, Jun 13 2022",
+		"references": 3,
+		"revision": 6,
+		"time": "2022-06-17T08:35:11-04:00",
+		"created": "2022-06-17T08:35:11-04:00"
+	},
+	{
+		"number": 65360,
+		"data": "1,0,1,1,2,-1,0,0,1,0,1,1,2,0,1,1,2,1,2,2,3,-2,-1,-1,0,-1,0,0,1,-1,0,0,1,0,1,1,2,-1,0,0,1,0,1,1,2,0,1,1,2,1,2,2,3,-1,0,0,1,0,1,1,2,0,1,1,2,1,2,2,3,0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,-3,-2,-2,-1,-2,-1,-1,0,-2,-1,-1,0,-1,0,0,1,-2,-1,-1,0,-1,0,0",
+		"name": "Alternating sum of \"negabits\". Replace (-2)^k with (-1)^k in negabinary expansion of n.",
+		"comment": [
+			"Notation: (-2)[n](-1)"
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A065360/b065360.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"6 = 11010 -\u003e +(1)-(1)+(0)-(1)+(0) = -1 = a(6)."
+		],
+		"program": [
+			"(PARI) negab(n)=if(n, negab(n\\(-2))*10+bittest(n, 0)); \\\\ A039724",
+			"a(n) = my(d=Vecrev(digits(negab(n)))); sum(k=1, #d, d[k]*(-1)^(k-1)); \\\\ _Michel Marcus_, Aug 28 2019"
+		],
+		"xref": [
+			"Cf. A005351, A039724, A065359."
+		],
+		"keyword": "base,easy,sign",
+		"offset": "1,5",
+		"author": "_Marc LeBrun_, Oct 31 2001",
+		"references": 2,
+		"revision": 11,
+		"time": "2020-01-30T06:43:31-05:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 178677,
+		"data": "0,1,1,2,1,2,2,3,1,2,2,3,2,4,3,4,1,2,2,3,2,4,3,4,2,5,4,5,3,6,4,6,1,2,2,3,2,4,3,4,2,5,4,5,3,6,4,6,2,7,5,6,4,8,5,7,3,7,6,10,4,8,6,9,1,2,2,3,2,4,3,4,2,5,4,5,3,6,4,6,2,7,5,6,4,8,5,7,3,7,6,10,4,8,6,9,2,10,7,7,5,4,6,12",
+		"name": "If n mod 2 == 0, a(n) = a(floor(n/2)), otherwise a(n) = a(a(floor((n-1)/2))) + a(n - a(floor((n-1)/2))).",
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A178677/b178677.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"mathematica": [
+			"a[0]:= 0; a[1]:= 1; a[2]:= 1;",
+			"a[n_]:= a[n] = If[Mod[n,2]==0, a[Floor[n/2]], a[a[Floor[(n-1)/2]]] + a[n-a[Floor[(n-1)/2]]]];",
+			"Table[a[n], {n, 0, 100}]"
+		],
+		"xref": [
+			"Cf. A002487, A177219, A004001."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_Roger L. Bagula_ and _Gary W. Adamson_, Jun 03 2010",
+		"references": 2,
+		"revision": 14,
+		"time": "2023-12-26T10:21:41-05:00",
+		"created": "2010-07-11T03:00:00-04:00"
+	},
+	{
+		"number": 207328,
+		"data": "0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,3,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,3,2,3,3,4,3,4,4,3,3,4,4,3,4,3,3,2,1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,3,2,3,3,4,3,4,4",
+		"name": "Nonlinearities of 4-variable Boolean functions ordered lexicographically.",
+		"comment": [
+			"Nonlinearity of a Boolean function is its minimum Hamming distance to the elements of the set of affine Boolean functions.",
+			"In this sequence, n represents the truth table of a Boolean function.",
+			"There are 2^2^4 = 65536 terms in this list, i.e. the number of 4-variable Boolean functions.",
+			"This is also the list of first 2^2^4 terms of r-th order nonlinearity values of (r+3)-variables Boolean functions ordered lexicographically."
+		],
+		"link": [
+			"Erdener Uyan, \u003ca href=\"/A207328/b207328.txt\"\u003eTable of n, a(n) for n = 0..65535\u003c/a\u003e (complete sequence)"
+		],
+		"example": [
+			"n in GF(2^4)",
+			"a(1)=a((0000000000000001)_2)=1;",
+			"a(5)=a((0000000000000101)_2)=2;",
+			"a(15)=a((0000000000001111)_2)=0;",
+			"This can also be written as a triangle, though contains outliers in later iterations:",
+			"0,",
+			"1,",
+			"1,2,",
+			"1,2,2,3,",
+			"1,2,2,3,2,3,3,4,",
+			"1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,3,",
+			"1,2,2,3,2,3,3,4,2,3,3,4,3,4,4,3,2,3,3,4,3,4,4,3,3,4,4,3,4,3,3,2..."
+		],
+		"program": [
+			"(R) # With boolfun package",
+			"for(n in 0:2^(2^4)-1){",
+			"f\u003c- BooleanFunction(toBin(n,2^4))",
+			"a[n]\u003c-nl(f)",
+			"}"
+		],
+		"xref": [
+			"Cf. A207676 (that of 3-variable Boolean functions).",
+			"Cf. A000120, A000069, A001969, A007088 (sequences dealing with binary expansion of n).",
+			"Cf. A051253, A053168, A053189 (sequences that relate nonlinearity with Hamming weight for a special class of Boolean functions)."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_Erdener Uyan_, Feb 28 2012",
+		"references": 1,
+		"revision": 27,
+		"time": "2025-09-29T23:33:38-04:00",
+		"created": "2012-02-28T19:08:36-05:00"
+	}
+]

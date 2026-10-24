@@ -1,0 +1,35 @@
+--hash 2 --dig 9 --form 0
+--hash 2 --dig 9 --form 1
+--hash 2 --dig 9 --form 3 --init 2 --fwd
+--hash 2 --dig 10 --form 0
+--hash 2 --dig 10 --form 1
+--hash 2 --dig 10 --form 3 --init 2 --fwd
+--hash 2 --dig 11 --form 0
+--hash 2 --dig 11 --form 1
+--hash 2 --dig 11 --form 3 --init 2 --fwd
+--hash 13 --dig 9 --form 0
+--hash 13 --dig 9 --form 1
+--hash 13 --dig 9 --form 3 --init 2 --fwd
+--hash 13 --dig 10 --form 0
+--hash 13 --dig 10 --form 1
+--hash 13 --dig 10 --form 3 --init 2 --fwd
+--hash 13 --dig 11 --form 0
+--hash 13 --dig 11 --form 1
+--hash 13 --dig 11 --form 3 --init 2 --fwd
+--hash 14 --dig 9 --form 0
+--hash 14 --dig 9 --form 1
+--hash 14 --dig 9 --form 3 --init 2 --fwd
+--hash 14 --dig 10 --form 0
+--hash 14 --dig 10 --form 1
+--hash 14 --dig 10 --form 3 --init 2 --fwd
+--hash 14 --dig 11 --form 0
+--hash 14 --dig 11 --form 1
+--hash 14 --dig 11 --form 3 --init 2 --fwd
+--hash 16 --k 6 --dig 9 --form 1
+--hash 16 --k 6 --dig 9 --form 3 --init 2 --fwd
+--hash 16 --k 7 --dig 9 --form 1
+--hash 16 --k 7 --dig 9 --form 3 --init 2 --fwd
+--hash 16 --k 8 --dig 9 --form 1
+--hash 16 --k 8 --dig 9 --form 3 --init 2 --fwd
+--hash 16 --k 9 --dig 9 --form 1
+--hash 16 --k 9 --dig 9 --form 3 --init 2 --fwd

@@ -1,0 +1,173 @@
+[
+	{
+		"number": 1615,
+		"id": "M2315 N0915",
+		"data": "1,3,4,6,6,12,8,12,12,18,12,24,14,24,24,24,18,36,20,36,32,36,24,48,30,42,36,48,30,72,32,48,48,54,48,72,38,60,56,72,42,96,44,72,72,72,48,96,56,90,72,84,54,108,72,96,80,90,60,144,62,96,96,96,84,144,68,108,96",
+		"name": "Dedekind psi function: n * Product_{p|n, p prime} (1 + 1/p).",
+		"comment": [
+			"Number of primitive sublattices of index n in generic 2-dimensional lattice; also index of Gamma_0(n) in SL_2(Z).",
+			"A generic 2-dimensional lattice L = \u003cV,W\u003e consists of all vectors of the form mV + nW, (m,n integers). A sublattice S = \u003caV+bW, cV+dW\u003e has index |ad-bc| and is primitive if gcd(a,b,c,d) = 1. The generic lattice L has precisely a(2) = 3 sublattices of index 2, namely \u003c2V,W\u003e, \u003cV,2W\u003e and \u003cV+W,2V\u003e (which = \u003cV+W,2W\u003e) and so on for other indices.",
+			"The sublattices of index n are in 1-to-1 correspondence with matrices [a b; 0 d] with a\u003e0, ad=n, b in [0..d-1]. The number of these is Sum_{d|n} = sigma(n), which is A000203. A sublattice is primitive if gcd(a,b,d) = 1; the number of these is n * Product_{p|n} (1+1/p), which is the present sequence.",
+			"SL_2(Z) = Gamma is the group of all 2 X 2 matrices [a b; c d] where a,b,c,d are integers with ad-bc = 1 and Gamma_0(N) is usually defined as the subgroup of this for which N|c. But conceptually Gamma is best thought of as the group of (positive) automorphisms of a lattice \u003cV,W\u003e, its typical element taking V -\u003e aV + bW, W -\u003e cV + dW and then Gamma_0(N) can be defined as the subgroup consisting of the automorphisms that fix the sublattice \u003cNV,W\u003e of index N. - _J. H. Conway_, May 05 2001",
+			"Dedekind proved that if n = k_i*j_i for i in I represents all the ways to write n as a product, and e_i=gcd(k_i,j_i), then a(n)= sum(k_i / (e_i * phi(e_i)), i in I ) [cf. Dickson, History of the Theory of Numbers, Vol. 1, p. 123].",
+			"Also a(n)= number of cyclic subgroups of order n in an Abelian group of order n^2 and type (1,1) (Fricke). - _Len Smiley_, Dec 04 2001",
+			"The polynomial degree of the classical modular equation of degree n relating j(z) and j(nz) is psi(n) (Fricke). - _Michael Somos_, Nov 10 2006; clarified by _Katherine E. Stange_, Mar 11 2022",
+			"The Mobius transform of this sequence is A063659. - _Gary W. Adamson_, May 23 2008",
+			"The inverse Mobius transform of this sequence is A060648. - _Vladeta Jovovic_, Apr 05 2009",
+			"The Dirichlet inverse of this sequence is A008836(n) * A048250(n). - _Álvar Ibeas_, Mar 18 2015",
+			"The Riemann Hypothesis is true if and only if a(n)/n - e^gamma*log(log(n)) \u003c 0 for any n \u003e 30. - _Enrique Pérez Herrero_, Jul 12 2011",
+			"The Riemann Hypothesis is also equivalent to another inequality, see the Solé and Planat link. - _Thomas Ordowski_, May 28 2017",
+			"An infinitary analog of this sequence is the sum of the infinitary divisors of n (see A049417). - _Vladimir Shevelev_, Apr 01 2014",
+			"Problem: are there composite numbers n such that n+1 divides psi(n)? - _Thomas Ordowski_, May 21 2017",
+			"The sum of divisors d of n such that n/d is squarefree. - _Amiram Eldar_, Jan 11 2019",
+			"Psi(n)/n is a new maximum for each primorial (A002110) [proof in link: Patrick Solé and Michel Planat, Proposition 1 page 2]. - _Bernard Schott_, May 21 2020",
+			"From _Jianing Song_, Nov 05 2022: (Start)",
+			"a(n) is the number of subgroups of C_n X C_n that are isomorphic to C_n, where C_n is the cyclic group of order n. Proof: the number of elements of order n in C_n X C_n is A007434(n) (they are the elements of the form (a,b) in C_n X C_n where gcd(a,b,n) = 1), and each subgroup isomorphic to C_n contains phi(n) generators, so the number of such subgroups is A007434(n)/phi(n) = a(n).",
+			"The total number of order-n subgroups of C_n X C_n is A000203(n). (End)"
+		],
+		"reference": [
+			"Tom Apostol, Intro. to Analyt. Number Theory, page 71, Problem 11, where this is called phi_1(n).",
+			"David A. Cox, \"Primes of the Form x^2 + n y^2\", Wiley, 1989, p. 228.",
+			"R. Fricke, Die elliptischen Funktionen und ihre Anwendungen, Teubner, 1922, Vol. 2, see p. 220.",
+			"Richard K. Guy, Unsolved Problems in Number Theory, 3rd Edition, Springer, 2004. See Section B41, p. 147.",
+			"B. Schoeneberg, Elliptic Modular Functions, Springer-Verlag, NY, 1974, p. 79.",
+			"G. Shimura, Introduction to the Arithmetic Theory of Automorphic Functions, Princeton, 1971, see p. 25, Eq. (1).",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"T. D. Noe and N. J. A. Sloane, \u003ca href=\"/A001615/b001615.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"O. Bordelles and B. Cloitre, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL16/Bordelles/bord14.html\"\u003eAn Alternating Sum Involving the Reciprocal of Certain Multiplicative Functions\u003c/a\u003e, J. Int. Seq. 16 (2013) #13.6.3.",
+			"Harriet Fell, Morris Newman, and Edward Ordman, \u003ca href=\"https://doi.org/10.6028/jres.067B.006\"\u003eTables of genera of groups of linear fractional transformations\u003c/a\u003e, J. Res. Nat. Bur. Standards Sect. B 67B 1963 61-68.",
+			"M. Hampejs, N. Holighaus, L. Toth and C. Wiesmeyr, \u003ca href=\"https://arxiv.org/abs/1211.1797\"\u003eRepresenting and counting the subgroups of the group Z_m X Z_n\u003c/a\u003e, arXiv:1211.1797 [math.GR], 2012.",
+			"W. Hürlimann, \u003ca href=\"https://doi.org/10.18642/jantaa_7100121599\"\u003eDedekind's arithmetic function and primitive four squares counting functions\u003c/a\u003e, Journal of Algebra, Number Theory: Advances and Applications 14:2 (2015), 73-88.",
+			"F. A. Lewis et al., \u003ca href=\"https://www.jstor.org/stable/2303350\"\u003eProblem 4002\u003c/a\u003e, Amer. Math. Monthly, Vol. 49, No. 9, Nov. 1942, pp. 618-619.",
+			"E. Pérez Herrero, \u003ca href=\"http://psychedelic-geometry.blogspot.com.es/2012/06/recycling-hardy-wright.html\"\u003eRecycling Hardy \u0026 Wright\u003c/a\u003e, Average Order of Dedekind Psi Function, Psychedelic Geometry Blogspot.",
+			"Michel Planat, \u003ca href=\"https://arxiv.org/abs/1010.3239\"\u003eRiemann hypothesis from the Dedekind psi function\u003c/a\u003e, arXiv:1010.3239 [math.GM], 2010.",
+			"Patrick Solé and Michel Planat, \u003ca href=\"https://arxiv.org/abs/1011.1825\"\u003eExtreme values of the Dedekind Psi function\u003c/a\u003e, arXiv:1011.1825 [math.NT], 2010-2011; J. Comb. Number Theory 3 (2011), no. 1, 33-38.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/DedekindFunction.html\"\u003eDedekind Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/DirichletGeneratingFunction.html\"\u003eDirichlet Generating Function\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Dedekind_psi_function\"\u003eDedekind psi function\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Su#sublatts\"\u003eIndex entries for sequences related to sublattices\u003c/a\u003e"
+		],
+		"formula": [
+			"Dirichlet g.f.: zeta(s) * zeta(s-1) / zeta(2*s). - _Michael Somos_, May 19 2000",
+			"Multiplicative with a(p^e) = (p+1)*p^(e-1). - _David W. Wilson_, Aug 01 2001",
+			"a(n) = A003557(n)*A048250(n) = n*A000203(A007947(n))/A007947(n). - _Labos Elemer_, Dec 04 2001",
+			"a(n) = n*Sum_{d|n} mu(d)^2/d, Dirichlet convolution of A008966 and A000027. - _Benoit Cloitre_, Apr 07 2002",
+			"a(n) = Sum_{d|n} mu(n/d)^2 * d. - _Joerg Arndt_, Jul 06 2011",
+			"From _Enrique Pérez Herrero_, Aug 22 2010: (Start)",
+			"a(n) = J_2(n)/J_1(n) = J_2(n)/phi(n) = A007434(n)/A000010(n), where J_k is the k-th Jordan Totient Function.",
+			"a(n) = (1/phi(n))*Sum_{d|n} mu(n/d)*d^(b-1), for b=3. (End)",
+			"a(n) = n / Sum_{d|n} mu(d)/a(d). - _Enrique Pérez Herrero_, Jun 06 2012",
+			"a(n^k)= n^(k-1) * a(n). - _Enrique Pérez Herrero_, Jan 05 2013",
+			"If n is squarefree, then a(n) = A049417(n) = A000203(n). - _Vladimir Shevelev_, Apr 01 2014",
+			"a(n) = Sum_{d^2 | n} mu(d) * A000203(n/d^2). - _Álvar Ibeas_, Dec 20 2014",
+			"The average order of a(n) is 15*n/Pi^2. - _Enrique Pérez Herrero_, Jan 14 2012. See Apostol. - _N. J. A. Sloane_, Sep 04 2017",
+			"G.f.: Sum_{k\u003e=1} mu(k)^2*x^k/(1 - x^k)^2. - _Ilya Gutkovskiy_, Oct 25 2018",
+			"a(n) = Sum_{d|n} 2^omega(d) * phi(n/d), Dirichlet convolution of A034444 and A000010. - _Daniel Suteu_, Mar 09 2019",
+			"From _Richard L. Ollerton_, May 07 2021: (Start)",
+			"a(n) = Sum_{k=1..n} 2^omega(gcd(n,k)).",
+			"a(n) = Sum_{k=1..n} 2^omega(n/gcd(n,k))*phi(gcd(n,k))/phi(n/gcd(n,k)). (End)",
+			"a(n) = abs(A158523(n)) = A158523(n) * A008836(n). - _Enrique Pérez Herrero_, Nov 07 2022",
+			"a(n) = (1/n) * Sum_{d|n} mu(n/d)*sigma(d^2). - _Ridouane Oudra_, Mar 26 2025"
+		],
+		"example": [
+			"Let L = \u003cV,W\u003e be a 2-dimensional lattice. The 6 primitive sublattices of index 4 are generated by \u003c4V,W\u003e, \u003cV,4W\u003e, \u003c4V,W+-V\u003e, \u003c2V+W,2W\u003e, \u003c2V,2W+V\u003e. Compare A000203.",
+			"G.f. = x + 3*x^2 + 4*x^3 + 6*x^4 + 6*x^5 + 12*x^6 + 8*x^7 + 12*x^8 + 12*x^9 + ..."
+		],
+		"maple": [
+			"A001615 := proc(n) n*mul((1+1/i[1]),i=ifactors(n)[2]) end; # _Mark van Hoeij_, Apr 18 2012"
+		],
+		"mathematica": [
+			"Join[{1}, Table[n Times @@ (1 + 1/Transpose[FactorInteger[n]][[1]]), {n, 2, 100}]] (* _T. D. Noe_, Jun 11 2006 *)",
+			"(* Alternative: *)",
+			"Table[DirichletConvolve[j, MoebiusMu[j]^2, j, n], {n, 100}] (* _Jan Mangaldan_, Aug 22 2013 *)",
+			"(* Alternative: *)",
+			"a[n_] := n Sum[MoebiusMu[d]^2/d, {d, Divisors[n]}]; (* _Michael Somos_, Jan 10 2015 *)",
+			"(* Alternative: *)",
+			"Table[n Product[1 + 1/p, {p, Select[Divisors[n], PrimeQ]}], {n, 1, 100}] (* _Vaclav Kotesovec_, May 08 2021 *)",
+			"(* Alternative: *)",
+			"Table[n DivisorSum[n, MoebiusMu[#]^2/# \u0026], {n, 20}] (* _Eric W. Weisstein_, Mar 09 2025 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = if( n\u003c1, 0, direuler( p=2, n, (1 + X) / (1 - p*X)) [n])};",
+			"(PARI) {a(n) = if( n\u003c1, 0, n * sumdiv( n, d, moebius(d)^2 / d))}; /* _Michael Somos_, Nov 10 2006 */",
+			"(PARI) a(n)=my(f=factor(n)); prod(i=1,#f~, f[i,1]^f[i,2] + f[i,1]^(f[i,2]-1)) \\\\ _Charles R Greathouse IV_, Aug 22 2013",
+			"(PARI) a(n) = n * sumdivmult(n, d, issquarefree(d)/d) \\\\ _Charles R Greathouse IV_, Sep 09 2014",
+			"(Haskell)",
+			"import Data.Ratio (numerator)",
+			"a001615 n = numerator (fromIntegral n * (product $",
+			"            map ((+ 1) . recip . fromIntegral) $ a027748_row n))",
+			"-- _Reinhard Zumkeller_, Jun 03 2013, Apr 12 2012",
+			"(SageMath) def A001615(n) : return n*mul(1+1/p for p in prime_divisors(n))",
+			"[A001615(n) for n in (1..69)] # _Peter Luschny_, Jun 10 2012",
+			"(Magma) m:=75; R\u003cx\u003e:=PowerSeriesRing(Integers(), m); Coefficients(R!( (\u0026+[MoebiusMu(k)^2*x^k/(1-x^k)^2: k in [1..2*m]]) )); // _G. C. Greubel_, Nov 23 2018",
+			"(Python)",
+			"from math import prod",
+			"from sympy import primefactors",
+			"def A001615(n):",
+			"    plist = primefactors(n)",
+			"    return n*prod(p+1 for p in plist)//prod(plist) # _Chai Wah Wu_, Jun 03 2021"
+		],
+		"xref": [
+			"Other sequences that count lattices/sublattices: A000203 (with primitive condition removed), A003050 (hexagonal lattice instead), A003051, A054345, A160889, A160891.",
+			"Cf. A002110, A027748, A124010, A019269.",
+			"Cf. A301594.",
+			"Cf. A063659 (Möbius transform), A082020 (average order), A156303 (Euler transform), A173290 (partial sums), A175836 (partial products), A203444 (range).",
+			"Cf. A210523 (record values).",
+			"Algebraic combinations with other core sequences: A000082, A033196, A175732, A291784, A344695.",
+			"Sequences of the form n^k * Product_ {p|n, p prime} (1 + 1/p^k) for k=0..10: A034444 (k=0), this sequence (k=1), A065958 (k=2), A065959 (k=3), A065960 (k=4), A351300 (k=5), A351301 (k=6), A351302 (k=7), A351303 (k=8), A351304 (k=9), A351305 (k=10).",
+			"Cf. A082695 (Dgf at s=3), A339925 (Dgf at s=4)."
+		],
+		"keyword": "nonn,easy,core,nice,mult,changed",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _Olivier Gérard_, Aug 15 1997"
+		],
+		"references": 490,
+		"revision": 316,
+		"time": "2026-10-19T09:58:08-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 158523,
+		"data": "1,-3,-4,6,-6,12,-8,-12,12,18,-12,-24,-14,24,24,24,-18,-36,-20,-36,32,36,-24,48,30,42,-36,-48,-30,-72,-32,-48,48,54,48,72,-38,60,56,72,-42,-96,-44,-72,-72,72,-48,-96,56,-90,72,-84,-54,108,72,96,80,90,-60,144,-62,96,-96,96,84,-144,-68,-108,96,-144",
+		"name": "Moebius transform of negated primes in factorization of n.",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A158523/b158523.txt\"\u003eTable of n, a(n) for n = 1..20000\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = (-1)^e*(p+1)*p^(e-1), e\u003e0. a(1)=1.",
+			"a(n) = mu(n) * A061019(n) = A008683(n) * A061019(n) = A061020(n) * A007427(n) = A061020(n) * A007428(n) * A000012(n) = A007427(n) * A000012(n) * A061019(n) = A007428(n) * A000005(n) * A061019(n), where operation * denotes Dirichlet convolution. Dirichlet convolution of functions b(n), c(n) is function a(n) = b(n) * c(n) = Sum_{d|n} b(d)*c(n/d).",
+			"Inverse Moebius transform gives A061019.",
+			"a(n) = (-1)^A001222(n)*A001615(n).",
+			"Apparently the Dirichlet inverse of A048250. - _R. J. Mathar_, Jul 15 2010",
+			"Dirichlet g.f.: zeta(2*s-2)/(zeta(s-1)*zeta(s)). - _Amiram Eldar_, Jan 05 2023"
+		],
+		"example": [
+			"a(72) = a(2^3*3^2) = (-1)^3*(2+1)*2^(3-1) * (-1)^2*(3+1)*3^(2-1) = (-12)*12 = -144."
+		],
+		"mathematica": [
+			"f[p_, e_] := (-1)^e*(p + 1)*p^(e - 1); a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100] (* _Amiram Eldar_, Jan 05 2023 *)"
+		],
+		"program": [
+			"(PARI) a(n) = {my(f = factor(n)); prod(i = 1, #f~, (-1)^f[i,2]*(f[i,1]+1)*f[i,1]^(f[i,2]-1));} \\\\ _Amiram Eldar_, Jan 05 2023"
+		],
+		"xref": [
+			"Cf. A061019, A008683, A061020, A007427, A000012, A007428, A000005, A001615, A001222, A000040, A006881, A120944, A000961, A378434."
+		],
+		"keyword": "sign,mult",
+		"offset": "1,2",
+		"author": "_Jaroslav Krizek_, Mar 20 2009",
+		"ext": [
+			"More terms from _Antti Karttunen_, Nov 26 2024"
+		],
+		"references": 7,
+		"revision": 26,
+		"time": "2024-11-26T17:14:09-05:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	}
+]

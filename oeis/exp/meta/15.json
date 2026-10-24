@@ -1,0 +1,510 @@
+[
+	{
+		"number": 1222,
+		"id": "M0094 N0031",
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,4,1,3,1,3,2,2,1,4,2,2,3,3,1,3,1,5,2,2,2,4,1,2,2,4,1,3,1,3,3,2,1,5,2,3,2,3,1,4,2,4,2,2,1,4,1,2,3,6,2,3,1,3,2,3,1,5,1,2,3,3,2,3,1,5,4,2,1,4,2,2,2,4,1,4,2,3,2,2,2,6,1,3,3,4,1,3,1,4,3,2,1,5,1,3,2",
+		"name": "Number of prime divisors of n counted with multiplicity (also called big omega of n, bigomega(n) or Omega(n)).",
+		"comment": [
+			"Maximal number of terms in any factorization of n.",
+			"Number of prime powers (not including 1) that divide n.",
+			"Sum of exponents in prime-power factorization of n. - _Daniel Forgues_, Mar 29 2009",
+			"Sum_{d|n} 2^(-A001221(d) - a(n/d)) = Sum_{d|n} 2^(-a(d) - A001221(n/d)) = 1 (see Dressler and van de Lune link). - _Michel Marcus_, Dec 18 2012",
+			"Row sums in A067255. - _Reinhard Zumkeller_, Jun 11 2013",
+			"Conjecture: Let f(n) = (x+y)^a(n), and g(n) = x^a(n), and h(n) = (x+y)^A046660(n) * y^A001221(n) with x, y complex numbers and 0^0 = 1. Then f(n) = Sum_{d|n} g(d)*h(n/d). This is proved for x = 1-y (see Dressler and van de Lune link). - _Werner Schulte_, Feb 10 2018",
+			"Let r, s be some fixed integers. Then we have:",
+			"  (1) The sequence b(n) = Dirichlet convolution of r^bigomega(n) and s^bigomega(n) is multiplicative with b(p^e) = (r^(e+1)-s^(e+1))/(r-s) for prime p and e \u003e= 0. The case r = s leads to b(p^e) = (e+1)*r^e.",
+			"  (2) The sequence c(n) = Dirichlet convolution of r^bigomega(n) and mu(n)*s^bigomega(n) is multiplicative with c(p^e) = (r-s)*r^(e-1) and c(1) = 1 for prime p and e \u003e 0 where mu(n) = A008683(n). - _Werner Schulte_, Feb 20 2019",
+			"a(n) is also the length of the composition series for every solvable group of order n. - _Miles Englezou_, Apr 25 2024"
+		],
+		"reference": [
+			"L. Comtet, Advanced Combinatorics, Reidel, 1974, p. 119, #12, omega(n).",
+			"G. H. Hardy, Ramanujan: twelve lectures on subjects suggested by his life and work, Cambridge, University Press, 1940, pp. 48-57.",
+			"M. Kac, Statistical Independence in Probability, Analysis and Number Theory, Carus Monograph 12, Math. Assoc. Amer., 1959, see p. 64.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, page 92."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A001222/b001222.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e (first 10000 terms from N. J. A. Sloane)",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"https://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972 , p. 844.",
+			"Benoit Cloitre, \u003ca href=\"https://arxiv.org/abs/1107.0812\"\u003eA tauberian approach to RH\u003c/a\u003e, arXiv:1107.0812 [math.NT], 2011.",
+			"Robert E. Dressler and Jan van de Lune, \u003ca href=\"https://doi.org/10.1090/S0002-9939-1973-0340191-8\"\u003eSome remarks concerning the number theoretic functions omega and Omega\u003c/a\u003e, Proc. Amer. Math. Soc. 41 (1973), 403-406.",
+			"G. H. Hardy and S. Ramanujan, \u003ca href=\"https://www.imsc.res.in/~rao/ramanujan/CamUnivCpapers/Cpaper35/page1.htm\"\u003eThe normal number of prime factors of a number\u003c/a\u003e, Quart. J. Math. 48 (1917), 76-92. Also Collected papers of Srinivasa Ramanujan, AMS Chelsea Publ., Providence, RI (2000): 262-275.",
+			"Douglas E. Iannucci and Urban Larsson, \u003ca href=\"https://arxiv.org/abs/2101.07608\"\u003eGame values of arithmetic functions\u003c/a\u003e, arXiv:2101.07608 [math.NT], 2021. Section 1.1.1. pp. 4-5.",
+			"Amarnath Murthy and Charles Ashbacher, \u003ca href=\"https://fs.unm.edu/MurthyBook.pdf\"\u003eGeneralized Partitions and Some New Ideas on Number Theory and Smarandache Sequences\u003c/a\u003e, Hexis, Phoenix; USA 2005. See Section 1.4, 1.10.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PrimeFactor.html\"\u003ePrime Factor\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PrimeOmegaFunction.html\"\u003ePrime Omega Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PrimeZetaFunction.html\"\u003ePrime Zeta Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Roundness.html\"\u003eRoundness\u003c/a\u003e.",
+			"Wolfram Research, \u003ca href=\"https://functions.wolfram.com/NumberTheoryFunctions/FactorInteger/03/02/\"\u003eFirst 50 numbers factored\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e",
+			"\u003ca href=\"/index/Pri#prime_indices\"\u003eIndex entries for sequences computed from indices in prime factorization\u003c/a\u003e"
+		],
+		"formula": [
+			"n = Product_(p_j^k_j) -\u003e a(n) = Sum_(k_j).",
+			"Dirichlet g.f.: ppzeta(s)*zeta(s). Here ppzeta(s) = Sum_{p prime} Sum_{k\u003e=1} 1/(p^k)^s. Note that ppzeta(s) = Sum_{p prime} 1/(p^s-1) and ppzeta(s) = Sum_{k\u003e=1} primezeta(k*s). - _Franklin T. Adams-Watters_, Sep 11 2005",
+			"Totally additive with a(p) = 1.",
+			"a(n) = if n=1 then 0 else a(n/A020639(n)) + 1. - _Reinhard Zumkeller_, Feb 25 2008",
+			"a(n) = Sum_{k=1..A001221(n)} A124010(n,k). - _Reinhard Zumkeller_, Aug 27 2011",
+			"a(n) = A022559(n) - A022559(n-1).",
+			"G.f.: Sum_{p prime, k\u003e=1} x^(p^k)/(1 - x^(p^k)). - _Ilya Gutkovskiy_, Jan 25 2017",
+			"a(n) = A091222(A091202(n)) = A000120(A156552(n)). - _Antti Karttunen_, circa 2004 and Mar 06 2017",
+			"a(n) \u003e= A267116(n) \u003e= A268387(n). - _Antti Karttunen_, Apr 12 2017",
+			"Sum_{k=1..n} 2^(-A001221(gcd(n,k)) - a(n/gcd(n,k)))/phi(n/gcd(n,k)) = Sum_{k=1..n} 2^(-a(gcd(n,k)) - A001221(n/gcd(n,k)))/phi(n/gcd(n,k)) = 1, where phi = A000010. - _Richard L. Ollerton_, May 13 2021",
+			"a(n) = a(A046523(n)) = A007814(A108951(n)) = A061395(A122111(n)) = A056239(A181819(n)) = A048675(A293442(n)). - _Antti Karttunen_, Apr 30 2022"
+		],
+		"example": [
+			"16=2^4, so a(16)=4; 18=2*3^2, so a(18)=3."
+		],
+		"maple": [
+			"with(numtheory): seq(bigomega(n), n=1..111);"
+		],
+		"mathematica": [
+			"Array[ Plus @@ Last /@ FactorInteger[ # ] \u0026, 105]",
+			"(* Alternative: *)",
+			"PrimeOmega[Range[120]] (* _Harvey P. Dale_, Apr 25 2011 *)"
+		],
+		"program": [
+			"(PARI) vector(100,n,bigomega(n))",
+			"(Magma) [n eq 1 select 0 else \u0026+[p[2]: p in Factorization(n)]: n in [1..120]]; // _Bruno Berselli_, Nov 27 2013",
+			"(SageMath) [sloane.A001222(n) for n in (1..120)] # _Giuseppe Coppoletta_, Jan 19 2015",
+			"(SageMath) [gp.bigomega(n) for n in range(1,131)] # _G. C. Greubel_, Jul 13 2024",
+			"(Haskell)",
+			"import Math.NumberTheory.Primes.Factorisation (factorise)",
+			"a001222 = sum . snd . unzip . factorise",
+			"-- _Reinhard Zumkeller_, Nov 28 2015",
+			"(Scheme)",
+			"(define (A001222 n) (let loop ((n n) (z 0)) (if (= 1 n) z (loop (/ n (A020639 n)) (+ 1 z)))))",
+			";; Requires also A020639 for which an equally naive implementation can be found under that entry. - _Antti Karttunen_, Apr 12 2017",
+			"(GAP) Concatenation([0],List([2..150],n-\u003eLength(Factors(n)))); # _Muniru A Asiru_, Feb 21 2019",
+			"(Python)",
+			"from sympy import primeomega",
+			"def a(n): return primeomega(n)",
+			"print([a(n) for n in range(1, 112)]) # _Michael S. Branicky_, Apr 30 2022",
+			"(Julia)",
+			"using Nemo",
+			"function NumberOfPrimeFactors(n; distinct=true)",
+			"    distinct \u0026\u0026 return length(factor(ZZ(n)))",
+			"    sum(e for (p, e) in factor(ZZ(n)); init=0)",
+			"end",
+			"println([NumberOfPrimeFactors(n, distinct=false) for n in 1:60])  # _Peter Luschny_, Jan 02 2024"
+		],
+		"xref": [
+			"Cf. A001221 (omega, primes counted without multiplicity), A008836 (Liouville's lambda, equal to (-1)^a(n)), A046660, A144494, A074946, A134334.",
+			"Bisections give A091304 and A073093. A086436 is essentially the same sequence. Cf. A022559 (partial sums), A066829 (parity), A092248 (parity of omega).",
+			"Sequences listing n such that a(n) = r: A000040 (r = 1), A001358 (r = 2), A014612 (r = 3), A014613 (r = 4), A014614 (r = 5), A046306 (r = 6), A046308 (r = 7), A046310 (r = 8), A046312 (r = 9), A046314 (r = 10), A069272 (r = 11), A069273 (r = 12), A069274 (r = 13),  A069275 (r = 14),  A069276 (r = 15),  A069277 (r = 16),  A069278 (r = 17),  A069279 (r = 18),  A069280 (r = 19),  A069281 (r = 20). - _Jason Kimberley_, Oct 02 2011",
+			"Cf. A079149 (primes adj. to integers with at most 2 prime factors, a(n)\u003c=2).",
+			"Cf. A000120, A020639, A091202, A091222, A156552, A267116, A268387.",
+			"Cf. A027748 (without repetition).",
+			"Cf. A000010."
+		],
+		"keyword": "nonn,easy,nice,core,changed",
+		"offset": "1,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _David W. Wilson_"
+		],
+		"references": 3549,
+		"revision": 244,
+		"time": "2026-10-19T10:13:26-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 253557,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,4,1,3,1,3,3,2,1,4,2,2,2,3,1,3,1,5,3,2,2,4,1,2,2,4,1,4,1,3,4,2,1,5,2,3,3,3,1,3,3,4,3,2,1,4,1,2,2,6,2,4,1,3,4,3,1,5,1,2,2,3,2,3,1,5,3,2,1,5,3,2,3,4,1,5,3,3,5,2,2,6,1,3,2,4,1,4,1,4,4,2,1,4,1,4,2,5,1",
+		"name": "a(1) = 0; after which, a(2n) = 1 + a(n), a(2n+1) = a(A268674(2n+1)).",
+		"comment": [
+			"Consider the binary trees illustrated in A252753 and A252755: If we start from any n, computing successive iterations of A253554 until 1 is reached (i.e., we are traversing level by level towards the root of the tree, starting from that vertex of the tree where n is located), a(n) gives the number of even numbers encountered on the path (i.e., including both 2 and the starting n if it was even).",
+			"This is bigomega (A001222) analog for nonstandard factorization based on the sieve of Eratosthenes (A083221). See A302041 for an omega-analog. - _Antti Karttunen_, Mar 31 2018"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A253557/b253557.txt\"\u003eTable of n, a(n) for n = 1..8192\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1) = 0; after which, a(2n) = 1 + a(n), a(2n+1) = a(A268674(2n+1)).",
+			"a(n) = A253555(n) - A253556(n).",
+			"a(n) = A000120(A252754(n)). [Binary weight of A252754(n).]",
+			"Other identities.",
+			"For all n \u003e= 0:",
+			"a(2^n) = n.",
+			"For all n \u003e= 2:",
+			"a(n) = A080791(A252756(n)) + 1. [One more than the number of nonleading 0-bits in A252756(n).]",
+			"From _Antti Karttunen_, Apr 01 2018: (Start)",
+			"a(1) = 0; for n \u003e 1, a(n) = 1 + a(A302042(n)).",
+			"a(n) = A001222(A250246(n)).",
+			"(End)"
+		],
+		"program": [
+			"(Scheme)",
+			"(definec (A253557 n) (cond ((= 1 n) 0) ((odd? n) (A253557 (A250470 n))) (else (+ 1 (A253557 (/ n 2))))))"
+		],
+		"xref": [
+			"Essentially, one more than A253559.",
+			"Primes, A000040, gives the positions of ones.",
+			"Cf. A000079, A000120, A080791, A252753, A252754, A252755, A252756, A253554, A253555, A253556, A253558, A302037, A302041, A302042.",
+			"Differs from A001222 for the first time at n=21, where a(21) = 3, while A001222(21) = 2."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Antti Karttunen_, Jan 12 2015",
+		"ext": [
+			"Definition (formula) corrected by _Antti Karttunen_, Mar 31 2018"
+		],
+		"references": 21,
+		"revision": 16,
+		"time": "2018-04-05T20:33:09-04:00",
+		"created": "2015-01-15T11:40:28-05:00"
+	},
+	{
+		"number": 277013,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,4,1,3,1,3,2,2,1,4,1,2,3,3,1,3,1,5,2,2,2,4,1,2,2,4,1,3,1,3,3,2,1,5,2,2,2,3,1,4,1,4,2,2,1,4,1,2,3,6,1,3,1,3,2,3,1,5,1,2,3,3,1,3,1,5,2,2,1,4,2,2,2,4,1,4,1,3,2,2,1,6,1,3,3,3,1,3,1,4,3,2,1,5,1,2,2,5,1,3,1,3,2,2,2,5",
+		"name": "a(n) = number of irreducible polynomial factors (counted with multiplicity) in the n-th Stern polynomial B(n,t).",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A277013/b277013.txt\"\u003eTable of n, a(n) for n = 1..85085\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A277322(A260443(n)).",
+			"It seems that for all n \u003e= 1, a(2^n) = n."
+		],
+		"example": [
+			"B(11,t) = t^2 + 3t + 1 which is irreducible, so a(11) = 1.",
+			"B(12,t) = t^3 + t^2 = t^2(t+1), so a(12) = 3."
+		],
+		"program": [
+			"(PARI)",
+			"A277013 = n -\u003e vecsum(factor(ps(n))[,2]);",
+			"ps(n) = if(n\u003c2, n, if(n%2, ps(n\\2)+ps(n\\2+1), 'x*ps(n\\2))); \\\\ From _Charles R Greathouse IV_ code in A186891.",
+			"for(n=1, 85085, write(\"b277013.txt\", n, \" \", A277013(n)));"
+		],
+		"xref": [
+			"Cf. A186891 (positions of 0 and 1's in this sequence), A277027 (terms squared).",
+			"Cf. A000079, A125184, A277322, A260443.",
+			"Differs from A001222 for the first time at n=25, where a(25)=1. A277190 gives the positions of differing terms."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Antti Karttunen_, Oct 07 2016",
+		"references": 20,
+		"revision": 17,
+		"time": "2016-10-09T19:42:36-04:00",
+		"created": "2016-10-08T17:01:47-04:00"
+	},
+	{
+		"number": 324190,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,4,1,3,1,4,2,2,1,4,2,2,3,4,1,3,1,5,2,2,2,4,1,2,2,5,1,3,1,4,3,2,1,5,2,3,2,4,1,4,2,6,2,2,1,4,1,2,4,6,2,3,1,4,2,3,1,5,1,2,3,4,2,3,1,6,4,2,1,5,2,2,2,6,1,4,2,4,2,2,2,6,1,3,4,5,1,3,1,6,3",
+		"name": "Number of distinct values A297167 obtains over the divisors \u003e 1 of n; a(1) = 0.",
+		"comment": [
+			"Number of distinct values of the sum {excess of d} + {the index of the largest prime factor of d} (that is, A046660(d) + A061395(d)) that occurs over all divisors d \u003e 1 of n.",
+			"Number of distinct values A297112 obtains over the divisors \u003e 1 of n; a(1) = 0."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A324190/b324190.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e",
+			"\u003ca href=\"/index/Pri#prime_indices\"\u003eIndex entries for sequences computed from indices in prime factorization\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A001221(A324202(n)).",
+			"a(n) \u003e= A324120(n).",
+			"a(n) \u003e= A001222(n) \u003e= A001221(n). [See A324179 and A324192 for differences]",
+			"a(n) \u003c= A000005(n)-1. [See A324191 for differences]",
+			"For all primes p, a(p^k) = k."
+		],
+		"program": [
+			"(PARI)",
+			"A061395(n) = if(1==n, 0, primepi(vecmax(factor(n)[, 1])));",
+			"A297167(n) = if(1==n, 0, (A061395(n) + (bigomega(n)-omega(n)) - 1));",
+			"A324190(n) = #Set(apply(A297167, select(d -\u003e d\u003e1,divisors(n))));"
+		],
+		"xref": [
+			"Cf. A000005, A001221, A001222, A046660, A061395, A324120, A324179, A324191, A324192, A324202, A324203.",
+			"Cf. also A156552, A297112."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Antti Karttunen_, Feb 19 2019",
+		"references": 10,
+		"revision": 17,
+		"time": "2019-02-19T18:20:11-05:00",
+		"created": "2019-02-19T18:20:11-05:00"
+	},
+	{
+		"number": 359909,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,4,1,3,1,3,2,2,1,5,2,2,3,3,1,4,1,4,2,2,2,6,1,2,2,4,1,4,1,3,3,2,1,6,2,3,2,3,1,4,2,4,2,2,1,7,1,2,3,7,2,4,1,3,2,4,1,7,1,2,3,3,2,4,1,6,4,2,1,6,2,2,2,4,1,6,2,3,2,2,2,6,1,3,3,6,1,4,1,4,5,2,1,6,1,4,2,5,1,4,2,3,3,2,2,11",
+		"name": "Number of integer factorizations of n into factors \u003e 1 with the same mean as median.",
+		"comment": [
+			"The median of a multiset is either the middle part (for odd length), or the average of the two middle parts (for even length)."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A359909/b359909.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e"
+		],
+		"example": [
+			"The a(n) factorizations for n = 24, 36, 60, 120, 144, 360:",
+			"  24      36        60      120       144       360",
+			"  3*8     4*9       2*30    2*60      2*72      4*90",
+			"  4*6     6*6       3*20    3*40      3*48      5*72",
+			"  2*12    2*18      4*15    4*30      4*36      6*60",
+			"  2*3*4   3*12      5*12    5*24      6*24      8*45",
+			"          2*2*3*3   6*10    6*20      8*18      9*40",
+			"                    3*4*5   8*15      9*16      10*36",
+			"                            10*12     12*12     12*30",
+			"                            4*5*6     2*2*6*6   15*24",
+			"                            2*6*10    3*3*4*4   18*20",
+			"                            2*3*4*5             2*180",
+			"                                                3*120",
+			"                                                2*10*18",
+			"                                                3*4*5*6"
+		],
+		"mathematica": [
+			"facs[n_]:=If[n\u003c=1,{{}},Join@@Table[Map[Prepend[#,d]\u0026, Select[facs[n/d],Min@@#\u003e=d\u0026]],{d,Rest[Divisors[n]]}]];",
+			"Table[Length[Select[facs[n],Mean[#]==Median[#]\u0026]],{n,100}]"
+		],
+		"program": [
+			"(PARI)",
+			"median(lista) = if((#lista)%2, lista[(1+#lista)/2], (lista[#lista/2]+lista[1+(#lista/2)])/2);",
+			"A359909(n, m=n, facs=List([])) = if(1==n, (#facs\u003e0 \u0026\u0026 (median(facs)==(vecsum(Vec(facs))/#facs))), my(s=0, newfacs); fordiv(n, d, if((d\u003e1)\u0026\u0026(d\u003c=m), newfacs = List(facs); listput(newfacs,d); s += A359909(n/d, d, newfacs))); (s)); \\\\ _Antti Karttunen_, Jan 20 2025"
+		],
+		"xref": [
+			"The version for partitions is A240219, complement A359894.",
+			"These multisets are ranked by A359889.",
+			"The version for strict partitions is A359897.",
+			"The odd-length case is A359910.",
+			"The complement is counted by A359911.",
+			"A001055 counts factorizations.",
+			"A058398 counts partitions by mean, see also A008284, A327482.",
+			"A326622 counts factorizations with integer mean, strict A328966.",
+			"A359893 and A359901 count partitions by median, odd-length A359902.",
+			"Cf. A316313, A326567/A326568, A359906, A360005."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Jan 24 2023",
+		"ext": [
+			"More terms from _Antti Karttunen_, Jan 20 2025"
+		],
+		"references": 10,
+		"revision": 13,
+		"time": "2025-01-20T09:07:46-05:00",
+		"created": "2023-01-25T09:09:00-05:00"
+	},
+	{
+		"number": 194548,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,2,2,1,4,3,3,2,2,2,1,4,3,3,2,3,2,2,1,5,4,4,3,3,3,2,3,2,2,2,1,5,4,4,3,4,3,3,2,3,3,2,2,2,1,6,5,5,4,4,4,3,4,3,3,3,2,4,3,3,2,3,2,2,2,1,6,5,5,4,5,4,4,3,4,4,3,3,3,2,4,3,3,3,2,3,2,2,2,1",
+		"name": "Triangle read by rows: T(n,k) = number of parts in the k-th partition of n that does not contain 1 as a part, with partitions in lexicographic order.",
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A194548/b194548.txt\"\u003eRows n = 1..33, flattened\u003c/a\u003e",
+			"Tilman Piesk, \u003ca href=\"/A194602/a194602.txt\"\u003eTable\u003c/a\u003e for A194602, showing the non-one addends."
+		],
+		"example": [
+			"Written as a triangle:",
+			"  0;",
+			"  1;",
+			"  1;",
+			"  2,1;",
+			"  2,1;",
+			"  3,2,2,1;",
+			"  3,2,2,1;",
+			"  4,3,3,2,2,2,1;",
+			"  4,3,3,2,3,2,2,1;",
+			"  5,4,4,3,3,3,2,3,2,2,2,1;",
+			"  5,4,4,3,4,3,3,2,3,3,2,2,2,1;",
+			"  6,5,5,4,4,4,3,4,3,3,3,2,4,3,3,2,3,2,2,2,1;",
+			"  6,5,5,4,5,4,4,3,4,4,3,3,3,2,4,3,3,3,2,3,2,2,2,1;"
+		],
+		"maple": [
+			"T:= proc(n) local b, l;",
+			"      b:= proc(n, i, t)",
+			"            if n=0 then l:=l, t",
+			"          elif i\u003en then",
+			"          else b(n-i, i, t+1); b(n, i+1, t)",
+			"            fi",
+			"          end;",
+			"      if n\u003c2 then 0 else l:= NULL; b(n, 2, 0); l fi",
+			"    end:",
+			"seq(T(n), n=1..15);  # _Alois P. Heinz_, Dec 19 2011"
+		],
+		"mathematica": [
+			"T[n_] := Module[{b, l}, b[n0_, i_, t_] :=",
+			"     If[n0==0, l = Append[l, t],",
+			"     If[i\u003en0, , b[n0-i, i, t+1]; b[n0, i+1, t]]];",
+			"     If[n\u003c2, {0}, l = {}; b[n, 2, 0]; l]];",
+			"Table[T[n], {n, 1, 15}]  // Flatten (* _Jean-François Alcover_, Mar 05 2021, after _Alois P. Heinz_ *)"
+		],
+		"xref": [
+			"Row sums give A138135. Row n has length A187219(n).",
+			"Cf. A002865, A135010, A138121, A193173, A194546, A194547, A194549."
+		],
+		"keyword": "nonn,tabf",
+		"offset": "1,4",
+		"author": "_Omar E. Pol_, Dec 11 2011",
+		"ext": [
+			"More terms from _Alois P. Heinz_, Dec 19 2011"
+		],
+		"references": 9,
+		"revision": 31,
+		"time": "2021-03-05T07:49:17-05:00",
+		"created": "2011-12-22T21:38:45-05:00"
+	},
+	{
+		"number": 326189,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,4,1,3,1,3,4,2,1,4,2,2,4,3,1,3,1,5,4,2,2,4,1,2,3,4,1,5,1,3,7,2,1,5,2,3,4,3,1,5,4,4,6,2,1,4,1,2,6,6,3,5,1,3,6,3,1,5,1,2,4,3,2,4,1,5,8,2,1,6,4,2,4,4,1,8,4,3,9,2,3,6,1,3,6,4,1,5,1,4,7",
+		"name": "Number of distinct nonnegative integers that are reachable from n with some nonempty combination of transitions x -\u003e A032742(x) and x -\u003e A302042(x).",
+		"comment": [
+			"Number of distinct numbers \u003e 1 in the directed acyclic graph formed by edge relations x -\u003e A032742(x) and x -\u003e A302042(x), where n is the unique root of the graph."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A326189/b326189.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e"
+		],
+		"formula": [
+			"a(p) = 1 for all primes p.",
+			"a(n) \u003e= A326191(n) \u003e= max(A001222(n),A253557(n)) \u003e= min(A001222(n),A253557(n)) \u003e= A326190(n)."
+		],
+		"example": [
+			"The directed acyclic graph whose unique root is 153 (illustrated below), spans the following seven numbers [1, 5, 17, 25, 51, 75, 153], as A032742(153) = 51, A302042(153) = 75, A032742(51) = 17, A302042(51) = 25, A032742(75) = 25, A302042(75) = 15, A032742(25) = A302042(25) = 5, and A032742(17) = A302042(17) = A032742(5) = A302042(5) = 1. We exclude the root 153 from the count of numbers that are reached, thus a(153) = 6. (Equally, we can include 153, but exclude 1).",
+			".",
+			"        153",
+			"       /  \\",
+			"      /    \\",
+			"     51    75",
+			"     / \\  /  \\",
+			"    /   17    \\",
+			"    \\    |    /",
+			"     \\   1   /",
+			"      \\     /",
+			"       \\   /",
+			"        25",
+			"         |",
+			"         5",
+			"         |",
+			"         1"
+		],
+		"program": [
+			"(PARI)",
+			"up_to = 65537;",
+			"ordinal_transform(invec) = { my(om = Map(), outvec = vector(length(invec)), pt); for(i=1, length(invec), if(mapisdefined(om,invec[i]), pt = mapget(om, invec[i]), pt = 0); outvec[i] = (1+pt); mapput(om,invec[i],(1+pt))); outvec; };",
+			"A020639(n) = if(n\u003e1, if(n\u003en=factor(n, 0)[1, 1], n, factor(n)[1, 1]), 1); \\\\ From A020639",
+			"A032742(n) = (n/A020639(n));",
+			"v078898 = ordinal_transform(vector(up_to,n,A020639(n)));",
+			"A078898(n) = v078898[n];",
+			"A302042(n) = if((1==n)||isprime(n),1,my(c = A078898(n), p = prime(-1+primepi(A020639(n))+primepi(A020639(c))), d = A078898(c), k=0); while(d, k++; if((1==k)||(A020639(k)\u003e=p),d -= 1)); (k*p));",
+			"A326189aux(n,distvals) = if(1==n,distvals,my(newdistvals=setunion([n],distvals),a=A032742(n), b=A302042(n)); newdistvals = A326189aux(a,newdistvals); if(a==b,newdistvals, A326189aux(b,newdistvals)));",
+			"A326189(n) = length(A326189aux(n,Set([])));"
+		],
+		"xref": [
+			"Cf. A001222, A032742, A253557, A302042, A323888, A326075, A326139, A326190, A326191.",
+			"Cf. also A326196."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Antti Karttunen_, Aug 23 2019",
+		"references": 8,
+		"revision": 29,
+		"time": "2019-08-24T11:57:01-04:00",
+		"created": "2019-08-24T11:57:01-04:00"
+	},
+	{
+		"number": 122810,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,3,1,3,1,3,2,2,1,4,2,2,3,3,1,3,1,4,2,2,2,4,1,2,2,4,1,3,1,3,3,2,1,5,2,3,2,3,1,4,2,4,2,2,1,4,1,2,3,5,2,3,1,3,2,3,1,5,1,2,3,3,2,3,1,5,4,2,1,4,2,2,2,4,1,4,2,3,2,2,2,5,1,3,3,4,1,3,1,4,3",
+		"name": "Number of distinct prime factors of the smallest odd number with exactly n divisors.",
+		"comment": [
+			"a(n) = 1 iff n is prime."
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A122810/b122810.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e (terms 1..2000 from Hans Havermann using the b-file of A038547 provided by _Don Reble_)"
+		],
+		"formula": [
+			"a(n) = omega(A038547(n)), where omega(n) = A001221(n)."
+		],
+		"mathematica": [
+			"PrimeNu[Table[Select[Range[1, 532000, 2], DivisorSigma[0, #] == k + 1 \u0026, 1], {k, 0, 15}] // Flatten] (* _G. C. Greubel_, May 07 2017 *)"
+		],
+		"xref": [
+			"Cf. A001221, A038547, A122375."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Ray Chandler_, Sep 22 2006",
+		"ext": [
+			"Typo in A_number fixed by _Matthew Vandermast_, May 03 2014"
+		],
+		"references": 7,
+		"revision": 37,
+		"time": "2024-09-19T01:50:18-04:00",
+		"created": "2006-09-29T03:00:00-04:00"
+	},
+	{
+		"number": 8481,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,5,1,3,1,3,2,2,1,4,2,2,3,3,1,3,1,7,2,2,2,4,1,2,2,4,1,3,1,3,3,2,1,6,2,3,2,3,1,4,2,4,2,2,1,4,1,2,3,11,2,3,1,3,2,3,1,5,1,2,3,3,2,3,1,6,5,2,1,4,2,2,2",
+		"name": "If n = Product (p_j^k_j) then a(n) = Sum partition(k_j).",
+		"comment": [
+			"a(n) is a function of the prime signature of n (cf. A025487). - _Matthew Vandermast_, Jun 24 2012"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A008481/b008481.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e (first 10000 terms from Vincenzo Librandi)",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e."
+		],
+		"formula": [
+			"From _Antti Karttunen_, Aug 30 2018: (Start)",
+			"Additive with a(p^e) = A000041(e).",
+			"a(n) = A007814(A318312(n)). (End)",
+			"Sum_{k=1..n} a(k) ~ n * (log(log(n)) + B + C), where B is Mertens's constant (A077761) and C = Sum_{p prime} f(1/p) = 1.03089282973521424158..., where f(x) = -1 + (1-x) * Product_{k\u003e=1} (1 + x^k)/(1 - x^(2*k)). - _Amiram Eldar_, Sep 29 2023"
+		],
+		"maple": [
+			"a:= n-\u003e add(combinat[numbpart](i[2]), i=ifactors(n)[2]):",
+			"seq(a(n), n=1..100);  # _Alois P. Heinz_, Aug 30 2018"
+		],
+		"mathematica": [
+			"Prepend[ Array[ Plus @@ (PartitionsP /@ Last[ Transpose[ FactorInteger[ # ] ] ])\u0026, 100, 2 ], 0 ]",
+			"(* Alternative: *)",
+			"Array[Total[PartitionsP /@ FactorInteger[#][[All, -1]] - Boole[# == 1]] \u0026, 87] (* _Michael De Vlieger_, Sep 02 2018 *)"
+		],
+		"program": [
+			"(PARI) A008481(n) = vecsum(apply(e -\u003e numbpart(e),factor(n)[,2])); \\\\ _Antti Karttunen_, Aug 30 2018"
+		],
+		"xref": [
+			"Cf. A000041, A007814, A025487, A077761, A318312.",
+			"Differs from A318473 for the first time at n=32, where a(32)=7, while A318473(32)=8."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,4",
+		"author": "_Olivier Gérard_",
+		"ext": [
+			"Term a(1) corrected from 1 to 0 (for an empty sum) by _Antti Karttunen_, Aug 30 2018"
+		],
+		"references": 6,
+		"revision": 33,
+		"time": "2026-03-18T03:48:54-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 302037,
+		"data": "0,1,1,2,1,2,1,3,2,2,1,3,1,2,2,4,1,3,2,3,3,2,1,4,1,2,2,3,1,3,2,5,3,2,2,4,1,3,2,4,1,4,1,3,4,2,1,5,3,2,3,3,1,3,2,4,3,2,2,4,1,3,2,6,2,4,1,3,4,3,1,5,2,2,2,4,1,3,3,5,3,2,1,5,3,2,3,4,1,5,1,3,5,2,2,6,1,4,2,3,2,4,2,4,4",
+		"name": "A bigomega (A001222) analog  based on the Ludic sieve (A255127): a(1) = 0; for n \u003e 1, a(n) = 1 + a(A302032(n)).",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A302037/b302037.txt\"\u003eTable of n, a(n) for n = 1..32768\u003c/a\u003e",
+			"\u003ca href=\"/index/Si#sieve\"\u003eIndex entries for sequences generated by sieves\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1) = 0; for n \u003e 1, a(n) = 1 + a(A302032(n)).",
+			"a(n) = A000120(A269388(n)).",
+			"a(n) = A001222(A302026(n))."
+		],
+		"program": [
+			"(PARI)",
+			"\\\\ Assuming that A269379 and A269380 have been precomputed:",
+			"A302032(n) = if(1==n,n,my(k=0); while((n%2), n = A269380(n); k++); n = n/2; while(k\u003e0, n = A269379(n); k--); (n));",
+			"A302037(n) = if(1==n,0,1+A302037(A302032(n)));"
+		],
+		"xref": [
+			"Cf. A302026, A302032.",
+			"Cf. A003309 (gives the positions of terms \u003c= 1), A302038 (gives the positions of 2's).",
+			"Cf. A302031 (an omega-analog), A253557."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Antti Karttunen_, Apr 01 2018",
+		"references": 6,
+		"revision": 8,
+		"time": "2018-04-06T10:16:15-04:00",
+		"created": "2018-04-06T10:16:15-04:00"
+	}
+]

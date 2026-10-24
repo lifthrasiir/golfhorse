@@ -1,0 +1,89 @@
+[
+	{
+		"number": 29,
+		"id": "M0563 N0202",
+		"data": "1,2,3,4,6,8,13,18,30,46,78,126,224,380,687,1224,2250,4112,7685,14310,27012,50964,96909,184410,352698,675188,1296858,2493726,4806078,9272780,17920860,34669602,67159050,130216124,252745368,490984488,954637558,1857545300",
+		"name": "Number of necklaces with n beads of 2 colors, allowing turning over (these are also called bracelets).",
+		"comment": [
+			"\"Necklaces with turning over allowed\" are usually called bracelets. - _Joerg Arndt_, Jun 10 2016"
+		],
+		"reference": [
+			"J. L. Fisher, Application-Oriented Algebra (1977), ISBN 0-7002-2504-8, circa p. 215.",
+			"Martin Gardner, \"New Mathematical Diversions from Scientific American\" (Simon and Schuster, New York, 1966), pages 245-246.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"N. Zagaglia Salvi, Ordered partitions and colourings of cycles and necklaces, Bull. Inst. Combin. Appl., 27 (1999), 37-40."
+		],
+		"link": [
+			"N. J. A. Sloane, \u003ca href=\"/A000029/b000029.txt\"\u003eTable of n, a(n) for n = 0..300\u003c/a\u003e",
+			"Hoda Abbasizanjani and Oliver Kullmann, \u003ca href=\"https://arxiv.org/abs/2003.03639\"\u003eClassification of minimally unsatisfiable 2-CNFs\u003c/a\u003e, arXiv:2003.03639 [cs.DM], 2020.",
+			"Joerg Arndt, \u003ca href=\"http://www.jjj.de/fxt/#fxtbook\"\u003eMatters Computational (The Fxtbook)\u003c/a\u003e, p. 151",
+			"Henry Bottomley, \u003ca href=\"/A000029/a000029.gif\"\u003eIllustration of initial terms\u003c/a\u003e",
+			"Emanuele Brugnoli, \u003ca href=\"https://dx.doi.org/10.1002/jcd.21558\"\u003eEnumerating the Walecki-Type Hamiltonian Cycle Systems\u003c/a\u003e, Journal of Combinatorial Designs, Volume 25, Issue 11, November 2017, pp. 481-493.",
+			"P. J. Cameron, \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/VOL3/groups.html\"\u003eSequences realized by oligomorphic permutation groups\u003c/a\u003e, J. Integ. Seqs. Vol. 3 (2000), #00.1.5.",
+			"Vladimir Dotsenko and Irvin Roy Hentzel, \u003ca href=\"https://arxiv.org/abs/2507.00437\"\u003eOn the conjecture of Kashuba and Mathieu about free Jordan algebras\u003c/a\u003e, arXiv:2507.00437 [math.RA], 2025. See p. 14.",
+			"S. N. Ethier and J. Lee, \u003ca href=\"https://arxiv.org/abs/1202.2609\"\u003eParrondo games with spatial dependence\u003c/a\u003e, arXiv preprint arXiv:1202.2609 [math.PR], 2012. - From _N. J. A. Sloane_, Jun 10 2012",
+			"S. N. Ethier and J. Lee, \u003ca href=\"https://doi.org/10.1142/S0219477512500307\"\u003eParrondo games with spatial dependence II\u003c/a\u003e, Fluctuation and Noise Letters 11 (4) (2012), 1250030.",
+			"S. N. Ethier, \u003ca href=\"https://arxiv.org/abs/1301.2352\"\u003eCounting toroidal binary arrays\u003c/a\u003e, arXiv preprint arXiv:1301.2352 [math.CO], 2013.",
+			"S. N. Ethier, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL16/Ethier/ethier2.html\"\u003eCounting toroidal binary arrays\u003c/a\u003e, Journal of Integer Sequences 16 (2013), Article 13.4.7.",
+			"N. J. Fine, \u003ca href=\"http://projecteuclid.org/euclid.ijm/1255381350\"\u003eClasses of periodic sequences\u003c/a\u003e, Illinois J. Math., 2 (1958), 285-302.",
+			"E. N. Gilbert and J. Riordan, \u003ca href=\"http://projecteuclid.org/euclid.ijm/1255631587\"\u003eSymmetry types of periodic sequences\u003c/a\u003e, Illinois J. Math., 5 (1961), 657-665.",
+			"Jurij Kovič, \u003ca href=\"https://doi.org/10.26493/1855-3974.997.7ef\"\u003eRegular polygonal systems\u003c/a\u003e, Ars Mathematica Contemporanea (2019) Vol. 16, No. 2, 157-171.",
+			"Jia Liu, L. Lalouat, E. Drouard, and R. Orobtchouk, \u003ca href=\"https://doi.org/10.1364/OE.24.001133\"\u003eBinary coded patterns for photon control using necklace problem concept\u003c/a\u003e, Optics Express Vol. 24, Issue 2, pp. 1133-1142 (2016).",
+			"Frank Ruskey, \u003ca href=\"http://combos.org/necklace\"\u003eNecklaces, Lyndon words, De Bruijn sequences, etc.\u003c/a\u003e",
+			"Frank Ruskey, \u003ca href=\"/A000011/a000011.pdf\"\u003eNecklaces, Lyndon words, De Bruijn sequences, etc.\u003c/a\u003e [Cached copy, with permission, pdf format only]",
+			"Zhe Sun, T. Suenaga, P. Sarkar, S. Sato, M. Kotani, and H. Isobe, \u003ca href=\"https://doi.org/10.1073/pnas.1606530113\"\u003eStereoisomerism, crystal structures, and dynamics of belt-shaped cyclonaphthylenes\u003c/a\u003e, Proc. Nat. Acad. Sci. USA, vol. 113 no. 29, pp. 8109-8114, doi: 10.1073/pnas.1606530113.",
+			"James Tilley, Stan Wagon, and Eric Weisstein, \u003ca href=\"https://arxiv.org/abs/2409.11249\"\u003eA Catalog of Facially Complete Graphs\u003c/a\u003e, arXiv:2409.11249 [math.CO], 2024. See p. 11.",
+			"A. M. Uludag, A. Zeytin and M. Durmus, \u003ca href=\"http://math.gsu.edu.tr/uludag/CHARKSANDDESSINS.pdf\"\u003eBinary Quadratic Forms as Dessins\u003c/a\u003e, 2012. - From _N. J. A. Sloane_, Dec 31 2012",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/e.html\"\u003ee\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Necklace.html\"\u003eNecklace\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Br#bracelets\"\u003eIndex entries for sequences related to bracelets\u003c/a\u003e",
+			"\u003ca href=\"/index/Ne#necklaces\"\u003eIndex entries for sequences related to necklaces\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = Sum_{d divides n} phi(d)*2^(n/d)/(2*n) + either 2^((n - 1)/2) if n odd or 2^(n/2 - 1) + 2^(n/2 - 2) if n even.",
+			"G.f.: (1 - Sum_{n\u003e=1} phi(n)*log(1 - 2*x^n)/n + (1 + x)^2/(1 - 2*x^2))/2. - _Herbert Kociemba_, Nov 02 2016",
+			"Equals (A000031 + A164090) / 2 = A000031 - A059076 = A059076 + A164090. - _Robert A. Russell_, Sep 24 2018",
+			"From _Richard L. Ollerton_, May 04 2021: (Start)",
+			"a(0) = 1; a(n) = Sum_{k=1..n} 2^gcd(n,k)/(2*n) + either 2^((n - 1)/2) if n odd or 2^(n/2 - 1) + 2^(n/2 - 2) if n even.",
+			"a(0) = 1; a(n) = A000031(n)/2 + (2^floor((n+1)/2) + 2^ceiling((n+1)/2))/4. See A051137. (End)"
+		],
+		"example": [
+			"For n=2, the three bracelets are AA, AB, and BB. For n=3, the four bracelets are AAA, AAB, ABB, and BBB. - _Robert A. Russell_, Sep 24 2018"
+		],
+		"maple": [
+			"with(numtheory): A000029 := proc(n) local d,s; if n = 0 then return 1 else if n mod 2 = 1 then s := 2^((n-1)/2) else s := 2^(n/2-2)+2^(n/2-1) fi; for d in divisors(n) do s := s+phi(d)*2^(n/d)/(2*n) od; return s; fi end:"
+		],
+		"mathematica": [
+			"a[0] := 1; a[n_] := Fold[#1 + EulerPhi[#2]2^(n/#2)/(2n) \u0026, If[OddQ[n], 2^((n - 1)/2), 2^(n/2 - 1) + 2^(n/2 - 2)], Divisors[n]]",
+			"(* Alternative: *)",
+			"mx=40;CoefficientList[Series[(1-Sum[ EulerPhi[n]*Log[1-2*x^n]/n,{n,mx}]+(1+x)^2/(1-2*x^2))/2,{x,0,mx}],x] (* _Herbert Kociemba_, Nov 02 2016 *)",
+			"(* Alternative: *)",
+			"a[0] = 1; a[n_] := (1/4)*(Mod[n, 2] + 3)*2^Quotient[n, 2] + DivisorSum[n, EulerPhi[#]*2^(n/#)\u0026]/(2*n); Array[a, 36, 0] (* _Jean-François Alcover_, Nov 05 2017 *)"
+		],
+		"program": [
+			"(PARI) a(n)=if(n\u003c1,!n,(n%2+3)/4*2^(n\\2)+sumdiv(n,d,eulerphi(n/d)*2^d)/2/n)",
+			"(Python)",
+			"from sympy import divisors, totient",
+			"def a(n):",
+			"    return 1 if n\u003c1 else ((2**(n//2+1) if n%2 else 3*2**(n//2-1)) + sum(totient(n//d)*2**d for d in divisors(n))//n)//2",
+			"print([a(n) for n in range(51)]) # _Indranil Ghosh_, Apr 23 2017"
+		],
+		"xref": [
+			"Row sums of triangle in A052307, second column of A081720, column 2 of A051137.",
+			"Cf. A000011, A000013, A000031 (turning over not allowed), A001371 (primitive necklaces), A059076, A164090.",
+			"Cf. A000031, A051137."
+		],
+		"keyword": "nonn,easy,nice,core,changed",
+		"offset": "0,2",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _Christian G. Bower_"
+		],
+		"references": 44,
+		"revision": 177,
+		"time": "2026-10-14T14:38:03-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	}
+]

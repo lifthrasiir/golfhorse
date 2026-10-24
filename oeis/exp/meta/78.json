@@ -1,0 +1,415 @@
+[
+	{
+		"number": 70939,
+		"data": "1,1,2,2,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7",
+		"name": "Length of binary representation of n.",
+		"comment": [
+			"Zero is assumed to be represented as 0.",
+			"For n\u003e1, n appears 2^(n-1) times. - _Lekraj Beedassy_, Apr 12 2006",
+			"a(n) is the permanent of the n X n 0-1 matrix whose (i,j) entry is 1 iff i=1 or i=j or i=2*j. For example, a(4)=3 is per([[1, 1, 1, 1], [1, 1, 0, 0], [0, 0, 1, 0], [0, 1, 0, 1]]). - _David Callan_, Jun 07 2006",
+			"a(n) is the number of different contiguous palindromic bit patterns in the binary representation of n; for examples, for 5=101_2 the bit patterns are 0, 1, 101; for 7=111_2 the corresponding patterns are 1, 11, 111; for 13=1101_2 the patterns are 0, 1, 11, 101. - _Hieronymus Fischer_, Mar 13 2012",
+			"A103586(n) = a(n + a(n)); a(A214489(n)) = A103586(A214489(n)). - _Reinhard Zumkeller_, Jul 21 2012",
+			"Number of divisors of 2^n that are \u003c= n. - _Clark Kimberling_, Apr 21 2019",
+			"Maximum number of guesses in the \"Guess a Number\" game given a range from 1 to n, including the final guess identifying the unknown number, assuming optimal game play. Also, a(24) = 5 corresponds to the worst-case scenario outcome for optimal play in the game \"Guess Who\". - _David Consiglio, Jr._, Nov 18 2025",
+			"The least cardinality for which there exists a multiset of natural numbers such that for each 0 \u003c= k \u003c= n there is a subset that sums to k. - _Johann Peters_, Dec 22 2025"
+		],
+		"reference": [
+			"G. Everest, A. van der Poorten, I. Shparlinski and T. Ward, Recurrence Sequences, Amer. Math. Soc., 2003; see esp. p. 255.",
+			"L. Levine, Fractal sequences and restricted Nim, Ars Combin. 80 (2006), 113-127."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A070939/b070939.txt\"\u003eTable of n, a(n) for n = 0..1024\u003c/a\u003e",
+			"K. Hessami Pilehrood, and T. Hessami Pilehrood, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL13/Pilehrood/pilehrood2.html\"\u003eVacca-Type Series for Values of the Generalized Euler Constant Function and its Derivative\u003c/a\u003e, J. Integer Sequences, 13 (2010), #10.7.3.",
+			"L. Levine, \u003ca href=\"https://arxiv.org/abs/math/0409408\"\u003eFractal sequences and restricted Nim\u003c/a\u003e, arXiv:math/0409408 [math.CO], 2004.",
+			"Ralf Stephan, \u003ca href=\"/somedcgf.html\"\u003eSome divide-and-conquer sequences ...\u003c/a\u003e",
+			"Ralf Stephan, \u003ca href=\"/A079944/a079944.ps\"\u003eTable of generating functions\u003c/a\u003e",
+			"Ralf Stephan, \u003ca href=\"https://arxiv.org/abs/math/0307027\"\u003eDivide-and-conquer generating functions. I. Elementary sequences\u003c/a\u003e, arXiv:math/0307027 [math.CO], 2003.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Bi#binary\"\u003eIndex entries for sequences related to binary expansion of n\u003c/a\u003e"
+		],
+		"formula": [
+			"a(0) = 1; for n \u003e= 1, a(n) = 1 + floor(log_2(n)) = 1 + A000523(n).",
+			"G.f.: 1 + 1/(1-x) * Sum(k\u003e=0, x^2^k). - _Ralf Stephan_, Apr 12 2002",
+			"a(0)=1, a(1)=1 and a(n) = 1+a(floor(n/2)). - _Benoit Cloitre_, Dec 02 2003",
+			"a(n) = A000120(n) + A023416(n). - _Lekraj Beedassy_, Apr 12 2006",
+			"a(2^m + k) = m + 1, m \u003e= 0, 0 \u003c= k \u003c 2^m. - _Yosu Yurramendi_, Mar 14 2017",
+			"a(n) = A113473(n) if n\u003e0.",
+			"a(n) = A001855(n+1) - A296349(n) + 1. - _L. Edson Jeffery_, May 06 2026 [corrected by _Falk Hüffner_, Jun 14 2026]"
+		],
+		"example": [
+			"8 = 1000 in binary has length 4."
+		],
+		"maple": [
+			"A070939 := n -\u003e `if`(n=0, 1, ilog2(2*n)):",
+			"seq(A070939(n), n=0..104); # revised by _Peter Luschny_, Aug 10 2017"
+		],
+		"mathematica": [
+			"Table[Length[IntegerDigits[n, 2]], {n, 0, 50}] (* _Stefan Steinerberger_, Apr 01 2006 *)",
+			"(* Alternative: *)",
+			"Join[{1},IntegerLength[Range[110],2]] (* _Harvey P. Dale_, Aug 18 2013 *)",
+			"(* Alternative: *)",
+			"a[ n_] := If[ n \u003c 1, Boole[n == 0], BitLength[n]]; (* _Michael Somos_, Jul 10 2018 *)"
+		],
+		"program": [
+			"(Magma) A070939:=func\u003c n | n eq 0 select 1 else #Intseq(n, 2) \u003e; [ A070939(n): n in [0..104] ]; // _Klaus Brockhaus_, Jan 13 2011",
+			"(PARI) {a(n) = if( n\u003c1, n==0, #binary(n))} /* _Michael Somos_, Aug 31 2012 */",
+			"(PARI) apply( {A070939(n)=exponent(n+!n)+1}, [0..99]) \\\\ works for negative n and is much faster than the above. - _M. F. Hasler_, Jan 04 2014, updated Feb 29 2020",
+			"(Haskell)",
+			"a070939 n = if n \u003c 2 then 1 else a070939 (n `div` 2) + 1",
+			"a070939_list = 1 : 1 : l [1] where",
+			"   l bs = bs' ++ l bs' where bs' = map (+ 1) (bs ++ bs)",
+			"-- _Reinhard Zumkeller_, Jul 19 2012, Jun 07 2011",
+			"(SageMath)",
+			"def A070939(n) : return (2*n).exact_log(2) if n != 0 else 1",
+			"[A070939(n) for n in range(100)] # _Peter Luschny_, Aug 08 2012",
+			"(Python)",
+			"def a(n): return len(bin(n)[2:])",
+			"print([a(n) for n in range(105)]) # _Michael S. Branicky_, Jan 01 2021",
+			"(Python)",
+			"def A070939(n): return 1 if n == 0 else n.bit_length() # _Chai Wah Wu_, May 12 2022"
+		],
+		"xref": [
+			"Cf. A070940, A070941, A001511, A000523.",
+			"A029837(n+1) gives the length of binary representation of n without the leading zeros (i.e., when zero is represented as the empty sequence). For n \u003e 0 this is equal to a(n).",
+			"This is Guy Steele's sequence GS(4, 4) (see A135416).",
+			"Cf. A000120, A007088, A023416, A059015, A113473.",
+			"Cf. A083652 (partial sums).",
+			"Cf. A001855, A296349."
+		],
+		"keyword": "nonn,easy,nice,core",
+		"offset": "0,3",
+		"author": "_N. J. A. Sloane_, May 18 2002",
+		"ext": [
+			"a(4) corrected by _Antti Karttunen_, Feb 28 2003"
+		],
+		"references": 928,
+		"revision": 141,
+		"time": "2026-06-15T00:46:17-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 71626,
+		"data": "0,1,1,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,8,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11",
+		"name": "Number of distinct exponents in the prime factorization of n!.",
+		"comment": [
+			"Erdős proved that there exist two constants c1, c2 \u003e 0 such that c1 (n / log(n))^(1/2) \u003c a(n) \u003c c2 (n / log(n))^(1/2). - _Carlo Sanna_, May 28 2019",
+			"R. Heyman and R. Miraj proved that the cardinality of the set { floor(n/p) : p \u003c= n, p prime } is same as the number of distinct exponents in the prime factorization of n!. - _Md Rahil Miraj_, Apr 05 2024"
+		],
+		"link": [
+			"David A. Corneth, \u003ca href=\"/A071626/b071626.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Thomas Bloom, \u003ca href=\"https://www.erdosproblems.com/912\"\u003eProblem 912\u003c/a\u003e, Erdős Problems. See Terence Tao's Aug 31 2025 \u003ca href=\"https://www.erdosproblems.com/forum/thread/912\"\u003ecomment\u003c/a\u003e.",
+			"Paul Erdős, \u003ca href=\"https://users.renyi.hu/~p_erdos/1982-08.pdf\"\u003eMiscellaneous problems in number theory\u003c/a\u003e, Proceedings of the Eleventh Manitoba Conference on Numerical Mathematics and Computing (Winnipeg, Man., 1981), Congressus Numerantium 34 (1982), 25-45.",
+			"Erdős problems database contributors, \u003ca href=\"https://github.com/teorth/erdosproblems/blob/main/README.md#table\"\u003eErdős problem database\u003c/a\u003e, see no. 912.",
+			"Mikhail R. Gabdullin and Vitalii V. Iudelevich, \u003ca href=\"https://arxiv.org/abs/2609.25341\"\u003eDistinct exponents in the prime factorization\u003c/a\u003e, arXiv preprint (2026).",
+			"Randell Heyman and Md Rahil Miraj, \u003ca href=\"https://arxiv.org/abs/2309.16072\"\u003eOn some floor function sets\u003c/a\u003e, arXiv:2309.16072 [math.NT], 2023-2024.",
+			"Carlo Sanna, \u003ca href=\"https://arxiv.org/abs/1902.09224\"\u003eOn the number of distinct exponents in the prime factorization of an integer\u003c/a\u003e, Proceedings of the Indian Academy of Sciences 130 (2020), article 27."
+		],
+		"formula": [
+			"a(n) = A071625(n!) = A323023(n!,3). - _Gus Wiseman_, May 15 2019"
+		],
+		"example": [
+			"n=7: 7! = 5040 = 2*2*2*2*3*3*5*7; three different exponents arise: 4, 2 and 1; a(7)=3.",
+			"n=7: { floor(7/p) : p \u003c= 7, p prime } = {3,2,1}. So, its cardinality is 3. - _Md Rahil Miraj_, Apr 05 2024"
+		],
+		"mathematica": [
+			"ffi[x_] := Flatten[FactorInteger[x]] lf[x_] := Length[FactorInteger[x]] ep[x_] := Table[Part[ffi[x], 2*w], {w, 1, lf[x]}] Table[Length[Union[ep[w! ]]], {w, 1, 100}]",
+			"Table[Length[Union[Last/@If[n==1,{},FactorInteger[n!]]]],{n,30}] (* _Gus Wiseman_, May 15 2019 *)"
+		],
+		"program": [
+			"(PARI) a(n) = #Set(factor(n!)[, 2]); \\\\ _Michel Marcus_, Sep 05 2017"
+		],
+		"xref": [
+			"Cf. A051903, A051904, A071625, A240751.",
+			"Cf. A000142, A001221, A001222, A011371, A022559, A076934, A115627, A135291.",
+			"Cf. A325272, A325273, A325276, A325508."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,4",
+		"author": "_Labos Elemer_, May 29 2002",
+		"references": 40,
+		"revision": 60,
+		"time": "2026-09-25T08:45:21-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 91194,
+		"data": "0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,7,7,8,8,8,8,8,8,9,9,9,9,9,9,10,10,11,11,11,11,12,12,12,12,12,12,13,13,13,13,14,14,15,15,15,15,15,15,16,16,17,17,17,17,18,18,18",
+		"name": "Number of abundant numbers \u003c= n.",
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A091194/b091194.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Marc Deléglise, \u003ca href=\"http://projecteuclid.org/euclid.em/1048515661\"\u003eBounds for the density of abundant integers\u003c/a\u003e, Experiment. Math. Volume 7, Issue 2 (1998), 137-143.",
+			"Charles R. Wall, Phillip L. Crews and Donald B. Johnson, \u003ca href=\"https://doi.org/10.1090/S0025-5718-1972-0327700-7\"\u003eDensity bounds for the sum of divisors function\u003c/a\u003e, Math. Comp. 26 (1972), 773-777.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/AbundantNumber.html\"\u003eAbundant Number\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) ~ c*n, where c = 0.247619... is the asymptotic density of the abundant numbers (A302991). - _Amiram Eldar_, Mar 21 2021"
+		],
+		"mathematica": [
+			"A091194[1]=0; A091194[n_]:=A091194[n]=A091194[n-1]+Boole[DivisorSigma[1,n]\u003e2n];",
+			"(* Recursive expression with data kept in memory; _Enrique Pérez Herrero_, Aug 14 2010 *)"
+		],
+		"program": [
+			"(PARI) a(n) = sum(k=1, n, sigma(k)/k \u003e 2); \\\\ _Michel Marcus_, Apr 02 2015",
+			"(Magma) [#[k:k in [1..n]| DivisorSigma(1,k) gt 2*k]:n in [1..90]]; // _Marius A. Burtea_, Nov 06 2019"
+		],
+		"xref": [
+			"Partial sums of A294937.",
+			"Cf. A005101, A091195, A256562, A302991."
+		],
+		"keyword": "nonn",
+		"offset": "1,18",
+		"author": "_Reinhard Zumkeller_, Dec 27 2003",
+		"references": 12,
+		"revision": 25,
+		"time": "2026-05-30T16:40:11-04:00",
+		"created": "2004-02-19T03:00:00-05:00"
+	},
+	{
+		"number": 103128,
+		"data": "1,1,2,2,3,3,3,3,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12",
+		"name": "a(n) = floor(sqrt(2n-1)).",
+		"comment": [
+			"n appears 2 * ceiling(n/2) times."
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A103128/b103128.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"From _Robert Israel_, Sep 12 2016: (Start)",
+			"a(n+1) = a(n)+1 for n in A007590, otherwise a(n+1) = a(n).",
+			"G.f.: x*Theta3(x^2)/(2*(1-x)) + sqrt(x)*Theta2(x^2)/(2*(1-x)) - x/(2*(1-x)), where Theta2 and Theta3 are Jacobi Theta functions. (End)"
+		],
+		"maple": [
+			"seq(floor(sqrt(2*n-1)), n=1..100); # _Robert Israel_, Sep 12 2016"
+		],
+		"mathematica": [
+			"Table[Floor[Sqrt[2n-1]],{n,100}] (* _Mohammad K. Azarian_, Jun 15 2016 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a103128 = a000196 . (subtract 1) . (* 2)",
+			"-- _Reinhard Zumkeller_, Feb 12 2012",
+			"(Python)",
+			"from math import isqrt",
+			"def A103128(n): return isqrt((n\u003c\u003c1)-1) # _Chai Wah Wu_, Oct 29 2025"
+		],
+		"xref": [
+			"Cf. A172471, A000196, A005408, A007590."
+		],
+		"keyword": "easy,nonn",
+		"offset": "1,3",
+		"author": "_Giovanni Teofilatto_, Mar 17 2005",
+		"ext": [
+			"Edited by _Franklin T. Adams-Watters_, Apr 20 2010",
+			"New name from _Wesley Ivan Hurt_, Nov 26 2020"
+		],
+		"references": 10,
+		"revision": 30,
+		"time": "2025-10-29T15:43:21-04:00",
+		"created": "2005-04-09T03:00:00-04:00"
+	},
+	{
+		"number": 268708,
+		"data": "0,1,1,2,2,3,3,3,3,4,4,4,4,4,4,5,5,6,6,6,7,7,7,7,8,8,8,8,8,8,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,12,12,12,12,12,12,13,13,13,13,13,13,14,14,14,14,14,14,15,15,15,15,15,16,16,16,16,16,16,16,17,17,17,17,17,17,17,17,18",
+		"name": "Number of iterations of A268395 needed to reach zero: a(0) = 0, for n \u003e= 1, a(n) = 1 + a(A268395(n)).",
+		"comment": [
+			"Set k = n, take the k-th Xfactorial A048631(k) and find what is the maximum exponent h so that polynomial (X+1)^h still divides it (over GF(2), this can be computed with A268389, maybe also more directly). Set this h as a new value of k, and repeat. a(n) tells how many steps are needed before zero is reached.",
+			"Note that so far it is just an empirical observation that A268672(n) \u003e 0 for all n \u003e 0."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A268708/b268708.txt\"\u003eTable of n, a(n) for n = 0..65537\u003c/a\u003e"
+		],
+		"formula": [
+			"a(0) = 0, for n \u003e= 1, a(n) = 1 + a(A268395(n))."
+		],
+		"program": [
+			"(Scheme) ;; With memoization-macro definec.",
+			"(definec (A268708 n) (if (zero? n) 0 (+ 1 (A268708 (A268395 n)))))"
+		],
+		"xref": [
+			"Cf. A048631, A268389, A268395, A268672.",
+			"Cf. also A268709, A268710."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_Antti Karttunen_, Feb 11 2016",
+		"references": 5,
+		"revision": 14,
+		"time": "2025-09-11T18:27:22-04:00",
+		"created": "2016-02-13T23:17:20-05:00"
+	},
+	{
+		"number": 347643,
+		"data": "1,1,2,2,3,3,3,3,4,4,4,4,4,4,4,3,5,4,5,4,5,4,4,3,5,4,5,5,5,4,6,4,8,5,7,4,7,3,6,4,6,4,6,4,6,5,6,3,8,4,8,4,6,3,9,3,7,4,6,3,8,4,7,4,8,3,9,3,8,5,7,3,10,4,8,6",
+		"name": "Number of partitions of n into at most 2 prime powers (including 1).",
+		"xref": [
+			"Cf. A000961, A023893, A071330, A347644, A347645, A347646, A347647."
+		],
+		"keyword": "nonn",
+		"offset": "0,3",
+		"author": "_Ilya Gutkovskiy_, Sep 09 2021",
+		"references": 5,
+		"revision": 5,
+		"time": "2021-09-09T15:58:07-04:00",
+		"created": "2021-09-09T15:58:07-04:00"
+	},
+	{
+		"number": 359121,
+		"data": "0,0,1,1,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,8,8,8,8,8,8,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,12,12,12,12",
+		"name": "a(n) = number of terms of A068811 that are \u003c= n.",
+		"comment": [
+			"This is to A068811 as pi = A000720 is to the primes."
+		],
+		"link": [
+			"Michael De Vlieger, \u003ca href=\"/A359121/b359121.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"A068811 begins 3, 5, 7, ..., so the present sequence begins 0, 0, 1, 1, 2, 2, 3, ..., with an increment as each term of A068811 is reached."
+		],
+		"mathematica": [
+			"c = 0; Reap[Do[If[AllTrue[{n, 10^(1 + Floor@ Log10[n]) - n}, PrimeQ], c++]; Sow[c], {n, 86}]][[-1, -1]] (* _Michael De Vlieger_, Dec 18 2022 *)"
+		],
+		"xref": [
+			"Cf. A000720, A068811."
+		],
+		"keyword": "nonn",
+		"offset": "1,5",
+		"author": "_N. J. A. Sloane_, Dec 18 2022",
+		"references": 4,
+		"revision": 7,
+		"time": "2022-12-18T20:04:28-05:00",
+		"created": "2022-12-18T20:04:28-05:00"
+	},
+	{
+		"number": 112751,
+		"data": "1,1,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10",
+		"name": "Number of numbers of the form 3^i*5^j that are less than or equal to n.",
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A112751/b112751.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"From _Ridouane Oudra_, Oct 26 2025: (Start)",
+			"a(n) = Card({k | A003593(k)\u003c=n}).",
+			"a(n) = Sum_{k=1..n} mu(15*k)*floor(n/k).",
+			"a(n) = Sum_{k=1..n} (floor(15^k/k) - floor((15^k-1)/k)).",
+			"a(n) = Sum_{k=0..floor(log_3(n))} (floor(log_5(n/3^k)) + 1).",
+			"Asymptotically: a(n) ~ c*log(3*n)*log(5*n), where c = 1/(2*log(3)*log(5)). (End)"
+		],
+		"maple": [
+			"seq(add(numtheory[mobius](15*k)*floor(n/k), k=1..n), n=1..100); # _Ridouane Oudra_, Oct 26 2025"
+		],
+		"mathematica": [
+			"Accumulate[Table[Boole[n == Times @@ ({3, 5}^IntegerExponent[n, {3, 5}])], {n, 1, 100}]] (* _Amiram Eldar_, May 04 2025 *)"
+		],
+		"program": [
+			"(Magma) [\u0026+[MoebiusMu(15*k)*Floor(n/k):k in [1..n]]: n in [1..97]]; // _Marius A. Burtea_, Jul 30 2019",
+			"(Python)",
+			"from sympy import integer_log",
+			"def A112751(n): return sum(integer_log(n//5**i,3)[0]+1 for i in range(integer_log(n,5)[0]+1)) # _Chai Wah Wu_, Jan 28 2026"
+		],
+		"xref": [
+			"Cf. A003593, A008683, A071520."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Reinhard Zumkeller_, Sep 18 2005",
+		"references": 3,
+		"revision": 60,
+		"time": "2026-08-08T08:25:47-04:00",
+		"created": "2006-01-24T03:00:00-05:00"
+	},
+	{
+		"number": 334233,
+		"data": "0,1,1,2,2,3,3,3,3,4,4,4,4,5,5,6,6,7,7,7,7,6,6,5,5,5,5,6,6,7,7,7,7,8,8,8,8,9,9,10,10,10,10,9,9,8,8,8,8,9,9,10,10,11,11,11,11,12,12,12,12,13,13,14,14,15,15,15,15,14,14,13,13,13,13,14,14",
+		"name": "a(n) is the X-coordinate of the point at n steps forward from the origin along the H-order curve defined in A334232; sequence A334234 gives Y-coordinates.",
+		"link": [
+			"Rémy Sigrist, \u003ca href=\"/A334233/b334233.txt\"\u003eTable of n, a(n) for n = 0..8193\u003c/a\u003e",
+			"Rémy Sigrist, \u003ca href=\"/A334233/a334233.gp.txt\"\u003ePARI program for A334233\u003c/a\u003e",
+			"\u003ca href=\"/index/Con#coordinates_2D_curves\"\u003eIndex entries for sequences related to coordinates of 2D curves\u003c/a\u003e"
+		],
+		"formula": [
+			"A334232(A334234(n), a(n)) = n."
+		],
+		"example": [
+			"The \"forward\" branch of H-order curve starting from the origin is as follows:",
+			"    7|                                      32",
+			"     |                                       |",
+			"    6|                                      31",
+			"     |                                       |",
+			"    5|                            26...27   30",
+			"     |                             |    |    |",
+			"    4|                            25   28...29",
+			"     |                             |",
+			"    3|                   8....9   24   21...20",
+			"     |                   |    |    |    |    |",
+			"    2|                   7   10   23...22   19",
+			"     |                   |    |              |",
+			"    1|         2....3    6   11   14...15   18",
+			"     |         |    |    |    |    |    |    |",
+			"    0|    0....1    4....5   12...13   16...17",
+			"  ---+----------------------------------------",
+			"  y/x|    0    1    2    3    4    5    6    7",
+			"- hence a(9) = a(10) = a(11) = a(12) = 4."
+		],
+		"program": [
+			"(PARI) See Links section."
+		],
+		"xref": [
+			"Cf. A334232, A334234."
+		],
+		"keyword": "nonn",
+		"offset": "0,4",
+		"author": "_Rémy Sigrist_, Apr 20 2020",
+		"references": 3,
+		"revision": 11,
+		"time": "2025-05-06T11:20:57-04:00",
+		"created": "2020-04-21T09:15:22-04:00"
+	},
+	{
+		"number": 334235,
+		"data": "0,0,0,0,1,1,2,2,2,2,1,1,0,0,0,0,1,1,2,2,3,3,3,3,4,4,4,4,5,5,6,6,6,6,5,5,4,4,4,4,3,3,3,3,2,2,1,1,0,0,0,0,1,1,2,2,2,2,1,1,0,0,0,0,1,1,2,2,3,3,3,3,4,4,4,4,5,5,6,6,7,7,7,7,6,6,5",
+		"name": "a(n) is the X-coordinate of the point at n steps backward from the origin along the H-order curve defined in A334232; sequence A334236 gives Y-coordinates.",
+		"link": [
+			"Rémy Sigrist, \u003ca href=\"/A334235/b334235.txt\"\u003eTable of n, a(n) for n = 0..8192\u003c/a\u003e",
+			"Rémy Sigrist, \u003ca href=\"/A334235/a334235.gp.txt\"\u003ePARI program for A334235\u003c/a\u003e",
+			"\u003ca href=\"/index/Con#coordinates_2D_curves\"\u003eIndex entries for sequences related to coordinates of 2D curves\u003c/a\u003e"
+		],
+		"formula": [
+			"A334232(A334236(n), a(n)) = -n."
+		],
+		"example": [
+			"The \"backward\" branch of H-order curve starting from the origin is as follows:",
+			"    7|  -15..-16  -19..-20  -27..-28  -31",
+			"     |    |    |    |    |    |    |    |",
+			"    6|  -14  -17..-18  -21  -26  -29..-30",
+			"     |    |              |    |",
+			"    5|  -13  -10...-9  -22  -25",
+			"     |    |    |    |    |    |",
+			"    4|  -12..-11   -8  -23..-24",
+			"     |              |",
+			"    3|   -3...-4   -7",
+			"     |    |    |    |",
+			"    2|   -2   -5...-6",
+			"     |    |",
+			"    1|   -1",
+			"     |    |",
+			"    0|    0",
+			"  ---+----------------------------------------",
+			"  y/x|    0    1    2    3    4    5    6    7",
+			"- hence a(24) = a(25) = a(26) = a(27) = 4."
+		],
+		"program": [
+			"(PARI) See Links section."
+		],
+		"xref": [
+			"Cf. A334232, A334236."
+		],
+		"keyword": "nonn",
+		"offset": "0,7",
+		"author": "_Rémy Sigrist_, Apr 20 2020",
+		"references": 3,
+		"revision": 11,
+		"time": "2025-05-06T11:21:22-04:00",
+		"created": "2020-04-21T09:15:41-04:00"
+	}
+]

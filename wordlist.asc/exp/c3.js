@@ -1,0 +1,13 @@
+const key = d => d.t + (d.t == 2 ? 'L' + d.l : d.t == 1 ? 'e' + d.e + (d.k > 0) : '');
+const sfx = (d, j) => j ? d.p.slice(-j) : '';
+const V = process.env.V | 0;
+const ctxs = [0, 1, 2, 3, 4, 5, 6, 7, 9].map(j => d => key(d) + ':' + sfx(d, j));
+ctxs.push(d => key(d) + ':' + d.p.slice(-2) + 'l' + d.last);
+const s1 = d => d.wa.length ? d.p.slice(d.wa[0]) : '#' + d.p;
+const s2 = d => d.wa.length > 1 ? d.p.slice(d.wa[1]) : '#' + d.p;
+if (V & 1) ctxs.push(d => key(d) + ':' + s1(d) + 'l' + d.last);
+if (V & 2) ctxs.push(d => key(d) + ':' + d.p.slice(d.wa[0] - 1) + 'l' + d.last);
+if (V & 4) ctxs.push(d => key(d) + ':' + s2(d) + 'l' + d.last);
+if (V & 8) ctxs.push(d => key(d) + ':' + d.p.slice(d.wa[0] - 2) + 'l' + d.last);
+if (V & 16) ctxs.push(d => key(d) + ':' + s1(d));
+module.exports = { ctxs };

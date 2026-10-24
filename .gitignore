@@ -1,3 +1,9 @@
-*.pyc
-__pycache__
-paq8l*
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+
+# build artifacts and caches (regenerable)
+/sigbovik/build/enc
+/wordlist.asc/build/bits-*.bin
+/wordlist.asc/exp/cost*.bin

@@ -1,0 +1,425 @@
+[
+	{
+		"number": 1227,
+		"data": "1,1,2,1,2,2,2,1,3,2,2,2,2,2,4,1,2,3,2,2,4,2,2,2,3,2,4,2,2,4,2,1,4,2,4,3,2,2,4,2,2,4,2,2,6,2,2,2,3,3,4,2,2,4,4,2,4,2,2,4,2,2,6,1,4,4,2,2,4,4,2,3,2,2,6,2,4,4,2,2,5,2,2,4,4,2,4,2,2,6,4,2,4,2,4,2,2,3,6,3,2,4,2,2,8",
+		"name": "Number of odd divisors of n.",
+		"comment": [
+			"Also (1) number of ways to write n as difference of two triangular numbers (A000217), see A136107; (2) number of ways to arrange n identical objects in a trapezoid. - _Tom Verhoeff_",
+			"Also number of partitions of n into consecutive positive integers including the trivial partition of length 1 (e.g., 9 = 2+3+4 or 4+5 or 9 so a(9)=3). (Useful for cribbage players.) See A069283. - _Henry Bottomley_, Apr 13 2000",
+			"This has been described as Sylvester's theorem, but to reduce ambiguity I suggest calling it Sylvester's enumeration. - _Gus Wiseman_, Oct 04 2022",
+			"a(n) is also the number of factors in the factorization of the Chebyshev polynomial of the first kind T_n(x). - Yuval Dekel (dekelyuval(AT)hotmail.com), Aug 28 2003",
+			"Number of factors in the factorization of the polynomial x^n+1 over the integers. See also A000005. - _T. D. Noe_, Apr 16 2003",
+			"a(n) = 1 if and only if n is a power of 2 (see A000079). - _Lekraj Beedassy_, Apr 12 2005",
+			"Number of occurrences of n in A049777. - _Philippe Deléham_, Jun 19 2005",
+			"For n odd, n is prime if and only if a(n) = 2. - George J. Schaeffer (gschaeff(AT)andrew.cmu.edu), Sep 10 2005",
+			"Also number of partitions of n such that if k is the largest part, then each of the parts 1,2,...,k-1 occurs exactly once. Example: a(9)=3 because we have [3,3,2,1],[2,2,2,2,1] and [1,1,1,1,1,1,1,1,1]. - _Emeric Deutsch_, Mar 07 2006",
+			"Also the number of factors of the n-th Lucas polynomial. - _T. D. Noe_, Mar 09 2006",
+			"Lengths of rows of triangle A182469;",
+			"Denoted by Delta_0(n) in Glaisher 1907. - _Michael Somos_, May 17 2013",
+			"Also the number of partitions p of n into distinct parts such that max(p) - min(p) \u003c length(p). - _Clark Kimberling_, Apr 18 2014",
+			"Row sums of triangle A247795. - _Reinhard Zumkeller_, Sep 28 2014",
+			"Row sums of triangle A237048. - _Omar E. Pol_, Oct 24 2014",
+			"A069288(n) \u003c= a(n). - _Reinhard Zumkeller_, Apr 05 2015",
+			"A000203, A000593 and this sequence have the same parity: A053866. - _Omar E. Pol_, May 14 2016",
+			"a(n) is equal to the number of ways to write 2*n-1 as (4*x + 2)*y + 4*x + 1 where x and y are nonnegative integers. Also a(n) is equal to the number of distinct values of k such that k/(2*n-1) + k divides (k/(2*n-1))^(k/(2*n-1)) + k, (k/(2*n-1))^k + k/(2*n-1) and k^(k/(2*n-1)) + k/(2*n-1). - _Juri-Stepan Gerasimov_, May 23 2016, Jul 15 2016",
+			"Also the number of odd divisors of n*2^m for m \u003e= 0. - _Juri-Stepan Gerasimov_, Jul 15 2016",
+			"a(n) is odd if and only if n is a square or twice a square. - _Juri-Stepan Gerasimov_, Jul 17 2016",
+			"a(n) is also the number of subparts in the symmetric representation of sigma(n). For more information see A279387 and A237593. - _Omar E. Pol_, Nov 05 2016",
+			"a(n) is also the number of partitions of n into an odd number of equal parts. - _Omar E. Pol_, May 14 2017 [This follows from the g.f. Sum_{k \u003e= 1} x^k/(1-x^(2*k)). - _N. J. A. Sloane_, Dec 03 2020]"
+		],
+		"reference": [
+			"B. C. Berndt, Ramanujan's Notebooks Part V, Springer-Verlag, see p. 487 Entry 47.",
+			"L. E. Dickson, History of the Theory of Numbers. Carnegie Institute Public. 256, Washington, DC, Vol. 1, 1919; Vol. 2, 1920; Vol. 3, 1923, see vol. 1, p. 306.",
+			"J. W. L. Glaisher, On the representations of a number as the sum of two, four, six, eight, ten, and twelve squares, Quart. J. Math. 38 (1907), 1-62 (see p. 4).",
+			"Ronald. L. Graham, Donald E. Knuth, and Oren Patashnik, Concrete Mathematics, 2nd ed. (Addison-Wesley, 1994), see exercise 2.30 on p. 65.",
+			"P. A. MacMahon, Combinatory Analysis, Cambridge Univ. Press, London and New York, Vol. 1, 1915 and Vol. 2, 1916; see vol. 2, p 28."
+		],
+		"link": [
+			"N. J. A. Sloane, \u003ca href=\"/A001227/b001227.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"K. S. Brown's Mathpages, \u003ca href=\"http://www.mathpages.com/home/kmath107.htm\"\u003ePartitions into Consecutive Integers\u003c/a\u003e.",
+			"Atli Fannar Franklín, \u003ca href=\"https://arxiv.org/abs/2410.07467\"\u003ePattern avoidance enumerated by inversions\u003c/a\u003e, arXiv:2410.07467 [math.CO], 2024. See pp. 2, 18.",
+			"J. W. L. Glaisher, \u003ca href=\"https://books.google.com/books?id=bLs9AQAAMAAJ\u0026amp;pg=RA1-PA1\"\u003eOn the representations of a number as the sum of two, four, six, eight, ten, and twelve squares\u003c/a\u003e, Quart. J. Math. 38 (1907), 1-62 (see p. 4 and p. 8).",
+			"A. Heiligenbrunner, \u003ca href=\"http://ah9.at/ahsummen.htm\"\u003eSum of adjacent numbers (in German)\u003c/a\u003e.",
+			"Christian Kassel and Christophe Reutenauer, \u003ca href=\"https://arxiv.org/abs/2507.15780\"\u003ePairs of intertwined integer sequences\u003c/a\u003e, arXiv:2507.15780 [math.NT], 2025. See p. 11.",
+			"Gerzson Kéri, \u003ca href=\"http://ac.inf.elte.hu/Vol_053_2022/093_53.pdf\"\u003eThe factorization of compressed Chebyshev polynomials and other polynomials related to multiple-angle formulas\u003c/a\u003e, Annales Univ. Sci. Budapest (Hungary, 2022) Sect. Comp., Vol. 53, 93-108.",
+			"Mircea Merca, \u003ca href=\"https://doi.org/10.1016/j.jnt.2015.08.014\"\u003eCombinatorial interpretations of a recent convolution for the number of divisors of a positive integer\u003c/a\u003e, Journal of Number Theory, Volume 160, March 2016, Pages 60-75, function tau_o(n).",
+			"M. A. Nyblom, \u003ca href=\"https://www.fq.math.ca/Scanned/39-3/nyblom.pdf\"\u003eOn the representation of the integers as a difference of nonconsecutive triangular numbers\u003c/a\u003e, Fibonacci Quarterly 39:3 (2001), pp. 256-263.",
+			"R. C. Read, \u003ca href=\"/A000684/a000684_1.pdf\"\u003eLetter to N. J. A. Sloane, Oct. 29, 1976\u003c/a\u003e.",
+			"N. J. A. Sloane, \u003ca href=\"/transforms.txt\"\u003eTransforms\u003c/a\u003e",
+			"László Tóth, \u003ca href=\"https://arxiv.org/abs/1301.3331\"\u003eTwo generalizations of the Busche-Ramanujan identities\u003c/a\u003e, arXiv:1301.3331v2 [math.NT]",
+			"T. Verhoeff, \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/trapzoid.html\"\u003eRectangular and Trapezoidal Arrangements\u003c/a\u003e, J. Integer Sequences, Vol. 2 (1999), Article 99.1.6.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/BinomialNumber.html\"\u003eBinomial Number\u003c/a\u003e and \u003ca href=\"https://mathworld.wolfram.com/OddDivisorFunction.html\"\u003eOdd Divisor Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/q-PolygammaFunction.html\"\u003eq-Polygamma Function\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Ge#Glaisher\"\u003eIndex entries for sequences mentioned by Glaisher\u003c/a\u003e."
+		],
+		"formula": [
+			"Dirichlet g.f.: zeta(s)^2*(1-1/2^s).",
+			"Comment from _N. J. A. Sloane_, Dec 02 2020: (Start)",
+			"By counting the odd divisors f n in different ways, we get three different ways of writing the ordinary generating function. It is:",
+			"A(x) =  x + x^2 + 2*x^3 + x^4 + 2*x^5 + 2*x^6 + 2*x^7 + x^8 + 3*x^9 + 2*x^10 + ...",
+			"  = Sum_{k \u003e= 1} x^(2*k-1)/(1-x^(2*k-1))",
+			"  = Sum_{k \u003e= 1} x^k/(1-x^(2*k))",
+			"  = Sum_{k \u003e= 1} x^(k*(k+1)/2)/(1-x^k)  [Ramanujan, 2nd notebook, p. 355.].",
+			"(This incorporates comments from _Vladeta Jovovic_, Oct 16 2002 and  _Michael Somos_, Oct 30 2005.) (End)",
+			"G.f.: x/(1-x) + Sum_{n\u003e=1} x^(3*n)/(1-x^(2*n)), also L(x)-L(x^2) where L(x) = Sum_{n\u003e=1} x^n/(1-x^n). - _Joerg Arndt_, Nov 06 2010",
+			"a(n) = A000005(n)/(A007814(n)+1) = A000005(n)/A001511(n).",
+			"Multiplicative with a(p^e) = 1 if p = 2; e+1 if p \u003e 2. - _David W. Wilson_, Aug 01 2001",
+			"a(n) = A000005(A000265(n)). - _Lekraj Beedassy_, Jan 07 2005",
+			"Moebius transform is period 2 sequence [1, 0, ...] = A000035, which means a(n) is the Dirichlet convolution of A000035 and A057427.",
+			"a(n) = A113414(2*n). - _N. J. A. Sloane_, Jan 24 2006 (corrected Nov 10 2007)",
+			"a(n) = A001826(n) + A001842(n). - _Reinhard Zumkeller_, Apr 18 2006",
+			"Sequence = M*V = A115369 * A000005, where M = an infinite lower triangular matrix and V = A000005, d(n); as a vector: [1, 2, 2, 3, 2, 4, ...]. - _Gary W. Adamson_, Apr 15 2007",
+			"Equals A051731 * [1,0,1,0,1,...]; where A051731 is the inverse Mobius transform. - _Gary W. Adamson_, Nov 06 2007",
+			"a(n) = A000005(n) - A183063(n).",
+			"a(n) = tau(n) if n is odd, or tau(n) - tau(n/2) if n is even, where tau(n) is the number of divisors of n (A000005). (See the Weisstein page.) - _Gary W. Adamson_, Mar 15 2011",
+			"Dirichlet convolution of A000005 and A154955 (interpreted as a flat sequence). - _R. J. Mathar_, Jun 28 2011",
+			"a(A000079(n)) = 1; a(A057716(n)) \u003e 1; a(A093641(n)) \u003c= 2; a(A038550(n)) = 2; a(A105441(n)) \u003e 2; a(A072502(n)) = 3. - _Reinhard Zumkeller_, May 01 2012",
+			"a(n) = 1 + A069283(n). - _R. J. Mathar_, Jun 18 2015",
+			"a(A070826(n)) = 2^(n-1). - _Altug Alkan_, Sep 29 2015 [corrected by _Falk Hüffner_, Jun 28 2026]",
+			"a(n*2^m) = a(n*2^i), a((2*j+1)^n) = n+1 for m \u003e= 0, i \u003e= 0 and j \u003e= 0. a((2*x+1)^n) = a((2*y+1)^n) for positive x and y. - _Juri-Stepan Gerasimov_, Jul 17 2016",
+			"Conjectures: a(n) = A067742(n) + 2*A131576(n) = A082647(n) + A131576(n). - _Omar E. Pol_, Feb 15 2017",
+			"a(n) = A000005(2n) - A000005(n) = A099777(n) - A000005(n). - _Danny Rorabaugh_, Oct 03 2017",
+			"L.g.f.: -log(Product_{k\u003e=1} (1 - x^(2*k-1))^(1/(2*k-1))) = Sum_{n\u003e=1} a(n)*x^n/n. - _Ilya Gutkovskiy_, Jul 30 2018",
+			"G.f.: (psi_{q^2}(1/2) + log(1-q^2))/log(q), where psi_q(z) is the q-digamma function. - _Michael Somos_, Jun 01 2019",
+			"a(n) = A003056(n) - A238005(n). - _Omar E. Pol_, Sep 12 2021",
+			"Sum_{k=1..n} a(k) ~ n*log(n)/2 + (gamma + log(2)/2 - 1/2)*n, where gamma is Euler's constant (A001620). - _Amiram Eldar_, Nov 27 2022",
+			"Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k)/A000005(k) = log(2) (A002162). - _Amiram Eldar_, Mar 01 2023",
+			"a(n) = Sum_{k=1..n} (-1)^(k+1)*A135539(n,k). - _Ridouane Oudra_, Apr 13 2023",
+			"From _Peter Bala_, Sep 16 2026: (Start)",
+			"a(n) = Sum_{d | n} f(d) * g(n/d) (Dirichlet convolution), where f(n) = n if n is odd, else f(n) = 0 and g(n) = 1 are both completely multiplicative functions.",
+			"a(m*n) = Sum_{d odd, d | gcd(n, m)} a(m/d)*a(n/d)*moebius(d).",
+			"a(m)*a(n) = Sum_{d odd, d | gcd(n, m)} a(m*n/d^2) (see Tóth, equations 1.1 and 1.2).",
+			"exp( Sum_{n \u003e= 1} a(n)*x^n/n ) = Sum_{n \u003e= 0} A206303(n)*x^n/n!. (End)"
+		],
+		"example": [
+			"G.f. = q + q^2 + 2*q^3 + q^4 + 2*q^5 + 2*q^6 + 2*q^7 + q^8 + 3*q^9 + 2*q^10 + ...",
+			"From _Omar E. Pol_, Nov 30 2020: (Start)",
+			"For n = 9 there are three odd divisors of 9; they are [1, 3, 9]. On the other hand there are three partitions of 9 into consecutive parts: they are [9], [5, 4] and [4, 3, 2], so a(9) = 3.",
+			"Illustration of initial terms:",
+			"                              Diagram",
+			"   n   a(n)                         _",
+			"   1     1                        _|1|",
+			"   2     1                      _|1 _|",
+			"   3     2                    _|1  |1|",
+			"   4     1                  _|1   _| |",
+			"   5     2                _|1    |1 _|",
+			"   6     2              _|1     _| |1|",
+			"   7     2            _|1      |1  | |",
+			"   8     1          _|1       _|  _| |",
+			"   9     3        _|1        |1  |1 _|",
+			"  10     2      _|1         _|   | |1|",
+			"  11     2    _|1          |1   _| | |",
+			"  12     2   |1            |   |1  | |",
+			"...",
+			"a(n) is the number of horizontal line segments in the n-th level of the diagram. For more information see A286001. (End)"
+		],
+		"maple": [
+			"for n from 1 by 1 to 100 do s := 0: for d from 1 by 2 to n do if n mod d = 0 then s := s+1: fi: od: print(s); od:",
+			"# Alternative:",
+			"A001227 := proc(n) local a,d;",
+			"    a := 1 ;",
+			"    for d in ifactors(n)[2] do",
+			"        if op(1,d) \u003e 2 then",
+			"            a := a*(op(2,d)+1) ;",
+			"        end if;",
+			"    end do:",
+			"    a ;",
+			"end proc: # _R. J. Mathar_, Jun 18 2015"
+		],
+		"mathematica": [
+			"f[n_] := Block[{d = Divisors[n]}, Count[ OddQ[d], True]]; Table[ f[n], {n, 105}] (* _Robert G. Wilson v_, Aug 27 2004 *)",
+			"(* Alternative: *)",
+			"Table[Total[Mod[Divisors[n], 2]],{n,105}] (* _Zak Seidov_, Apr 16 2010 *)",
+			"(* Alternative: *)",
+			"f[n_] := Block[{d = DivisorSigma[0, n]}, If[ OddQ@ n, d, d - DivisorSigma[0, n/2]]]; Array[f, 105] (* _Robert G. Wilson v_ *)",
+			"(* Alternative: *)",
+			"a[ n_] := Sum[  Mod[ d, 2], { d, Divisors[ n]}]; (* _Michael Somos_, May 17 2013 *)",
+			"(* Alternative: *)",
+			"a[ n_] := DivisorSum[ n, Mod[ #, 2] \u0026]; (* _Michael Somos_, May 17 2013 *)",
+			"(* Alternative: *)",
+			"Count[Divisors[#],_?OddQ]\u0026/@Range[110] (* _Harvey P. Dale_, Feb 15 2015 *)",
+			"(* Alternative: *)",
+			"(* using a262045 from A262045 to compute a(n) = number of subparts in the symmetric representation of sigma(n) *)",
+			"(* cl = current level, cs = current subparts count *)",
+			"a001227[n_] := Module[{cs=0, cl=0, i, wL, k}, wL=a262045[n]; k=Length[wL]; For[i=1, i\u003c=k, i++, If[wL[[i]]\u003ecl, cs++; cl++]; If[wL[[i]]\u003ccl, cl--]]; cs]",
+			"a001227[105] (* sequence data *) (* _Hartmut F. W. Hoft_, Dec 16 2016 *)",
+			"(* Alternative: *)",
+			"a[n_] := DivisorSigma[0, n / 2^IntegerExponent[n, 2]]; Array[a, 100] (* _Amiram Eldar_, Jun 12 2022 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = sumdiv(n, d, d%2)}; /* _Michael Somos_, Oct 06 2007 */",
+			"(PARI) {a(n) = direuler( p=2, n, 1 / (1 - X) / (1 - kronecker( 4, p) * X))[n]}; /* _Michael Somos_, Oct 06 2007 */",
+			"(PARI) a(n)=numdiv(n\u003e\u003evaluation(n,2)) \\\\ _Charles R Greathouse IV_, Mar 16 2011",
+			"(PARI) a(n)=sum(k=1,round(solve(x=1,n,x*(x+1)/2-n)),(k^2-k+2*n)%(2*k)==0) \\\\ _Charles R Greathouse IV_, May 31 2013",
+			"(PARI) a(n)=sumdivmult(n,d,d%2) \\\\ _Charles R Greathouse IV_, Aug 29 2013",
+			"(Haskell)",
+			"a001227 = sum . a247795_row",
+			"-- _Reinhard Zumkeller_, Sep 28 2014, May 01 2012, Jul 25 2011",
+			"(SageMath)",
+			"def A001227(n): return len([1 for d in divisors(n) if is_odd(d)])",
+			"[A001227(n) for n in (1..80)]  # _Peter Luschny_, Feb 01 2012",
+			"(Magma) [NumberOfDivisors(n)/Valuation(2*n, 2): n in [1..100]]; // _Vincenzo Librandi_, Jun 02 2019",
+			"(Python)",
+			"from functools import reduce",
+			"from operator import mul",
+			"from sympy import factorint",
+			"def A001227(n): return reduce(mul,(q+1 for p, q in factorint(n).items() if p \u003e 2),1) # _Chai Wah Wu_, Mar 08 2021"
+		],
+		"xref": [
+			"Cf. A000005, A000079, A000593, A010054 (char. func.), A038547 (positions of first appearances), A050999, A051000, A051001, A051002, A051731, A054844, A069283, A069288, A109814, A115369, A118235, A118236, A125911, A136655, A183063, A183064, A237593, A247795, A272887, A273401, A279387, A286001, A135539.",
+			"Cf. A000203, A001620, A002162, A053866, A060831.",
+			"If this sequence counts gapless sets by sum (by Sylvester's enumeration), these sets are ranked by A073485 and A356956. See also A055932, A066311, A073491, A107428, A137921, A333217, A356224, A356841, A356845.",
+			"Dirichlet inverse is A327276."
+		],
+		"keyword": "nonn,easy,nice,mult,core",
+		"offset": "1,3",
+		"author": "_N. J. A. Sloane_",
+		"references": 475,
+		"revision": 375,
+		"time": "2026-09-18T01:24:43-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 301957,
+		"data": "1,1,2,1,2,2,2,1,3,2,2,2,2,2,4,1,2,3,2,2,4,2,2,2,3,2,4,2,2,4,2,1,4,2,4,3,2,2,4,2,2,4,2,2,6,2,2,2,3,3,4,2,2,4,4,2,4,2,2,4,2,2,5,1,4,4,2,2,4,4,2,3,2,2,6,2,4,4,2,2,5,2,2,4,4,2,4,2,2,6,4,2,4,2,4,2,2,3,6,3,2,4,2,2,8",
+		"name": "Number of distinct subset-products of the integer partition with Heinz number n.",
+		"comment": [
+			"A subset-product of an integer partition y is a product of some submultiset of y. The Heinz number of an integer partition (y_1,...,y_k) is prime(y_1)*...*prime(y_k).",
+			"Number of distinct values obtained when A003963 is applied to all divisors of n. - _Antti Karttunen_, Sep 05 2018"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A301957/b301957.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e",
+			"\u003ca href=\"/index/Pri#prime_indices\"\u003eIndex entries for sequences computed from indices in prime factorization\u003c/a\u003e"
+		],
+		"example": [
+			"The distinct subset-products of (4,2,1,1) are 1, 2, 4, and 8, so a(84) = 4.",
+			"The distinct subset-products of (6,3,2) are 1, 2, 3, 6, 12, 18, and 36, so a(195) = 7."
+		],
+		"mathematica": [
+			"Table[If[n===1,1,Length[Union[Times@@@Subsets[Join@@Cases[FactorInteger[n],{p_,k_}:\u003eTable[PrimePi[p],{k}]]]]]],{n,100}]"
+		],
+		"program": [
+			"(PARI)",
+			"up_to = 65537;",
+			"A003963(n) = { n=factor(n); n[, 1]=apply(primepi, n[, 1]); factorback(n) }; \\\\ From A003963",
+			"v003963 = vector(up_to,n,A003963(n));",
+			"A301957(n) = { my(m=Map(),s,k=0,c); fordiv(n,d,if(!mapisdefined(m,s = v003963[d],\u0026c), mapput(m,s,s); k++)); (k); }; \\\\ _Antti Karttunen_, Sep 05 2018"
+		],
+		"xref": [
+			"Cf. A000712, A001055, A001227, A002865, A003963, A108917, A162247, A276024, A292886, A301854, A301855, A301856, A301970, A301979, A304793."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Gus Wiseman_, Mar 29 2018",
+		"ext": [
+			"More terms from _Antti Karttunen_, Sep 05 2018"
+		],
+		"references": 19,
+		"revision": 16,
+		"time": "2018-09-07T04:42:26-04:00",
+		"created": "2018-04-08T20:10:14-04:00"
+	},
+	{
+		"number": 25899,
+		"data": "1,0,0,0,0,0,1,1,0,0,1,0,1,1,1,0,1,1,1,1,2,1,1,1,2,1,2,2,2,1,3,2,2,2,3,2,3,3,3,2,4,3,4,3,4,3,4,4,5,4,5,4,5,4,6,5,6,5,6,5,7,6,7,6,7,6,8,7,8,7,9,7,9,8,9,8,10,9,10,9",
+		"name": "Expansion of 1/((1-x^6)*(1-x^7)*(1-x^10)).",
+		"comment": [
+			"a(n) is the number of partitions of n into parts 6, 7, and 10. - _Joerg Arndt_, Jan 23 2024"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A025899/b025899.txt\"\u003eTable of n, a(n) for n = 0..5000\u003c/a\u003e",
+			"\u003ca href=\"/index/Rec#order_23\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (0,0,0,0,0,1,1,0,0,1,0,0,-1,0,0,-1,-1,0,0,0,0,0,1)."
+		],
+		"formula": [
+			"a(n) = floor((n^2+23*n+403)/840 + (n+12)*(-1)^n/120 + ((6*n^2+5*n+3) mod 7)/7). - _Hoang Xuan Thanh_, Sep 24 2025"
+		],
+		"mathematica": [
+			"CoefficientList[Series[1/((1-x^6)(1-x^7)(1-x^10)),{x,0,100}],x](* _Harvey P. Dale_, Jul 20 2021 *)"
+		],
+		"program": [
+			"(Magma) R\u003cx\u003e:=PowerSeriesRing(Integers(), 100); Coefficients(R!( 1/((1-x^6)*(1-x^7)*(1-x^(10))) )); // _G. C. Greubel_, Jan 23 2024",
+			"(SageMath)",
+			"def A025899_list(prec):",
+			"    P.\u003cx\u003e = PowerSeriesRing(ZZ, prec)",
+			"    return P( 1/((1-x^6)*(1-x^7)*(1-x^(10)))).list()",
+			"A025899_list(100) # _G. C. Greubel_, Jan 23 2024",
+			"(PARI) a(n) = (n^2+23*n+403 + 7*(n+12)*(-1)^n + 120*((6*n^2+5*n+3)%7))\\840 \\\\ _Hoang Xuan Thanh_, Sep 24 2025"
+		],
+		"xref": [
+			"Cf. A025896, A025897, A025898, A025900, A025901, A025902, A025903."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,21",
+		"author": "_N. J. A. Sloane_",
+		"references": 6,
+		"revision": 19,
+		"time": "2025-09-24T14:13:37-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 318874,
+		"data": "1,1,2,1,2,2,2,1,3,2,2,2,2,2,4,1,2,3,2,2,4,2,2,2,3,2,4,2,2,4,2,1,4,2,4,3,2,2,4,2,2,4,2,2,6,2,2,2,3,3,4,2,2,4,4,2,4,2,2,4,2,2,6,1,4,4,2,2,4,4,2,3,2,2,6,2,4,4,2,2,5,2,2,4,4,2,4,2,2,6,4,2,4,2,4,2,2,3,6,3,2,4,2,2,7",
+		"name": "Number of divisors d of n for which 2*phi(d) \u003e d.",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A318874/b318874.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = Sum_{d|n} [A083254(d) \u003e 0].",
+			"For all n \u003e= 1, a(n) + A318875(n) + A007814(n) = A000005(n)."
+		],
+		"example": [
+			"n = 105 has eight divisors: [1, 3, 5, 7, 15, 21, 35, 105]. When A083254 is applied to them, we obtain [1, 1, 3, 5, 1, 3, 13, -9], and seven of these numbers are positive, thus a(105) = 7."
+		],
+		"maple": [
+			"A318874 := n -\u003e nops(select(d -\u003e (2*numtheory:-phi(d)) \u003e d, divisors(n))):",
+			"seq(A318874(n), n=1..99); # _Peter Luschny_, Sep 05 2018"
+		],
+		"mathematica": [
+			"A318874[n_] := DivisorSum[n, 1 \u0026, 2*EulerPhi[#] \u003e # \u0026];",
+			"Array[A318874, 100] (* _Paolo Xausa_, Jul 08 2024 *)"
+		],
+		"program": [
+			"(PARI) A318874(n) = sumdiv(n,d,(2*eulerphi(d))\u003ed);"
+		],
+		"xref": [
+			"Cf. A000010, A083254, A318875, A318876, A318878.",
+			"Differs from A001227 for the first time at n=105, where a(105) = 7, while A001227(105) = 8."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Antti Karttunen_, Sep 05 2018",
+		"references": 5,
+		"revision": 14,
+		"time": "2024-07-08T10:40:54-04:00",
+		"created": "2018-09-05T11:13:44-04:00"
+	},
+	{
+		"number": 225843,
+		"data": "1,1,2,1,2,2,2,1,3,2,2,2,2,2,2,1,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,3,2,2,2,2,2,2,3,2,2,2,2,2,3,2,2,2,2,2,2,2,3,2,2,2,2,2,2,1,3,2,2,2,2,2,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,3",
+		"name": "Integral parts of sums of the reciprocals of the Collatz (3x+1) sequence starting with n.",
+		"comment": [
+			"a(n) = floor(sum(1/A070165(n,k): k = 1..A006577(n)));",
+			"conjecture: a(n) \u003c= 3;",
+			"a(n) = 1 iff n = 2^k: a(A000079(n)) = 1, a(A057716(n)) \u003e 1."
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A225843/b225843.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"\u003ca href=\"/index/3#3x1\"\u003eIndex entries for sequences related to 3x+1 (or Collatz) problem\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = floor(A225761(n)/A225784(n))."
+		],
+		"program": [
+			"(Haskell)",
+			"a225843 = floor . sum . map (recip . fromIntegral) . a070165_row"
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Reinhard Zumkeller_, May 16 2013",
+		"references": 3,
+		"revision": 4,
+		"time": "2013-05-16T16:56:29-04:00",
+		"created": "2013-05-16T16:56:29-04:00"
+	},
+	{
+		"number": 327657,
+		"data": "1,1,2,1,2,2,2,1,3,2,2,2,2,2,3,1,2,3,2,2,4,2,2,2,3,2,4,2,2,3,2,1,3,2,3,3,2,2,4,2,2,4,2,2,4,2,2,2,3,3,3,2,2,4,3,2,4,2,2,3,2,2,6,1,4,3,2,2,3,3,2,3,2,2,4,2,3,4,2,2,5,2,2,4,3,2,4,2,2,4,4,2,3,2,3,2,2,3,4,3,2,3,2,2,5",
+		"name": "Number of divisors of n that are 1 or whose prime indices have a common divisor \u003e 1.",
+		"comment": [
+			"A prime index of n is a number m such that prime(m) divides n. The multiset of prime indices of n is row n of A112798. Numbers whose prime indices have a common divisor \u003e 1 are listed in A318978."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A327657/b327657.txt\"\u003eTable of n, a(n) for n = 1..20000\u003c/a\u003e",
+			"Gus Wiseman, \u003ca href=\"https://docs.google.com/document/d/e/2PACX-1vSX9dPMGJhxB8rOknCGvOs6PiyhupdWNpqLsnphdgU6MEVqFBnWugAXidDhwHeKqZe_YnUqYeGOXsOk/pub\"\u003eSequences counting and encoding certain classes of multisets\u003c/a\u003e",
+			"\u003ca href=\"/index/Pri#prime_indices\"\u003eIndex entries for sequences computed from indices in prime factorization\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A000005(n) - A318979(n). - _Antti Karttunen_, Dec 05 2021"
+		],
+		"example": [
+			"The divisors of 90 that are 1 or whose prime indices have a common divisor \u003e 1 are {1, 3, 5, 9}, so a(90) = 4."
+		],
+		"mathematica": [
+			"Table[Length[Select[Divisors[n],GCD@@PrimePi/@First/@FactorInteger[#]!=1\u0026]],{n,100}]"
+		],
+		"program": [
+			"(PARI) A327657(n) = sumdiv(n, d, (1==d)||(gcd(apply(x-\u003eprimepi(x), factor(d)[, 1]))\u003e1)); \\\\ _Antti Karttunen_, Dec 05 2021"
+		],
+		"xref": [
+			"See link for additional cross-references.",
+			"Cf. A000005, A056239, A112798, A281116, A289509, A318979, A327406, A327656."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Gus Wiseman_, Sep 21 2019",
+		"ext": [
+			"Data section extended up to 105 terms by _Antti Karttunen_, Dec 05 2021"
+		],
+		"references": 3,
+		"revision": 9,
+		"time": "2021-12-06T03:06:36-05:00",
+		"created": "2019-09-22T08:06:01-04:00"
+	},
+	{
+		"number": 369466,
+		"data": "1,1,2,1,2,2,2,1,3,2,2,2,2,2,4,1,2,3,2,2,5,2,2,2,5,2,6,2,2,4,2,1,7,2,8,3,2,2,9,2,2,5,2,2,10,2,2,2,7,5,11,2,2,6,9,2,12,2,2,4,2,2,13,1,14,7,2,2,15,8,2,3,2,2,16,2,14,9,2,2,17,2,2,5,12,2,18,2,2,10,11,2,19,2,20,2,2,7,21,5,2,11",
+		"name": "Lexicographically earliest infinite sequence such that a(i) = a(j) =\u003e A369465(i) = A369465(j), for all i, j \u003e= 1.",
+		"comment": [
+			"Restricted growth sequence transform of A369465.",
+			"For all i, j \u003e= 1: A003602(i) = A003602(j) =\u003e a(i) = a(j)."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A369466/b369466.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e"
+		],
+		"program": [
+			"(PARI)",
+			"up_to = 65537;",
+			"rgs_transform(invec) = { my(om = Map(), outvec = vector(length(invec)), u=1); for(i=1, length(invec), if(mapisdefined(om,invec[i]), my(pp = mapget(om, invec[i])); outvec[i] = outvec[pp] , mapput(om,invec[i],i); outvec[i] = u; u++ )); outvec; };",
+			"A000265(n) = (n\u003e\u003evaluation(n,2));",
+			"A003415(n) = if(n\u003c=1, 0, my(f=factor(n)); n*sum(i=1, #f~, f[i, 2]/f[i, 1]));",
+			"A369465(n) = A003415(A000265(n));",
+			"v369466 = rgs_transform(vector(up_to, n, A369465(n)));",
+			"A369466(n) = v369466[n];"
+		],
+		"xref": [
+			"Cf. A000265, A003415, A003602, A064989, A349905, A369465."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Antti Karttunen_, Jan 27 2024",
+		"references": 3,
+		"revision": 6,
+		"time": "2024-01-27T18:51:28-05:00",
+		"created": "2024-01-27T18:51:28-05:00"
+	},
+	{
+		"number": 25869,
+		"data": "1,0,0,0,1,0,0,1,1,0,1,1,1,0,2,1,1,1,2,1,2,2,2,1,3,2,2,2,4,2,3,3,4,2,4,4,4,3,5,4,5,4,6,4,6,5,6,5,7,6,7,6,8,6,8,7,9,7,9,8,10,8,10,9,11,9,11,10,12,10,13,11,13,11,14",
+		"name": "Expansion of 1/((1-x^4)*(1-x^7)*(1-x^10)).",
+		"comment": [
+			"Number of partitions of n into parts 4, 7, and 10. - _Hoang Xuan Thanh_, Sep 10 2025"
+		],
+		"link": [
+			"\u003ca href=\"/index/Rec#order_21\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (0,0,0,1,0,0,1,0,0,1,-1,0,0,-1,0,0,-1,0,0,0,1)."
+		],
+		"formula": [
+			"a(n) = a(n-4)+a(n-7)+a(n-10)-a(n-11)-a(n-14)-a(n-17)+a(n-21) with a(0)=1, a(1)=0, a(2)=0, a(3)=0, a(4)=1, a(5)=0, a(6)=0, a(7)=1, a(8)=1, a(9)=0, a(10)=1, a(11)=1, a(12)=1, a(13)=0, a(14)=2, a(15)=1, a(16)=1, a(17)=1, a(18)=2, a(19)=1, a(20)=2. - _Harvey P. Dale_, May 07 2014",
+			"a(n) = floor((n^2 + 21*n + 122)/560 + (n+10)*(-1)^n/80 + ((2*n^2+6) mod 7)/7). - _Hoang Xuan Thanh_, Sep 10 2025"
+		],
+		"mathematica": [
+			"CoefficientList[Series[1/((1-x^4)(1-x^7)(1-x^10)),{x,0,90}],x] S(* or *)",
+			"LinearRecurrence[{0,0,0,1,0,0,1,0,0,1,-1,0,0,-1,0,0,-1,0,0,0,1},{1,0,0,0,1,0,0,1,1,0,1,1,1,0,2,1,1,1,2,1,2},90] (* _Harvey P. Dale_, May 07 2014 *)"
+		],
+		"program": [
+			"(PARI) a(n)=(n^2+21*n+122 + 7*(n+10)*(-1)^n + 80*((2*n^2+6)%7))\\560 \\\\ _Hoang Xuan Thanh_, Sep 10 2025"
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,15",
+		"author": "_N. J. A. Sloane_",
+		"references": 0,
+		"revision": 15,
+		"time": "2025-09-10T10:19:08-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	}
+]

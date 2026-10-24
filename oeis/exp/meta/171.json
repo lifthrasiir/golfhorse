@@ -1,0 +1,449 @@
+[
+	{
+		"number": 796,
+		"id": "M2218 N0880",
+		"data": "3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,2,3,8,4,6,2,6,4,3,3,8,3,2,7,9,5,0,2,8,8,4,1,9,7,1,6,9,3,9,9,3,7,5,1,0,5,8,2,0,9,7,4,9,4,4,5,9,2,3,0,7,8,1,6,4,0,6,2,8,6,2,0,8,9,9,8,6,2,8,0,3,4,8,2,5,3,4,2,1,1,7,0,6,7,9,8,2,1,4",
+		"name": "Decimal expansion of Pi (or digits of Pi).",
+		"comment": [
+			"Sometimes called Archimedes's constant.",
+			"Ratio of a circle's circumference to its diameter.",
+			"Also area of a circle with radius 1.",
+			"Also surface area of a sphere with diameter 1.",
+			"A useful mnemonic for remembering the first few terms: How I want a drink, alcoholic of course, after the heavy lectures involving quantum mechanics ...",
+			"Also ratio of surface area of sphere to one of the faces of the circumscribed cube. Also ratio of volume of a sphere to one of the six inscribed pyramids in the circumscribed cube. - _Omar E. Pol_, Aug 09 2012",
+			"Also surface area of a quarter of a sphere of radius 1. - _Omar E. Pol_, Oct 03 2013",
+			"Also the area under the peak-shaped even function f(x)=1/cosh(x). Proof: for the upper half of the integral, write f(x) = (2*exp(-x))/(1+exp(-2x)) = 2*Sum_{k\u003e=0} (-1)^k*exp(-(2k+1)*x) and integrate term by term from zero to infinity. The result is twice the Gregory series for Pi/4. - _Stanislav Sykora_, Oct 31 2013",
+			"A curiosity: a 144 X 144 magic square of 7th powers was recently constructed by Toshihiro Shirakawa. The magic sum = 3141592653589793238462643383279502884197169399375105, which is the concatenation of the first 52 digits of Pi. See the MultiMagic Squares link for details. - Christian Boyer, Dec 13 2013 [Comment revised by _N. J. A. Sloane_, Aug 27 2014]",
+			"x*Pi is also the surface area of a sphere whose diameter equals the square root of x. - _Omar E. Pol_, Dec 25 2013",
+			"Also diameter of a sphere whose surface area equals the volume of the circumscribed cube. - _Omar E. Pol_, Jan 13 2014",
+			"From _Daniel Forgues_, Mar 20 2015: (Start)",
+			"An interesting anecdote about the base-10 representation of Pi, with 3 (integer part) as first (index 1) digit:",
+			"  358 0",
+			"  359 3",
+			"  360 6",
+			"  361 0",
+			"  362 0",
+			"And the circle is customarily subdivided into 360 degrees (although Pi radians yields half the circle)...",
+			"(End)",
+			"Sometimes referred to as Archimedes's constant, because the Greek mathematician computed lower and upper bounds of Pi by drawing regular polygons inside and outside a circle. In Germany it was called the Ludolphian number until the early 20th century after the Dutch mathematician Ludolph van Ceulen (1540-1610), who calculated up to 35 digits of Pi in the late 16th century. - _Martin Renner_, Sep 07 2016",
+			"As of the beginning of 2019 more than 22 trillion decimal digits of Pi are known. See the Wikipedia article \"Chronology of computation of Pi\". - _Harvey P. Dale_, Jan 23 2019",
+			"On March 14, 2019, Emma Haruka Iwao announced the calculation of 31.4 trillion digits of Pi using Google Cloud's infrastructure. - _David Radcliffe_, Apr 10 2019",
+			"Also volume of three quarters of a sphere of radius 1. - _Omar E. Pol_, Aug 16 2019",
+			"On August 5, 2021, researchers from the University of Applied Sciences of the Grisons in Switzerland announced they had calculated 62.8 trillion digits. Guinness World Records has not verified this yet. - _Alonso del Arte_, Aug 23 2021",
+			"The Hermite-Lindemann (1882) theorem states, that if z is a nonzero algebraic number, then e^z is a transcendent number. The transcendence of Pi then results from Euler's relation: e^(i*Pi) = -1. - _Peter Luschny_, Jul 21 2023",
+			"The 10000 words of the book \"Not A Wake\" by Michael Keith, written in Pilish, match in length the first 10000 digits of Pi. - _Paolo Xausa_, Aug 07 2025"
+		],
+		"reference": [
+			"Joerg Arndt and Christoph Haenel, Pi Unleashed, Springer NY 2001.",
+			"Mohammad K. Azarian, A Summary of Mathematical Works of Ghiyath ud-din Jamshid Kashani, Journal of Recreational Mathematics, Vol. 29(1), pp. 32-42, 1998.",
+			"P. Beckmann, A History of Pi, Golem Press, Boulder, CO, 1977.",
+			"Mary L. Boas, Mathematical Methods in The Physical Sciences, 3rd Edition, John Wiley \u0026 Sons, Inc., 2006. See pp. 688-691.",
+			"Florian Cajori, A History of Mathematical Notations, Dover edition (2012), par. 396.",
+			"John H. Conway and Richard K. Guy, The Book of Numbers, New York: Springer-Verlag, 1996. See pp. 24, 237-239.",
+			"J.-P. Delahaye, Le fascinant nombre Pi, Pour la Science, Paris 1997.",
+			"P. Eyard and J.-P. Lafon, The Number Pi, Amer. Math. Soc., 2004.",
+			"S. R. Finch, Mathematical Constants, Encyclopedia of Mathematics and its Applications, vol. 94, Cambridge University Press, Section 1.4.",
+			"Konrad Knopp, Theory and application of infinite series, Blackie \u0026 Son Limited, London and Glasgow, 1954. See pp. 252-254.",
+			"François Le Lionnais, Les Nombres Remarquables, Paris, Hermann, 1983, pp. 50-51.",
+			"Le Petit Archimede, Special Issue On Pi, Supplement to No. 64-5, May 1980 ADCS Amiens.",
+			"Clifford A. Pickover, A Passion for Mathematics, Wiley, 2005; see p. 31.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"Jerome Spanier and Keith B. Oldham, \"Atlas of Functions\", Hemisphere Publishing Corp., 1987, chapter 1, equations 1:7:1, 1:7:2 at pages 12-13.",
+			"David Wells, The Penguin Dictionary of Curious and Interesting Numbers. Penguin Books, NY, 1986, Revised edition 1987. See pp. 48-55."
+		],
+		"link": [
+			"Harry J. Smith, \u003ca href=\"/A000796/b000796.txt\"\u003eTable of n, a(n) for n = 1..20000\u003c/a\u003e",
+			"Sanjar M. Abrarov, Rehan Siddiqui, Rajinder K. Jagpal, and Brendan M. Quine, \u003ca href=\"https://arxiv.org/abs/2004.11711\"\u003eUnconditional applicability of the Lehmer's measure to the two-term Machin-like formula for pi\u003c/a\u003e, arXiv:2004.11711 [math.GM], 2020.",
+			"Emilio Ambrisi and Bruno Rizzi, \u003ca href=\"https://www.matmedia.it/wp-content/uploads/2024/07/Quaderno-Mondragone.pdf\"\u003eAppunti da un corso di aggiornamento\u003c/a\u003e, Mathesis (Sezione Casertana), Quaderno n. 1, Liceo G. Galilei, Mondragone (CE), Italy, June 22-28 1979. (In Italian). See p. 15.",
+			"Dave Andersen, \u003ca href=\"http://www.angio.net/pi/piquery\"\u003ePi-Search Page\u003c/a\u003e",
+			"Anonymous, \u003ca href=\"http://web.archive.org/web/20140225153300/http://www.exploratorium.edu/pi/pi_archive/Pi10-6.html\"\u003eA million digits of Pi\u003c/a\u003e",
+			"Anonymous, \u003ca href=\"http://mapage.noos.fr/echolalie/l127.htm\"\u003eListe de quelques milliers de decimales du nombre de pi\u003c/a\u003e",
+			"D. H. Bailey, \u003ca href=\"https://web.archive.org/web/20100826224951/http://www.nersc.gov:80/homes/dhbailey/dhbpapers/dhb-kanada.pdf\"\u003eOn Kanada's computation of 1.24 trillion digits of Pi\u003c/a\u003e [archived page]",
+			"D. H. Bailey and J. M. Borwein, \u003ca href=\"http://www.ams.org/notices/200505/fea-borwein.pdf\"\u003eExperimental Mathematics: Examples, Methods and Implications\u003c/a\u003e, Notices of the AMS, Volume 52, Number 5, May 2005, pp. 502-514.",
+			"Harry Baker, \u003ca href=\"https://www.livescience.com/record-number-of-pi-digits.html\"\u003e\"Pi calculated to a record-breaking 62.8 trillion digits\"\u003c/a\u003e, Live Science, August 17, 2021.",
+			"Steve Baker and Thomas Moore, \u003ca href=\"https://storage.googleapis.com/pi100t/index.html\"\u003e100 trillion digits of pi\u003c/a\u003e",
+			"Frits Beukers, \u003ca href=\"http://www.nieuwarchief.nl/serie5/pdf/naw5-2000-01-4-372.pdf\"\u003eA rational approach to Pi\u003c/a\u003e, Nieuw Archief voor de Wiskunde, December 2000, pp. 372-379.",
+			"Faizan Bhat and Aninda Sinha, \u003ca href=\"https://doi.org/10.1103/c38g-fd2v\"\u003eRamanujan's 1/Pi Series and Conformal Field Theories\u003c/a\u003e, Phys. Rev. Lett. 135, 23 (2025).",
+			"J. M. Borwein, \u003ca href=\"http://www.cecm.sfu.ca/~jborwein/pi_cover.html\"\u003eTalking about Pi\u003c/a\u003e",
+			"J. M. Borwein and M. Macklem, \u003ca href=\"http://www.austms.org.au/Gazette/2006/Sep06/pi.pdf\"\u003eThe (Digital) Life of Pi\u003c/a\u003e, The Australian Mathematical Society Gazette, Volume 33, Number 5, Sept. 2006, pp. 243-248.",
+			"Peter Borwein, \u003ca href=\"http://www.nieuwarchief.nl/serie5/pdf/naw5-2000-01-3-254.pdf\"\u003eThe amazing number Pi\u003c/a\u003e, Nieuw Archief voor de Wiskunde, September 2000, pp. 254-258.",
+			"Christian Boyer, \u003ca href=\"http://www.multimagie.com/\"\u003eMultiMagic Squares\u003c/a\u003e",
+			"J. Britton, \u003ca href=\"https://web.archive.org/web/20170701164231/http://britton.disted.camosun.bc.ca/jbpimem.htm\"\u003eMnemonics For The Number Pi\u003c/a\u003e [archived page]",
+			"D. Castellanos, \u003ca href=\"https://www.jstor.org/stable/2690037\"\u003eThe ubiquitous pi\u003c/a\u003e, Math. Mag., 61 (1988), 67-98 and 148-163.",
+			"Jonas Castillo Toloza, \u003ca href=\"http://www.lifesmith.com/mathfun.html#41\"\u003eFascinating Method for Finding Pi\u003c/a\u003e",
+			"E. S. Croot, \u003ca href=\"http://people.math.gatech.edu/~ecroot/transcend.pdf\"\u003ePade Approximations and the Transcendence of pi\u003c/a\u003e",
+			"Leonhard Euler, \u003ca href=\"https://arxiv.org/abs/math/0506415\"\u003eOn the sums of series of reciprocals\u003c/a\u003e, arXiv:math/0506415 [math.HO], 2005-2008.",
+			"Leonhard Euler, \u003ca href=\"http://eulerarchive.maa.org/pages/E041.html\"\u003eDe summis serierum reciprocarum\u003c/a\u003e, E41.",
+			"Eureka, \u003ca href=\"http://users.skynet.be/ekurea/toutpi.html\"\u003eTout pi or not tout pi\u003c/a\u003e",
+			"Ph. Flajolet and I. Vardi, \u003ca href=\"http://algo.inria.fr/flajolet/Publications/publist.html\"\u003eZeta function expansions of some classical constants\u003c/a\u003e",
+			"Jeremy Gibbons, \u003ca href=\"http://www.cs.ox.ac.uk/jeremy.gibbons/publications/spigot.pdf\"\u003eUnbounded Spigot Algorithms for the Digits of Pi\u003c/a\u003e",
+			"GJ, \u003ca href=\"http://web.archive.org/web/20011214030954/http://gj.mit.edu/pi/digits/10million.txt\"\u003e10 million digits of Pi\u003c/a\u003e",
+			"X. Gourdon, \u003ca href=\"https://web.archive.org/web/20160428024740/http://webs.adam.es:80/rllorens/pi.htm\"\u003ePi to 16000 decimals\u003c/a\u003e [archived page]",
+			"Xavier Gourdon, \u003ca href=\"http://numbers.computation.free.fr/Constants/Algorithms/nthdigit.html\"\u003eA new algorithm for computing Pi in base 10\u003c/a\u003e",
+			"X. Gourdon and P. Sebah, \u003ca href=\"http://numbers.computation.free.fr/Constants/Pi/pi.html\"\u003eArchimedes' constant Pi\u003c/a\u003e",
+			"B. Gourevitch, \u003ca href=\"http://www.pi314.net\"\u003eL'univers de Pi\u003c/a\u003e",
+			"Antonio Gracia Llorente, \u003ca href=\"https://osf.io/preprints/osf/dg8tf\"\u003eNovel Infinite Products πe and π/e\u003c/a\u003e, OSF Preprint, 2024.",
+			"L. Grebelius, \u003ca href=\"http://web.archive.org/web/20130303114650/http://www2.tripnet.se/~nlg/pi0001.htm\"\u003eApproximation of Pi: First 1000000 digits\u003c/a\u003e",
+			"J. Guillera and J. Sondow, \u003ca href=\"https://doi.org/10.1007/s11139-007-9102-0\"\u003eDouble integrals and infinite products for some classical constants via analytic continuations of Lerch's transcendent\u003c/a\u003e, Ramanujan J. 16 (2008) 247-270. Preprint: \u003ca href=\"https://arxiv.org/abs/math/0506319\"\u003earXiv:math/0506319\u003c/a\u003e [math.NT] (2005-2006).",
+			"Carl-Johan Haster, \u003ca href=\"https://arxiv.org/abs/2005.05472\"\u003ePi from the sky -- A null test of general relativity from a population of gravitational wave observations\u003c/a\u003e, arXiv:2005.05472 [gr-qc], 2020.",
+			"H. Havermann, \u003ca href=\"https://web.archive.org/web/20181130124011/http://chesswanks.com/pxp/cfpi.html\"\u003eSimple Continued Fraction for Pi\u003c/a\u003e [archived page]",
+			"M. D. Huberty et al., \u003ca href=\"http://www.geom.uiuc.edu/~huberty/math5337/groupe/digits.html\"\u003e100000 Digits of Pi\u003c/a\u003e",
+			"ICON Project, \u003ca href=\"https://www2.cs.arizona.edu/icon/oddsends/pi.htm\"\u003ePi to 50000 places\u003c/a\u003e [archived page]",
+			"Emma Haruka Iwao, \u003ca href=\"https://cloud.google.com/blog/products/compute/calculating-31-4-trillion-digits-of-archimedes-constant-on-google-cloud\"\u003ePi in the sky: Calculating a record-breaking 31.4 trillion digits of Archimedes' constant on Google Cloud\u003c/a\u003e",
+			"P. Johns, \u003ca href=\"https://web.archive.org/web/20020207043745/http://www.wpdpi.com:80/pi.shtml\"\u003e120000 Digits of Pi\u003c/a\u003e [archived page]",
+			"Yasumasa Kanada, \u003ca href=\"http://www.super-computing.org/\"\u003e1.24 trillion digits of Pi\u003c/a\u003e",
+			"Yasumasa Kanada and Daisuke Takahashi, \u003ca href=\"https://web.archive.org/web/20050305084522/http://www.cecm.sfu.ca:80/personal/jborwein/Kanada_200b.html\"\u003e206 billion digits of Pi\u003c/a\u003e [archived page]",
+			"Literate Programs, \u003ca href=\"https://web.archive.org/web/20150905214036/http://en.literateprograms.org/Pi_with_Machin%27s_formula_(Haskell)\"\u003ePi with Machin's formula (Haskell)\u003c/a\u003e [archived page]",
+			"Johannes W. Meijer, \u003ca href=\"/A000796/a000796.jpg\"\u003ePi everywhere\u003c/a\u003e poster, Mar 14 2013",
+			"J. Moyer, \u003ca href=\"http://www.rsok.com/~jrm/pi10000.txt\"\u003eFirst 10000 digits of pi\u003c/a\u003e",
+			"NERSC, \u003ca href=\"http://pi.nersc.gov/\"\u003eSearch Pi\u003c/a\u003e [broken link]",
+			"Remco Niemeijer, \u003ca href=\"http://programmingpraxis.com/2009/02/20/the-digits-of-pi/\"\u003eThe Digits of Pi\u003c/a\u003e, programmingpraxis.",
+			"R. M. Th. E. Oomes, J. J. T. M. Tersteeg, J. Top, \u003ca href=\"https://www.math.rug.nl/~top/pi-dag/graf.pdf\"\u003eHet grafschrift van Ludolph van Ceulen\u003c/a\u003e, about Van Ceulen's epitaph, June 2000.",
+			"Steve Pagliarulo, \u003ca href=\"https://web.archive.org/web/20160820022833/http://members.shaw.ca:80/francislyster/pi/pi.html\"\u003eStu's pi page\u003c/a\u003e [archived page]",
+			"Chittaranjan Pardeshi, \u003ca href=\"/A000796/a000796.pdf\"\u003eBBP-Like formula for Pi in Golden Ratio Base Phi\u003c/a\u003e",
+			"Michael Penn, \u003ca href=\"https://www.youtube.com/watch?v=dzzbhfudx5M\"\u003eA nice inverse tangent integral.\u003c/a\u003e, YouTube video, 2020.",
+			"Michael Penn, \u003ca href=\"https://www.youtube.com/watch?v=dFKbVTHK4tU\"\u003ePi is irrational (π∉ℚ)\u003c/a\u003e, YouTube video, 2020.",
+			"I. Peterson, \u003ca href=\"http://web.cs.ucla.edu/~klinger/mathland_3_11.html\"\u003eA Passion for Pi\u003c/a\u003e",
+			"G. M. Phillips, \u003ca href=\"http://www.mcs.st-and.ac.uk/~gmp/gmpCON.html\"\u003eTable of contents of \"Pi: A source Book\"\u003c/a\u003e",
+			"Simon Plouffe, \u003ca href=\"http://www.plouffe.fr/simon/constants/pi10000.txt\"\u003e10000 digits of Pi\u003c/a\u003e",
+			"Simon Plouffe, \u003ca href=\"https://arxiv.org/abs/2201.12601\"\u003eA formula for the nth decimal digit or binary of Pi and powers of Pi\u003c/a\u003e, arXiv:2201.12601 [math.NT], 2022.",
+			"D. Pothet, \u003ca href=\"http://perso.wanadoo.fr/didier.pothet/pi.html\"\u003eChronologie du calcul des decimales de pi\u003c/a\u003e [broken link]",
+			"M. Z. Rafat and D. Dobie, \u003ca href=\"https://arxiv.org/abs/1901.06260\"\u003eThrowing Pi at a wall\u003c/a\u003e, arXiv:1901.06260 [physics.class-ph], 2020.",
+			"S. Ramanujan, \u003ca href=\"http://www.imsc.res.in/~rao/ramanujan/CamUnivCpapers/Cpaper6/page1.htm\"\u003eModular equations and approximations to \\pi\u003c/a\u003e, Quart. J. Math. 45 (1914), 350-372.",
+			"H. Ricardo, \u003ca href=\"http://www.maa.org/press/maa-reviews/the-number-pi\"\u003eReview of \"The Number Pi\" by P. Eymard \u0026 J.-P. Lafon\u003c/a\u003e",
+			"M. Ripa and G. Morelli, \u003ca href=\"http://www.iqsociety.org/general/documents/Retro_analytical_Reasoning_IQ_tests_for_the_High_Range.pdf\"\u003eRetro-analytical Reasoning IQ tests for the High Range\u003c/a\u003e, 2013.",
+			"Arnab Priya Saha and Aninda Sinha, \u003ca href=\"https://arxiv.org/abs/2401.05733\"\u003eField theory expansions of string theory amplitudes\u003c/a\u003e, arXiv:2401.05733 [hep-th], 2024.",
+			"Grant Sanderson, \u003ca href=\"https://www.youtube.com/watch?v=jsYwFizhncE\"\u003eWhy do colliding blocks compute pi?\u003c/a\u003e, 3Blue1Brown video (2019).",
+			"Daniel B. Sedory, \u003ca href=\"http://thestarman.pcministry.com/math/pi/index.html\"\u003eThe Pi Pages\u003c/a\u003e",
+			"Michael I. Shamos, \u003ca href=\"http://euro.ecom.cmu.edu/people/faculty/mshamos/cat.pdf\"\u003eA catalog of the real numbers\u003c/a\u003e, (2007). See p. 180.",
+			"D. Shanks and J. W. Wrench, Jr., \u003ca href=\"https://doi.org/10.1090/S0025-5718-1962-0136051-9\"\u003eCalculation of pi to 100,000 decimals\u003c/a\u003e, Math. Comp. 16 1962 76-99.",
+			"Jean-Louis Sigrist, \u003ca href=\"http://jlsigrist.com/pi.html\"\u003eLes 128000 premieres decimales du nombre PI\u003c/a\u003e",
+			"Sizes, \u003ca href=\"http://www.sizes.com/numbers/pi.htm\"\u003epi\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/2301.03149\"\u003e\"A Handbook of Integer Sequences\" Fifty Years Later\u003c/a\u003e, arXiv:2301.03149 [math.NT], 2023, p. 5.",
+			"Anthony Sofo, \u003ca href=\"https://web.archive.org/web/20210308100557/https://www.emis.de/journals/JIPAM/article613.html\"\u003ePi and some other constants\u003c/a\u003e, Journal of Inequalities in Pure and Applied Mathematics, Vol. 6, Issue 5, Article 138, 2005.",
+			"Jonathan Sondow, \u003ca href=\"https://arxiv.org/abs/math/0401406\"\u003eA faster product for Pi and a new integral for ln Pi/2\u003c/a\u003e, arXiv:math/0401406 [math.NT], 2004; Amer. Math. Monthly 112 (2005) 729-734.",
+			"Katie Steckles, \u003ca href=\"https://aperiodical.com/2015/03/pi-and-constrained-writing/\"\u003ePi and constrained writing\u003c/a\u003e, The Aperiodical, 2015.",
+			"D. Surendran, \u003ca href=\"https://web.archive.org/web/20100128225616/http://www.uz.ac.zw:80/science/maths/zimaths/pimnem.htm\"\u003eCan I have a small container of coffee?\u003c/a\u003e [archived page]",
+			"Wislawa Szymborska, \u003ca href=\"http://katherinestange.com/mathweb/p_p2.html\"\u003ePi (The admirable number Pi)\u003c/a\u003e, Miracle Fair, 2002.",
+			"G. Vacca, \u003ca href=\"https://doi.org/10.1090/S0002-9904-1910-01919-4\"\u003eA new analytical expression for the number pi, and some historical considerations\u003c/a\u003e, Bull. Amer. Math. Soc. 16 (1910), 368-369.",
+			"Stan Wagon, \u003ca href=\"http://pi314.at/math/normal.html\"\u003eIs Pi Normal?\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Constant.html\"\u003eConstant\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Pi.html\"\u003ePi\u003c/a\u003e and \u003ca href=\"https://mathworld.wolfram.com/PiDigits.html\"\u003ePi Digits\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Bailey%E2%80%93Borwein%E2%80%93Plouffe_formula\"\u003eBailey-Borwein-Plouffe formula\u003c/a\u003e, \u003ca href=\"https://en.wikipedia.org/wiki/Normal_number\"\u003eNormal Number\u003c/a\u003e, \u003ca href=\"https://www.wikipedia.org/wiki/Pi\"\u003ePi\u003c/a\u003e, and \u003ca href=\"https://en.wikipedia.org/wiki/Machin-like_formula\"\u003eMachin-like formula\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Pilish\"\u003ePilish\u003c/a\u003e.",
+			"Alexander J. Yee \u0026 Shigeru Kondo, \u003ca href=\"http://www.numberworld.org/misc_runs/pi-5t/details.html\"\u003e5 Trillion Digits of Pi - New World Record\u003c/a\u003e",
+			"Alexander J. Yee \u0026 Shigeru Kondo, \u003ca href=\"http://www.numberworld.org/misc_runs/pi-10t/details.html\"\u003eRound 2... 10 Trillion Digits of Pi\u003c/a\u003e",
+			"\u003ca href=\"/index/Ph#Pi314\"\u003eIndex entries for sequences related to the number Pi\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Tra#transcendental\"\u003eIndex entries for transcendental numbers\u003c/a\u003e"
+		],
+		"formula": [
+			"Pi = 4*Sum_{k\u003e=0} (-1)^k/(2k+1) [Madhava-Gregory-Leibniz, 1450-1671]. - _N. J. A. Sloane_, Feb 27 2013",
+			"From _Johannes W. Meijer_, Mar 10 2013: (Start)",
+			"2/Pi = (sqrt(2)/2) * (sqrt(2 + sqrt(2))/2) * (sqrt(2 + sqrt(2 + sqrt(2)))/2) * ... [Viete, 1593]",
+			"2/Pi = Product_{k\u003e=1} (4*k^2-1)/(4*k^2). [Wallis, 1655]",
+			"Pi = 3*sqrt(3)/4 + 24*(1/12 - Sum_{n\u003e=2} (2*n-2)!/((n-1)!^2*(2*n-3)*(2*n+1)*2^(4*n-2))). [Newton, 1666]",
+			"Pi/4 = 4*arctan(1/5) - arctan(1/239). [Machin, 1706]",
+			"Pi^2/6 = 3*Sum_{n\u003e=1} 1/(n^2*binomial(2*n,n)). [Euler, 1748]",
+			"1/Pi = (2*sqrt(2)/9801) * Sum_{n\u003e=0} (4*n)!*(1103+26390*n)/((n!)^4*396^(4*n)). [Ramanujan, 1914]",
+			"1/Pi = 12*Sum_{n\u003e=0} (-1)^n*(6*n)!*(13591409 + 545140134*n)/((3*n)!*(n!)^3*(640320^3)^(n+1/2)). [David and Gregory Chudnovsky, 1989]",
+			"Pi = Sum_{n\u003e=0} (1/16^n) * (4/(8*n+1) - 2/(8*n+4) - 1/(8*n+5) - 1/(8*n+6)). [Bailey-Borwein-Plouffe, 1989] (End)",
+			"Pi = 4 * Sum_{k\u003e=0} 1/(4*k+1) - 1/(4*k+3). - _Alexander R. Povolotsky_, Dec 25 2008",
+			"Pi = 4*sqrt(-1*(Sum_{n\u003e=0} (i^(2*n+1))/(2*n+1))^2). - _Alexander R. Povolotsky_, Jan 25 2009",
+			"Pi = Integral_{x=-oo..oo} dx/(1+x^2). - _Mats Granvik_ and _Gary W. Adamson_, Sep 23 2012",
+			"Pi - 2 = 1/1 + 1/3 - 1/6 - 1/10 + 1/15 + 1/21 - 1/28 - 1/36 + 1/45 + ... [Jonas Castillo Toloza, 2007], that is, Pi - 2 = Sum_{n\u003e=1} (1/((-1)^floor((n-1)/2)*(n^2+n)/2)). - _José de Jesús Camacho Medina_, Jan 20 2014",
+			"Pi = 3 * Product_{t=img(r),r=(1/2+i*t) root of zeta function} (9+4*t^2)/(1+4*t^2) \u003c=\u003e RH is true. - _Dimitris Valianatos_, May 05 2016",
+			"From _Ilya Gutkovskiy_, Aug 07 2016: (Start)",
+			"Pi = Sum_{k\u003e=1} (3^k - 1)*zeta(k+1)/4^k.",
+			"Pi = 2*Product_{k\u003e=2} sec(Pi/2^k).",
+			"Pi = 2*Integral_{x\u003e=0} sin(x)/x dx. (End)",
+			"Pi = 2^{k + 1}*arctan(sqrt(2 - a_{k - 1})/a_k) at k \u003e= 2, where a_k = sqrt(2 + a_{k - 1}) and a_1 = sqrt(2). - _Sanjar Abrarov_, Feb 07 2017",
+			"Pi = Integral_{x = 0..2} sqrt(x/(2 - x)) dx. - _Arkadiusz Wesolowski_, Nov 20 2017",
+			"Pi = lim_{n-\u003eoo} 2/n * Sum_{m=1,n} ( sqrt( (n+1)^2 - m^2 ) - sqrt( n^2 - m^2 ) ). - _Dimitri Papadopoulos_, May 31 2019",
+			"From _Peter Bala_, Oct 29 2019: (Start)",
+			"Pi = Sum_{n \u003e= 0} 2^(n+1)/( binomial(2*n,n)*(2*n + 1) ) - Euler.",
+			"More generally, Pi = (4^x)*x!/(2*x)! * Sum_{n \u003e= 0} 2^(n+1)*(n+x)!*(n+2*x)!/(2*n+2*x+1)! = 2*4^x*x!^2/(2*x+1)! * hypergeom([2*x+1,1], [x+3/2], 1/2), valid for complex x not in {-1,-3/2,-2,-5/2,...}. Here, x! is shorthand notation for the function Gamma(x+1). This identity may be proved using Gauss's second summation theorem.",
+			"Setting x = 3/4 and x = -1/4 (resp. x = 1/4 and x = -3/4) in the above identity leads to series representations for the constant A085565 (resp. A076390). (End)",
+			"Pi = Im(log(-i^i)) = log(i^i)*(-2). - _Peter Luschny_, Oct 29 2019",
+			"From _Amiram Eldar_, Aug 15 2020: (Start)",
+			"Equals 2 + Integral_{x=0..1} arccos(x)^2 dx.",
+			"Equals Integral_{x=0..oo} log(1 + 1/x^2) dx.",
+			"Equals Integral_{x=0..oo} log(1 + x^2)/x^2 dx.",
+			"Equals Integral_{x=-oo..oo} exp(x/2)/(exp(x) + 1) dx. (End)",
+			"Equals 4*(1/2)!^2 = 4*Gamma(3/2)^2. - _Gary W. Adamson_, Aug 23 2021",
+			"From _Peter Bala_, Dec 08 2021: (Start)",
+			"Pi = 32*Sum_{n \u003e= 1} (-1)^n*n^2/((4*n^2 - 1)*(4*n^2 - 9)) = 384*Sum_{n \u003e= 1} (-1)^(n+1)*n^2/((4*n^2 - 1)*(4*n^2 - 9)*(4*n^2 - 25)).",
+			"More generally, it appears that for k = 1,2,3,..., Pi = 16*(2*k)!*Sum_{n \u003e= 1} (-1)^(n+k+1)*n^2/((4*n^2 - 1)* ... *(4*n^2 - (2*k+1)^2)).",
+			"Pi = 32*Sum_{n \u003e= 1} (-1)^(n+1)*n^2/(4*n^2 - 1)^2 = 768*Sum_{n \u003e= 1} (-1)^(n+1)*n^2/((4*n^2 - 1)^2*(4*n^2 - 9)^2).",
+			"More generally, it appears that for k = 0,1,2,..., Pi = 16*Catalan(k)*(2*k)!*(2*k+2)!*Sum_{n \u003e= 1} (-1)^(n+1)*n^2/((4*n^2 - 1)^2* ... *(4*n^2 - (2*k+1)^2)^2).",
+			"Pi = (2^8)*Sum_{n \u003e= 1} (-1)^(n+1)*n^2/(4*n^2 - 1)^4 = (2^17)*(3^5)*Sum_{n \u003e= 2} (-1)^n*n^2*(n^2 - 1)/((4*n^2 - 1)^4*(4*n^2 - 9)^4) = (2^27)*(3^5)*(5^5)* Sum_{n \u003e= 3} (-1)^(n+1)*n^2*(n^2 - 1)*(n^2 - 4)/((4*n^2 - 1)^4*(4*n^2 - 9)^4*(4*n^2 - 25)^4). (End)",
+			"For odd n, Pi = (2^(n-1)/A001818((n-1)/2))*Gamma(n/2)^2. - _Alan Michael Gómez Calderón_, Mar 11 2022",
+			"Pi = 4/phi + Sum_{n \u003e= 0} (1/phi^(12*n)) * ( 8/((12*n+3)*phi^3) + 4/((12*n+5)*phi^5) - 4/((12*n+7)*phi^7) - 8/((12*n+9)*phi^9) - 4/((12*n+11)*phi^11) + 4/((12*n+13)*phi^13) ) where phi = (1+sqrt(5))/2. - _Chittaranjan Pardeshi_, May 16 2022",
+			"Pi = sqrt(3)*(27*S - 36)/24, where S = A248682. - _Peter Luschny_, Jul 22 2022",
+			"Equals Integral_{x=0..1} 1/sqrt(x-x^2) dx. - _Michal Paulovic_, Sep 24 2023",
+			"From _Peter Bala_, Oct 28 2023: (Start)",
+			"Pi = 48*Sum_{n \u003e= 0} (-1)^n/((6*n + 1)*(6*n + 3)*(6*n + 5)).",
+			"More generally, it appears that for k \u003e= 0 we have Pi = A(k) + B(k)*Sum_{n \u003e= 0} (-1)^n/((6*n + 1)*(6*n + 3)*...*(6*n + 6*k + 5)), where A(k) is a rational approximation to Pi and B(k) = (3 * 2^(3*k+3) * (3*k + 2)!) / (2^(3*k+1) - (-1)^k). The first few values of A(k) for k \u003e= 0 are [0, 256/85, 65536/20955, 821559296/261636375, 6308233216/2008080987, 908209489444864/289093830828075, ...].",
+			"Pi = 16/5 - (288/5)*Sum_{n \u003e= 0} (-1)^n * (6*n + 1)/((6*n + 1)*(6*n + 3)*...*(6*n + 9)).",
+			"More generally, it appears that for k \u003e= 0 we have Pi = C(k) + D(k)*Sum_{n \u003e= 0} (-1)^n* (6*n + 1)/((6*n + 1)*(6*n + 3)*...*(6*n + 6*k + 3)), where C(k) and D(k) are rational numbers. The case k = 0 is the Madhava-Gregory-Leibniz series for Pi.",
+			"Pi = 168/53 + (288/53)*Sum_{n \u003e= 0} (-1)^n * (42*n^2 + 25*n)/((6*n + 1)*(6*n + 3)*(6*n + 5)*(6*n + 7)).",
+			"More generally, it appears that for k \u003e= 1 we have Pi = E(k) + F(k)*Sum_{n \u003e= 0} (-1)^n * (6*(6*k + 1)*n^2 + (24*k + 1)*n)/((6*n + 1)*(6*n + 3)*...*(6*n + 6*k + 1)), where E(k) and F(k) are rational numbers. (End)",
+			"From _Peter Bala_, Nov 10 2023: (Start)",
+			"The series representation Pi = 4 * Sum_{k \u003e= 0} 1/(4*k + 1) - 1/(4*k + 3) given above by _Alexander R. Povolotsky_, Dec 25 2008, is the case n = 0 of the more general result (obtained by the WZ method): for n \u003e= 0, there holds",
+			"Pi = Sum_{j = 0.. n-1} 2^(j+1)/((2*j + 1)*binomial(2*j,j)) + 8*(n+1)!*Sum_{k \u003e= 0} 1/((4*k + 1)*(4*k + 3)*...*(4*k + 2*n + 3)).",
+			"Letting n -\u003e oo gives the rapidly converging series Pi = Sum_{j \u003e= 0} 2^(j+1)/((2*j + 1)*binomial(2*j,j)) due to Euler.",
+			"More generally, it appears that for n \u003e= 1, Pi = 1/(2*n-1)!!^2 * Sum_{j \u003e= 0} (Product_{i = 0..2*n-1} j - i) * 2^(j+1)/((2*j + 1)*binomial(2*j,j)).",
+			"For any integer n, Pi = (-1)^n * 4 * Sum_{k \u003e= 0} 1/(4*k + 1 + 2*n) - 1/(4*k + 3 - 2*n). (End)",
+			"Pi = Product_{k\u003e=1} ((k^3*(k + 2)*(2*k + 1)^2)/((k + 1)^4*(2*k - 1)^2))^k. - _Antonio Graciá Llorente_, Jun 13 2024",
+			"Equals Integral_{x=0..2} sqrt(8 - x^2) dx - 2 (see Ambrisi and Rizzi). - _Stefano Spezia_, Jul 21 2024",
+			"Equals 3 + 4*Sum_{k\u003e0} (-1)^(k+1)/(4*k*(1+k)*(1+2*k)) (see Wells at p. 53). - _Stefano Spezia_, Aug 31 2024",
+			"Equals 4*Integral_{x=0..1} sqrt(1 - x^2) dx = lim_{n-\u003eoo} (4/n^2)*Sum_{k=0..n} sqrt(n^2 - k^2) (see Finch). - _Stefano Spezia_, Oct 19 2024",
+			"Equals Beta(1/2,1/2) (see Shamos). - _Stefano Spezia_, Jun 03 2025",
+			"From _Kritsada Moomuang_, Jun 18 2025: (Start)",
+			"Equals 2 + Integral_{x=0..1} 1/(sqrt(x)*(1 + sqrt(1 - x))) dx.",
+			"Equals 2 + Integral_{x=0..1} log(1 + sqrt(1 - x))/sqrt(x) dx. (End)",
+			"Pi = 2*arccos(1/phi) + arccos(1/phi^3) = 4*arcsin(1/phi) + 2*arcsin(1/phi^3) where phi = (1+sqrt(5))/2. - _Chittaranjan Pardeshi_, Jul 02 2025",
+			"Pi = Sum_{n \u003e= 0} zeta(2*n)*(2^(2*n - 1) - 1)/2^(4*n - 3). - _Andrea Pinos_, Jul 29 2025",
+			"Pi = 4 + Sum_{k\u003e=1} (1/k!) * (1/(k+3) - 4/(2*k+1)) * (Gamma(((2*k+1)^2)/(4*(k+3)) - 1)/Gamma(((2*k+1)^2)/(4*(k+3)) - k)). - _Alexander R. Povolotsky_, Sep 11 2025",
+			"Pi = arccos(x^6) + 2*arcsin(x) where x = sqrt(1/phi) = A197762. - _Chittaranjan Pardeshi_, Feb 03 2026",
+			"Equals Integral_{x=0..oo} sqrt(x)*log(x)/(1 + x)^2 dx. - _Stefano Spezia_, May 03 2026",
+			"Pi = i*lim_{x-\u003e0+} (PrimeZeta(1+x) - PrimeZeta(1-x)). - _Thomas Ordowski_, May 16 2026",
+			"Pi = lim_{n-\u003eoo} Product_{k=1..n} (4k^2)/(4k^2 - 1)*(2 + 4/(8n + 3 + K_{k=1..n}[4k^2 - 1,8n + 4])), where K_ is the Kettenbruch operator. This is Wallis Product with a correction factor. - _Gerson Washiski Barbosa_, Jun 12 2026"
+		],
+		"example": [
+			"3.1415926535897932384626433832795028841971693993751058209749445923078164062\\",
+			"862089986280348253421170679821480865132823066470938446095505822317253594081\\",
+			"284811174502841027019385211055596446229489549303819..."
+		],
+		"maple": [
+			"Digits := 110: Pi*10^104:",
+			"ListTools:-Reverse(convert(floor(%), base, 10)); # _Peter Luschny_, Oct 29 2019"
+		],
+		"mathematica": [
+			"RealDigits[Pi, 10, 105] [[1]]",
+			"(* Alternative: requires Mathematica 12.0+ *)",
+			"Table[ResourceFunction[\"NthDigit\"][Pi, n], {n, 1, 102}] (* _Joan Ludevid_, Jun 22 2022; easy to compute a(10000000)=7 with this function *)"
+		],
+		"program": [
+			"(Macsyma) py(x) := if equal(6,6+x^2) then 2*x else (py(x:x/3),3*%%-4*(%%-x)^3); py(3.); py(dfloat(%)); block([bfprecision:35], py(bfloat(%))) /* _Bill Gosper_, Sep 09 2002 */",
+			"(PARI) A796=[]; A000796(n)={if(n\u003e#A796, localprec(n*6\\5+29); A796=digits(Pi\\.1^(precision(Pi)-3))); A796[n]} \\\\ NOTE: as the other programs, this returns the n-th term of the sequence, with n = 1, 2, 3, ... and not n = 1, 0, -1, -2, .... - _M. F. Hasler_, Jun 21 2022",
+			"(PARI) first(n)= default(realprecision, n+10); digits(floor(Pi*10^(n-1))) \\\\ _David A. Corneth_, Jun 21 2022",
+			"(PARI) lista(nn, p=20)= {my(u=10^(nn+p+1), f(x, u)=my(n=1, q=u\\x, r=q, s=1, t); while(t=(q\\=(x*x))\\(n+=2), r+=(s=-s)*t); r*4); digits((4*f(5, u)-f(239, u))\\10^(p+2)); } \\\\ Machin-like, with p \u003e the maximal number of consecutive 9-digits to be expected (A048940) - _Ruud H.G. van Tol_, Dec 26 2024",
+			"(Haskell) -- see link: Literate Programs",
+			"import Data.Char (digitToInt)",
+			"a000796 n = a000796_list (n + 1) !! (n + 1)",
+			"a000796_list len = map digitToInt $ show $ machin' `div` (10 ^ 10) where",
+			"   machin' = 4 * (4 * arccot 5 unity - arccot 239 unity)",
+			"   unity = 10 ^ (len + 10)",
+			"   arccot x unity = arccot' x unity 0 (unity `div` x) 1 1 where",
+			"     arccot' x unity summa xpow n sign",
+			"      | term == 0 = summa",
+			"      | otherwise = arccot'",
+			"        x unity (summa + sign * term) (xpow `div` x ^ 2) (n + 2) (- sign)",
+			"      where term = xpow `div` n",
+			"-- _Reinhard Zumkeller_, Nov 24 2012",
+			"(Haskell) -- See Niemeijer link and also Gibbons link.",
+			"a000796 n = a000796_list !! (n-1) :: Int",
+			"a000796_list = map fromInteger $ piStream (1, 0, 1)",
+			"   [(n, a*d, d) | (n, d, a) \u003c- map (\\k -\u003e (k, 2 * k + 1, 2)) [1..]] where",
+			"   piStream z xs'@(x:xs)",
+			"     | lb /= approx z 4 = piStream (mult z x) xs",
+			"     | otherwise = lb : piStream (mult (10, -10 * lb, 1) z) xs'",
+			"     where lb = approx z 3",
+			"           approx (a, b, c) n = div (a * n + b) c",
+			"           mult (a, b, c) (d, e, f) = (a * d, a * e + b * f, c * f)",
+			"-- _Reinhard Zumkeller_, Jul 14 2013, Jun 12 2013",
+			"(Magma) pi:=Pi(RealField(110)); Reverse(Intseq(Floor(10^105*pi))); // _Bruno Berselli_, Mar 12 2013",
+			"(SageMath)",
+			"m=125",
+			"x=numerical_approx(pi, digits=m+5)",
+			"a=[ZZ(i) for i in x.str(skip_zeroes=True) if i.isdigit()]",
+			"a[:m] # _G. C. Greubel_, Jul 18 2023"
+		],
+		"xref": [
+			"Cf. A001203 (continued fraction).",
+			"Pi in base b: A004601 (b=2), A004602 (b=3), A004603 (b=4), A004604 (b=5), A004605 (b=6), A004606 (b=7), A006941 (b=8), A004608 (b=9), this sequence (b=10), A068436 (b=11), A068437 (b=12), A068438 (b=13), A068439 (b=14), A068440 (b=15), A062964 (b=16), A224750 (b=26), A224751 (b=27), A060707 (b=60). - _Jason Kimberley_, Dec 06 2012",
+			"Decimal expansions of expressions involving Pi: A002388 (Pi^2), A003881 (Pi/4), A013661 (Pi^2/6), A019692 (2*Pi=tau), A019727 (sqrt(2*Pi)), A059956 (6/Pi^2), A060294 (2/Pi), A091925 (Pi^3), A092425 (Pi^4), A092731 (Pi^5), A092732 (Pi^6), A092735 (Pi^7), A092736 (Pi^8), A163973 (Pi/log(2)).",
+			"Cf. A001901 (Pi/2; Wallis), A002736 (Pi^2/18; Euler), A007514 (Pi), A048581 (Pi; BBP), A054387 (Pi; Newton), A092798 (Pi/2), A096954 (Pi/4; Machin), A097486 (Pi), A122214 (Pi/2), A133766 (Pi/4 - 1/2), A133767 (5/6 - Pi/4), A166107 (Pi; MGL).",
+			"Cf. A001622, A048940, A197762, A248682."
+		],
+		"keyword": "cons,nonn,nice,core,easy,changed",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Additional comments from _William Rex Marshall_, Apr 20 2001"
+		],
+		"references": 1238,
+		"revision": 908,
+		"time": "2026-10-20T17:29:10-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 379323,
+		"data": "3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,2,3,9,5,7,2,7,6,2,2,4,8,0,2,5,6,3,4,7,2,3,7,3,2,6,9,8,3,8,6,4,6,2,8,9,7,9,0,9,6,0,2,9,4,2,1,5,2,6,4,5,9,4,2,2,3,1,3,7,3,2,5,9,3,1,5,7,2,9,8,1,6,9,0",
+		"name": "Decimal expansion of log((2*5! + (8 - 1)!)^sqrt(9) + 4! + (3!)!)/sqrt(67).",
+		"comment": [
+			"This pandigital expression is an approximation to Pi accurate to 18 digits."
+		],
+		"link": [
+			"Paolo Xausa, \u003ca href=\"/A379323/b379323.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PiApproximations.html\"\u003ePi Approximations\u003c/a\u003e.",
+			"\u003ca href=\"/index/Ph#Pi314\"\u003eIndex entries for sequences related to the number Pi\u003c/a\u003e",
+			"\u003ca href=\"/index/Tra#transcendental\"\u003eIndex entries for transcendental numbers\u003c/a\u003e."
+		],
+		"example": [
+			"3.14159265358979323957276224802563472373269838646..."
+		],
+		"mathematica": [
+			"First[RealDigits[Log[(2*5! + (8 - 1)!)^Sqrt[9] + 4! + (3!)!]/Sqrt[67], 10, 100]]"
+		],
+		"program": [
+			"(PARI) log((2*5!+(8-1)!)^sqrt(9)+4!+3!!)/sqrt(67) \\\\ _Charles R Greathouse IV_, May 18 2026"
+		],
+		"xref": [
+			"Cf. A000796, A221185, A379276, A379321, A379322, A379324."
+		],
+		"keyword": "nonn,cons,easy",
+		"offset": "1,1",
+		"author": "_Paolo Xausa_, Dec 20 2024",
+		"references": 5,
+		"revision": 9,
+		"time": "2026-05-18T16:27:40-04:00",
+		"created": "2024-12-20T23:44:32-05:00"
+	},
+	{
+		"number": 212131,
+		"data": "3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,2,3,8,4,6,2,6,4,3,3,8,3,2,7,9,7,2,6,6,1,9,3,4,7,5,4,9,8,8,0,8,8,3,5,2,2,4,2,2,2,9,2,9,6,2,8,7,7,4,4,2,2,5,8,7,3,9,0,5,1,0,4,9,3,7,8,7,5,5,1,0,7,4,4,5,7,7,6,7,2,0,2,4,1,5,7,9,6,7",
+		"name": "Decimal expansion of k such that e^(k*sqrt(163)) = round(e^(Pi*sqrt(163))).",
+		"comment": [
+			"Decimal expansion of log(262537412640768744)/sqrt(163).",
+			"First differs from A000796 at a(32).",
+			"Note that 262537412640768744 = 24*10939058860032031 = 2^3 * 3 * 10939058860032031, is the nearest integer to the value of Ramanujan's constant e^(Pi*sqrt(163)) = 262537412640768743.999999999999250... = A060295."
+		],
+		"link": [
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RamanujanConstant.html\"\u003eRamanujan's constant\u003c/a\u003e",
+			"\u003ca href=\"/index/Tra#transcendental\"\u003eIndex entries for transcendental numbers\u003c/a\u003e."
+		],
+		"formula": [
+			"k = log(round(e^(Pi*sqrt(163))))/sqrt(163)."
+		],
+		"example": [
+			"3.14159265358979323846264338327972661934754988... (very close to Pi)."
+		],
+		"mathematica": [
+			"RealDigits[Log[Round[E^(Pi Sqrt[163])]]/Sqrt[163], 10, 105][[1]] (* _Bruno Berselli_, Jun 26 2012 *)"
+		],
+		"program": [
+			"(PARI) log(262537412640768744)/sqrt(163) \\\\ _Charles R Greathouse IV_, Jul 09 2026"
+		],
+		"xref": [
+			"Cf. A000796, A003173, A019297, A060295, A080283, A102912, A160514, A160515, A181045."
+		],
+		"keyword": "nonn,cons",
+		"offset": "1,1",
+		"author": "_Omar E. Pol_, Jun 25 2012",
+		"ext": [
+			"More terms from _Alois P. Heinz_, Jun 25 2012"
+		],
+		"references": 3,
+		"revision": 39,
+		"time": "2026-07-09T09:39:44-04:00",
+		"created": "2012-06-26T12:57:35-04:00"
+	},
+	{
+		"number": 253214,
+		"data": "3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,0,1,6,4,9,5,8,8,8,6,5,3,1,9,6,7,2,3,7,4,6,4,0,6,8,2,4,8,8,1,4,3,8,4,4,3,9,3,9,5,8,3,7,7,3,5,6,1,9,3,6,2,8,7,0,8,6,3,8,6,2,1,8,2,6,1,6,9,8,6,0,4,9,3,7,9,0,6,7,2,3,4,9,9,5,5,6,2",
+		"name": "Decimal expansion of log(640320^3)/sqrt(163), a Ramanujan constant producing 16 correct digits of Pi.",
+		"link": [
+			"Jonathan M. Borwein, \u003ca href=\"http://www.cecm.sfu.ca/~jborwein/aesthetics.pdf\"\u003eAesthetics for the Working Mathematician\u003c/a\u003e",
+			"Eric Weisstein's MathWorld, \u003ca href=\"https://mathworld.wolfram.com/RamanujanConstant.html\"\u003eRamanujan Constant\u003c/a\u003e",
+			"\u003ca href=\"/index/Tra#transcendental\"\u003eIndex entries for transcendental numbers\u003c/a\u003e"
+		],
+		"example": [
+			"3.141592653589793|0164958886531967237464..., where | shows the position from where the digits differ."
+		],
+		"mathematica": [
+			"RealDigits[Log[640320^3]/Sqrt[163], 10, 104] // First"
+		],
+		"program": [
+			"(PARI) log(640320^3)/sqrt(163) \\\\ _Charles R Greathouse IV_, Apr 20 2016"
+		],
+		"xref": [
+			"Cf. A000796, A060295."
+		],
+		"keyword": "nonn,cons,easy",
+		"offset": "1,1",
+		"author": "_Jean-François Alcover_, Dec 29 2014",
+		"references": 2,
+		"revision": 15,
+		"time": "2025-02-16T08:33:24-05:00",
+		"created": "2014-12-29T08:26:32-05:00"
+	},
+	{
+		"number": 138114,
+		"data": "3,3,1,3,1,4,3,1,4,1,3,1,4,1,5,3,1,4,1,5,9,3,1,4,1,5,9,2,3,1,4,1,5,9,2,6,3,1,4,1,5,9,2,6,5,3,1,4,1,5,9,2,6,5,3,3,1,4,1,5,9,2,6,5,3,5,3,1,4,1,5,9,2,6,5,3,5,8",
+		"name": "Triangle read by rows: row n lists the first n digits of the decimal expansion of Pi.",
+		"example": [
+			"Triangle begins:",
+			"..... 3",
+			".... 3,1",
+			"... 3,1,4",
+			".. 3,1,4,1",
+			". 3,1,4,1,5"
+		],
+		"mathematica": [
+			"s={};Do[AppendTo[s,RealDigits[Pi,10,n][[1]]],{n,12}];s//Flatten (* _James C. McMahon_, Jun 05 2025 *)"
+		],
+		"xref": [
+			"Cf. A000796, A138070, A138071."
+		],
+		"keyword": "easy,nonn,tabl,base",
+		"offset": "1,1",
+		"author": "_Omar E. Pol_, Mar 14 2008",
+		"references": 1,
+		"revision": 8,
+		"time": "2025-06-05T11:11:03-04:00",
+		"created": "2008-06-29T03:00:00-04:00"
+	},
+	{
+		"number": 112602,
+		"data": "3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,2,3,8,4,6,2,6,4,3,3,8,3,2,7,9,5,0,2,8,8,4,1,9,7,1,6,9,3,9,9,3,7,5,1,0,5,8,2,0,9,7,4,9,4,4,5,9,2,3,0,7,8,1,6,4,0,6,2,8,6,2,0,8,8,2,1,4,8,0,8,6,5,1,3,2,8,2,3,0,6,6,4,7,0,9,3,8,4,4,6,0,9,5,5,5,2,2,3",
+		"name": "Erroneous version of decimal expansion of Pi (see A000796 for the correct version).",
+		"reference": [
+			"Heard on Kate Bush's November 2005 Aerial."
+		],
+		"keyword": "dead",
+		"offset": "1,1",
+		"references": 0,
+		"revision": 2,
+		"time": "2006-05-19T03:00:00-04:00",
+		"created": "2006-01-24T03:00:00-05:00"
+	},
+	{
+		"number": 247385,
+		"data": "3,1,4,1,5,9,2,6,5,3,5,8,2,1,4,8,0,8,6,5,1,4,4,2,8,8,1,0,9,7,5,7,2,4,5,8,7,0,0,6,6,3,3,0,5,7,2,7,0,3,6,9,8,3,3,6,7,3,3,6,2,0,0,0,5,6,8,1,2,7,1,4,2,0,1,9,9,5,6,1,1,5,0,2,4,4,5,9,4,5,5,5,9,8,2,5,3,4,9,0,4,8,9,7,9,3,2",
+		"name": "Erroneous decimal expansion (or digits) of Pi engraved in the wall of the Robertson Tunnel at the Washington Park (MAX station), Portland, Oregon. The digits displayed are digits 1-11, 102-111, 202-211, 302-311, 402-411, 502-511, 602-611, 702-711, 802-811, 902-911, 12-17.",
+		"comment": [
+			"This sequence begins with 3, the first digit of Pi. The rest of the sequence is the result of organizing the next 1000 digits of Pi in groups of 10, starting a new line after each 10 groups, and then reading the digits of the first resulting column followed by the first six digits from the second. In the engraving, the characters are arranged in a 12 X 9 grid, with the decimal point counting as one of the 108 characters."
+		],
+		"link": [
+			"Mark Dominus, \u003ca href=\"http://blog.plover.com/math/wrong-pi-answer.html\"\u003eWhy it was the wrong pi\u003c/a\u003e",
+			"Portland Light Rail, \u003ca href=\"http://maxfaqs.wordpress.com/2010/05/05/the-robertson-tunnel/\"\u003eThe Robertson Tunnel\u003c/a\u003e",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Washington_Park_%28MAX_station%29\"\u003eWashington Park (MAX Station)\u003c/a\u003e"
+		],
+		"mathematica": [
+			"RealDigits[Pi,10,911][[1,Join[{1},Join@@(Range[100#+2,100#+11]\u0026/@Range[0,9]),Range[12,17]]]]"
+		],
+		"xref": [
+			"Cf. A000796 (decimal expansion of Pi)."
+		],
+		"keyword": "nonn,cons",
+		"offset": "1,1",
+		"author": "_Jared Ziegler_, Sep 15 2014",
+		"references": 0,
+		"revision": 22,
+		"time": "2026-06-28T15:48:10-04:00",
+		"created": "2014-09-18T20:42:35-04:00"
+	}
+]

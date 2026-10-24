@@ -1,0 +1,636 @@
+[
+	{
+		"number": 5361,
+		"id": "M0063",
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,4,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,5,1,1,1,4,1,1,1,3,1,1,1,2,2,1,1,4,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,6,1,1,1,2,1,1,1,6,1,1,2,2,1,1",
+		"name": "Product of exponents of prime factorization of n.",
+		"comment": [
+			"a(n) depends only on prime signature of n (cf. A025487, A052306). So a(24) = a(375) since 24 = 2^3*3 and 375 = 3*5^3 both have prime signature (3,1).",
+			"There was a comment here that said \"a(n) is the number of nilpotents elements in the ring Z/nZ\", but this is false, see A003557.",
+			"a(n) is the number of square-full divisors of n. a(n) is also the number of divisors d of n such that d and n have the same prime factors, i.e., A007947(d) = A007947(n). - _Laszlo Toth_, May 22 2009",
+			"Number of divisors u of n such that u|(u^n/n). Row lengths in triangle of A284318. - _Juri-Stepan Gerasimov_, Apr 05 2017"
+		],
+		"reference": [
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A005361/b005361.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e (first 10000 terms from T. D. Noe)",
+			"Imanuel Chen and Michael Z. Spivey, \u003ca href=\"http://soundideas.pugetsound.edu/summer_research/238\"\u003eIntegral Generalized Binomial Coefficients of Multiplicative Functions\u003c/a\u003e, Preprint 2015; Summer Research Paper 238, Univ. Puget Sound.",
+			"P. Erdős and T. Motzkin, \u003ca href=\"https://www.jstor.org/stable/2316593\"\u003eProblem 5735\u003c/a\u003e, Amer. Math. Monthly, 78 (1971), 680-681. (Incorrect solution!)",
+			"J. Knopfmacher, \u003ca href=\"https://doi.org/10.1090/S0002-9939-1973-0327694-7\"\u003eA prime-divisor function\u003c/a\u003e, Proc. Amer. Math. Soc., 40 (1973), 373-377.",
+			"Vaclav Kotesovec, \u003ca href=\"/A005361/a005361.jpg\"\u003eGraph - the asymptotic ratio (100000 terms)\u003c/a\u003e",
+			"MathStackExchange, \u003ca href=\"https://math.stackexchange.com/questions/4032015\"\u003eDirichlet series for zeta(s)*zeta(2*s)*zeta(3*s)*zeta(6*s)^(-1)\u003c/a\u003e.",
+			"H. N. Shapiro, \u003ca href=\"https://www.jstor.org/stable/2324350\"\u003eProblem 5735\u003c/a\u003e, Amer. Math. Monthly, 97 (1990), 937.",
+			"D. Suryanarayana and R. Sitaramachandra Rao, \u003ca href=\"https://doi.org/10.1090/S0002-9939-1972-0291104-8\"\u003eThe number of square-full divisors of an integer\u003c/a\u003e, Proc. Amer. Math. Soc., Vol. 34, No. 1 (1972), pp. 79-80.",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"n = Product (p_j^k_j) -\u003e a(n) = Product (k_j).",
+			"Dirichlet g.f.: zeta(s)*zeta(2s)*zeta(3s)/zeta(6s).",
+			"Multiplicative with a(p^e) = e. - _David W. Wilson_, Aug 01 2001",
+			"a(n) = Sum_{d dividing n} floor(rad(d)/rad(n)) where rad(n) is A007947. - _Enrique Pérez Herrero_, Nov 06 2009",
+			"For n \u003e 1: a(n) = Product_{k=1..A001221(n)} A124010(n,k). - _Reinhard Zumkeller_, Aug 27 2011",
+			"a(n) = tau(n/rad(n)), where tau is A000005 and rad is A007947. - _Anthony Browne_, May 11 2016",
+			"a(n) = Sum_{k=1..n}(floor(cos^2(Pi*k^n/n))*floor(cos^2(Pi*n/k))). - _Anthony Browne_, May 11 2016",
+			"From _Antti Karttunen_, Mar 06 2017: (Start)",
+			"For all n \u003e= 1, a(prime^n) = n, a(A002110(n)) = a(A005117(n)) = 1. [From Crossrefs section.]",
+			"a(1) = 1; for n \u003e 1, a(n) = A067029(n) * a(A028234(n)).",
+			"(End)",
+			"Let (b(n)) be multiplicative with b(p^e) = -1 + ( (floor((e-1)/3)+floor(e/3)) mod 4 ) for p prime and e \u003e 0, then b(n) is the Dirichlet inverse of (a(n)). - _Werner Schulte_, Feb 23 2018",
+			"Sum_{i=1..k} a(i) ~ (zeta(2)*zeta(3)/zeta(6)) * k (Suryanarayana and Sitaramachandra Rao, 1972). - _Amiram Eldar_, Apr 13 2020",
+			"More precise asymptotics: Sum_{k=1..n} a(k) ~ 315*zeta(3)*n / (2*Pi^4) + zeta(1/2)*zeta(3/2)*sqrt(n) / zeta(3) + 6*zeta(1/3)*zeta(2/3)*n^(1/3) / Pi^2 [Knopfmacher, 1973]. - _Vaclav Kotesovec_, Jun 13 2020",
+			"a(n) = lim_{k-\u003eoo} A000005(n^k)/k^A001221(n). - _Velin Yanev_ and _Amiram Eldar_, May 26 2026"
+		],
+		"maple": [
+			"A005361 := proc(n)",
+			"    local a, p ;",
+			"    a := 1 ;",
+			"    for p in ifactors(n)[2] do",
+			"       a := a*op(2, p) ;",
+			"    end do:",
+			"    a ;",
+			"end proc:",
+			"seq(A005361(n),n=1..30) ; # _R. J. Mathar_, Nov 20 2012",
+			"# Alternative:",
+			"a:= n-\u003e mul(i[2], i=ifactors(n)[2]):",
+			"seq(a(n), n=1..80);  # _Alois P. Heinz_, Feb 18 2020"
+		],
+		"mathematica": [
+			"Prepend[ Array[ Times @@ Last[ Transpose[ FactorInteger[ # ] ] ]\u0026, 100, 2 ], 1 ]",
+			"(* Alternative: *)",
+			"Array[Times@@Transpose[FactorInteger[#]][[2]]\u0026,80] (* _Harvey P. Dale_, Aug 15 2012 *)"
+		],
+		"program": [
+			"(PARI) for(n=1,100, f=factor(n); print1(prod(i=1,omega(f), f[i,2]),\",\")) \\\\ edited by _M. F. Hasler_, Feb 18 2020",
+			"(PARI) a(n)=factorback(factor(n)[,2]) \\\\ _Charles R Greathouse IV_, Nov 07 2014",
+			"(PARI) for(n=1, 100, print1(direuler(p=2, n, (1 - X + X^2)/(1 - X)^2)[n], \", \")) \\\\ _Vaclav Kotesovec_, Jun 14 2020",
+			"(Haskell)",
+			"a005361 = product . a124010_row -- _Reinhard Zumkeller_, Jan 09 2012",
+			"(Scheme) (define (A005361 n) (if (= 1 n) 1 (* (A067029 n) (A005361 (A028234 n))))) ;; _Antti Karttunen_, Mar 06 2017",
+			"(Python)",
+			"from math import prod",
+			"from sympy import factorint",
+			"def a(n): return prod(factorint(n).values())",
+			"print([a(n) for n in range(1, 91)]) # _Michael S. Branicky_, Jul 04 2022"
+		],
+		"xref": [
+			"Cf. A000005, A002110, A005117 (indices of ones), A028234, A052306, A067029, A072411, A082695, A284318.",
+			"Cf. A360969, A360970, A361132.",
+			"Cf. A340065 (Dgf at s=2)."
+		],
+		"keyword": "nonn,easy,nice,mult",
+		"offset": "1,4",
+		"author": "_Jeffrey Shallit_ and _Olivier Gérard_",
+		"references": 192,
+		"revision": 159,
+		"time": "2026-06-01T15:51:37-04:00",
+		"created": "1991-07-11T03:00:00-04:00"
+	},
+	{
+		"number": 688,
+		"id": "M0064 N0020",
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,5,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,7,1,1,1,4,1,1,1,3,1,1,1,2,2,1,1,5,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,11,1,1,1,2,1,1,1,6,1,1,2,2,1,1,1,5,5,1,1,2,1,1,1,3,1,2,1,2,1,1,1,7,1,2,2,4,1,1,1,3,1,1,1",
+		"name": "Number of Abelian groups of order n; number of factorizations of n into prime powers.",
+		"comment": [
+			"Equivalently, number of Abelian groups with n conjugacy classes. - _Michael Somos_, Aug 10 2010",
+			"a(n) depends only on prime signature of n (cf. A025487). So a(24) = a(375) since 24 = 2^3*3 and 375 = 3*5^3 both have prime signature (3, 1).",
+			"Also number of rings with n elements that are the direct product of fields; these are the commutative rings with n elements having no nilpotents; likewise the commutative rings where for every element x there is a k \u003e 0 such that x^(k+1) = x. - _Franklin T. Adams-Watters_, Oct 20 2006",
+			"Range is A033637.",
+			"a(n) = 1 if and only if n is from A005117 (squarefree numbers). See the Ahmed Fares comment there, and the formula for n\u003e=2 below. - _Wolfdieter Lang_, Sep 09 2012",
+			"Also, from a theorem of Molnár (see [Molnár]), the number of (non-isomorphic) abelian groups of order 2*n + 1 is equal to the number of non-congruent lattice Z-tilings of R^n by crosses, where a \"cross\" is a unit cube in R^n for which at each facet is attached another unit cube (Z, R are the integers and reals, respectively). (Cf. [Horak].) - _L. Edson Jeffery_, Nov 29 2012",
+			"Zeta(k*s) is the Dirichlet generating function of the characteristic function of numbers which are k-th powers (k=1 in A000012, k=2 in A010052, k=3 in A010057, see arXiv:1106.4038 Section 3.1). The infinite product over k (here) is the number of representations n=product_i (b_i)^(e_i) where all exponents e_i are distinct and \u003e=1. Examples: a(n=4)=2: 4^1 = 2^2. a(n=8)=3: 8^1 = 2^1*2^2 = 2^3. a(n=9)=2: 9^1 = 3^2. a(n=12)=2: 12^1 = 3*2^2. a(n=16)=5: 16^1 = 2*2^3 = 4^2 = 2^2*4^1 = 2^4. If the e_i are the set {1,2} we get A046951, the number of representations as a product of a number and a square. - _R. J. Mathar_, Nov 05 2016",
+			"See A060689 for the number of non-abelian groups of order n. - _M. F. Hasler_, Oct 24 2017",
+			"Kendall \u0026 Rankin prove that the density of {n: a(n) = m} exists for each m. - _Charles R Greathouse IV_, Jul 14 2024"
+		],
+		"reference": [
+			"Steven R. Finch, Mathematical Constants, Cambridge, 2003, pp. 274-278.",
+			"D. S. Mitrinovic et al., Handbook of Number Theory, Kluwer, Section XIII.12, p. 468.",
+			"J. S. Rose, A Course on Group Theory, Camb. Univ. Press, 1978, see p. 7.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"A. Speiser, Die Theorie der Gruppen von endlicher Ordnung, 4. Auflage, Birkhäuser, 1956."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A000688/b000688.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Rashid Barket, Enrico Grimaldi, Yacoub Hendi, Edward Hirst, Adam Onus, and Harmeet Singh, \u003ca href=\"https://arxiv.org/abs/2607.12026\"\u003eLearning the Graphical Nature of Symmetries\u003c/a\u003e, arXiv:2607.12026 [stat.ML], 2026. See p. 8.",
+			"Tak-Shing T. Chan and Yi-Hsuan Yang, \u003ca href=\"https://doi.org/10.1109/TSP.2016.2612171\"\u003ePolar n-Complex and n-Bicomplex Singular Value Decomposition and Principal Component Pursuit\u003c/a\u003e, IEEE Trans. Signal Process. 64(24) (Dec. 15 2016).",
+			"Ian G. Connell, \u003ca href=\"https://doi.org/10.4153/CMB-1964-002-1\"\u003eA number theory problem concerning finite groups and rings\u003c/a\u003e, Canad. Math. Bull, 7 (1964), 23-34.",
+			"Ian G. Connell, \u003ca href=\"/A000688/a000688.pdf\"\u003eLetter to N. J. A. Sloane, no date\u003c/a\u003e.",
+			"Paul Erdős and George Szekeres, \u003ca href=\"http://acta.bibl.u-szeged.hu/13441/1/math_007_095-102.pdf\"\u003eÜber die Anzahl der Abelschen Gruppen gegebener Ordnung und über ein verwandtes zahlentheoretisches Problem\u003c/a\u003e, Acta Sci. Math. (Szeged), 7 (1935), 95-102.",
+			"Steven R. Finch, \u003ca href=\"http://www.people.fas.harvard.edu/~sfinch/constant/abel/abel.html\"\u003eAbelian Group Enumeration Constants\u003c/a\u003e [Broken link]",
+			"Steven R. Finch, \u003ca href=\"http://web.archive.org/web/20010603070928/http://www.mathsoft.com/asolve/constant/abel/abel.html\"\u003eAbelian Group Enumeration Constants\u003c/a\u003e [broken link?] [From the Wayback machine]",
+			"Peter Horak, \u003ca href=\"https://doi.org/10.2478/v10127-010-0004-y\"\u003eError-correcting codes and Minkowski's conjecture\u003c/a\u003e, Tatra Mt. Math. Publ., 45 (2010), p. 40.",
+			"Boris Horvat, Gašper Jaklič, and Tomaž Pisanski, \u003ca href=\"https://arxiv.org/abs/math/0503183\"\u003eOn the number of Hamiltonian groups\u003c/a\u003e, arXiv:math/0503183 [math.CO], 2005.",
+			"D. G. Kendall and R. A. Rankin, \u003ca href=\"https://doi.org/10.1093/qmath/os-18.1.197\"\u003eOn the number of Abelian groups of a given order\u003c/a\u003e, Q. J. Math. 18 (1947), 197-208.",
+			"Nobushige Kurokawa and Masato Wakayama, \u003ca href=\"https://doi.org/10.3792/pjaa.78.126\"\u003eZeta extensions\u003c/a\u003e. Proc. Japan Acad. Ser. A Math. Sci. 78(7) (2002), 126-130. \u003ca href=\"http://www.ams.org/mathscinet-getitem?mr=1930216\"\u003eMR1930216 (2003h:11112)\u003c/a\u003e.",
+			"Emil Molnár, \u003ca href=\"http://www.bdim.eu/item?id=RLINA_1971_8_51_3-4_177_0\"\u003eSui mosaici dello spazio di dimensione n\u003c/a\u003e, Atti Accad. Naz. Lincei, VIII. Ser., Rend., Cl. Sci. Fis. Mat. Nat. 51 (1971), 177-185.",
+			"Hans-Egon Richert, \u003ca href=\"https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002382776\"\u003eÜber die Anzahl Abelscher Gruppen gegebener Ordnung I\u003c/a\u003e, Math. Zeitschr. 56 (1952), 21-32.",
+			"Marko Riedel, \u003ca href=\"https://math.stackexchange.com/questions/955649\"\u003eCounting Abelian Groups\u003c/a\u003e, Mathematics Stack Exchange, October 2014.",
+			"Laszlo Toth, \u003ca href=\"https://arxiv.org/abs/1203.6473\"\u003eA note on the number of abelian groups of a given order\u003c/a\u003e, arXiv:1203.6473 [math.NT], (2012).",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/AbelianGroup.html\"\u003eAbelian Group\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/FiniteGroup.html\"\u003eFinite Group\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/KroneckerDecompositionTheorem.html\"\u003eKronecker Decomposition Theorem\u003c/a\u003e.",
+			"\u003ca href=\"/index/Gre#groups\"\u003eIndex entries for sequences related to groups\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^k) = number of partitions of k = A000041(k); a(mn) = a(m)a(n) if (m, n) = 1.",
+			"a(2n) = A101872(n).",
+			"a(n) = Product_{j = 1..N(n)} A000041(e(j)), n \u003e= 2, if",
+			"  n  = Product_{j = 1..N(n)} prime(j)^e(j), N(n) = A001221(n). See the Richert reference, quoting A. Speiser's book on finite groups (in German, p. 51 in words). - _Wolfdieter Lang_, Jul 23 2011",
+			"In terms of the cycle index of the symmetric group: Product_{q=1..m} [z^{v_q}] Z(S_v) 1/(1-z) where v is the maximum exponent of any prime in the prime factorization of n, v_q are the exponents of the prime factors, and Z(S_v) is the cycle index of the symmetric group on v elements. - _Marko Riedel_, Oct 03 2014",
+			"Dirichlet g.f.: Sum_{n \u003e= 1} a(n)/n^s = Product_{k \u003e= 1} zeta(ks) [Kendall]. - _Álvar Ibeas_, Nov 05 2014",
+			"a(n)=2 for all n in A054753 and for all n in A085987.  a(n)=3 for all n in A030078 and for all n in A065036.  a(n)=4 for all n in A085986.  a(n)=5 for all n in A030514 and for all n in A178739.  a(n)=6 for all n in A143610. - _R. J. Mathar_, Nov 05 2016",
+			"A050360(n) = a(A025487(n)). a(n) = A050360(A101296(n)). - _R. J. Mathar_, May 26 2017",
+			"a(n) = A000001(n) - A060689(n). - _M. F. Hasler_, Oct 24 2017",
+			"From _Amiram Eldar_, Nov 01 2020: (Start)",
+			"a(n) = a(A057521(n)).",
+			"Asymptotic mean: lim_{n-\u003eoo} (1/n) * Sum_{k=1..n} a(k) = A021002. (End)",
+			"a(n) = A005361(n) except when n is a term of A046101, since A000041(x) = x for x \u003c= 3. - _Miles Englezou_, Feb 17 2024",
+			"Inverse Moebius transform of A188585: a(n) = Sum_{d|n} A188585(d). - _Amiram Eldar_, Jun 10 2025"
+		],
+		"example": [
+			"a(1) = 1 since the trivial group {e} is the only group of order 1, and it is Abelian; alternatively, since the only factorization of 1 into prime powers is the empty product.",
+			"a(p) = 1 for any prime p, since the only factorization into prime powers is p = p^1, and (in view of Lagrange's theorem) there is only one group of prime order p; it is isomorphic to (Z/pZ,+) and thus Abelian.",
+			"From _Wolfdieter Lang_, Jul 22 2011: (Start)",
+			"a(8) = 3 because 8 = 2^3, hence a(8) = pa(3) = A000041(3) = 3 from the partitions (3), (2, 1) and (1, 1, 1), leading to the 3 factorizations of 8: 8, 4*2 and 2*2*2.",
+			"a(36) = 4 because 36 = 2^2*3^2, hence a(36) = pa(2)*pa(2) = 4 from the partitions (2) and (1, 1), leading to the 4 factorizations of 36: 2^2*3^2, 2^2*3^1*3^1, 2^1*2^1*3^2 and 2^1*2^1*3^1*3^1.",
+			"(End)"
+		],
+		"maple": [
+			"with(combinat): readlib(ifactors): for n from 1 to 120 do ans := 1: for i from 1 to nops(ifactors(n)[2]) do ans := ans*numbpart(ifactors(n)[2][i][2]) od: printf(`%d,`,ans): od: # _James Sellers_, Dec 07 2000"
+		],
+		"mathematica": [
+			"f[n_] := Times @@ PartitionsP /@ Last /@ FactorInteger@n; Array[f, 107] (* _Robert G. Wilson v_, Sep 22 2006 *)",
+			"(* Alternative: *)",
+			"Table[FiniteAbelianGroupCount[n], {n, 200}] (* Requires version 7.0 or later. - _Vladimir Joseph Stephan Orlovsky_, Jul 01 2011 *)"
+		],
+		"program": [
+			"(PARI) A000688(n)=local(f);f=factor(n);prod(i=1,matsize(f)[1],numbpart(f[i,2])) \\\\ _Michael B. Porter_, Feb 08 2010",
+			"(PARI) a(n)=my(f=factor(n)[,2]); prod(i=1,#f,numbpart(f[i])) \\\\ _Charles R Greathouse IV_, Apr 16 2015",
+			"(SageMath)",
+			"def a(n):",
+			"    F=factor(n)",
+			"    return prod([number_of_partitions(F[i][1]) for i in range(len(F))])",
+			"# _Ralf Stephan_, Jun 21 2014",
+			"(Haskell)",
+			"a000688 = product . map a000041 . a124010_row",
+			"-- _Reinhard Zumkeller_, Aug 28 2014",
+			"(Python)",
+			"from sympy import factorint, npartitions",
+			"from math import prod",
+			"def A000688(n): return prod(map(npartitions,factorint(n).values())) # _Chai Wah Wu_, Jan 14 2022"
+		],
+		"xref": [
+			"Cf. A000001, A021002, A060689, A000041, A000961, A001055, A005361, A034382, A046054, A046055, A046056, A046101, A050360, A055653, A057521, A101872 (bisection), A101876 (quadrisection), A124010, A050361, A051532, A129667 (Dirichlet inverse), A188585.",
+			"Cf. A080729 (Dgf at s=2), A369634 (Dgf at s=3)."
+		],
+		"keyword": "nonn,core,easy,nice,mult",
+		"offset": "1,4",
+		"author": "_N. J. A. Sloane_",
+		"references": 186,
+		"revision": 210,
+		"time": "2026-08-13T21:35:59-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 8479,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,4,1,3,1,2,1,1,1,4,2,1,3,2,1,1,1,5,1,1,1,5,1,1,1,3,1,1,1,2,2,1,1,6,2,4,1,2,1,7,1,3,1,1,1,2,1,1,2,6,1,1,1,2,1,1,1,8,1,1,3,2,1,1,1,5,4,1,1,2,1,1,1,3,1,3,1,2,1,1,1,9",
+		"name": "Number of numbers \u003c= n with same prime factors as n.",
+		"comment": [
+			"For n \u003e 1, a(n) gives the (one-based) index of the row where n is located in arrays A284311 and A285321 or respectively, index of the column where n is in A284457. A285329 gives the other index. - _Antti Karttunen_, Apr 17 2017"
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A008479/b008479.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Paul Erdős and T. Motzkin, \u003ca href=\"https://www.jstor.org/stable/2316593\"\u003eProblem 5735\u003c/a\u003e, Amer. Math. Monthly, 78 (1971), 680-681. (Incorrect solution!)",
+			"H. N. Shapiro, \u003ca href=\"https://www.jstor.org/stable/2324350\"\u003eProblem 5735\u003c/a\u003e, Amer. Math. Monthly, 97 (1990), 937."
+		],
+		"formula": [
+			"a(n) = Sum_{k=1..n} (floor(n^k/k)-floor((n^k-1)/k))*(floor(k^n/n)-floor((k^n-1)/n)). - _Anthony Browne_, May 20 2016",
+			"If A008683(n) \u003c\u003e 0 [when n is squarefree, A005117], a(n) = 1, otherwise a(n) = 1+a(A285328(n)). - _Antti Karttunen_, Apr 17 2017",
+			"a(n) \u003c= A010846(n), with equality if and only if n = 1. - _Amiram Eldar_, May 25 2025",
+			"a(m^(k+1)) = A010846(m^k) when m is squarefree. - _Flávio V. Fernandes_, Aug 20 2025",
+			"a(n) = Product_{j all distinct} A010846(A182944(j,k)) where n=A182944(j,k+1). - _Flávio V. Fernandes_, Nov 11 2025"
+		],
+		"maple": [
+			"N:= 100: # to get a(1)..a(N)",
+			"V:= Vector(N):",
+			"V[1]:= 1:",
+			"for n from 2 to N do",
+			"  if V[n] = 0 then",
+			"   S:= {n};",
+			"   for p in numtheory:-factorset(n) do",
+			"     S := S union {seq(seq(s*p^k,k=1..floor(log[p](N/s))),s=S)};",
+			"   od:",
+			"   S:= sort(convert(S,list));",
+			"   for k from 1 to nops(S) do V[S[k]]:= k od:",
+			"fi",
+			"od:",
+			"convert(V,list); # _Robert Israel_, May 20 2016"
+		],
+		"mathematica": [
+			"PkTbl=Prepend[ Array[ Times @@ First[ Transpose[ FactorInteger[ # ] ] ]\u0026, 100, 2 ], 1 ];1+Array[ Count[ Take[ PkTbl, #-1 ], PkTbl[ [ # ] ] ]\u0026, Length[ PkTbl ] ]",
+			"Count[#, k_ /; k == Last@ #] \u0026 /@ Function[s, Take[s, #] \u0026 /@ Range@ Length@ s]@ Array[Map[First, FactorInteger@ #] \u0026, 120] (* or *)",
+			"Table[Sum[(Floor[n^k/k] - Floor[(n^k - 1)/k]) (Floor[k^n/n] - Floor[(k^n - 1)/n]), {k, n}], {n, 120}] (* _Michael De Vlieger_, May 20 2016 *)"
+		],
+		"program": [
+			"(Scheme) (define (A008479 n) (if (not (zero? (A008683 n))) 1 (+ 1 (A008479 (A285328 n))))) ;; _Antti Karttunen_, Apr 17 2017",
+			"(PARI) a(n)=my(f=factor(n)[,1], s); forvec(v=vector(#f, i, [1, logint(n, f[i])]), if(prod(i=1, #f, f[i]^v[i])\u003c=n, s++)); s \\\\ _Charles R Greathouse IV_, Oct 19 2017",
+			"(Python)",
+			"from functools import lru_cache",
+			"from sympy import primefactors, integer_log",
+			"def A008479(n):",
+			"    if n == 1: return 1",
+			"    ps = tuple(sorted(primefactors(n)))",
+			"    @lru_cache(maxsize=None)",
+			"    def g(x,m): return 0 if x == 1 else sum(g(x//ps[m]**i,m-1) for i in range(1,integer_log(x,ps[m])[0]+1)) if m else integer_log(x,ps[0])[0]",
+			"    return g(n,len(ps)-1) # _Chai Wah Wu_, Apr 04 2026"
+		],
+		"xref": [
+			"Cf. A005117 (positions of ones), A005361, A007947, A008683, A010846, A284311, A284457, A285321, A285328, A285329.",
+			"Cf. A010846; A182944; A005117, A019565."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,4",
+		"author": "_Jeffrey Shallit_, _Olivier Gérard_",
+		"references": 62,
+		"revision": 60,
+		"time": "2026-04-06T17:08:00-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 72411,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,4,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,5,1,1,1,2,1,1,1,3,1,1,1,2,2,1,1,4,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,6,1,1,1,2,1,1,1,6,1,1,2,2,1,1,1,4,4,1,1,2,1,1,1,3,1,2,1,2,1,1,1,5,1,2,2,2,1,1,1,3,1,1,1,6,1,1,1,4,1,1,1,2,2,1,1,3",
+		"name": "LCM of exponents in prime factorization of n, a(1) = 1.",
+		"comment": [
+			"The sums of the first 10^k terms, for k = 1, 2, ..., are 14, 168, 1779, 17959, 180665, 1808044, 18084622, 180856637, 1808585068, 18085891506, ... . Apparently, the asymptotic mean of this sequence is limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = 1.8085... . - _Amiram Eldar_, Sep 10 2022"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A072411/b072411.txt\"\u003eTable of n, a(n) for n = 1..10080\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e.",
+			"\u003ca href=\"/index/Lc#lcm\"\u003eIndex entries for sequences related to lcm's\u003c/a\u003e."
+		],
+		"formula": [
+			"a(1) = 1; for n \u003e 1, a(n) = lcm(A067029(n), a(A028234(n))). - _Antti Karttunen_, Aug 09 2016",
+			"From _Antti Karttunen_, Aug 22 2017: (Start)",
+			"a(n) = A284569(A156552(n)).",
+			"a(n) = A290103(A181819(n)).",
+			"a(A289625(n)) = A002322(n).",
+			"a(A290095(n)) = A055092(n).",
+			"a(A275725(n)) = A060131(n).",
+			"a(A260443(n)) = A277326(n).",
+			"a(A283477(n)) = A284002(n). (End)"
+		],
+		"example": [
+			"n = 288 = 2*2*2*2*2*3*3; lcm(5,2) = 10; Product(5,2) = 10, max(5,2) = 5;",
+			"n = 180 = 2*2*3*3*5; lcm(2,2,1) = 2; Product(2,2,1) = 4; max(2,2,1) = 2; it deviates both from maximum of exponents (A051903, for the first time at n=72), and product of exponents (A005361, for the first time at n=36).",
+			"For n = 36 = 2*2*3*3 = 2^2 * 3^2 we have a(36) = lcm(2,2) = 2.",
+			"For n = 72 = 2*2*2*3*3 = 2^3 * 3^2 we have a(72) = lcm(2,3) = 6.",
+			"For n = 144 = 2^4 * 3^2 we have a(144) = lcm(2,4) = 4.",
+			"For n = 360 = 2^3 * 3^2 * 5^1 we have a(360) = lcm(1,2,3) = 6."
+		],
+		"mathematica": [
+			"Table[LCM @@ Last /@ FactorInteger[n], {n, 2, 100}] (* _Ray Chandler_, Jan 24 2006 *)"
+		],
+		"program": [
+			"(Scheme) ;; With memoization-macro definec.",
+			"(definec (A072411 n) (if (= 1 n) 1 (lcm (A067029 n) (A072411 (A028234 n))))) ;; _Antti Karttunen_, Aug 09 2016",
+			"(Python)",
+			"from sympy import lcm, factorint",
+			"def a(n):",
+			"    l=[]",
+			"    f=factorint(n)",
+			"    for i in f: l+=[f[i],]",
+			"    return lcm(l)",
+			"print([a(n) for n in range(1, 151)]) # _Indranil Ghosh_, Mar 25 2017",
+			"(PARI) a(n) = lcm(factor(n)[,2]); \\\\ _Michel Marcus_, Mar 25 2017"
+		],
+		"xref": [
+			"Cf. A028234, A067029, A072412-A072414, A273058, A284569, A290103.",
+			"Similar sequences: A001222 (sum of exponents), A005361 (product), A051903 (maximal exponent), A051904 (minimal exponent), A052409 (gcd of exponents), A267115 (bitwise-and), A267116 (bitwise-or), A268387 (bitwise-xor).",
+			"Cf. also A055092, A060131.",
+			"Differs from A290107 for the first time at n=144.",
+			"After the initial term, differs from A157754 for the first time at n=360."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,4",
+		"author": "_Labos Elemer_, Jun 17 2002",
+		"ext": [
+			"a(1) = 1 prepended and the data section filled up to 120 terms by _Antti Karttunen_, Aug 09 2016"
+		],
+		"references": 36,
+		"revision": 63,
+		"time": "2025-09-11T18:13:42-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 91050,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,4,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,5,1,1,1,4,1,1,1,3,1,1,1,2,2,1,1,4,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,6,1,1,1,2,1,1,1,5,1,1,2,2,1,1,1,4,4,1,1,2,1,1,1,3,1,2,1,2,1,1,1,5,1,2,2,4,1,1",
+		"name": "Number of divisors of n that are perfect powers.",
+		"comment": [
+			"Not the same as A005361: a(72)=5 \u003c\u003e A005361(72)=6."
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A091050/b091050.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/DivisorFunction.html\"\u003eDivisor Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PerfectPower.html\"\u003ePerfect Power\u003c/a\u003e."
+		],
+		"formula": [
+			"a(n) = 1 iff n is squarefree: a(A005117(n)) = 1, a(A013929(n)) \u003e 1.",
+			"a(p^k) = k for p prime, k\u003e0: a(A000961(n)) = A025474(n).",
+			"a(n) = Sum_{k=1..A000005(n)} A075802(A027750(n,k)). - _Reinhard Zumkeller_, Dec 13 2012",
+			"G.f.: Sum_{k=i^j, i\u003e=1, j\u003e=2, excluding duplicates} x^k/(1 - x^k). - _Ilya Gutkovskiy_, Mar 20 2017",
+			"Asymptotic mean: Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = 1 + A072102 = 1.874464... . - _Amiram Eldar_, Dec 31 2023"
+		],
+		"example": [
+			"Divisors of n=108: {1,2,3,4,6,9,12,18,27,36,54,108}, a(108) = #{1^2, 2^2, 3^2, 3^3, 6^2} = 5."
+		],
+		"maple": [
+			"A091050 := proc(n) local e, i, k; e := [seq(i[2], i in ifactors(n)[2])]; return 1 + add(combinat:-numbcomb(nops(select(x -\u003e k \u003c= x, e))) - 1, k = 2 .. max(e)); end proc: seq(A091050(n), n = 1 .. 88); # _Felix Huber_, Dec 31 2025"
+		],
+		"mathematica": [
+			"ppQ[n_] := GCD @@ Last /@ FactorInteger@ n \u003e 1; ppQ[1] = True; f[n_] := Length@ Select[ Divisors@ n, ppQ]; Array[f, 105] (* _Robert G. Wilson v_, Dec 12 2012 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a091050 = sum . map a075802 . a027750_row",
+			"-- _Reinhard Zumkeller_, Dec 13 2012",
+			"(PARI) a(n) = 1+ sumdiv(n, d, ispower(d)\u003e1); \\\\ _Michel Marcus_, Sep 21 2014",
+			"(PARI) a(n)={my(f=factor(n)[,2]); 1 + if(#f, sum(k=2, vecmax(f), moebius(k)*(1 - prod(i=1, #f, 1 + f[i]\\k))))} \\\\ _Andrew Howroyd_, Aug 30 2020"
+		],
+		"xref": [
+			"Cf. A000005, A001597, A005361, A072102, A091051."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Reinhard Zumkeller_, Dec 15 2003",
+		"ext": [
+			"Wrong formula deleted by _Amiram Eldar_, Apr 29 2020"
+		],
+		"references": 30,
+		"revision": 51,
+		"time": "2025-12-31T09:48:01-05:00",
+		"created": "2004-02-19T03:00:00-05:00"
+	},
+	{
+		"number": 381455,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,5,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,7,1,1,1,4,1,1,1,3,1,1,1,2,2,1,1,5,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,11,1,1,1,2,1,1,1,6,1,1,2,2,1,1,1,5,5,1,1,2,1,1,1",
+		"name": "Number of multisets that can be obtained by taking the sum of each block of a multiset partition of the prime indices of n into a multiset of constant multisets.",
+		"comment": [
+			"First differs from A000688 at a(144) = 9, A000688(144) = 10.",
+			"First differs from A295879 at a(128) = 15, A295879(128) = 13.",
+			"Also the number of multisets that can be obtained by taking the sums of prime indices of each factor in a factorization of n into prime powers \u003e 1.",
+			"A prime index of n is a number m such that prime(m) divides n. The multiset of prime indices of n is row n of A112798.",
+			"A multiset partition can be regarded as an arrow in the ranked poset of integer partitions. For example, we have {{1},{1,2},{1,3},{1,2,3}}: {1,1,1,1,2,2,3,3} -\u003e {1,3,4,6}, or (33221111) -\u003e (6431) (depending on notation).",
+			"Multisets of constant multisets are generally not transitive. For example, we have arrows: {{1,1},{2}}: {1,1,2} -\u003e {2,2} and {{2,2}}: {2,2} -\u003e {4}, but there is no multiset of constant multisets {1,1,2} -\u003e {4}."
+		],
+		"link": [
+			"Andrew Howroyd, \u003ca href=\"/A381455/b381455.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e (first 1000 terms from Robert Price)"
+		],
+		"formula": [
+			"a(s) = 1 for any squarefree number s.",
+			"a(p^k) = A000041(k) for any prime p."
+		],
+		"example": [
+			"The prime indices of 36 are {1,1,2,2}, with the following 4 partitions into a multiset of constant multisets:",
+			"  {{1,1},{2,2}}",
+			"  {{1},{1},{2,2}}",
+			"  {{2},{2},{1,1}}",
+			"  {{1},{1},{2},{2}}",
+			"with block-sums: {2,4}, {1,1,4}, {2,2,2}, {1,1,2,2}, which are all different, so a(36) = 4.",
+			"The prime indices of 144 are {1,1,1,1,2,2}, with the following 10 partitions into a multiset of constant multisets:",
+			"  {{2,2},{1,1,1,1}}",
+			"  {{1},{2,2},{1,1,1}}",
+			"  {{2},{2},{1,1,1,1}}",
+			"  {{1,1},{1,1},{2,2}}",
+			"  {{1},{1},{1,1},{2,2}}",
+			"  {{1},{2},{2},{1,1,1}}",
+			"  {{2},{2},{1,1},{1,1}}",
+			"  {{1},{1},{1},{1},{2,2}}",
+			"  {{1},{1},{2},{2},{1,1}}",
+			"  {{1},{1},{1},{1},{2},{2}}",
+			"with block-sums: {4,4}, {1,3,4}, {2,2,4}, {2,2,4}, {1,1,2,4}, {1,2,2,3}, {2,2,2,2}, {1,1,1,1,4}, {1,1,2,2,2}, {1,1,1,1,2,2}, of which 9 are distinct, so a(144) = 9.",
+			"The a(n) partitions for n = 4, 8, 16, 32, 36, 64, 72, 128:",
+			"  (2)   (3)    (4)     (5)      (42)    (6)       (43)     (7)",
+			"  (11)  (21)   (22)    (32)     (222)   (33)      (322)    (43)",
+			"        (111)  (31)    (41)     (411)   (42)      (421)    (52)",
+			"               (211)   (221)    (2211)  (51)      (2221)   (61)",
+			"               (1111)  (311)            (222)     (4111)   (322)",
+			"                       (2111)           (321)     (22111)  (331)",
+			"                       (11111)          (411)              (421)",
+			"                                        (2211)             (511)",
+			"                                        (3111)             (2221)",
+			"                                        (21111)            (3211)",
+			"                                        (111111)           (4111)",
+			"                                                           (22111)",
+			"                                                           (31111)",
+			"                                                           (211111)",
+			"                                                           (1111111)"
+		],
+		"mathematica": [
+			"hwt[n_]:=Total[Cases[FactorInteger[n],{p_,k_}:\u003ePrimePi[p]*k]];",
+			"sqfacs[n_]:=If[n\u003c=1,{{}},Join@@Table[(Prepend[#,d]\u0026)/@Select[sqfacs[n/d],Min@@#\u003e=d\u0026],{d,Select[Rest[Divisors[n]],PrimePowerQ]}]];",
+			"Table[Length[Union[Sort[hwt/@#]\u0026/@sqfacs[n]]],{n,100}]"
+		],
+		"program": [
+			"(PARI) \\\\ F(e,k) gives one polynomial for each partition of e.",
+			"F(e,k)={ my(v=partitions(e)); vector(#v, i, my(p=v[i]); sum(j=1, #p, x^(p[j]*k))) }",
+			"a(n)={ my(f=factor(n),R=[0]); for(i=1, #f~, my(v=F(f[i,2], primepi(f[i,1]))); R=concat(vector(#v, i, vector(#R, j, v[i]+R[j])))); #Set(R) } \\\\ _Andrew Howroyd_, Nov 21 2025"
+		],
+		"xref": [
+			"Before taking sums we had A000688.",
+			"Positions of 1 are A005117.",
+			"There is a chain from the prime indices of n to a singleton iff n belongs to A300273.",
+			"The lower version is A381453.",
+			"For distinct blocks we have A381715, before sum A050361.",
+			"For distinct block-sums we have A381716, before sums A381635 (zeros A381636).",
+			"Other multiset partitions of prime indices:",
+			"- For multiset partitions (A001055) see A317141 (upper), A300383 (lower).",
+			"- For strict multiset partitions (A045778) see A381452.",
+			"- For set multipartitions (A050320) see A381078 (upper), A381454 (lower).",
+			"- For set systems (A050326) see A381441 (upper).",
+			"- For strict multiset partitions with distinct sums (A321469) see A381637.",
+			"- For set systems with distinct sums (A381633) see A381634, A293243.",
+			"More on multiset partitions into constant blocks: A006171, A279784, A295935.",
+			"A000041 counts integer partitions, strict A000009.",
+			"A000040 lists the primes.",
+			"A003963 gives product of prime indices.",
+			"A055396 gives least prime index, greatest A061395.",
+			"A056239 adds up prime indices, row sums of A112798.",
+			"A122111 represents conjugation in terms of Heinz numbers.",
+			"A265947 counts refinement-ordered pairs of integer partitions.",
+			"Cf. A000720, A001222, A002577, A002846, A018818, A213242, A213427, A275870, A289078, A299200, A299202, A300385."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Mar 06 2025",
+		"references": 24,
+		"revision": 24,
+		"time": "2025-11-22T00:06:07-05:00",
+		"created": "2025-03-07T23:30:01-05:00"
+	},
+	{
+		"number": 38538,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,6,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,8,1,1,1,4,1,1,1,3,1,1,1,2,2,1,1,6,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,13,1,1,1,2,1,1,1,6,1,1,2,2,1,1,1,6,6,1,1,2,1,1,1,3,1,2,1,2,1,1,1,8,1,2,2",
+		"name": "Number of semisimple rings with n elements.",
+		"comment": [
+			"Enumeration uses Wedderburn-Artin theorem and fact that a finite division ring is a field.",
+			"a(n) depends only on prime signature of n (cf. A025487). So a(24) = a(375) since 24 = 2^3 * 3 and 375 = 3 * 5^3 both have prime signature (3,1)."
+		],
+		"reference": [
+			"Steven R. Finch, Mathematical Constants, Cambridge University Press, 2003, Section 5.1 Abelian group enumeration constants, pp. 274-276.",
+			"John Knopfmacher, Abstract analytic number theory, North-Holland, 1975, pp. 63-64.",
+			"T. Y. Lam, A First Course in Noncommutative Rings, Springer-Verlag, 2001."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A038538/b038538.txt\"\u003eTable of n, a(n) for n = 1..16384\u003c/a\u003e",
+			"Catalina Calderón and María José Zárate, \u003ca href=\"https://eudml.org/doc/38338\"\u003eThe Number of Semisimple Rings of Order at most x\u003c/a\u003e, Extracta mathematicae, Vol. 7, No. 2-3 (1992), pp. 144-147.",
+			"J. Duttlinger, \u003ca href=\"https://doi.org/10.1515/crll.1974.266.104\"\u003eEine Bemerkung zu einer asymptotischen Formel von Herrn Knopfmacher\u003c/a\u003e, Journal für die reine und angewandte Mathematik, Vol. 1974, No. 266 (1974), pp. 104-106.",
+			"John Knopfmacher, \u003ca href=\"https://doi.org/10.1515/crll.1972.252.16\"\u003eArithmetical properties of finite rings and algebras, and analytic number theory\u003c/a\u003e, Journal für die reine und angewandte Mathematik, Volume 1972, No. 252 (1972), pp. 16-43.",
+			"Werner Georg Nowak, \u003ca href=\"http://dml.cz/dmlcz/118816\"\u003eOn the value distribution of a class of arithmetic functions\u003c/a\u003e, Commentationes Mathematicae Universitatis Carolinae, Vol. 37, No. 1 (1996), pp. 117-134.",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e."
+		],
+		"formula": [
+			"Multiplicative with a(p^k) = A004101(k).",
+			"For all n, a(A002110(n)) = a(A005117(n)) = 1.",
+			"From _Amiram Eldar_, Jan 31 2024: (Start)",
+			"Dirichlet g.f.: Product_{k,m\u003e=1} zeta(k*m^2*s).",
+			"Asymptotic mean: Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = 2.499616... = A244285 (see A123030 for a more precise asymptotic formula). (End)"
+		],
+		"mathematica": [
+			"With[{emax = 7}, f[e_] := f[e] = Coefficient[Series[Product[1/(1 - x^(j*k^2)), {k, 1, Floor[Sqrt[emax]] + 1}, {j, 1, Floor[emax/k^2] + 1}], {x, 0, emax}], x, e]; a[1] = 1; a[n_] := Times @@ f /@ FactorInteger[n][[;; , 2]]; Array[a, 2^emax]] (* _Amiram Eldar_, Jan 31 2024, using code by _Vaclav Kotesovec_ at A004101 *)"
+		],
+		"program": [
+			"(PARI)",
+			"v004101from1 = [1, 2, 3, 6, 8, 13, 18, 29, 40, 58, 79, 115, 154, 213, 284, 391, 514, 690, 900, 1197]; \\\\ From the data-section of A004101.",
+			"A004101(n) = v004101from1[n];",
+			"vecproduct(v) = { my(m=1); for(i=1,#v,m *= v[i]); m; };",
+			"A038538(n) = vecproduct(apply(e -\u003e A004101(e), factorint(n)[, 2])); \\\\ _Antti Karttunen_, Nov 18 2017"
+		],
+		"xref": [
+			"Cf. A002110, A004101, A005117, A025487, A027623, A052305, A123030 (partial sums), A244285."
+		],
+		"keyword": "nonn,nice,mult",
+		"offset": "1,4",
+		"author": "Paolo Dominici (pl.dm(AT)libero.it)",
+		"references": 11,
+		"revision": 22,
+		"time": "2024-01-31T08:07:23-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 95691,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,3,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,4,1,1,1,4,1,1,1,3,1,1,1,2,2,1,1,3,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,4,1,1,1,2,1,1,1,6,1,1,2,2,1,1,1,3,3,1,1,2,1,1,1,3,1,2,1,2,1,1,1,4,1,2,2,4,1,1,1,3,1",
+		"name": "Multiplicative with a(p^e) = A000720(e)+1.",
+		"comment": [
+			"The number of divisors of n that are terms of A056166. - _Amiram Eldar_, Oct 31 2023"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A095691/b095691.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e."
+		],
+		"formula": [
+			"Asymptotic mean: Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} a(k) = Product_{p prime} (1 + Sum_{q prime} 1/p^q) = Sum_{n\u003e=1} 1/A056166(n) = 1.80728269690724154161... . - _Amiram Eldar_, Oct 31 2023"
+		],
+		"mathematica": [
+			"Array[Times @@ Map[PrimePi@# + 1 \u0026, FactorInteger[#][[All, -1]] ] \u0026, 120] (* _Michael De Vlieger_, Jul 19 2017 *)"
+		],
+		"program": [
+			"(PARI) A095691(n) = { my(f = factor(n), m = 1); for (k=1, #f~, m *= (1+primepi(f[k, 2])); ); m; } \\\\ _Antti Karttunen_, Jul 19 2017",
+			"(Python)",
+			"from sympy import factorint, primepi, prod",
+			"def a(n): return 1 if n==1 else prod(primepi(e) + 1 for e in factorint(n).values())",
+			"print([a(n) for n in range(1, 51)]) # _Indranil Ghosh_, Jul 19 2017"
+		],
+		"xref": [
+			"Cf. A000720, A056166, A095683."
+		],
+		"keyword": "mult,nonn,easy",
+		"offset": "1,4",
+		"author": "_Vladeta Jovovic_, Jul 06 2004",
+		"references": 11,
+		"revision": 20,
+		"time": "2023-11-02T10:28:06-04:00",
+		"created": "2004-09-22T03:00:00-04:00"
+	},
+	{
+		"number": 319786,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,5,1,2,1,2,1,1,1,4,2,1,3,2,1,1,1,7,1,1,1,4,1,1,1,4,1,1,1,2,2,1,1,7,2,2,1,2,1,4,1,4,1,1,1,3,1,1,2,11,1,1,1,2,1,1,1,7,1,1,2,2,1,1,1,7,5,1,1,3,1,1,1,4,1,3,1,2,1,1,1,12,1,2,2,4,1,1,1,4,1",
+		"name": "Number of factorizations of n where no two factors are relatively prime.",
+		"comment": [
+			"First differs from A305193 at a(36) = 4, A305193(36) = 5.",
+			"a(n) depends only on prime signature of n (cf. A025487). - _Antti Karttunen_, Nov 07 2018"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A319786/b319786.txt\"\u003eTable of n, a(n) for n = 1..11520\u003c/a\u003e",
+			"Antti Karttunen, \u003ca href=\"/A319786/a319786.txt\"\u003eData supplement: n, a(n) computed for n = 1..100000\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"example": [
+			"The a(48) = 7 factorizations are (2*2*2*6), (2*2*12), (2*4*6), (2*24), (4*12), (6*8), (48)."
+		],
+		"mathematica": [
+			"facs[n_]:=If[n\u003c=1,{{}},Join@@Table[Map[Prepend[#,d]\u0026,Select[facs[n/d],Min@@#\u003e=d\u0026]],{d,Rest[Divisors[n]]}]];",
+			"Table[Length[Select[facs[n],!Or@@CoprimeQ@@@Subsets[#,{2}]\u0026]],{n,100}]"
+		],
+		"program": [
+			"(PARI) A319786(n, m=n, facs=List([])) = if(1==n, (1!=gcd(Vec(facs))), my(s=0, newfacs); fordiv(n, d, if((d\u003e1)\u0026\u0026(d\u003c=m), newfacs = List(facs); listput(newfacs,d); s += A319786(n/d, d, newfacs))); (s)); \\\\ _Antti Karttunen_, Nov 07 2018"
+		],
+		"xref": [
+			"Cf. A001055, A007716, A045778, A049311, A162247, A281116, A283877, A305193, A305854, A306006, A316980, A318749.",
+			"Cf. A319755, A319759, A319760, A319765, A319779, A319787, A319782, A319789."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Gus Wiseman_, Sep 27 2018",
+		"ext": [
+			"More terms from _Antti Karttunen_, Nov 07 2018"
+		],
+		"references": 9,
+		"revision": 15,
+		"time": "2018-11-09T22:02:32-05:00",
+		"created": "2018-09-28T15:24:32-04:00"
+	},
+	{
+		"number": 322885,
+		"data": "1,1,1,2,1,1,1,3,2,1,1,2,1,1,1,4,1,2,1,2,1,1,1,3,2,1,3,2,1,1,1,5,1,1,1,4,1,1,1,3,1,1,1,2,2,1,1,4,2,2,1,2,1,3,1,3,1,1,1,2,1,1,2,7,1,1,1,2,1,1,1,6,1,1,2,2,1,1,1,4,4,1,1,2,1,1,1,3,1,2,1,2,1,1,1,5,1,2,2,4,1,1",
+		"name": "Number of 3-generated Abelian groups of order n.",
+		"comment": [
+			"Groups generated by fewer than 3 elements are not excluded. The number of Abelian groups with 3 invariant factors is a(n) - A046951(n).",
+			"Sum of the first three columns from A249770 (for n \u003e 1).",
+			"Dirichlet convolution of A061704 and A010052. Dirichlet convolution of A046951 and A010057.",
+			"The number of unordered factorizations of n into biquadratefree power of primes (1 and primes, squares of primes and cubes of primes, A087797). - _Amiram Eldar_, Jun 12 2025"
+		],
+		"link": [
+			"Robert Israel, \u003ca href=\"/A322885/b322885.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = A001399(e).",
+			"Dirichlet g.f.: zeta(s) * zeta(2s) * zeta(3s).",
+			"Sum_{k=1..n} a(k) ~ Pi^2*zeta(3)*n/6 + zeta(1/2)*zeta(3/2)*sqrt(n) + zeta(1/3)*zeta(2/3)*n^(1/3). - _Vaclav Kotesovec_, Feb 02 2019"
+		],
+		"maple": [
+			"f:= proc(n) local t;",
+			"  mul(round((t[2]+3)^2/12),t=ifactors(n)[2])",
+			"end proc:",
+			"map(f, [$1..200]); # _Robert Israel_, May 20 2019"
+		],
+		"mathematica": [
+			"a[n_] := Times @@ (Round[(# + 3)^2/12]\u0026 /@ FactorInteger[n][[All, 2]]);",
+			"Array[a, 102] (* _Jean-François Alcover_, Jan 02 2019 *)"
+		],
+		"program": [
+			"(PARI) a(n) = vecprod(apply(x -\u003e round((x+3)^2/12), factor(n)[, 2])); \\\\ _Amiram Eldar_, Jun 12 2025"
+		],
+		"xref": [
+			"Cf. A001399, A010052, A010057, A046951, A061704, A087797, A249770."
+		],
+		"keyword": "nonn,mult,easy",
+		"offset": "1,4",
+		"author": "_Álvar Ibeas_, Dec 29 2018",
+		"references": 9,
+		"revision": 20,
+		"time": "2025-06-12T10:24:35-04:00",
+		"created": "2018-12-31T15:51:20-05:00"
+	}
+]

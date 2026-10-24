@@ -1,0 +1,233 @@
+[
+	{
+		"number": 8279,
+		"data": "1,1,1,1,2,2,1,3,6,6,1,4,12,24,24,1,5,20,60,120,120,1,6,30,120,360,720,720,1,7,42,210,840,2520,5040,5040,1,8,56,336,1680,6720,20160,40320,40320,1,9,72,504,3024,15120,60480,181440,362880,362880",
+		"name": "Triangle T(n,k) = n!/(n-k)! (0 \u003c= k \u003c= n) read by rows, giving number of permutations of n things k at a time.",
+		"comment": [
+			"Also called permutation coefficients.",
+			"Also falling factorials triangle A068424 with column a(n,0)=1 and row a(0,1)=1 otherwise a(0,k)=0, added. - _Wolfdieter Lang_, Nov 07 2003",
+			"The higher-order exponential integrals E(x,m,n) are defined in A163931; for information about the asymptotic expansion of E(x,m=1,n) see A130534. The asymptotic expansions for n = 1, 2, 3, 4, ..., lead to the right hand columns of the triangle given above. - _Johannes W. Meijer_, Oct 16 2009",
+			"The number of injective functions from a set of size k to a set of size n. - _Dennis P. Walsh_, Feb 10 2011",
+			"The number of functions f from {1,2,...,k} to {1,2,...,n} that satisfy f(x) \u003e= x for all x in {1,2,...,k}. - _Dennis P. Walsh_, Apr 20 2011",
+			"T(n,k) = A181511(n,k) for k=1..n-1. - _Reinhard Zumkeller_, Nov 18 2012",
+			"The e.g.f.s enumerating the faces of the permutohedra / permutahedra, Perm(s,t;x) = [e^(sx)-1]/[s-t(e^(sx)-1)], (cf. A090582 and A019538) and the stellahedra / stellohedra, St(s,t;x) = [s e^((s+t)x)]/[s-t(e^(sx)-1)], (cf. A248727) given in Toric Topology satisfy exp[u*d/dt] St(s,t;x) = St(s,u+t;x) = [e^(ux)/(1-u*Perm(s,t;x))]*St(s,t;x), where e^(ux)/(1-uy) is a bivariate e.g.f. for the row polynomials of this entry and A094587. Equivalently, d/dt St = (x+Perm)*St and d/dt Perm = Perm^2, or d/dt log(St) = x + Perm and d/dt log(Perm) = Perm. - _Tom Copeland_, Nov 14 2016",
+			"T(n, k)/n! are the coefficients of the n-th exponential Taylor polynomial, or truncated exponentials, which was proved to be irreducible by Schur. See Coleman link. - _Michel Marcus_, Feb 24 2020",
+			"Given a generic choice of k+2 residues, T(n, k) is the number of meromorphic differentials on the Riemann sphere having a zero of order n and these prescribed residues at its k+2 poles. - _Quentin Gendron_, Jan 16 2025"
+		],
+		"reference": [
+			"CRC Standard Mathematical Tables and Formulae, 30th ed., 1996, p. 176; 31st ed., p. 215, Section 3.3.11.1.",
+			"Maple V Reference Manual, p. 490, numbperm(n,k)."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A008279/b008279.txt\"\u003eRows n = 0..100 of triangle, flattened\u003c/a\u003e",
+			"J. Fernando Barbero G., Jesús Salas, and Eduardo J. S. Villaseñor, \u003ca href=\"https://arxiv.org/abs/1307.2010\"\u003eBivariate Generating Functions for a Class of Linear Recurrences. I. General Structure\u003c/a\u003e, arXiv:1307.2010 [math.CO], 2013-2014.",
+			"V. Buchstaber and T. Panov \u003ca href=\"https://arxiv.org/abs/1210.2368\"\u003eToric Topology\u003c/a\u003e, arXiv:1210.2368 [math.AT], 2012-2014.",
+			"R. F. Coleman, \u003ca href=\"https://doi.org/10.5169/seals-87891\"\u003eOn the Galois groups of the exponential Taylor polynomials\u003c/a\u003e, L’Enseignement Mathématique 33, 183-189, (1987).",
+			"Quentin Gendron and Guillaume Tahar, \u003ca href=\"https://doi.org/10.1007/s11005-022-01528-z\"\u003eIsoresidual fibration and resonance arrangements\u003c/a\u003e, Lett. Math. Phys. 112, No. 2, Paper No. 33, 36 p. (2022).",
+			"J. Goldman and J. Haglund, \u003ca href=\"https://doi.org/10.1006/jcta.2000.3113\"\u003eGeneralized rook polynomials\u003c/a\u003e, J. Combin. Theory A91 (2000), 509-530, 2-rook coefficients for k rooks on the 1xn board, all heights 1.",
+			"R. L. Graham, D. E. Knuth, and O. Patashnik, \u003ca href=\"https://notendur.hi.is/pgg/%28ebook-pdf%29%20-%20Mathematics%20-%20Concrete%20Mathematics.pdf\"\u003eConcrete Mathematics: A Foundation for Computer Science, 2nd ed.\u003c/a\u003e Reading, MA: Addison-Wesley, 1994.",
+			"Germain Kreweras, \u003ca href=\"http://www.numdam.org/item?id=MSH_1963__3__31_0\"\u003eUne dualité élémentaire souvent utile dans les problèmes combinatoires\u003c/a\u003e, Mathématiques et Sciences Humaines 3 (1963) 31-41.",
+			"Wolfdieter Lang, \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/VOL3/LANG/lang.html\"\u003eOn generalizations of Stirling number triangles\u003c/a\u003e, J. Integer Seqs., Vol. 3 (2000), #00.2.4.",
+			"T. S. Motzkin, \u003ca href=\"/A000262/a000262.pdf\"\u003eSorting numbers for cylinders and other classification numbers\u003c/a\u003e, in Combinatorics, Proc. Symp. Pure Math. 19, AMS, 1971, pp. 167-176. [Annotated, scanned copy]",
+			"OEIS Wiki, \u003ca href=\"https://oeis.org/wiki/Sorting_numbers\"\u003eSorting numbers\u003c/a\u003e",
+			"Yuriy Shablya and Dmitry Kruchinin, \u003ca href=\"http://elibrary.matf.bg.ac.rs/bitstream/handle/123456789/4699/Proceedings_Book_of_MICOPAM2018_11_11_2018.pdf?sequence=3#page=233\"\u003eEuler-Catalan's Number Triangle and its Application\u003c/a\u003e, Proceedings Book of Micropam (The Mediterranean International Conference of Pure \u0026 Applied Mathematics and Related Areas 2018), 212-215.",
+			"Dennis Walsh, \u003ca href=\"http://frank.mtsu.edu/~dwalsh/NOLESSFN.pdf\"\u003eNotes on no-less functions\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/FallingFactorial.html\"\u003eFalling Factorial\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"E.g.f.: Sum T(n,k) x^n/n! y^k = exp(x)/(1-x*y). - _Vladeta Jovovic_, Aug 19 2002",
+			"Equals A007318 * A136572. - _Gary W. Adamson_, Jan 07 2008",
+			"T(n, k) = n*T(n-1, k-1) = k*T(n-1, k-1)+T(n-1, k) = n*T(n-1, k)/(n-k) = (n-k+1)*T(n, k-1). - _Henry Bottomley_, Mar 29 2001",
+			"T(n, k) = n!/(n-k)! if n \u003e= k \u003e= 0, otherwise 0.",
+			"G.f. for k-th column k!*x^k/(1-x)^(k+1), k \u003e= 0.",
+			"E.g.f. for n-th row (1+x)^n, n \u003e= 0.",
+			"Sum T(n, k)x^k = permanent of n X n matrix a_ij = (x+1 if i=j, x otherwise). - _Michael Somos_, Mar 05 2004",
+			"Ramanujan psi_1(k, x) polynomials evaluated at n+1. - _Ralf Stephan_, Apr 16 2004",
+			"E.g.f.: Sum T(n,k) x^n/n! y^k/k! = e^{x+xy}. - _Franklin T. Adams-Watters_, Feb 07 2006",
+			"The triangle is the binomial transform of an infinite matrix with (1, 1, 2, 6, 24, ...) in the main diagonal and the rest zeros. - _Gary W. Adamson_, Nov 20 2006",
+			"G.f.: 1/(1-x-xy/(1-xy/(1-x-2xy/(1-2xy/(1-x-3xy/(1-3xy/(1-x-4xy/(1-4xy/(1-... (continued fraction). - _Paul Barry_, Feb 11 2009",
+			"T(n,k) = Sum_{j=0..k} binomial(k,j)*T(x,j)*T(y,k-j) for x+y = n. - _Dennis P. Walsh_, Feb 10 2011",
+			"From _Dennis P. Walsh_, Apr 20 2011: (Start)",
+			"E.g.f (with k fixed): x^k*exp(x).",
+			"G.f. (with k fixed): k!*x^k/(1-x)^(k+1). (End)",
+			"For n \u003e= 2 and m \u003e= 2, Sum_{k=0..m-2} S2(n, k+2)*T(m-2, k) = Sum_{p=0..n-2} m^p. S2(n,k) are the Stirling numbers of the second kind A008277. - _Tony Foster III_, Jul 23 2019",
+			"T(n,k) = [x1 x2 ... x_k] (1 + Sum_{i=1..k} x_i)^n. - _Nicolae Boicu_, Jan 24 2026"
+		],
+		"example": [
+			"Triangle begins:",
+			"  1;",
+			"  1,  1;",
+			"  1,  2,  2;",
+			"  1,  3,  6,   6;",
+			"  1,  4, 12,  24,   24;",
+			"  1,  5, 20,  60,  120,   120;",
+			"  1,  6, 30, 120,  360,   720,    720;",
+			"  1,  7, 42, 210,  840,  2520,   5040,   5040;",
+			"  1,  8, 56, 336, 1680,  6720,  20160,  40320,   40320;",
+			"  1,  9, 72, 504, 3024, 15120,  60480, 181440,  362880,  362880;",
+			"  1, 10, 90, 720, 5040, 30240, 151200, 604800, 1814400, 3628800, 3628800;",
+			"  ...",
+			"For example, T(4,2)=12 since there are 12 injective functions f:{1,2}-\u003e{1,2,3,4}. There are 4 choices for f(1) and then, since f is injective, 3 remaining choices for f(2), giving us 12 ways to construct an injective function. - _Dennis P. Walsh_, Feb 10 2011",
+			"For example, T(5,3)=60 since there are 60 functions f:{1,2,3}-\u003e{1,2,3,4,5} with f(x) \u003e= x. There are 5 choices for f(1), 4 choices for f(2), and 3 choices for f(3), giving us 60 ways to construct such a function. - _Dennis P. Walsh_, Apr 30 2011"
+		],
+		"maple": [
+			"with(combstruct): for n from 0 to 10 do seq(count(Permutation(n),size=m), m = 0 .. n) od; # _Zerinvary Lajos_, Dec 16 2007",
+			"# Alternative:",
+			"seq(seq(n!/(n-k)!,k=0..n),n=0..10); # _Dennis P. Walsh_, Apr 20 2011",
+			"# Alternative:",
+			"seq(print(seq(pochhammer(n-k+1,k),k=0..n)),n=0..6); # _Peter Luschny_, Mar 26 2015"
+		],
+		"mathematica": [
+			"Table[CoefficientList[Series[(1 + x)^m, {x, 0, 20}], x]* Table[n!, {n, 0, m}], {m, 0, 10}] // Grid (* _Geoffrey Critzer_, Mar 16 2010 *)",
+			"Table[ Pochhammer[n - k + 1, k], {n, 0, 9}, {k, 0, n}] // Flatten (* or *)",
+			"Table[ FactorialPower[n, k], {n, 0, 9}, {k, 0, n}] // Flatten  (* _Jean-François Alcover_, Jul 18 2013, updated Jan 28 2016 *)"
+		],
+		"program": [
+			"(PARI) {T(n, k) = if( k\u003c0 || k\u003en, 0, n!/(n-k)!)}; /* _Michael Somos_, Nov 14 2002 */",
+			"(PARI) {T(n, k) = my(A, p); if( k\u003c0 || k\u003en, 0, if( n==0, 1, A = matrix(n, n, i, j, x + (i==j)); polcoeff( sum(i=1, n!, if( p = numtoperm(n, i), prod(j=1, n, A[j, p[j]]))), k)))}; /* _Michael Somos_, Mar 05 2004 */",
+			"(Haskell)",
+			"a008279 n k = a008279_tabl !! n !! k",
+			"a008279_row n = a008279_tabl !! n",
+			"a008279_tabl = iterate f [1] where",
+			"   f xs = zipWith (+) ([0] ++ zipWith (*) xs [1..]) (xs ++ [0])",
+			"-- _Reinhard Zumkeller_, Dec 15 2013, Nov 18 2012",
+			"(SageMath)",
+			"for n in range(8): [falling_factorial(n,k) for k in (0..n)] # _Peter Luschny_, Mar 26 2015",
+			"(Magma) /* As triangle */ [[Factorial(n)/Factorial(n-k): k in [0..n]]: n in [0.. 15]]; // _Vincenzo Librandi_, Oct 11 2015",
+			"(Python)",
+			"from math import factorial, isqrt, comb",
+			"def A008279(n): return factorial(a:=(m:=isqrt(k:=n+1\u003c\u003c1))-(k\u003c=m*(m+1)))//factorial(a-n+comb(a+1,2)) # _Chai Wah Wu_, Nov 13 2024"
+		],
+		"xref": [
+			"Row sums give A000522.",
+			"Cf. A001497, A001498, A136572.",
+			"T(n,0)=A000012, T(n,1)=A000027, T(n+1,2)=A002378, T(n,3)=A007531, T(n,4)=A052762, and T(n,n)=A000142.",
+			"Cf. A019538, A090582, A094587, A248727."
+		],
+		"keyword": "nonn,tabl,nice,easy,core",
+		"offset": "0,5",
+		"author": "_N. J. A. Sloane_",
+		"references": 121,
+		"revision": 170,
+		"time": "2026-05-30T16:39:56-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 82037,
+		"data": "1,1,1,1,2,2,1,3,6,6,1,4,10,24,24,1,5,14,42,120,120,1,6,18,60,216,720,720,1,7,22,78,312,1320,5040,5040,1,8,26,96,408,1920,9360,40320,40320,1,9,30,114,504,2520,13680,75600,362880,362880",
+		"name": "A square array of linear-factorial numbers, read by antidiagonals.",
+		"comment": [
+			"Rows include A000142(n), A000142(n+1), A007680, A082033, A082034. Columns include 2!*A005408(n),3!*A016777(n),4!*A016813(n),5!*A016861. Main diagonal is A082042."
+		],
+		"formula": [
+			"Square array defined by T(n, k)=(kn+1)n!"
+		],
+		"example": [
+			"Rows begin",
+			"1 1 2 6 ....",
+			"1 2 6 24 ...",
+			"1 3 10 42 ...",
+			"1 4 14 60 ...",
+			"1 5 18 78 ..."
+		],
+		"xref": [
+			"Cf. A077038."
+		],
+		"keyword": "easy,nonn,tabl",
+		"offset": "0,5",
+		"author": "_Paul Barry_, Apr 02 2003",
+		"references": 4,
+		"revision": 3,
+		"time": "2012-03-30T18:58:49-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 110858,
+		"data": "1,1,1,1,2,2,1,3,6,6,1,4,12,24,20,1,5,20,60,100,70,1,6,30,120,300,420,252,1,7,42,210,700,1470,1764,924,1,8,56,336,1400,3920,7056,7392,3432,1,9,72,504,2520,8820,21168,33264,30888,12870,1,10,90,720,4200,17640,52920,110880,154440,128700,48620",
+		"name": "Triangle read by rows: number of order-preserving partial transformations (of an n-element chain) of width and waist both equal to r (width(alpha) = |Dom(alpha)| and waist(alpha) = max(Im(alpha))).",
+		"comment": [
+			"Whenever the formula generates a zero, it is changed to a one in the sequence. - _Harvey P. Dale_, Sep 06 2013"
+		],
+		"link": [
+			"Laradji, A. and Umar, \u003ca href=\"https://doi.org/10.1016/j.jalgebra.2003.10.023\"\u003eA. Combinatorial results for semigroups of order-preserving partial transformations\u003c/a\u003e, Journal of Algebra 278, (2004), 342-359.",
+			"Laradji, A. and Umar, A. \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/VOL7/Umar/um.html\"\u003eCombinatorial results for semigroups of order-decreasing partial transformations\u003c/a\u003e, J. Integer Seq. 7 (2004), 04.3.8"
+		],
+		"formula": [
+			"G(n,k) = binomial(n,k)*binomial(2*k-2,k-1), n \u003e= k \u003e 0."
+		],
+		"example": [
+			"G(3,2)=6 because there are exactly 6 order-preserving partial transformations (on a 3-element chain) of both width and waist equal to 2, namely: (1,2)-\u003e(1,2),(1,2)-\u003e(2,2),(1,3)-\u003e(1,2),(1,3)-\u003e(2,2),(2,3)-\u003e(1,2),(2,3)-\u003e(2,2)",
+			"1;",
+			"1,1;",
+			"1,2,2;",
+			"1,3,6,6;",
+			"1,4,12,24,20;",
+			"1,5,20,60,100,70;",
+			"1,6,30,120,300,420,252;",
+			"1,7,42,210,700,1470,1764,924;",
+			"1,8,56,336,1400,3920,7056,7392,3432;"
+		],
+		"maple": [
+			"A110858 := proc(n,k) if k = 0 then 1; else binomial(n,k)*binomial(2*k-2,k-1) ; end if; end proc: # _R. J. Mathar_, Jun 20 2011"
+		],
+		"mathematica": [
+			"Flatten[Table[Binomial[n,k]Binomial[2k-2,k-1],{n,0,10},{k,0,n}]/.{0-\u003e1}] (* _Harvey P. Dale_, Sep 04 2013 *)"
+		],
+		"keyword": "nonn,tabl",
+		"offset": "0,5",
+		"author": "_Abdullahi Umar_, Aug 25 2008",
+		"references": 1,
+		"revision": 19,
+		"time": "2023-12-29T13:24:29-05:00",
+		"created": "2005-09-21T03:00:00-04:00"
+	},
+	{
+		"number": 163649,
+		"data": "1,-1,1,1,-2,2,-1,3,-6,6,1,-4,12,-24,6,-1,5,-20,60,-30,30,1,-6,30,-120,90,-180,20,-1,7,-42,210,-210,630,-140,140,1,-8,56,-336,420,-1680,560,-1120,70",
+		"name": "Triangle interpolating between (-1)^n (A033999) and A056040(n), read by rows.",
+		"comment": [
+			"Given T(n,k) = (-1)^(n-k)*floor(k/2)!^(-2)*n!/(n-k)!, let A(n,k) = abs(T(n,k)) be the coefficients of the polynomials Sum_{k=0..n} binomial(n,k)*A056040(k)*q^k. Substituting q^k -\u003e 1/(floor(k/2)+1) in the polynomials gives the extended Motzkin numbers A189912. (See A089627 for the Motzkin numbers and A194586 for the complementary Motzkin numbers.)"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A163649/b163649.txt\"\u003eTable of n, a(n) for the first 50 rows, flattened\u003c/a\u003e",
+			"Peter Luschny, \u003ca href=\"https://oeis.org/wiki/User:Peter_Luschny/TheLostCatalanNumbers\"\u003eThe lost Catalan numbers\u003c/a\u003e."
+		],
+		"formula": [
+			"T(n,k) = (-1)^(n-k)*floor(k/2)!^(-2)*n!/(n-k)!.",
+			"E.g.f.: egf(x,y) = exp(-x)*BesselI(0,2*x*y)*(1+x*y)."
+		],
+		"example": [
+			"1",
+			"-1, 1",
+			"1, -2, 2",
+			"-1, 3, -6, 6",
+			"1, -4, 12, -24, 6",
+			"-1, 5, -20, 60, -30, 30",
+			"1, -6, 30, -120, 90, -180, 20",
+			"-1, 7, -42, 210, -210, 630, -140, 140",
+			"1, -8, 56, -336, 420, -1680, 560, -1120, 70"
+		],
+		"maple": [
+			"a := proc(n,k) (-1)^(n-k)*floor(k/2)!^(-2)*n!/(n-k)! end:",
+			"seq(print(seq(a(n,k),k=0..n)),n=0..8);"
+		],
+		"mathematica": [
+			"t[n_, k_] := (-1)^(n - k)*Floor[k/2]!^(-2)*n!/(n - k)!; Table[t[n, k], {n, 0, 8}, {k, 0, n}] // Flatten (* _Jean-François Alcover_, Jul 29 2013 *)"
+		],
+		"program": [
+			"(PARI) for(n=0,10, for(k=0,n, print1((-1)^(n -k)*( (floor(k/2))! )^(-2)*(n!/(n - k)!), \", \"))) \\\\ _G. C. Greubel_, Aug 01 2017"
+		],
+		"xref": [
+			"Row sums give A163650, row sums of absolute values give A163865.",
+			"Aerated versions A194586 (odd case) and A089627 (even case)."
+		],
+		"keyword": "sign,tabl",
+		"offset": "0,5",
+		"author": "_Peter Luschny_, Aug 02 2009",
+		"references": 4,
+		"revision": 18,
+		"time": "2025-11-10T21:50:39-05:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	}
+]

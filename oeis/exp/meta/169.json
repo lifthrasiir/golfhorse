@@ -1,0 +1,166 @@
+[
+	{
+		"number": 1113,
+		"id": "M1727 N0684",
+		"data": "2,7,1,8,2,8,1,8,2,8,4,5,9,0,4,5,2,3,5,3,6,0,2,8,7,4,7,1,3,5,2,6,6,2,4,9,7,7,5,7,2,4,7,0,9,3,6,9,9,9,5,9,5,7,4,9,6,6,9,6,7,6,2,7,7,2,4,0,7,6,6,3,0,3,5,3,5,4,7,5,9,4,5,7,1,3,8,2,1,7,8,5,2,5,1,6,6,4,2,7,4,2,7,4,6",
+		"name": "Decimal expansion of e.",
+		"comment": [
+			"e is sometimes called Euler's number or Napier's constant.",
+			"Also, decimal expansion of sinh(1)+cosh(1). - _Mohammad K. Azarian_, Aug 15 2006",
+			"If m and n are any integers with n \u003e 1, then |e - m/n| \u003e 1/(S(n)+1)!, where S(n) = A002034(n) is the smallest number such that n divides S(n)!. - _Jonathan Sondow_, Sep 04 2006",
+			"Limit_{n-\u003einfinity} A000166(n)*e - A000142(n) = 0. - _Seiichi Kirikami_, Oct 12 2011",
+			"Euler's constant (also known as Euler-Mascheroni constant) is gamma = 0.57721... and Euler's number is e = 2.71828... . - _Mohammad K. Azarian_, Dec 29 2011",
+			"One of the many continued fraction expressions for e is 2+2/(2+3/(3+4/(4+5/(5+6/(6+ ... from Ramanujan (1887-1920). - _Robert G. Wilson v_, Jul 16 2012",
+			"e maximizes the value of x^(c/x) for any real positive constant c, and minimizes for it for a negative constant, on the range x \u003e 0. This explains why elements of A000792 are composed primarily of factors of 3, and where needed, some factors of 2. These are the two primes closest to e. - _Richard R. Forberg_, Oct 19 2014",
+			"There are two real solutions x to c^x = x^c when c, x \u003e 0 and c != e, one of which is x = c, and only one real solution when c = e, where the solution is x = e. - _Richard R. Forberg_, Oct 22 2014",
+			"This is the expected value of the number of real numbers that are independently and uniformly chosen at random from the interval (0, 1) until their sum exceeds 1 (Bush, 1961). - _Amiram Eldar_, Jul 21 2020"
+		],
+		"reference": [
+			"Florian Cajori, A History of Mathematical Notations, Dover edition (2012), par. 400.",
+			"John H. Conway and Richard K. Guy, The Book of Numbers, New York: Springer-Verlag, 1996. See pp. 24, 250-256.",
+			"William Dunham, Euler The Master of Us All, The Mathematical Association of America, 1999, pp. 24-26.",
+			"Steven R. Finch, Mathematical Constants, Cambridge, 2003, Section 1.3.",
+			"Jan Gullberg, Mathematics from the Birth of Numbers, W. W. Norton \u0026 Co., NY \u0026 London, 1997, §3.4 Irrational Numbers, p. 85.",
+			"Konrad Knopp, Theory and application of infinite series, Blackie \u0026 Son Limited, London and Glasgow, 1954. See pp. 82-83, 191-197, 251-252.",
+			"François Le Lionnais, Les Nombres Remarquables, Paris, Hermann, 1983, p. 47.",
+			"Eli Maor, e: The Story of a Number, Princeton Univ. Press, 1994.",
+			"Clifford A. Pickover, A Passion for Mathematics, Wiley, 2005; see p. 52.",
+			"G. W. Reitwiesner, An ENIAC determination of pi and e to more than 2000 decimal places. Math. Tables and Other Aids to Computation 4, (1950). 11-15.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"Jerome Spanier and Keith B. Oldham, \"Atlas of Functions\", Hemisphere Publishing Corp., 1987, chapters 1 and 2, equations 1:7:4, 2:5:4 at pages 13, 20.",
+			"David Wells, The Penguin Dictionary of Curious and Interesting Numbers. Penguin Books, NY, 1986, Revised edition 1987. See p. 46."
+		],
+		"link": [
+			"N. J. A. Sloane, \u003ca href=\"/A001113/b001113.txt\"\u003eTable of 50000 digits of e labeled from 1 to 50000\u003c/a\u003e [based on the ICON Project link below]",
+			"Mohammad K. Azarian, \u003ca href=\"https://www.fq.math.ca/Scanned/32-2/elementary32-2.pdf\"\u003eAn Expansion of e, Problem # B-765\u003c/a\u003e, Fibonacci Quarterly, Vol. 32, No. 2, May 1994, p. 181. \u003ca href=\"https://www.fq.math.ca/Scanned/33-4/elementary33-4.pdf\"\u003eSolution\u003c/a\u003e appeared in Vol. 33, No. 4, Aug. 1995, p. 377.",
+			"Mohammad K. Azarian, \u003ca href=\"http://www.m-hikari.com/ijcms/ijcms-2012/21-24-2012/azarianIJCMS21-24-2012.pdf\"\u003eEuler's Number Via Difference Equations\u003c/a\u003e, International Journal of Contemporary Mathematical Sciences, Vol. 7, 2012, No. 22, pp. 1095 - 1102.",
+			"L. E. Bush, \u003ca href=\"https://www.jstor.org/stable/2311358\"\u003eThe William Lowell Putnam Mathematical Competition\u003c/a\u003e, The American Mathematical Monthly, Vol. 68, No. 1 (1961), pp. 18-33, problem 3.",
+			"Eugène Catalan, \u003ca href=\"http://gallica.bnf.fr/ark:/12148/bpt6k3034n.image.f1.langEN\"\u003eSur la constante d’Euler et la fonction de Binet\u003c/a\u003e, C. R. Acad. Sci. Paris Ser. I Math., Vol. 77 (1873), pp. 198-201; \u003ca href=\"https://orbi.uliege.be/bitstream/2268/193983/1/Catalan177.pdf\"\u003ealternative link\u003c/a\u003e.",
+			"Ed Copeland and Brady Haran, \u003ca href=\"https://www.youtube.com/watch?v=xOXsDfMMTjs\"\u003eA proof that e is irrational\u003c/a\u003e, Numberphile video (2021).",
+			"Dave's Math Tables, \u003ca href=\"http://www.math2.org/math/constants/e.htm\"\u003ee\u003c/a\u003e.",
+			"X. Gourdon, Plouffe's Inverter, \u003ca href=\"http://www.plouffe.fr/simon/constants/expof1.txt\"\u003ee to 1.250 billion digits\u003c/a\u003e",
+			"X. Gourdon and P. Sebah, \u003ca href=\"http://numbers.computation.free.fr/Constants/E/e.html\"\u003eThe constant e and its computation\u003c/a\u003e",
+			"Brady Haran and James Grime, \u003ca href=\"https://www.youtube.com/watch?v=xgBGibfLD-U\"\u003eIncredible Formula\u003c/a\u003e, Numberphile YouTube video, 2016.",
+			"ICON Project, \u003ca href=\"http://www.cs.arizona.edu/icon/oddsends/e.htm\"\u003ee to 50000 places\u003c/a\u003e",
+			"Roger Mansuy, \u003ca href=\"https://images-archive.math.cnrs.fr/Un-intrigant-poeme-mathematique.html\"\u003eUn intrigant poème... mathématique\u003c/a\u003e, Images des Mathématiques, CNRS, 2023. In French.",
+			"R. Nemiroff and J. Bonnell, \u003ca href=\"http://antwrp.gsfc.nasa.gov/htmltest/gifcity/e.5mil\"\u003eThe first 5 million digits of the number e\u003c/a\u003e",
+			"Remco Niemeijer, \u003ca href=\"http://programmingpraxis.com/2012/06/19/digits-of-e/\"\u003eDigits Of E, programmingpraxis\u003c/a\u003e",
+			"J. J. O'Connor and E. F. Robertson, \u003ca href=\"https://mathshistory.st-andrews.ac.uk/HistTopics/e/\"\u003eThe number e\u003c/a\u003e.",
+			"Andrzej Odrzywołek, \u003ca href=\"https://arxiv.org/abs/2603.21852\"\u003eAll elementary functions from a single operator\u003c/a\u003e, arXiv:2603.21852 [cs.SC], 2026.",
+			"Michael Penn, \u003ca href=\"https://www.youtube.com/watch?v=mOBv_t4GuxI\"\u003ee is irrational\u003c/a\u003e, YouTube video, 2020.",
+			"Simon Plouffe, \u003ca href=\"http://www.cecm.sfu.ca/projects/ISC/records.html\"\u003eA million digits\u003c/a\u003e",
+			"G. W. Reitwiesner, \u003ca href=\"https://doi.org/10.1007/978-1-4757-3240-5_34\"\u003eAn ENIAC determination of pi and e to more than 2000 decimal places\u003c/a\u003e, Pi, A Source book, pp 277-281, 2000.",
+			"Ed Sandifer, How Euler Did It, \u003ca href=\"https://web.archive.org/web/20251005133904/http://eulerarchive.maa.org/hedi/HEDI-2006-02.pdf\"\u003eWho proved e is irrational?\u003c/a\u003e, MAA Online (2006).",
+			"Robert P. Schneider, \u003ca href=\"https://www.jstor.org/stable/10.4169/math.mag.87.2.132\"\u003eA Golden Product Identity for e\u003c/a\u003e, Mathematics Magazine, Vol. 87, No. 2 (2014), pp. 132-134.",
+			"D. Shanks and J. W. Wrench, Jr., \u003ca href=\"https://doi.org/10.1090/S0025-5718-69-99858-5\"\u003eCalculation of e to 100,000 decimals\u003c/a\u003e, Math. Comp., 23 (1969), 679-680.",
+			"Jean-Louis Sigrist, \u003ca href=\"http://jlsigrist.com/e.html\"\u003eLe premier million de décimales de e\u003c/a\u003e.",
+			"Vladimir Ivanovich Smirnov, \u003ca href=\"https://archive.org/details/v-i-smirnov.-a-course-of-higher-mathematics-vol-1/page/339/mode/2up\"\u003eA course of higher mathematics\u003c/a\u003e, vol. 1 , Pergamon Press, 1964, p. 339.",
+			"Jonathan Sondow, \u003ca href=\"https://arxiv.org/abs/0704.1282\"\u003e A geometric proof that e is irrational and a new measure of its irrationality\u003c/a\u003e, arXiv:0704.1282 [math.HO], 2007-2010; Amer. Math. Monthly, 113 (2006), 637-641 (article) and 114 (2007), 659 (addendum).",
+			"Jonathan Sondow and K. Schalm, \u003ca href=\"https://arxiv.org/abs/0709.0671\"\u003eWhich partial sums of the Taylor series for e are convergents to e? (and a link to the primes 2, 5, 13, 37, 463), II\u003c/a\u003e, arXiv:0709.0671 [math.NT], 2007-2009; Gems in Experimental Mathematics (T. Amdeberhan, L. A. Medina, and V. H. Moll, eds.), Contemporary Mathematics, vol. 517, Amer. Math. Soc., Providence, RI, 2010.",
+			"Gérard Villemin's Almanach of Numbers, \u003ca href=\"http://translate.google.com/translate?hl=en\u0026amp;sl=fr\u0026amp;u=http://villemin.gerard.free.fr/Wwwgvmm/Analyse/ExpoVal.htm\"\u003eConstant \"e\"\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Constant.html\"\u003eConstant\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/e.html\"\u003ee\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/eApproximations.html\"\u003ee Approximations\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/eDigits.html\"\u003ee Digits\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/FactorialSums.html\"\u003eFactorial Sums\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/UniformSumDistribution.html\"\u003eUniform Sum Distribution\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"http://www.wikipedia.org/wiki/E_%28mathematical_constant%29\"\u003eE (mathematical constant)\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e.",
+			"\u003ca href=\"/index/Tra#transcendental\"\u003eIndex entries for transcendental numbers\u003c/a\u003e."
+		],
+		"formula": [
+			"e = Sum_{k \u003e= 0} 1/k! = lim_{x -\u003e 0} (1+x)^(1/x).",
+			"e is the unique positive root of the equation Integral_{u = 1..x} du/u = 1.",
+			"exp(1) = ((16/31)*(1 + Sum_{n\u003e=1} ((1/2)^n*((1/2)*n^3 + (1/2)*n + 1)/n!)))^2. _Robert Israel_ confirmed that the above formula is correct, saying: \"In fact, Sum_{n=0..oo} n^j*t^n/n! = P_j(t)*exp(t) where P_0(t) = 1 and for j \u003e= 1, P_j(t) = t (P_(j-1)'(t) + P_(j-1)(t)). Your sum is 1/2*P_3(1/2) + 1/2*P_1(1/2) + P_0(1/2).\" - _Alexander R. Povolotsky_, Jan 04 2009",
+			"exp(1) = (1 + Sum_{n\u003e=1} ((1+n+n^3)/n!))/7. - _Alexander R. Povolotsky_, Sep 14 2011",
+			"e = 1 + (2 + (3 + (4 + ...)/4)/3)/2 = 2 + (1 + (1 + (1 + ...)/4)/3)/2. - _Rok Cestnik_, Jan 19 2017",
+			"From _Peter Bala_, Nov 13 2019: (Start)",
+			"The series representation e = Sum_{k \u003e= 0} 1/k! is the case n = 0 of the more general result e = n!*Sum_{k \u003e= 0} 1/(k!*R(n,k)*R(n,k+1)), n = 0,2,3,4,..., where R(n,x) is the n-th row polynomial of A269953.",
+			"e = 2 + Sum_{n \u003e= 0} (-1)^n*(n+2)!/(d(n+2)*d(n+3)), where d(n) = A000166(n).",
+			"e = Sum_{n \u003e= 0} (x^2 + (n+2)*x + n)/(n!(n + x)*(n + 1 + x)), provided x is not zero or a negative integer. (End)",
+			"Equals lim_{n -\u003e oo} (2*3*5*...*prime(n))^(1/prime(n)). - _Peter Luschny_, May 21 2020",
+			"e = 3 - Sum_{n \u003e= 0} 1/((n+1)^2*(n+2)^2*n!). - _Peter Bala_, Jan 13 2022",
+			"e = lim_{n-\u003eoo} prime(n)*(1 - 1/n)^prime(n). - _Thomas Ordowski_, Jan 31 2023",
+			"e = 1+(1/1)*(1+(1/2)*(1+(1/3)*(1+(1/4)*(1+(1/5)*(1+(1/6)*(...)))))), equivalent to the first formula. - _David Ulgenes_, Dec 01 2023",
+			"From _Michal Paulovic_, Dec 12 2023: (Start)",
+			"Equals lim_{n-\u003eoo} (1 + 1/n)^n.",
+			"Equals x^(x^(x^...)) (infinite power tower) where x = e^(1/e) = A073229. (End)",
+			"Equals Product_{k\u003e=1} (1 + 1/k) * (1 - 1/(k + 1)^2)^k. - _Antonio Graciá Llorente_, May 14 2024",
+			"Equals lim_{n-\u003eoo} Product_{k=1..n} (n^2 + k)/(n^2 - k) (see Finch). - _Stefano Spezia_, Oct 19 2024",
+			"e ~ (1 + 9^((-4)^(7*6)))^(3^(2^85)), correct to more than 18*10^24 digits (Richard Sabey, 2004); see Haran and Grime link. - _Paolo Xausa_, Dec 21 2024.",
+			"Equals lim_{k -\u003e oo} lcm(1, 2, ..., k)^(1/k). - _Paolo Xausa_, Sep 21 2025",
+			"From _Peter Bala_, Nov 04 2025: (Start)",
+			"e = Sum_{n \u003e= 0} binomial(2*n, n)/(4^n*n!) / Sum_{n \u003e= 0} (-1)^n*binomial(2*n, n)/(4^n*n!).",
+			"e = Sum_{n \u003e= 0} Catalan(n+1)/(4^n*n!) / Sum_{n \u003e= 0} (-1)^n*Catalan(n+1)/(4^n*n!).",
+			"e = Sum_{n \u003e= 0} binomial(2*n+1, n+1)/(4^n*n!) / Sum_{n \u003e= 0} (-1)^n*Catalan(n)/(4^n*n!).",
+			"e = Sum_{n \u003e= 0} Catalan(n)/(4^n*n!) / Sum_{n \u003e= 0} (-1)^n*binomial(2*n+1, n+1)/(4^n*n!). (End)",
+			"From _Amiram Eldar_, Jul 02 2026: (Start)",
+			"Equals Product_{k\u003e=1} (sqrt(Pi)*Gamma(2^(k-1)+1)/Gamma(2^(k-1)+1/2))^(1/2^k) = Product_{k\u003e=1} ((2^k)!!/(2^k-1)!!)^(1/2^k) = Product_{k\u003e=1} (((2^k)!!/(2^(k-1))!!)/((2^k-1)!!/(2^(k-1)-1)!!))^(1/2^(k-1)) = (2/1) * (4/3)^(1/2) * (6*8/(5*7))^(1/4) * (10*12*14*16/(9*11*13*15))^(1/8) * ... (Catalan, 1873).",
+			"Equals Product_{k\u003e=1} (1 - 1/phi)^((mu(k)- EulerPhi(k))/k), where phi is the golden ratio (A001622), mu is the Möbius function (A008683), and EulerPhi is the Euler totient function (A000010) (Schneider, 2014). (End)"
+		],
+		"example": [
+			"2.71828182845904523536028747135266249775724709369995957496696762772407663..."
+		],
+		"maple": [
+			"Digits := 200: it := evalf((exp(1))/10, 200): for i from 1 to 200 do printf(`%d,`,floor(10*it)): it := 10*it-floor(10*it): od: # _James Sellers_, Feb 13 2001"
+		],
+		"mathematica": [
+			"RealDigits[E, 10, 120][[1]] (* _Harvey P. Dale_, Nov 14 2011 *)"
+		],
+		"program": [
+			"(Haskell) -- See Niemeijer link.",
+			"a001113 n = a001113_list !! (n-1)",
+			"a001113_list = eStream (1, 0, 1)",
+			"   [(n, a * d, d) | (n, d, a) \u003c- map (\\k -\u003e (1, k, 1)) [1..]] where",
+			"   eStream z xs'@(x:xs)",
+			"     | lb /= approx z 2 = eStream (mult z x) xs",
+			"     | otherwise = lb : eStream (mult (10, -10 * lb, 1) z) xs'",
+			"     where lb = approx z 1",
+			"           approx (a, b, c) n = div (a * n + b) c",
+			"           mult (a, b, c) (d, e, f) = (a * d, a * e + b * f, c * f)",
+			"-- _Reinhard Zumkeller_, Jun 12 2013"
+		],
+		"xref": [
+			"Cf. A000010, A001622, A002034, A003417 (continued fraction), A008683, A073229, A122214, A122215, A122216, A122217, A122416, A122417.",
+			"Expansion of e in base b: A004593 (b=2), A004594 (b=3), A004595 (b=4), A004596 (b=5), A004597 (b=6), A004598 (b=7), A004599 (b=8), A004600 (b=9), this sequence (b=10), A170873 (b=16). - _Jason Kimberley_, Dec 05 2012",
+			"Powers e^k: A092578 (k = -7), A092577 (k = -6), A092560 (k = -5), A092553 - A092555 (k = -2 to -4), A068985 (k = -1), A072334 (k = 2), A091933 (k = 3), A092426 (k = 4), A092511 - A092513 (k = 5 to 7)."
+		],
+		"keyword": "nonn,cons,nice,core,changed",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 802,
+		"revision": 435,
+		"time": "2026-10-19T13:02:51-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 138115,
+		"data": "2,2,7,2,7,1,2,7,1,8,2,7,1,8,2,2,7,1,8,2,8,2,7,1,8,2,8,1,2,7,1,8,2,8,1,8,2,7,1,8,2,8,1,8,2,2,7,1,8,2,8,1,8,2,8,2,7,1,8,2,8,1,8,2,8,4,2,7,1,8,2,8,1,8,2,8,4,5",
+		"name": "Triangle read by rows: row n lists the first n digits of the decimal expansion of e.",
+		"comment": [
+			"Also, successive digits of A011543."
+		],
+		"example": [
+			"Triangle begins:",
+			"..... 2",
+			".... 2,7",
+			"... 2,7,1",
+			".. 2,7,1,8",
+			". 2,7,1,8,2"
+		],
+		"mathematica": [
+			"Module[{nn=20,ed},ed=RealDigits[E,10,nn][[1]];Flatten[Table[Take[ed,n],{n,nn}]]] (* _Harvey P. Dale_, Dec 24 2014 *)"
+		],
+		"xref": [
+			"Cf. A001113, A011543, A138068, A138069."
+		],
+		"keyword": "easy,nonn,tabl,base",
+		"offset": "1,1",
+		"author": "_Omar E. Pol_, Mar 14 2008",
+		"references": 1,
+		"revision": 6,
+		"time": "2014-12-24T17:22:36-05:00",
+		"created": "2008-06-29T03:00:00-04:00"
+	}
+]

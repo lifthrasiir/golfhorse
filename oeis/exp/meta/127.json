@@ -1,0 +1,437 @@
+[
+	{
+		"number": 1462,
+		"id": "M0257 N0091",
+		"data": "1,2,2,3,3,4,4,4,5,5,5,6,6,6,6,7,7,7,7,8,8,8,8,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,12,12,12,12,12,12,13,13,13,13,13,13,14,14,14,14,14,14,15,15,15,15,15,15,16,16,16,16,16,16,16,17,17,17,17,17,17,17,18,18,18,18,18,18,18,19",
+		"name": "Golomb's sequence: a(n) is the number of times n occurs in the sequence, starting with a(1) = 1.",
+		"comment": [
+			"It is understood that a(n) is taken to be the smallest number \u003e= a(n-1) which is compatible with the description.",
+			"In other words, this is the lexicographically earliest nondecreasing sequence of positive numbers which is equal to its RUNS transform. - _N. J. A. Sloane_, Nov 07 2018",
+			"Also called Silverman's sequence.",
+			"Vardi gives several identities satisfied by A001463 and this sequence.",
+			"We can interpret this sequence as a triangle: start with 1; 2,2; 3,3; and proceed by letting the row sum of row m-1 be the number of elements of row m. The partial sums of the row sums give 1, 5, 11, 38, 272, ... Conjecture: this proceeds as Lionel Levine's sequence A014644. See also A113676. - _Floor van Lamoen_, Nov 06 2005",
+			"A Golomb-type sequence, that is, one with the property of being a sequence of run length of itself, can be built over any sequence with distinct terms by repeating each term a corresponding number of times, in the same manner as a(n) is built over natural numbers. See cross-references for more examples. - _Ivan Neretin_, Mar 29 2015",
+			"From _Amiram Eldar_, Jun 19 2021: (Start)",
+			"Named after the American mathematician Solomon Wolf Golomb (1932-2016).",
+			"Guy (2004) called it \"Golomb's self-histogramming sequence\", while in previous editions of his book (1981 and 1994) he called it \"Silverman's sequence\" after David Silverman. (End)",
+			"a(n) is also the number of numbers that occur n times. - _Leo Crabbe_, Feb 15 2025"
+		],
+		"reference": [
+			"Graham Everest, Alf van der Poorten, Igor Shparlinski and Thomas Ward, Recurrence Sequences, Amer. Math. Soc., 2003; p. 10.",
+			"Ronald L. Graham, Donald E. Knuth and Oren Patashnik, Concrete Mathematics. Addison-Wesley, Reading, MA, 1990, p. 66.",
+			"Richard K. Guy, Unsolved Problems in Number Theory, 3rd Edition, Springer, 2004, Section E25, p. 347-348.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane, Seven Staggering Sequences, in Homage to a Pied Puzzler, E. Pegg Jr., A. H. Schoen and T. Rodgers (editors), A. K. Peters, Wellesley, MA, 2009, pp. 93-110.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A001462/b001462.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Altug Alkan, \u003ca href=\"https://doi.org//10.1155/2018/8517125\"\u003eOn a Generalization of Hofstadter's Q-Sequence: A Family of Chaotic Generational Structures\u003c/a\u003e, Complexity (2018), Article ID 8517125.",
+			"Joaquim Bruna, \u003ca href=\"https://mat.uab.cat/web/matmat/wp-content/uploads/sites/23/2023/11/v2023n04.pdf\"\u003eThe golden ratio from a calculus point of view\u003c/a\u003e, Universitat Autònoma de Barcelona, Materials matemàtics (2023) Vol. 2023, No. 4.",
+			"Johan Claes and Roland Miyamoto, \u003ca href=\"https://arxiv.org/abs/2602.10992\"\u003eGolombic and Levine sequences\u003c/a\u003e, arXiv:2602.10992 [math.CO], 2026. See pp. 1, 3, 19.",
+			"Benoit Cloitre, N. J. A. Sloane and Matthew J. Vandermast, \u003ca href=\"http://www.cs.uwaterloo.ca/journals/JIS/VOL6/Cloitre/cloitre2.html\"\u003eNumerical analogues of Aronson's sequence\u003c/a\u003e, J. Integer Seq., Vol. 6 (2003), Article 03.2.2.",
+			"Benoit Cloitre, N. J. A. Sloane and Matthew J. Vandermast, \u003ca href=\"https://arxiv.org/abs/math/0305308\"\u003eNumerical analogues of Aronson's sequence\u003c/a\u003e, arXiv:math/0305308 [math.NT], 2003.",
+			"Martin Gardner, \u003ca href=\"/A005130/a005130_1.pdf\"\u003eLetter to N. J. A. Sloane\u003c/a\u003e, Jun 20 1991.",
+			"Solomon W. Golomb, \u003ca href=\"https://www.jstor.org/stable/2314829\"\u003eProblem 5407\u003c/a\u003e, Amer. Math. Monthly, Vol. 73, No. 6 (1966), p. 674.",
+			"Jarosław Grytczuk, \u003ca href=\"https://doi.org/10.1016/j.disc.2003.10.022\"\u003eAnother variation on Conway's recursive sequence\u003c/a\u003e, Discr. Math., Vol. 282, No. 1-3 (2004), pp. 149-161.",
+			"Brady Haran and Tony Padilla, \u003ca href=\"http://www.youtube.com/watch?v=VDD6FDhKCYA\"\u003eSix Sequences\u003c/a\u003e, Numberphile video (2013).",
+			"Brady Haran and N. J. A. Sloane, \u003ca href=\"https://www.youtube.com/watch?v=R4OvBB9KHMA\"\u003ePlaning Sequences (Le Rabot)\u003c/a\u003e, Numberphile video, June 2021.",
+			"Daniel Marcus and N. J. Fine, \u003ca href=\"https://www.jstor.org/stable/2314296\"\u003eSolutions to Problem 5407\u003c/a\u003e, Amer. Math. Monthly, Vol. 74, No. 6 (1967), pp. 740-743.",
+			"Christian Perfect, \u003ca href=\"http://aperiodical.com/2013/07/integer-sequence-reviews-on-numberphile-or-vice-versa/\"\u003eInteger sequence reviews on Numberphile (or vice versa)\u003c/a\u003e, 2013.",
+			"Y.-F. S. Petermann, \u003ca href=\"https://doi.org/10.1006/jnth.1995.1076\"\u003eOn Golomb's self-describing sequence\u003c/a\u003e, J. Number Theory, Vol. 53, No. 1 (1995), pp. 13-24.",
+			"Y.-F. S. Petermann, \u003ca href=\"https://doi.org/10.1007/BF01270611\"\u003eOn Golomb's self-describing sequence, II\u003c/a\u003e, Arch. Math. (Basel) 67 (1996), 473-477.",
+			"Y.-F. S. Petermann, \u003ca href=\"https://doi.org/10.1524/anly.1998.18.3.245\"\u003eIs the error term wild enough?\u003c/a\u003e, Analysis (Munich), Vol. 18 (1998), pp. 245-256.",
+			"Y.-F. S. Pétermann and Jean-Luc Rémy, \u003ca href=\"http://projecteuclid.org/euclid.ijm/1256044933\"\u003eGolomb's self-described sequence and functional-differential equations\u003c/a\u003e, Illinois J. Math., Vol. 42, No. 3 (1998), pp. 420-440.",
+			"Y.-F. S. Pétermann, Jean-Luc Rémy and Ilan Vardi, \u003ca href=\"https://doi.org/10.1006/aama.2001.0750\"\u003eDiscrete derivatives of sequences\u003c/a\u003e, Adv. in Appl. Math., Vol. 27 (2001), pp. 562-84.",
+			"Jean-Luc Rémy, \u003ca href=\"https://doi.org/10.1006/jnth.1997.2154\"\u003eSur la suite autodécrite de Golomb\u003c/a\u003e, J. Number Theory, Vo. 66, No. 1 (1997), pp. 1-28.",
+			"Jim Sauerberg and Linghsueh Shu, \u003ca href=\"https://www.jstor.org/stable/2974579\"\u003eThe long and the short on counting sequences\u003c/a\u003e, Amer. Math. Monthly, Vol. 104, No. 4 (1997), pp. 306-317.",
+			"N. J. A. Sloane, \u003ca href=\"http://neilsloane.com/doc/sg.txt\"\u003eMy favorite integer sequences\u003c/a\u003e, in Sequences and their Applications (Proceedings of SETA '98).",
+			"N. J. A. Sloane, \u003ca href=\"http://neilsloane.com/doc/g4g7.pdf\"\u003eSeven Staggering Sequences\u003c/a\u003e.",
+			"N. J. A. Sloane, \u003ca href=\"/A001149/a001149_1.pdf\"\u003eHandwritten notes on Self-Generating Sequences, 1970\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"/transforms.txt\"\u003eTransforms\u003c/a\u003e.",
+			"N. J. A. Sloane, Coordination Sequences, Planing Numbers, and Other Recent Sequences (II), Experimental Mathematics Seminar, Rutgers University, Jan 31 2019, \u003ca href=\"https://vimeo.com/314786942\"\u003ePart I\u003c/a\u003e, \u003ca href=\"https://vimeo.com/314790822\"\u003ePart 2\u003c/a\u003e, \u003ca href=\"https://oeis.org/A320487/a320487.pdf\"\u003eSlides\u003c/a\u003e. (Mentions this sequence)",
+			"Ilan Vardi, \u003ca href=\"https://doi.org/10.1016/0022-314X(92)90024-J\"\u003eThe error term in Golomb's sequence\u003c/a\u003e, J. Number Theory, Vol. 40 (1992), pp. 1-11. (See also the Math. Review, 93d:11103)",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/SilvermansSequence.html\"\u003eSilverman's Sequence\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Aa#aan\"\u003eIndex entries for sequences of the a(a(n)) = 2n family\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = phi^(2-phi)*n^(phi-1) + E(n), where phi is the golden number (1+sqrt(5))/2 (Marcus and Fine) and E(n) is an error term which Vardi shows is O( n^(phi-1) / log n ).",
+			"a(1) = 1; a(n+1) = 1 + a(n+1-a(a(n))). - _Colin Mallows_",
+			"a(1)=1, a(2)=2 and for a(1) + a(2) + ... + a(n-1) \u003c k \u003c= a(1) + a(2) + ... + a(n) we have a(k)=n. - _Benoit Cloitre_, Oct 07 2003",
+			"G.f.: Sum_{n\u003e0} a(n) x^n = Sum_{k\u003e0} x^a(k). - _Michael Somos_, Oct 21 2006",
+			"a(A095114(n)) = n and a(m) \u003c n for m \u003c A095114(n). - _Reinhard Zumkeller_, Feb 09 2012 [First inequality corrected from a(m) \u003c m by _Glen Whitney_, Oct 06 2015]",
+			"Conjecture: a(n) \u003e= n^(phi-1) for all n. - _Jianing Song_, Aug 19 2021",
+			"a(n) = A095114(n+1) - A095114(n). - _Alan Michael Gómez Calderón_, Dec 21 2024 after _Ralf Stephan_"
+		],
+		"example": [
+			"a(1) = 1, so 1 only appears once. The next term is therefore 2, which means 2 appears twice and so a(3) is also 2 but a(4) must be 3. And so on.",
+			"G.f. = x + 2*x^2 + 2*x^3 + 3*x^4 + 3*x^5 + 4*x^6 + 4*x^7 + 4*x^8 + ... - _Michael Somos_, Nov 07 2018"
+		],
+		"maple": [
+			"N:= 10000: A001462[1]:= 1: B[1]:= 1: A001462[2]:= 2:",
+			"for n from 2 while B[n-1] \u003c= N do",
+			"  B[n]:= B[n-1] + A001462[n];",
+			"  for j from B[n-1]+1 to B[n] do A001462[j]:= n end do",
+			"end do:",
+			"seq(A001462[j],j=1..N); # _Robert Israel_, Oct 30 2012"
+		],
+		"mathematica": [
+			"a[1] = 1; a[n_] := a[n] = 1 + a[n - a[a[n - 1]]]; Table[ a[n], {n, 84}] (* _Robert G. Wilson v_, Aug 26 2005 *)",
+			"(* Alternative: *)",
+			"GolSeq[n_]:=Nest[(k = 0; Flatten[# /. m_Integer :\u003e (ConstantArray[++k,m])]) \u0026, {1, 2}, n]",
+			"GolList=Nest[(k = 0;Flatten[# /.m_Integer :\u003e (ConstantArray[++k,m])]) \u0026, {1, 2},7]; AGolList=Accumulate[GolList]; Golomb[n_]:=Which[ n \u003c= Length[GolList], GolList[[n]], n \u003c= Total[GolList],First[FirstPosition[AGolList, _?(# \u003e n \u0026)]], True, $Failed] (* _JungHwan Min_, Nov 29 2015 *)"
+		],
+		"program": [
+			"(PARI) a = [1, 2, 2]; for(n=3, 20, for(i=1, a[n], a = concat(a, n))); a /* _Michael Somos_, Jul 16 1999 */",
+			"(PARI) {a(n) = my(A, t, i); if( n\u003c3, max(0, n), A = vector(n); t = A[i=2] = 2; for(k=3, n, A[k] = A[k-1] + if( t--==0, t = A[i++]; 1)); A[n])}; /* _Michael Somos_, Oct 21 2006 */",
+			"(Magma) [ n eq 1 select 1 else 1+Self(n-Self(Self(n-1))) : n in [1..100] ]; // Sergei Haller (sergei(AT)sergei-haller.de), Dec 21 2006",
+			"(Haskell)",
+			"a001462 n = a001462_list !! (n-1)",
+			"a001462_list = 1 : 2 : 2 : g 3  where",
+			"   g x = (replicate (a001462 x) x) ++ g (x + 1)",
+			"-- _Reinhard Zumkeller_, Feb 09 2012",
+			"(Python)",
+			"a=[0, 1, 2, 2]",
+			"for n in range(3, 21):a+=[n for i in range(1, a[n] + 1)]",
+			"a[1:] # _Indranil Ghosh_, Jul 05 2017"
+		],
+		"xref": [
+			"Cf. A001463 (partial sums) and A262986 (start of first run of length n).",
+			"First differences are A088517.",
+			"Golomb-type sequences over various substrates (from _Glen Whitney_, Oct 12 2015):",
+			"A000002 and references therein (over periodic sequences),",
+			"A109167 (over nonnegative integers),",
+			"A080605 (over odd numbers),",
+			"A080606 (over even numbers),",
+			"A080607 (over multiples of 3),",
+			"A169682 (over primes),",
+			"A013189 (over squares),",
+			"A013322 (over triangular numbers),",
+			"A250983 (over integral sums of itself).",
+			"Applying \"ee Rabot\" to this sequence gives A319434.",
+			"See also A095114."
+		],
+		"keyword": "easy,nonn,nice,core",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_",
+		"references": 162,
+		"revision": 198,
+		"time": "2026-08-21T16:20:15-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 55086,
+		"data": "0,1,2,2,3,3,4,4,4,5,5,5,6,6,6,6,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,12,12,12,12,12,12,12,13,13,13,13,13,13,13,14,14,14,14,14,14,14,14,15,15,15,15,15,15,15,15,16,16,16,16,16,16,16",
+		"name": "n appears 1+[n/2] times.",
+		"comment": [
+			"The PARI functions t1, t2 can be used to read a triangular array T(n,k) (n \u003e= 0, 0 \u003c= k \u003c= floor(n/2)) by rows from left to right: n -\u003e T(t1(n), t2(n)).",
+			"a(n) gives the number of distinct positive values taken by [n/k]. E.g., a(5)=3: [5/{1,2,3,4,5}]={5,2,1,1,1}. - _Marc LeBrun_, May 17 2001",
+			"This sequence gives the elements in increasing order of the set {i+2j} where i\u003e=0, j\u003e=0. - _Benoit Cloitre_, Sep 22 2012"
+		],
+		"link": [
+			"Vincenzo Librandi, \u003ca href=\"/A055086/b055086.txt\"\u003eTable of n, a(n) for n = 0..1000\u003c/a\u003e",
+			"Randell Heyman, \u003ca href=\"https://arxiv.org/abs/1905.00533\"\u003eCardinality of a floor function set\u003c/a\u003e, arXiv:1905.00533 [math.NT], 2019.",
+			"Michael Somos, \u003ca href=\"/A073189/a073189.txt\"\u003eSequences used for indexing triangular or square arrays\u003c/a\u003e, 2003."
+		],
+		"formula": [
+			"a(n) = [sqrt(4*n + 1)] - 1 = A000267(n) - 1.",
+			"a(n) = Sum_{k=1..n} A063524(A075993(n, k)), for n\u003e0. - _Reinhard Zumkeller_, Apr 06 2006",
+			"a(n) = ceiling(2*sqrt(n+1)) - 2. - _Mircea Merca_, Feb 05 2012",
+			"a(0) = 0, then for n\u003e=1 a(n) = 1 + a(n-1-floor(a(n-1)/2)). - _Benoit Cloitre_, May 08 2017",
+			"a(n) = floor(b) + floor(n/(floor(b)+1)) where b = (sqrt(4*n+1)-1)/2. - _Randell G Heyman_, May 08 2019",
+			"Sum_{k\u003e=1} (-1)^(k+1)/a(k) = Pi/8 + 3*log(2)/4. - _Amiram Eldar_, Jan 26 2024"
+		],
+		"mathematica": [
+			"Flatten[Table[Table[n,{Floor[n/2]+1}],{n,0,20}]] (* _Harvey P. Dale_, Mar 07 2014 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = sqrtint(4*n + 1) - 1}",
+			"(PARI) t1(n)=sqrtint(1+4*n)-1 /* A055086 */",
+			"(PARI) t2(n)=(1+4*n-sqr(sqrtint(1+4*n)))\\4 /* A055087 */",
+			"(PARI) a(n)=if(n\u003c1,0,a(n-1-a(n-1)\\2)+1) \\\\ _Benoit Cloitre_, May 09 2017",
+			"(Python)",
+			"from math import isqrt",
+			"def A055086(n): return isqrt((n\u003c\u003c2)|1)-1 # _Chai Wah Wu_, Nov 23 2024"
+		],
+		"xref": [
+			"Cf. A000267, A055087, A063524, A075993.",
+			"Cf. A067514."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,3",
+		"author": "_Michael Somos_, Jun 13 2000",
+		"references": 23,
+		"revision": 87,
+		"time": "2026-01-05T15:14:03-05:00",
+		"created": "2000-06-15T03:00:00-04:00"
+	},
+	{
+		"number": 30530,
+		"data": "0,1,2,2,3,3,4,4,4,5,5,5,6,6,6,7,7,7,8,8,8,8,9,9,9,9,10,10,10,10,11,11,11,11,12,12,12,12,13,13,13,13,14,14,14,14,15,15,15,15,16,16,16,16,16,17,17,17,17,17,18,18,18,18,18,19,19,19,19,19,20,20,20,20,20,21,21,21",
+		"name": "n appears A070939(n) times.",
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A030530/b030530.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"A030190(n) = T(a(n), A083652(a(n))-n-1), T as defined in A083651.",
+			"a(A083652(k)) = k+1.",
+			"Sum_{n\u003e=1} (-1)^(n+1)/a(n) = Sum_{n\u003e=1} (-1)^(n+1)/A053738(n) = 0.90457767... . - _Amiram Eldar_, Feb 18 2024"
+		],
+		"mathematica": [
+			"Join[{0},Table[Table[n,IntegerLength[n,2]],{n,30}]]//Flatten (* _Harvey P. Dale_, Oct 20 2016 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"import Data.List (unfoldr)",
+			"a030530 n = a030530_list !! (n-1)",
+			"a030530_list = 0 : concatMap (\\n -\u003e unfoldr",
+			"   (\\x -\u003e if x == 0 then Nothing else Just (n, div x 2)) n) [1..]",
+			"-- _Reinhard Zumkeller_, Dec 05 2011",
+			"(Python)",
+			"from oeis_sequences.OEISsequences import bisection, bsearch",
+			"def A030530(n):",
+			"    def g(x): return x+2+(x+1)*(m:=(x+1).bit_length())-(1\u003c\u003cm)",
+			"    def f(x): return n+1+bsearch(g,x)",
+			"    return bisection(f,n+1,n+1)-n-(not n) # _Chai Wah Wu_, Mar 01 2026"
+		],
+		"xref": [
+			"Cf. A030190, A053738, A070939, A083651, A083652."
+		],
+		"keyword": "easy,nonn",
+		"offset": "0,3",
+		"author": "_J. Lowell_",
+		"references": 8,
+		"revision": 25,
+		"time": "2026-03-02T10:58:48-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 84500,
+		"data": "0,1,2,2,3,3,4,4,4,5,5,5,6,6,6,7,7,7,8,8,8,9,9,9,10,10,10,10,11,11,11,11,12,12,12,12,13,13,13,13,14,14,14,14,15,15,15,15,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,22,22,22,22,23",
+		"name": "a(0)=0, after which each n occurs A084506(n) times.",
+		"comment": [
+			"Also minimum i such that A084505(i) \u003e= n. Tells that the n-th throw (n\u003e=1) in A084501 belongs to the a(n)-th lexicographical solution A084502(a(n))."
+		],
+		"link": [
+			"A. Karttunen, \u003ca href=\"/A084500/b084500.txt\"\u003eTable of n, a(n) for n = 0..13663\u003c/a\u003e",
+			"A. Karttunen, \u003ca href=\"/A084507/a084507.scm.txt\"\u003eScheme-program for computing this sequence\u003c/a\u003e",
+			"\u003ca href=\"/index/J#Juggling\"\u003eIndex entries for sequences related to juggling\u003c/a\u003e",
+			"\u003ca href=\"/index/Se#sequences_which_agree_for_a_long_time\"\u003eIndex entries for sequences which agree for a long time but are different\u003c/a\u003e"
+		],
+		"xref": [
+			"Differs from A084557 first time at the 605th term, where A084500(605) = 130, while A084557(605) = 131. Cf. A084510, A084520."
+		],
+		"keyword": "nonn",
+		"offset": "0,3",
+		"author": "_Antti Karttunen_, Jun 02 2003",
+		"references": 7,
+		"revision": 16,
+		"time": "2021-07-19T21:20:01-04:00",
+		"created": "2003-09-13T03:00:00-04:00"
+	},
+	{
+		"number": 84557,
+		"data": "0,1,2,2,3,3,4,4,4,5,5,5,6,6,6,7,7,7,8,8,8,9,9,9,10,10,10,10,11,11,11,11,12,12,12,12,13,13,13,13,14,14,14,14,15,15,15,15,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,22,22,22,22,23",
+		"name": "a(0)=0, after which each n occurs A084556(n) times.",
+		"comment": [
+			"Also minimum i such that A084555(i) \u003e= n.",
+			"For n\u003e=1, a(n) tells that the n-th term in A030298 belongs to the a(n):th lexicographically ordered permutation."
+		],
+		"link": [
+			"A. Karttunen, \u003ca href=\"/A084557/b084557.txt\"\u003eTable of n, a(n) for n = 0..40327\u003c/a\u003e",
+			"\u003ca href=\"/index/Per#perm\"\u003eIndex entries for sequences related to permutations\u003c/a\u003e",
+			"\u003ca href=\"/index/Se#sequences_which_agree_for_a_long_time\"\u003eIndex entries for sequences which agree for a long time but are different\u003c/a\u003e"
+		],
+		"xref": [
+			"Differs from A084500 first time at the 605th term, where A084500(605) = 130, while A084557(605) = 131."
+		],
+		"keyword": "nonn",
+		"offset": "0,3",
+		"author": "_Antti Karttunen_, Jun 02 2003",
+		"references": 7,
+		"revision": 13,
+		"time": "2021-07-19T21:20:10-04:00",
+		"created": "2003-09-13T03:00:00-04:00"
+	},
+	{
+		"number": 14643,
+		"data": "1,1,1,2,1,2,2,1,2,2,3,3,1,2,2,3,3,4,4,4,5,5,5,1,2,2,3,3,4,4,4,5,5,5,6,6,6,6,7,7,7,7,8,8,8,8,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11",
+		"name": "Triangular array starting with {1,1}; then i-th term in a row gives number of i's in next row.",
+		"comment": [
+			"The row {2} could be safely prepended to this triangle. - _Gus Wiseman_, May 13 2018"
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A014643/b014643.txt\"\u003eRows n = 1..8, flattened\u003c/a\u003e",
+			"Johan Claes and Roland Miyamoto, \u003ca href=\"https://arxiv.org/abs/2602.10992\"\u003eGolombic and Levine sequences\u003c/a\u003e, arXiv:2602.10992 [math.CO], 2026. See pp. 3, 19."
+		],
+		"example": [
+			"Triangle begins:",
+			"  {1,1},",
+			"  {1,2},",
+			"  {1,2,2},",
+			"  {1,2,2,3,3},",
+			"  ..."
+		],
+		"maple": [
+			"T:= proc(n) option remember; `if`(n=0, 2, (l-\u003e",
+			"      seq(i$l[i], i=1..nops(l)))([T(n-1)]))",
+			"    end:",
+			"seq(T(n), n=1..7);  # _Alois P. Heinz_, May 17 2018"
+		],
+		"mathematica": [
+			"NestList[Join@@Table[Table[i,{#[[i]]}],{i,Length[#]}]\u0026,{2},8] (* _Gus Wiseman_, May 13 2018 *)"
+		],
+		"xref": [
+			"Rows converge to A001462.",
+			"Cf. A011784, A012257, A014643, A014644, A112798, A181819, A182850-A182858, A296150, A304455."
+		],
+		"keyword": "tabf,nonn",
+		"offset": "1,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from _Patrick De Geest_"
+		],
+		"references": 4,
+		"revision": 21,
+		"time": "2026-02-16T12:08:57-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 5041,
+		"id": "M0258",
+		"data": "1,1,2,2,3,3,4,4,4,5,5,5,6,6,6,7,7,7,7,8,8,8,8,9,9,9,9,10,10,10,10,10,11,11,11,11,11,12,12,12,12,12,13,13,13,13,13,13,14,14,14,14,14,14,15,15,15,15,15,15,16,16,16,16,16,16,16,17,17,17,17,17,17,17,18,18,18,18",
+		"name": "Positive integers k repeated ceiling(k/3) + 1 times.",
+		"comment": [
+			"Previous name was: A self-generating sequence.",
+			"See A008620 for run lengths: each k occurs A008620(k+2) times. - _Reinhard Zumkeller_, Mar 16 2012"
+		],
+		"reference": [
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A005041/b005041.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"James Propp, \u003ca href=\"https://www.jstor.org/stable/2689427\"\u003eProblem 1047\u003c/a\u003e, Math. Mag., 52 (1979), 265.",
+			"Jeffrey Shallit, \u003ca href=\"/A005041/a005041.pdf\"\u003eLetter to N. J. A. Sloane\u003c/a\u003e, Nov 10 1979.  Attached: James Propp, Problem 1047, Math. Mag., 52 (1979), 265. [Annotated scanned copy]",
+			"Aaron Snook, \u003ca href=\"http://www.cs.cmu.edu/afs/cs/user/mjs/ftp/thesis-program/2012/theses/snook.pdf\"\u003eAugmented Integer Linear Recurrences\u003c/a\u003e, Thesis, 2012. - From _N. J. A. Sloane_, Dec 19 2012"
+		],
+		"formula": [
+			"For any k in {0, 1, 2, ...} and r in {0, 1, 2}, we have: if n = 6*k + (3/2)*k*(k-1) + r*(k+2), then a(n) = 3*k + r + 1. E.g., for k=3 and r=1, we have n = 6*3 + (3/2)*3*(3-1) + 1*(3+2) = 32 and so a(32) = 3*3 + 1 + 1 = 11. - Francois Jooste (phukraut(AT)hotmail.com), Mar 12 2002"
+		],
+		"mathematica": [
+			"Table[n+1, {n, 0, 20}, {Ceiling[(n+1)/3]+1}] // Flatten (* _Jean-François Alcover_, Dec 10 2014 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a005041 n = a005041_list !! n",
+			"a005041_list = 1 : f 1 1 (tail ts) where",
+			"   f y i gs'@((j,a):gs) | i \u003c j  = y : f y (i+1) gs'",
+			"                        | i == j = a : f a (i+1) gs",
+			"   ts = [(6*k + 3*k*(k-1) `div` 2 + r*(k+2), 3*k+r+1) |",
+			"         k \u003c- [0..], r \u003c- [0,1,2]]",
+			"-- _Reinhard Zumkeller_, Mar 16 2012"
+		],
+		"xref": [
+			"Cf. A005038, A005039, A005040, A005043, A005044, A055086, A001462, A082462, A024417, A084500."
+		],
+		"keyword": "nonn,nice,easy",
+		"offset": "0,3",
+		"author": "_N. J. A. Sloane_, _Jeffrey Shallit_",
+		"ext": [
+			"More terms from Samuel Hilliard (sam_spade1977(AT)hotmail.com), Apr 11 2004",
+			"Name changed by _Michael B. Porter_, Nov 07 2025"
+		],
+		"references": 3,
+		"revision": 49,
+		"time": "2025-11-08T09:33:43-05:00",
+		"created": "1991-07-11T03:00:00-04:00"
+	},
+	{
+		"number": 24417,
+		"data": "1,1,2,2,3,3,4,4,4,5,5,5,6,6,6,7,7,7,8,8,8,9,9,9,10,10,10,10,11,11,11,12,12,12,12,13,13,13,14,14,14,14,15,15,15,15,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,22,22,22,22,23,23,23",
+		"name": "s(n,a(n)) = max{s(n,k): k=1,2,...,n}, n \u003e= 1, where s(n,k) = Stirling numbers of the second kind.",
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A024417/b024417.txt\"\u003eTable of n, a(n) for n=1..1000\u003c/a\u003e",
+			"L. H. Harper, \u003ca href=\"https://doi.org/10.1214/aoms/1177698956\"\u003eStirling Behavior is Asymptotically Normal\u003c/a\u003e, Ann. Math. Statist. 38(2) (1967), 410-414.",
+			"B. C. Rennie and A. J. Dobson, \u003ca href=\"https://doi.org/10.1016/S0021-9800(69)80045-1\"\u003eOn stirling numbers of the second kind\u003c/a\u003e, Journal of Combinatorial Theory, vol. 7, iss. 2 (1969), 116-121."
+		],
+		"formula": [
+			"a(n) ~ n/LambertW(n) - 1 (conjecture). - _Mats Granvik_, Oct 16 2013",
+			"a(n) ~ n/log(n) + O(n*sqrt(log log n)/(log n)^(3/2)). [Rennie \u0026 Dobson]",
+			"Granvik's conjecture follows from W(n) = log(n) - log(log(n)) + o(1). (See also saddle-point-based asymptotic (for rows' centres of mass rather than maximums) in A000110, which uses W directly.) - _Natalia L. Skirrow_, Nov 29 2025"
+		],
+		"mathematica": [
+			"a[n_] := (m = Max[t = Table[ StirlingS2[n, k], {k, 1, n}]]; Position[t, m][[1, 1]]); Table[a[n], {n, 1, 77}] (* _Jean-François Alcover_, Nov 15 2011 *)"
+		],
+		"xref": [
+			"Cf. A002870 (maximum values), A008277 (triangle of Stirling numbers of the second kind)."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Clark Kimberling_",
+		"ext": [
+			"More terms retrieved from the b-file by _R. J. Mathar_, Sep 17 2008"
+		],
+		"references": 3,
+		"revision": 26,
+		"time": "2025-12-02T14:42:57-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 82462,
+		"data": "0,1,2,2,3,3,4,4,4,5,5,5,6,6,6,6,7,7,7,8,8,8,8,8,8,9,9,10,10,10,10,10,11,11,12,12,12,12,12,12,13,13,14,14,15,15,15,15,16,16,16,17,17,17,17,17,18,18,18,19,19,19,19,20,20,20,20,20,21,21,21,21,21,21,21,21,21,21",
+		"name": "Let chi(k) = 1 if prime(k+1) - prime(k) = 2, = 0 otherwise; sequence gives a(n) = Sum_{k \u003c= n} chi(k).",
+		"comment": [
+			"a(n) is the number of lesser twin primes \u003c= prime(n). - _Sean A. Irvine_, Dec 09 2025"
+		],
+		"formula": [
+			"a(n)=A071538(A000040(n)). [From _R. J. Mathar_, Oct 06 2008]"
+		],
+		"example": [
+			"  n   p  D  a(n) (p=prime(n), D = prime(n+1)-prime(n))",
+			"  1   2  1   0",
+			"  2   3  2   1",
+			"  3   5  2   2",
+			"  4   7  4   2",
+			"  5  11  2   3",
+			"  6  13  4   3"
+		],
+		"xref": [
+			"Cf. A000040, A001223, A001359."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "Artemario Tadeu Medeiros da Silva (artemario(AT)uol.com.br), Apr 26 2003",
+		"references": 3,
+		"revision": 11,
+		"time": "2025-12-09T16:48:28-05:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 276581,
+		"data": "0,1,2,2,3,3,4,4,4,5,5,5,6,6,6,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,12,12,12,12,12,12,12,13,13,13,13,13,13,13,14,14,14,14,14,14,14,15,15,15,15,15,15,15,15,16,16,16,16,16,16,16,16,17,17,17,17,17,17,17,17,17,18",
+		"name": "After a(0)=0, each n occurs A261224(n) times.",
+		"comment": [
+			"Auxiliary function for computing A276582 \u0026 A276583."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A276581/b276581.txt\"\u003eTable of n, a(n) for n = 0..9996\u003c/a\u003e"
+		],
+		"mathematica": [
+			"Table[Table[n, {-1 + Length@ NestWhileList[# - Block[{m = #, c = 1}, While[a = (# - Floor[Sqrt@ #]^2) \u0026@ m; a != 0, c++; m = a]; c] \u0026, ((n + 1)^2) - 1, # != n^2 - 1 \u0026]}], {n, 0, 18}] // Flatten (* _Michael De Vlieger_, Sep 08 2016 *)"
+		],
+		"program": [
+			"(Scheme) (define (A276581 n) (let loop ((k 0)) (if (\u003e= (A261223 (+ 1 k)) n) k (loop (+ 1 k)))))"
+		],
+		"xref": [
+			"Cf. A261223, A261224, A276582, A276583."
+		],
+		"keyword": "nonn",
+		"offset": "0,3",
+		"author": "_Antti Karttunen_, Sep 07 2016",
+		"references": 3,
+		"revision": 7,
+		"time": "2016-09-08T17:52:43-04:00",
+		"created": "2016-09-08T17:52:43-04:00"
+	}
+]

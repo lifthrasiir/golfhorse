@@ -1,0 +1,189 @@
+[
+	{
+		"number": 312,
+		"id": "M3619 N1469",
+		"data": "1,1,4,27,256,3125,46656,823543,16777216,387420489,10000000000,285311670611,8916100448256,302875106592253,11112006825558016,437893890380859375,18446744073709551616,827240261886336764177,39346408075296537575424,1978419655660313589123979",
+		"name": "a(n) = n^n; number of labeled mappings from n points to themselves (endofunctions).",
+		"comment": [
+			"Also number of labeled pointed rooted trees (or vertebrates) on n nodes.",
+			"For n \u003e= 1 a(n) is also the number of n X n (0,1) matrices in which each row contains exactly one entry equal to 1. - Avi Peretz (njk(AT)netvision.net.il), Apr 21 2001",
+			"Also the number of labeled rooted trees on (n+1) nodes such that the root is lower than its children. Also the number of alternating labeled rooted ordered trees on (n+1) nodes such that the root is lower than its children. - Cedric Chauve (chauve(AT)lacim.uqam.ca), Mar 27 2002",
+			"With p(n) = the number of integer partitions of n, p(i) = the number of parts of the i-th partition of n, d(i) = the number of different parts of the i-th partition of n, p(j, i) = the j-th part of the i-th partition of n, m(i, j) = multiplicity of the j-th part of the i-th partition of n, one has: a(n) = Sum_{i=1..p(n)} (n!/(Product_{j=1..p(i)} p(i, j)!)) * ((n!/(n - p(i)))!/(Product_{j=1..d(i)} m(i, j)!)). - _Thomas Wieder_, May 18 2005",
+			"All rational solutions to the equation x^y = y^x, with x \u003c y, are given by x = A000169(n+1)/A000312(n), y = A000312(n+1)/A007778(n), where n = 1, 2, 3, ... . - _Nick Hobson_, Nov 30 2006",
+			"a(n) is the total number of leaves in all (n+1)^(n-1) trees on {0,1,2,...,n} rooted at 0. For example, with edges directed away from the root, the trees on {0,1,2} are {0-\u003e1,0-\u003e2},{0-\u003e1-\u003e2},{0-\u003e2-\u003e1} and contain a total of a(2)=4 leaves. - _David Callan_, Feb 01 2007",
+			"Limit_{n-\u003einfinity} A000169(n+1)/a(n) = exp(1). Convergence is slow, e.g., it takes n \u003e 74 to get one decimal place correct and n \u003e 163 to get two of them. - _Alonso del Arte_, Jun 20 2011",
+			"Also smallest k such that binomial(k, n) is divisible by n^(n-1), n \u003e 0. - _Michel Lagneau_, Jul 29 2013",
+			"For n \u003e= 2 a(n) is represented in base n as \"one followed by n zeros\". - _R. J. Cano_, Aug 22 2014",
+			"Number of length-n words over the alphabet of n letters. - _Joerg Arndt_, May 15 2015",
+			"Number of prime parking functions of length n+1. - _Rui Duarte_, Jul 27 2015",
+			"The probability density functions p(x, m=q, n=q, mu=1) = A000312(q)*E(x, q, q) and p(x, m=q, n=1, mu=q) = (A000312(q)/A000142(q-1))*x^(q-1)*E(x, q, 1), with q \u003e= 1, lead to this sequence, see A163931, A274181 and A008276. - _Johannes W. Meijer_, Jun 17 2016",
+			"Satisfies Benford's law [Miller, 2015]. - _N. J. A. Sloane_, Feb 12 2017",
+			"A signed version of this sequence apart from the first term (1, -4, -27, 256, 3125, -46656, ...), has the following property: for every prime p == 1 (mod 2n), (-1)^(n(n-1)/2)*n^n = A057077(n)*a(n) is always a 2n-th power residue modulo p. - _Jianing Song_, Sep 05 2018",
+			"From _Juhani Heino_, May 07 2019: (Start)",
+			"n^n is both Sum_{i=0..n} binomial(n,i)*(n-1)^(n-i)",
+			"  and Sum_{i=0..n} binomial(n,i)*(n-1)^(n-i)*i.",
+			"The former is the familiar binomial distribution of a throw of n n-sided dice, according to how many times a required side appears, 0 to n. The latter is the same but each term is multiplied by its amount. This means that if the bank pays the player 1 token for each die that has the chosen side, it is always a fair game if the player pays 1 token to enter - neither bank nor player wins on average.",
+			"Examples:",
+			"2-sided dice (2 coins): 4 = 1 + 2 + 1 = 1*0 + 2*1 + 1*2 (0 omitted from now on);",
+			"3-sided dice (3 long triangular prisms): 27 = 8 + 12 + 6 + 1 = 12*1 + 6*2 + 1*3;",
+			"4-sided dice (4 long square prisms or 4 tetrahedrons): 256 = 81 + 108 + 54 + 12 + 1 = 108*1 + 54*2 + 12*3 + 1*4;",
+			"5-sided dice (5 long pentagonal prisms): 3125 = 1024 + 1280 + 640 + 160 + 20 + 1 = 1280*1 + 640*2 + 160*3 + 20*4 + 1*5;",
+			"6-sided dice (6 cubes): 46656 = 15625 + 18750 + 9375 + 2500 + 375 + 30 + 1 = 18750*1 + 9375*2 + 2500*3 + 375*4 + 30*5 + 1*6.",
+			"(End)",
+			"For each n \u003e= 1 there is a graph on a(n) vertices whose largest independent set has size n and whose independent set sequence is constant (specifically, for each k=1,2,...,n, the graph has n^n independent sets of size k). There is no graph of smaller order with this property (Ball et al. 2019). - _David Galvin_, Jun 13 2019",
+			"For n \u003e= 2 and 1 \u003c= k \u003c= n, a(n)*(n + 1)/4 + a(n)*(k - 1)*(n + 1 - k)/2*n is equal to the sum over all words w = w(1)...w(n) of length n over the alphabet {1, 2, ..., n} of the following quantity: Sum_{i=1..w(k)} w(i). Inspired by Problem 12432 in the AMM (see links). - _Sela Fried_, Dec 10 2023",
+			"Also, dimension of the unique cohomology group of the smallest interval containing the poset of partitions decorated by Perm, i.e. the poset of pointed partitions. - _Bérénice Delcroix-Oger_, Jun 25 2025"
+		],
+		"reference": [
+			"F. Bergeron, G. Labelle and P. Leroux, Combinatorial Species and Tree-Like Structures, Cambridge, 1998, pp. 62, 63, 87.",
+			"L. Comtet, Advanced Combinatorics, Reidel, 1974, p. 173, #39.",
+			"A. P. Prudnikov, Yu. A. Brychkov and O.I. Marichev, \"Integrals and Series\", Volume 1: \"Elementary Functions\", Chapter 4: \"Finite Sums\", New York, Gordon and Breach Science Publishers, 1986-1992, Eq. (4.2.2.37)",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"Kenny Lau, \u003ca href=\"/A000312/b000312.txt\"\u003eTable of n, a(n) for n = 0..385\u003c/a\u003e [First 100 terms computed by T. D. Noe]",
+			"Taylor Ball, David Galvin, Katie Hyry, and Kyle Weingartner, \u003ca href=\"https://arxiv.org/abs/1901.06579\"\u003eIndependent set and matching permutations\u003c/a\u003e, arXiv:1901.06579 [math.CO], 2019.",
+			"Arthur T. Benjamin and Fritz Juhnke, \u003ca href=\"https://doi.org/10.1137/0405028\"\u003eAnother way of counting n^n\u003c/a\u003e, SIAM J. Discrete Math., Vol. 5, No. 3 (1992), pp. 377-379. - _N. J. A. Sloane_, Jun 09 2011",
+			"H. Bottomley, \u003ca href=\"/A000312/a000312.gif\"\u003eIllustration of initial terms\u003c/a\u003e.",
+			"H. J. Brothers and J. A. Knox, \u003ca href=\"http://www.brotherstechnology.com/docs/mi_paper1.pdf\"\u003eNew closed-form approximations to the logarithmic constant e\u003c/a\u003e, The Mathematical Intelligencer, Vol. 20 (4), 1998, pp. 25-29. (Sequence appears as formula in Eq. (8))",
+			"C. Chauve, S. Dulucq and O. Guibert, \u003ca href=\"http://www.cecm.sfu.ca/~cchauve/Publications/SFCA00.ps\"\u003eEnumeration of some labeled trees\u003c/a\u003e, Proceedings of FPSAC/SFCA 2000 (Moscow), Springer, pp. 146-157.",
+			"Bérénice Delcroix-Oger and Clément Dupont, \u003ca href=\"https://arxiv.org/abs/2505.06094\"\u003eLie-operads and operadic modules from poset cohomology\u003c/a\u003e, arXiv:2505.06094 [math.CO], 2025. See p. 34.",
+			"Frank Ellermann, \u003ca href=\"/A001792/a001792.txt\"\u003eIllustration of binomial transforms\u003c/a\u003e.",
+			"José María Grau and Antonio M. Oller-Marcén, \u003ca href=\"https://doi.org/10.4134/BKMS.2014.51.5.1325\"\u003eOn the last digit and the last non-zero digit of n^n in base b\u003c/a\u003e, Bulletin of the Korean Mathematical Society, Vol. 51, No. 5 (2014), pp. 1325-1337; \u003ca href=\"https://arxiv.org/abs/1203.4066\"\u003earXiv preprint\u003c/a\u003e, arXiv:1203.4066 [math.NT], 2012.",
+			"Nick Hobson, \u003ca href=\"https://web.archive.org/web/20160413232742/http://www.qbyte.org/puzzles/p048s.html\"\u003eSolution to puzzle 48: Exponential equation\u003c/a\u003e.",
+			"INRIA Algorithms Project, \u003ca href=\"http://ecs.inria.fr/services/structure?nbr=36\"\u003eEncyclopedia of Combinatorial Structures 36\u003c/a\u003e.",
+			"Steven J. Miller (ed.), \u003ca href=\"https://web.williams.edu/Mathematics/sjmiller/public_html/benford/BenfordBook_final_homework20.pdf\"\u003eExercises to \"The Theory and Applications of Benford's Law\"\u003c/a\u003e, Princeton University Press, 2015.",
+			"Mustafa Obaid et al., \u003ca href=\"https://arxiv.org/abs/1307.7573\"\u003eThe number of complete exceptional sequences for a Dynkin algebra\u003c/a\u003e, arXiv preprint arXiv:1307.7573 [math.RT], 2013.",
+			"Franck Ramaharo, \u003ca href=\"https://arxiv.org/abs/1805.10680\"\u003eA generating polynomial for the pretzel knot\u003c/a\u003e, arXiv:1805.10680 [math.CO], 2018.",
+			"E. Vigren (Proposer), \u003ca href=\"https://www.tandfonline.com/doi/full/10.1080/00029890.2023.2252314\"\u003eProblem 12432\u003c/a\u003e, Amer. Math. Monthly 130 (2023), p. 953.",
+			"Elena L. Wang and Guoce Xin, \u003ca href=\"https://arxiv.org/abs/2507.15654\"\u003eOn Ward Numbers and Increasing Schröder Trees\u003c/a\u003e, arXiv:2507.15654 [math.CO], 2025. See pp. 12-13.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/HadamardsMaximumDeterminantProblem.html\"\u003eHadamard's Maximum Determinant Problem\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/HankelMatrix.html\"\u003eHankel Matrix\u003c/a\u003e.",
+			"Dimitri Zvonkine, \u003ca href=\"https://arxiv.org/abs/math/0403092\"\u003eAn algebra of power series...\u003c/a\u003e, arXiv:math/0403092 [math.AG], 2004.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Ro#rooted\"\u003eIndex entries for sequences related to rooted trees\u003c/a\u003e",
+			"\u003ca href=\"/index/Be#Benford\"\u003eIndex entries for sequences related to Benford's law\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n-1) = -Sum_{i=1..n} (-1)^i*i*n^(n-1-i)*binomial(n, i). - Yong Kong (ykong(AT)curagen.com), Dec 28 2000",
+			"E.g.f.: 1/(1 + W(-x)), W(x) = principal branch of Lambert's function.",
+			"a(n) = Sum_{k\u003e=0} binomial(n, k)*Stirling2(n, k)*k! = Sum_{k\u003e=0} A008279(n,k)*A048993(n,k) = Sum_{k\u003e=0} A019538(n,k)*A007318(n,k). - _Philippe Deléham_, Dec 14 2003",
+			"E.g.f.: 1/(1 - T), where T = T(x) is Euler's tree function (see A000169).",
+			"a(n) = A000169(n+1)*A128433(n+1,1)/A128434(n+1,1). - _Reinhard Zumkeller_, Mar 03 2007",
+			"Comment on power series with denominators a(n): Let f(x) = 1 + Sum_{n\u003e=1} x^n/n^n. Then as x -\u003e infinity, f(x) ~ exp(x/e)*sqrt(2*Pi*x/e). - _Philippe Flajolet_, Sep 11 2008",
+			"E.g.f.: 1 - exp(W(-x)) with an offset of 1 where W(x) = principal branch of Lambert's function. - _Vladimir Kruchinin_, Sep 15 2010",
+			"a(n) = (n-1)*a(n-1) + Sum_{i=1..n} binomial(n, i)*a(i-1)*a(n-i). - _Vladimir Shevelev_, Sep 30 2010",
+			"With an offset of 1, the e.g.f. is the compositional inverse ((x - 1)*log(1 - x))^(-1) = x + x^2/2! + 4*x^3/3! + 27*x^4/4! + .... - _Peter Bala_, Dec 09 2011",
+			"a(n) = denominator((1 + 1/n)^n) for n \u003e 0. - _Jean-François Alcover_, Jan 14 2013",
+			"a(n) = A089072(n,n) for n \u003e 0. - _Reinhard Zumkeller_, Mar 18 2013",
+			"a(n) = (n-1)^(n-1)*(2*n) + Sum_{i=1..n-2} binomial(n, i)*(i^i*(n-i-1)^(n-i-1)), n \u003e 1, a(0) = 1, a(1) = 1. - _Vladimir Kruchinin_, Nov 28 2014",
+			"log(a(n)) = lim_{k-\u003einfinity} k*(n^(1+1/k) - n). - _Richard R. Forberg_, Feb 04 2015",
+			"From _Ilya Gutkovskiy_, Jun 18 2016: (Start)",
+			"Sum_{n\u003e=1} 1/a(n) = 1.291285997... = A073009.",
+			"Sum_{n\u003e=1} 1/a(n)^2 = 1.063887103... = A086648.",
+			"Sum_{n\u003e=1} n!/a(n) = 1.879853862... = A094082. (End)",
+			"A000169(n+1)/a(n) -\u003e e, as n -\u003e oo. - _Daniel Suteu_, Jul 23 2016",
+			"a(n) = n!*Product_{k=1..n} binomial(n, k)/Product_{k=1..n-1} binomial(n-1, k) = n!*A001142(n)/A001142(n-1). - _Tony Foster III_, Sep 05 2018",
+			"a(n-1) = abs(p_n(2-n)), for n \u003e 2, the single local extremum of the n-th row polynomial of A055137 with Bagula's sign convention. - _Tom Copeland_, Nov 15 2019",
+			"Sum_{n\u003e=1} (-1)^(n+1)/a(n) = A083648. - _Amiram Eldar_, Jun 25 2021",
+			"Limit_{n-\u003eoo} (a(n+1)/a(n) - a(n)/a(n-1)) = e (see Brothers/Knox link). - _Harlan J. Brothers_, Oct 24 2021",
+			"Conjecture: a(n) = Sum_{i=0..n} A048994(n, i) * A048993(n+i, n) for n \u003e= 0; proved by Mike Earnest, see link at A354797. - _Werner Schulte_, Jun 19 2022"
+		],
+		"example": [
+			"G.f. = 1 + x + 4*x^2 + 27*x^3 + 256*x^4 + 3125*x^5 + 46656*x^6 + 823543*x^7 + ..."
+		],
+		"maple": [
+			"A000312 := n-\u003en^n: seq(A000312(n), n=0..17);"
+		],
+		"mathematica": [
+			"Array[ #^# \u0026, 16] (* _Vladimir Joseph Stephan Orlovsky_, May 01 2008 *)",
+			"(* Alternative: *)",
+			"Table[Sum[StirlingS2[n, i] i! Binomial[n, i], {i, 0, n}], {n, 0, 20}] (* _Geoffrey Critzer_, Mar 17 2009 *)",
+			"(* Alternative: *)",
+			"a[ n_] := If[ n \u003c 1, Boole[n == 0], n^n]; (* _Michael Somos_, May 24 2014 *)",
+			"(* Alternative: *)",
+			"a[ n_] := If[ n \u003c 0, 0, n! SeriesCoefficient[ 1 / (1 + LambertW[-x]), {x, 0, n}]]; (* _Michael Somos_, May 24 2014 *)",
+			"(* Alternative: *)",
+			"a[ n_] := If[n \u003c 0, 0, n! SeriesCoefficient[ Nest[ 1 / (1 - x / (1 - Integrate[#, x])) \u0026, 1 + O[x], n], {x, 0, n}]]; (* _Michael Somos_, May 24 2014 *)",
+			"(* Alternative: *)",
+			"a[ n_] := If[ n \u003c 0, 0, With[{m = n + 1}, m! SeriesCoefficient[ InverseSeries[ Series[ (x - 1) Log[1 - x], {x, 0, m}]], m]]]; (* _Michael Somos_, May 24 2014 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = n^n};",
+			"(PARI) is(n)=my(b,k=ispower(n,,\u0026b));if(k,for(e=1,valuation(k,b), if(k/b^e == e, return(1)))); n==1 \\\\ _Charles R Greathouse IV_, Jan 14 2013",
+			"(PARI) {a(n) = my(A = 1 + O(x)); if( n\u003c0, 0, for(k=1, n, A = 1 / (1 - x / (1 - intformal( A)))); n! * polcoeff( A, n))}; /* _Michael Somos_, May 24 2014 */",
+			"(Haskell)",
+			"a000312 n = n ^ n",
+			"a000312_list = zipWith (^) [0..] [0..]  -- _Reinhard Zumkeller_, Jul 07 2012",
+			"(Maxima) A000312[n]:=if n=0 then 1 else n^n$",
+			"makelist(A000312[n],n,0,30); /* _Martin Ettl_, Oct 29 2012 */",
+			"(Python)",
+			"def A000312(n): return n**n # _Chai Wah Wu_, Nov 07 2022"
+		],
+		"xref": [
+			"Cf. A000107, A000169, A000272, A001372, A007778, A007830, A008785-A008791, A019538, A048993, A008279, A085741, A062206, A212333.",
+			"First column of triangle A055858. Row sums of A066324.",
+			"Cf. A001923 (partial sums), A002109 (partial products), A007781 (first differences), A066588 (sum of digits).",
+			"Cf. A056665, A081721, A130293, A168658, A275549-A275558 (various classes of endofunctions).",
+			"Cf. A174824, A204688.",
+			"Cf. A055137, A083648."
+		],
+		"keyword": "nonn,easy,core,nice",
+		"offset": "0,3",
+		"author": "_N. J. A. Sloane_",
+		"references": 656,
+		"revision": 361,
+		"time": "2026-07-11T09:21:09-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 177885,
+		"data": "1,1,-1,4,-27,256,-3125,46656,-823543,16777216,-387420489,10000000000,-285311670611,8916100448256,-302875106592253,11112006825558016,-437893890380859375,18446744073709551616,-827240261886336764177",
+		"name": "a(n) = (1-n)^(n-1).",
+		"comment": [
+			"A signed version of A000312.",
+			"LeClair gives an approximation z(n) for the location of the n-th nontrivial zero of the Riemann zeta function on the critical line, which can be expressed in terms of the exponential generating function of this sequence A(x) = x/LambertW(x) as follows: z(n) = 1/2 + 2*Pi*exp(1)*A((n - 11/8)/exp(1))*i. For example, working to 1 decimal place, z(1) = 1/2 + 14.5*i (the first nontrivial zero is at 1/2 + 14.1*i), z(10) = 1/2 + 50.2*i (the tenth nontrivial zero is at 1/2 + 49.8*i) and z(100) = 1/2 + 236*i (the hundredth nontrivial zero is at 1/2 + 236.5*i). [_Peter Bala_, Jun 12 2013]"
+		],
+		"link": [
+			"Vincenzo Librandi, \u003ca href=\"/A177885/b177885.txt\"\u003eTable of n, a(n) for n = 0..140\u003c/a\u003e",
+			"Bérénice Delcroix-Oger and Clément Dupont, \u003ca href=\"https://arxiv.org/abs/2505.06094\"\u003eLie-operads and operadic modules from poset cohomology\u003c/a\u003e, arXiv:2505.06094 [math.CO], 2025. See pp. 32, 34.",
+			"Vladimir Kruchinin and Dmitry V. Kruchinin, \u003ca href=\"https://arxiv.org/abs/1103.2582\"\u003eComposita and their properties\u003c/a\u003e, arXiv:1103.2582 [math.CO], 2011-2013.",
+			"André LeClair, \u003ca href=\"https://arxiv.org/abs/1305.2613\"\u003eAn electrostatic depiction of the validity of the Riemann Hypothesis and a formula for the N-th zero at large N\u003c/a\u003e, arXiv:1305.2613 [math-ph], 2013."
+		],
+		"formula": [
+			"E.g.f. satisfies A(x) = exp(x/A(x)).",
+			"E.g.f. A(x) = x/LambertW(x) = exp(LambertW(x)) = 1 + x - x^2/2! + 4*x^3/3! - 27*x^4/4! + .... - _Peter Bala_, Jun 12 2013",
+			"E.g.f.: 1 + Series_Reversion( (1+x)*log(1+x) ). - _Paul D. Hanna_, Aug 24 2016",
+			"E.g.f.: 1 + Series_Reversion( x + Sum_{n\u003e=2} (-x)^n/(n*(n-1)) ). - _Paul D. Hanna_, Aug 24 2016",
+			"a(n) ~ (-1)^(n+1) * exp(-1) * n^(n-1). - _Vaclav Kotesovec_, Sep 22 2016",
+			"a(n) = Sum_{k=0..n} (-1)^(n-k)*binomial(n-1, k-1)*n^(n-k), for n \u003e= 1 and a(0) = 1, that is, Sum_{k=0..n}*A137452(n, k), for n \u003e= 0. - _Wolfdieter Lang_, Apr 11 2023"
+		],
+		"example": [
+			"From _Paul D. Hanna_, Aug 24 2016: (Start)",
+			"E.g.f.: A(x) = 1 + x - x^2/2! + 4*x^3/3! - 27*x^4/4! + 256*x^5/5! - 3125*x^6/6! + 46656*x^7/7! - 823543*x^8/8! +...+ (1-n)^(n-1)*x^n/n! +...",
+			"Related series.",
+			"Series_Reversion(A(x) - 1) = x + x^2/2 - x^3/6 + x^4/12 - x^5/20 + x^6/30 - x^7/42 + x^8/56 - x^9/72 + x^10/90 +...+ (-x)^n/(n*(n-1)) +... (End)"
+		],
+		"mathematica": [
+			"Join[{1,1}, Table[(1-n)^(n-1), {n, 2, 20}]] (* _Harvey P. Dale_, Aug 10 2012 *)",
+			"nn = 18; Range[0, nn]! CoefficientList[ Series[ Exp[ ProductLog[ x]], {x, 0, nn}], x] (* _Robert G. Wilson v_, Aug 23 2012 *)"
+		],
+		"program": [
+			"(Magma) [(1-n)^(n-1): n in [0..30]]; // _Vincenzo Librandi_, May 15 2011",
+			"(PARI) a(n)=(1-n)^(n-1) \\\\ _Charles R Greathouse IV_, May 15 2013",
+			"(PARI) {a(n) = my(A = 1 + serreverse( x + sum(m=2,n+2, (-x)^m/(m*(m-1)) +x^2*O(x^n)))); n!*polcoeff(A,n)}",
+			"for(n=0,30,print1(a(n),\", \")) \\\\ _Paul D. Hanna_, Aug 24 2016"
+		],
+		"xref": [
+			"Cf. A000312, A137452 (row sums)."
+		],
+		"keyword": "sign,easy",
+		"offset": "0,4",
+		"author": "_Vladimir Kruchinin_, Dec 28 2010",
+		"references": 24,
+		"revision": 75,
+		"time": "2025-11-05T15:22:19-05:00",
+		"created": "2010-11-12T14:26:18-05:00"
+	}
+]

@@ -1,0 +1,10 @@
+const { tmpl } = require('./mk.js');
+const F16 = 'g0_0,g12_3,g8_4k,g2_13,g12_2k,g8_0,g14_1,g1_14,g8_0q,g0_15k,g4_8,g8_7,g10_0k,g15_0,g0_8,g13_2k'.split(',');
+const F21 = [...F16, ...'g11_4,g12_0q,g15_0k,g8_4,g0_8q'.split(',')];
+const V = [['f21', tmpl(F21)]];
+for (const w0 of ['.03', '.08']) V.push(['f21 w0' + w0, tmpl(F21, { w0 })]);
+for (const lr of [400, 650]) V.push(['f21 lr' + lr, tmpl(F21, { lr })]);
+for (const pri of ['.25', '.4']) V.push(['f21 pri' + pri, tmpl(F21, { pri })]);
+for (const inc of [3, 5]) V.push(['f21 inc' + inc, tmpl(F21, { inc })]);
+V.push(['f21 T4e6', tmpl(F21, { T: '4e6' })]);
+module.exports = V;

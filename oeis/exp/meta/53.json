@@ -1,0 +1,855 @@
+[
+	{
+		"number": 12,
+		"id": "M0003",
+		"data": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+		"name": "The simplest sequence of positive numbers: the all 1's sequence.",
+		"comment": [
+			"Number of ways of writing n as a product of primes.",
+			"Number of ways of writing n as a sum of distinct powers of 2.",
+			"Continued fraction for golden ratio A001622.",
+			"Partial sums of A000007 (characteristic function of 0). - _Jeremy Gardiner_, Sep 08 2002",
+			"An example of an infinite sequence of positive integers whose distinct pairwise concatenations are all primes! - _Don Reble_, Apr 17 2005",
+			"Binomial transform of A000007; inverse binomial transform of A000079. - _Philippe Deléham_, Jul 07 2005",
+			"A063524(a(n)) = 1. - _Reinhard Zumkeller_, Oct 11 2008",
+			"For n \u003e= 0, let M(n) be the matrix with first row = (n n+1) and 2nd row = (n+1 n+2). Then a(n) = absolute value of det(M(n)). - _K.V.Iyer_, Apr 11 2009",
+			"The partial sums give the natural numbers (A000027). - _Daniel Forgues_, May 08 2009",
+			"From _Enrique Pérez Herrero_, Sep 04 2009: (Start)",
+			"a(n) is also tau_1(n) where tau_2(n) is A000005.",
+			"a(n) is a completely multiplicative arithmetical function.",
+			"a(n) is both squarefree and a perfect square. See A005117 and A000290. (End)",
+			"Also smallest divisor of n. - _Juri-Stepan Gerasimov_, Sep 07 2009",
+			"Also decimal expansion of 1/9. - _Enrique Pérez Herrero_, Sep 18 2009; corrected by _Klaus Brockhaus_, Apr 02 2010",
+			"a(n) is also the number of complete graphs on n nodes. - Pablo Chavez (pchavez(AT)cmu.edu), Sep 15 2009",
+			"Totally multiplicative sequence with a(p) = 1 for prime p. Totally multiplicative sequence with a(p) = a(p-1) for prime p. - _Jaroslav Krizek_, Oct 18 2009",
+			"n-th prime minus phi(prime(n)); number of divisors of n-th prime minus number of perfect partitions of n-th prime; the number of perfect partitions of n-th prime number; the number of perfect partitions of n-th noncomposite number. - _Juri-Stepan Gerasimov_, Oct 26 2009",
+			"For all n\u003e0, the sequence of limit values for a(n) = n!*Sum_{k\u003e=n} k/(k+1)!. Also, a(n) = n^0. - _Harlan J. Brothers_, Nov 01 2009",
+			"a(n) is also the number of 0-regular graphs on n vertices. - _Jason Kimberley_, Nov 07 2009",
+			"Differences between consecutive n. - _Juri-Stepan Gerasimov_, Dec 05 2009",
+			"From _Matthew Vandermast_, Oct 31 2010: (Start)",
+			"1) When sequence is read as a regular triangular array, T(n,k) is the coefficient of the k-th power in the expansion of (x^(n+1)-1)/(x-1).",
+			"2) Sequence can also be read as a uninomial array with rows of length 1, analogous to arrays of binomial, trinomial, etc., coefficients. In a q-nomial array, T(n,k) is the coefficient of the k-th power in the expansion of ((x^q -1)/(x-1))^n, and row n has a sum of q^n and a length of (q-1)*n + 1. (End)",
+			"The number of maximal self-avoiding walks from the NW to SW corners of a 2 X n grid.",
+			"When considered as a rectangular array, A000012 is a member of the chain of accumulation arrays that includes the multiplication table A003991 of the positive integers. The chain is ... \u003c A185906 \u003c A000007 \u003c A000012 \u003c A003991 \u003c A098358 \u003c A185904 \u003c A185905 \u003c ... (See A144112 for the definition of accumulation array.) - _Clark Kimberling_, Feb 06 2011",
+			"a(n) = A007310(n+1) (Modd 3) := A193680(A007310(n+1)), n\u003e=0. For general Modd n (not to be confused with mod n) see a comment on A203571. The nonnegative members of the three residue classes Modd 3, called [0], [1], and [2], are shown in the array A088520, if there the third row is taken as class [0] after inclusion of 0. - _Wolfdieter Lang_, Feb 09 2012",
+			"Let M = Pascal's triangle without 1's (A014410) and V = a variant of the Bernoulli numbers A027641 but starting [1/2, 1/6, 0, -1/30, ...]. Then M*V = [1, 1, 1, 1, ...]. - _Gary W. Adamson_, Mar 05 2012",
+			"As a lower triangular array, T is an example of the fundamental generalized factorial matrices of A133314. Multiplying each n-th diagonal by t^n gives M(t) = I/(I-t*S) = I + t*S + (t*S)^2 + ... where S is the shift operator A129184, and T = M(1). The inverse of M(t) is obtained by multiplying the first subdiagonal of T by -t and the other subdiagonals by zero, so A167374 is the inverse of T. Multiplying by t^n/n! gives exp(t*S) with inverse exp(-t*S). - _Tom Copeland_, Nov 10 2012",
+			"The original definition of the meter was one ten-millionth of the distance from the Earth's equator to the North Pole. According to that historical definition, the length of one degree of latitude, that is, 60 nautical miles, would be exactly 111111.111... meters. - _Jean-François Alcover_, Jun 02 2013",
+			"Deficiency of 2^n. - _Omar E. Pol_, Jan 30 2014",
+			"Consider n \u003e= 1 nonintersecting spheres each with surface area S. Define point p on sphere S_i to be a \"public point\" if and only if there exists a point q on sphere S_j, j != i, such that line segment pq INTERSECT S_i = {p} and pq INTERSECT S_j = {q}; otherwise, p is a \"private point\". The total surface area composed of exactly all private points on all n spheres is a(n)*S = S. (\"The Private Planets Problem\" in Zeitz.) - _Rick L. Shepherd_, May 29 2014",
+			"For n\u003e0, digital roots of centered 9-gonal numbers (A060544). - _Colin Barker_, Jan 30 2015",
+			"Product of nonzero digits in base-2 representation of n. - _Franklin T. Adams-Watters_, May 16 2016",
+			"Alternating row sums of triangle A104684. - _Wolfdieter Lang_, Sep 11 2016",
+			"A fixed point of the run length transform. - _Chai Wah Wu_, Oct 21 2016",
+			"Length of period of continued fraction for sqrt(A002522) or sqrt(A002496). - _A.H.M. Smeets_, Oct 10 2017",
+			"a(n) is also the determinant of the (n+1) X (n+1) matrix M defined by M(i,j) = binomial(i,j) for 0 \u003c= i,j \u003c= n, since M is a lower triangular matrix with main diagonal all 1's. - _Jianing Song_, Jul 17 2018",
+			"a(n) is also the determinant of the symmetric n X n matrix M defined by M(i,j) = min(i,j) for 1 \u003c= i,j \u003c= n (see Xavier Merlin reference). - _Bernard Schott_, Dec 05 2018",
+			"a(n) is also the determinant of the symmetric n X n matrix M defined by M(i,j) = tau(gcd(i,j)) for 1 \u003c= i,j \u003c= n (see De Koninck \u0026 Mercier reference). - _Bernard Schott_, Dec 08 2020",
+			"a(n) is the volume of the n-dimensional unit hypercube [0,1]^n. - _Michael Shmoish_, Mar 09 2026",
+			"Also digits of the 2-adic integer -1. - _Stefano Spezia_, May 19 2026"
+		],
+		"reference": [
+			"John H. Conway and Richard K. Guy, The Book of Numbers, New York: Springer-Verlag, 1996. See p. 186.",
+			"Harold Davenport, The Higher Arithmetic, Cambridge University Press, 8th ed., 2008, p. 83.",
+			"J.-M. De Koninck \u0026 A. Mercier, 1001 Problèmes en Théorie Classique des Nombres, Problème 692 pp. 90 and 297, Ellipses, Paris, 2004.",
+			"Xavier Merlin, Méthodix Algèbre, Exercice 1-a), page 153, Ellipses, Paris, 1995.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, pages 277, 284.",
+			"S. Wolfram, A New Kind of Science, Wolfram Media, 2002; p. 55.",
+			"Paul Zeitz, The Art and Craft of Mathematical Problem Solving, The Great Courses, The Teaching Company, 2010 (DVDs and Course Guidebook, Lecture 6: \"Pictures, Recasting, and Points of View\", pp. 32-34)."
+		],
+		"link": [
+			"Charles R Greathouse IV, \u003ca href=\"/A000012/b000012.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e [Useful when \u003ca href=\"/plot2.html\"\u003eplotting one sequence against another\u003c/a\u003e.]",
+			"Jeremiah Bartz, Bruce Dearden, and Joel Iiams, \u003ca href=\"https://arxiv.org/abs/1810.07895\"\u003eClasses of Gap Balancing Numbers\u003c/a\u003e, arXiv:1810.07895 [math.NT], 2018.",
+			"Harlan Brothers, \u003ca href=\"https://functions.wolfram.com/GammaBetaErf/Factorial/23/01/0002/\"\u003eFactorial: Summation (formula 06.01.23.0002)\u003c/a\u003e, The Wolfram Functions Site - _Harlan J. Brothers_, Nov 01 2009",
+			"Daniele A. Gewurz and Francesca Merola, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL6/Gewurz/gewurz5.html\"\u003eSequences realized as Parker vectors of oligomorphic permutation groups\u003c/a\u003e, J. Integer Seqs., Vol. 6, 2003.",
+			"A. M. Hinz, S. Klavžar, U. Milutinović, and C. Petr, \u003ca href=\"https://doi.org/10.1007/978-3-0348-0237-6\"\u003eThe Tower of Hanoi - Myths and Maths\u003c/a\u003e, Birkhäuser 2013. See page 172. \u003ca href=\"http://tohbook.info\"\u003eBook's website\u003c/a\u003e",
+			"L. B. W. Jolley, \u003ca href=\"https://archive.org/details/summationofserie00joll\"\u003eSummation of Series\u003c/a\u003e, Dover, 1961",
+			"Jerry Metzger and Thomas Richards, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL18/Metzger/metz1.html\"\u003eA Prisoner Problem Variation\u003c/a\u003e, Journal of Integer Sequences, Vol. 18 (2015), Article 15.2.7.",
+			"László Németh, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL21/Nemeth/nemeth6.html\"\u003eThe trinomial transform triangle\u003c/a\u003e, J. Int. Seqs., Vol. 21 (2018), Article 18.7.3. Also \u003ca href=\"https://arxiv.org/abs/1807.07109\"\u003earXiv:1807.07109\u003c/a\u003e [math.NT], 2018.",
+			"Robert Price, \u003ca href=\"/A000012/a000012_1.txt\"\u003eComments on A000012 concerning Elementary Cellular Automata\u003c/a\u003e, Jan 31 2016",
+			"N. J. A. Sloane, \u003ca href=\"/A000012/a000012.html\"\u003eIllustration of initial terms\u003c/a\u003e",
+			"Michael Z. Spivey and Laura L. Steil, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL9/Spivey/spivey7.html\"\u003eThe k-Binomial Transforms and the Hankel Transform\u003c/a\u003e, Journal of Integer Sequences, Vol. 9 (2006), Article 06.1.1.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/GoldenRatio.html\"\u003eGolden Ratio\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ChromaticNumber.html\"\u003eChromatic Number\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/GraphCycle.html\"\u003eGraph Cycle\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ElementaryCellularAutomaton.html\"\u003eElementary Cellular Automaton\u003c/a\u003e",
+			"S. Wolfram, \u003ca href=\"https://wolframscience.com/\"\u003eA New Kind of Science\u003c/a\u003e",
+			"G. Xiao, \u003ca href=\"https://wims.univ-cotedazur.fr/~wims/en_tool~number~contfrac.en.html\"\u003eContfrac\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e",
+			"\u003ca href=\"/index/Con#confC\"\u003eIndex entries for continued fractions for constants\u003c/a\u003e",
+			"\u003ca href=\"/index/Di#divseq\"\u003eIndex to divisibility sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Par#partN\"\u003eIndex entries for related partition-counting sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Rec#order_01\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (1).",
+			"\u003ca href=\"/index/Fi#FIXEDPOINTS\"\u003eIndex entries for sequences that are fixed points of mappings\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = 1.",
+			"G.f.: 1/(1-x).",
+			"E.g.f.: exp(x).",
+			"G.f.: Product_{k\u003e=0} (1 + x^(2^k)). - _Zak Seidov_, Apr 06 2007",
+			"Completely multiplicative with a(p^e) = 1.",
+			"Regarded as a square array by antidiagonals, g.f. 1/((1-x)(1-y)), e.g.f. Sum T(n,m) x^n/n! y^m/m! = e^{x+y}, e.g.f. Sum T(n,m) x^n y^m/m! = e^y/(1-x). Regarded as a triangular array, g.f. 1/((1-x)(1-xy)), e.g.f. Sum T(n,m) x^n y^m/m! = e^{xy}/(1-x). - _Franklin T. Adams-Watters_, Feb 06 2006",
+			"Dirichlet g.f.: zeta(s). - _Ilya Gutkovskiy_, Aug 31 2016",
+			"a(n) = Sum_{l=1..n} (-1)^(l+1)*2*cos(Pi*l/(2*n+1)) = 1 identically in n \u003e= 1 (for n=0 one has 0 from the undefined sum). From the Jolley reference, (429) p. 80. Interpretation: consider the n segments between x=0 and the n positive zeros of the Chebyshev polynomials S(2*n, x) (see A049310). Then the sum of the lengths of every other segment starting with the one ending in the largest zero (going from the right to the left) is 1. - _Wolfdieter Lang_, Sep 01 2016",
+			"As a lower triangular matrix, T = M*T^(-1)*M = M*A167374*M, where M(n,k) = (-1)^n A130595(n,k). Note that M = M^(-1). Cf. A118800 and A097805. - _Tom Copeland_, Nov 15 2016"
+		],
+		"example": [
+			"1 + 1/(1 + 1/(1 + 1/(1 + 1/(1 + ...)))) = A001622.",
+			"1/9 = 0.11111111111111...",
+			"From _Wolfdieter Lang_, Feb 09 2012: (Start)",
+			"Modd 7 for nonnegative odd numbers not divisible by 3:",
+			"A007310: 1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, 37, ...",
+			"Modd 3:  1, 1, 1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1, ...",
+			"(End)"
+		],
+		"maple": [
+			"seq(1, i=0..150);"
+		],
+		"mathematica": [
+			"Array[1 \u0026, 50] (* Joseph Biberstine (jrbibers(AT)indiana.edu), Dec 26 2006 *)"
+		],
+		"program": [
+			"(Magma) [1 : n in [0..100]];",
+			"(PARI) {a(n) = 1};",
+			"(Haskell)",
+			"a000012 = const 1",
+			"a000012_list = repeat 1 -- _Reinhard Zumkeller_, May 07 2012",
+			"(Maxima) makelist(1, n, 1, 30); /* _Martin Ettl_, Nov 07 2012 */",
+			"(Python) print([1 for n in range(90)]) # _Michael S. Branicky_, Apr 04 2022"
+		],
+		"xref": [
+			"Cf. A000004, A007395, A010701, A000027, A027641, A014410, A211216, A212393, A060544, A051801, A104684.",
+			"For other q-nomial arrays, see A007318, A027907, A008287, A035343, A063260, A063265, A171890. - _Matthew Vandermast_, Oct 31 2010",
+			"Cf. A097805, A118800, A130595, A167374, A008284 (multisets)."
+		],
+		"keyword": "nonn,core,easy,mult,cofr,cons,tabl",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_, May 16 1994",
+		"references": 2759,
+		"revision": 477,
+		"time": "2026-09-08T22:50:36-04:00",
+		"created": "1994-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 135010,
+		"data": "1,1,2,1,1,3,1,1,1,2,2,4,1,1,1,1,1,2,3,5,1,1,1,1,1,1,1,2,2,2,2,4,3,3,6,1,1,1,1,1,1,1,1,1,1,1,2,2,3,2,5,3,4,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,4,2,3,3,2,6,3,5,4,4,8,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+		"name": "Triangle read by rows in which row n lists A000041(n-1) 1's followed by the list of juxtaposed lexicographically ordered partitions of n that do not contain 1 as a part.",
+		"comment": [
+			"This is the original sequence of a large number of sequences connected with the modular table of partitions.",
+			"Here \"the n-th section of the set of partitions of any integer greater than or equal to n\" (hence \"the last section of the set of partitions of n\") is defined to be the set formed by all parts that occur as a result of taking all partitions of n and then removing all parts of the partitions of n-1. For integers greater than 1 the structure of a section has two main areas: the head and tail. The head is formed by the partitions of n that do not contain 1 as a part. The tail is formed by A000041(n-1) partitions of 1. The set of partitions of n contains the sets of partitions of the previous numbers. The modular table of partitions has several versions according with the ordering of the partitions or with the representation of the sections. In this sequence we use the ordering of A026791.",
+			"It appears that the versions of the modular table of partitions show an overlapping of sections and subsections of the numbers congruent to k mod m into parts \u003e= m. For example:",
+			"First generation (the main table):",
+			"Table 1.0: Partitions of integers congruent to 0 mod 1 into parts \u003e= 1.",
+			"Second generation:",
+			"Table 2.0: Partitions of integers congruent to 0 mod 2 into parts \u003e= 2.",
+			"Table 2.1: Partitions of integers congruent to 1 mod 2 into parts \u003e= 2.",
+			"Third generation:",
+			"Table 3.0: Partitions of integers congruent to 0 mod 3 into parts \u003e= 3.",
+			"Table 3.1: Partitions of integers congruent to 1 mod 3 into parts \u003e= 3.",
+			"Table 3.2: Partitions of integers congruent to 2 mod 3 into parts \u003e= 3.",
+			"And so on.",
+			"Conjecture:",
+			"Let j and n be integers congruent to k mod m such that 0 \u003c= k \u003c m \u003c= j \u003c n. Let h=(n-j)/m. Consider only all partitions of n into parts \u003e= m. Then remove every partition in which the parts of size m appears a number of times \u003c h. Then remove h parts of size m in every partition. The rest are the partitions of j into parts \u003e= m. (Note that in the modular table of the partitions, h is the number of sections or subsections removed). - _Omar E. Pol_, Dec 05 2010",
+			"Starting from the first row of triangle, it appears that the total numbers of parts of size k in k successive rows give the sequence A000041 (see A182703). - _Omar E. Pol_, Feb 22 2012",
+			"The last section of n contains A187219(n) regions (see A206437). - _Omar E. Pol_, Nov 04 2012"
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A135010/b135010.txt\"\u003eRows n = 1..23, flattened\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpatru.jpg\"\u003eIllustration of the modular table of partitions\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpa2dt.jpg\"\u003eIllustration of the modular table of partitions (2D view)\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpa3dt.jpg\"\u003eIllustration of the modular table of partitions (3D view)\u003c/a\u003e",
+			"Robert Price, \u003ca href=\"/A135010/a135010.txt\"\u003eMathematica program to generate \"Illustration of the modular table of partitions\"\u003c/a\u003e",
+			"Robert Price, \u003ca href=\"/A135010/a135010_1.txt\"\u003eMathematica program to generate \"Illustration of the modular table of partitions (2D view)\"\u003c/a\u003e"
+		],
+		"example": [
+			"Triangle begins:",
+			"  [1];",
+			"  [1],[2];",
+			"  [1],[1],[3];",
+			"  [1],[1],[1],[2,2],[4];",
+			"  [1],[1],[1],[1],[1],[2,3],[5];",
+			"  [1],[1],[1],[1],[1],[1],[1],[2,2,2],[2,4],[3,3],[6];",
+			"  ...",
+			"From _Omar E. Pol_, Sep 03 2013: (Start)",
+			"Illustration of initial terms (n = 1..6). The table shows the six sections of the set of partitions of 6 in three ways. Note that before the dissection, the set of partitions was in the ordering mentioned in A026791. More generally, the six sections of the set of partitions of 6 also can be interpreted as the first six sections of the set of partitions of any integer \u003e= 6.",
+			"---------------------------------------------------------",
+			"n  j          Diagram          Parts           Parts",
+			"---------------------------------------------------------",
+			".                   _",
+			"1  1               |_|                1;              1;",
+			".                 _",
+			"2  1             | |_               1,              1,",
+			"2  2             |_ _|              2;                2;",
+			".               _",
+			"3  1           | |                1,              1,",
+			"3  2           | |_ _             1,                1,",
+			"3  3           |_ _ _|            3;                  3;",
+			".             _",
+			"4  1         | |                1,              1,",
+			"4  2         | |                1,                1,",
+			"4  3         | |_ _ _           1,                  1,",
+			"4  4         |   |_ _|          2,2,                2,2,",
+			"4  5         |_ _ _ _|          4;                    4;",
+			".           _",
+			"5  1       | |                1,              1,",
+			"5  2       | |                1,                1,",
+			"5  3       | |                1,                  1,",
+			"5  4       | |                1,                  1,",
+			"5  5       | |_ _ _ _         1,                    1,",
+			"5  6       |   |_ _ _|        2,3,                  2,3,",
+			"5  7       |_ _ _ _ _|        5;                      5;",
+			".         _",
+			"6  1     | |                1,              1,",
+			"6  2     | |                1,                1,",
+			"6  3     | |                1,                  1,",
+			"6  4     | |                1,                  1,",
+			"6  5     | |                1,                    1,",
+			"6  6     | |                1,                    1,",
+			"6  7     | |_ _ _ _ _       1,                      1,",
+			"6  8     |   |   |_ _|      2,2,2,                2,2,2,",
+			"6  9     |   |_ _ _ _|      2,4,                    2,4,",
+			"6  10    |     |_ _ _|      3,3,                    3,3,",
+			"6  11    |_ _ _ _ _ _|      6;                        6;",
+			"...",
+			"(End)"
+		],
+		"maple": [
+			"with(combinat):",
+			"T:= proc(m) local b, ll;",
+			"      b:= proc(n, i, l)",
+			"            if n=0 then ll:=ll, l[]",
+			"          else seq(b(n-j, j, [l[], j]), j=i..n)",
+			"            fi",
+			"          end;",
+			"      ll:= NULL; b(m, 2, []); [1$numbpart(m-1)][], ll",
+			"    end:",
+			"seq(T(n), n=1..10);  # _Alois P. Heinz_, Feb 19 2012"
+		],
+		"mathematica": [
+			"less[run1_, run2_] := (lg1 = run1 // Length; lg2 = run2 // Length; lg = Max[lg1, lg2]; r1 = If[lg1 == lg, run1, PadRight[run1, lg, 0]]; r2 = If[lg2 == lg, run2, PadRight[run2, lg, 0]]; Order[r1, r2] != -1); row[n_] := Join[ Array[1 \u0026, {PartitionsP[n - 1]}], Sort[ Reverse /@ Select[ IntegerPartitions[n], FreeQ[#, 1] \u0026], less] ] // Flatten; Table[row[n], {n, 1, 9}] // Flatten (* _Jean-François Alcover_, Jan 14 2013 *)",
+			"Table[Reverse@ConstantArray[{1}, PartitionsP[n - 1]]~Join~",
+			"DeleteCases[Sort@PadRight[Reverse/@Cases[IntegerPartitions[n], x_ /; Last[x] != 1]], x_ /; x == 0, 2], {n, 1, 9}] // Flatten (* _Robert Price_, May 12 2020 *)"
+		],
+		"xref": [
+			"Row n has length A138137(n).",
+			"Row sums give A138879.",
+			"Right border gives A000027.",
+			"Cf. A138121 (mirror).",
+			"Cf. A000041, A026791, A141285, A182703, A187219, A193870, A194446, A206437, A207031, A207383, A207379, A211009."
+		],
+		"keyword": "nonn,tabf",
+		"offset": "1,3",
+		"author": "_Omar E. Pol_, Nov 17 2007",
+		"references": 288,
+		"revision": 175,
+		"time": "2026-07-18T05:33:07-04:00",
+		"created": "2007-12-09T03:00:00-05:00"
+	},
+	{
+		"number": 57427,
+		"data": "0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+		"name": "a(n) = 1 if n \u003e 0, a(n) = 0 if n = 0; series expansion of x/(1-x).",
+		"comment": [
+			"Parity of (n+1)-st prime, A000040(n+1). - _Philippe Deléham_, Apr 04 2009",
+			"Decimal expansion of 1/90.",
+			"Partial sums of A063524 (characteristic function of 1). - _Jeremy Gardiner_, Sep 08 2002",
+			"Characteristic function of positive integers. - _Franklin T. Adams-Watters_, Aug 01 2011",
+			"Number of binary bracelets of n beads, 0 of them 0. Number of binary bracelets of n beads, 1 of them 0. Number of binary bracelets of n beads, 0 of them 0, with 00 prohibited. For n\u003e=2, a(n-1) is the number of binary bracelets of n beads, one of them 0, with 00 prohibited. - _Washington Bomfim_, Aug 27 2008",
+			"Central terms of the triangle in A152487. - _Reinhard Zumkeller_, Dec 06 2008",
+			"This is sgn(n) (or sign(n), or signum(n)) restricted to nonnegative integers. See sequence A261012 for a version that extends the sequence backwards to offset -1."
+		],
+		"reference": [
+			"T. M. MacRobert, Functions of a Complex Variable, 4th ed., Macmillan and Co., London, 1958, p. 90."
+		],
+		"link": [
+			"Vincenzo Librandi, \u003ca href=\"/A057427/b057427.txt\"\u003eTable of n, a(n) for n = 0..200\u003c/a\u003e",
+			"Elizabeth Hartung, Brett Stevens, and Aaron Williams, \u003ca href=\"https://doi.org/10.4230/LIPIcs.FUN.2026.23\"\u003ePyramid Schemes for Eating M\u0026Ms: Enumeration, Generation, and Gray Codes\u003c/a\u003e, LIPIcs Vol. 366, 13th Int'l Conf. Fun Algor. (FUN 2026), Art. 23. See p. 20 (Table 5).",
+			"\u003ca href=\"/index/Ch#char_fns\"\u003eIndex entries for characteristic functions\u003c/a\u003e",
+			"\u003ca href=\"/index/Rec#order_01\"\u003eIndex entries for linear recurrences with constant coefficients\u003c/a\u003e, signature (1)."
+		],
+		"formula": [
+			"G.f.: x / (1 - x).",
+			"G.f.: Sum_{k\u003e=0} 2^k * x^(2^k) / (1 + x^(2^k)). - _Michael Somos_, Sep 11 2005",
+			"a(A000027(n)) = 1; a(A000004(n)) = 0. - _Reinhard Zumkeller_, Oct 11 2008",
+			"a(n) = A000007(0^n). - _Jaume Oliver Lafont_, Mar 19 2009",
+			"From _Michael Somos_, Aug 17 2015: (Start)",
+			"a(n) = -a(-n) for all n in Z if a(n) is treated as sgn(n).",
+			"Sum_{k\u003c0} a(k) * x^k = 1 / (1 - x) if abs(x) \u003e 1. (End)",
+			"Dirichlet g.f.: zeta(s) - 1. - _Álvar Ibeas_, Nov 29 2015; corrected by _Francois Oger_, Oct 26 2019",
+			"a(n) = A001065(n+1) - A048050(n+1). - _Omar E. Pol_, Apr 30 2018",
+			"E.g.f.: e^x - 1. - _Francois Oger_, Oct 26 2019",
+			"a(n) = 1-A000007(n). - _Chai Wah Wu_, Nov 14 2022",
+			"a(n) = n - floor(log(floor(exp(n)))) = n - A000195(A000149(n)). - _M. F. Hasler_, Aug 31 2026"
+		],
+		"example": [
+			"1/90 = .0111111111111111111...",
+			"G.f. = x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 + x^10 + x^11 + ..."
+		],
+		"maple": [
+			"A057427:= signum: seq(A057427(k), k=0..50); # _Wesley Ivan Hurt_, Oct 22 2013"
+		],
+		"mathematica": [
+			"Table[Sign[n], {n, 0, 104}] (* _Arkadiusz Wesolowski_, Sep 16 2012 *)",
+			"(* Alternative: *)",
+			"CoefficientList[Series[x/((1 - x)), {x, 0, 25}], x]",
+			"(* Alternative: *)",
+			"LinearRecurrence[{1, 0}, {0, 1}, 105]",
+			"(* Alternative: *)",
+			"Array[Sign, 105, 0]",
+			"(* Alternative: *)",
+			"N[1/9, 111]",
+			"PadRight[{0},120,1] (* _Harvey P. Dale_, Jan 07 2023 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = sign(n)};",
+			"(PARI) /* n\u003e=0 */ a(n)=!!n \\\\ _Jaume Oliver Lafont_, Mar 19 2009",
+			"(Haskell)",
+			"a057427 = signum",
+			"a057427_list = 0 : [1, 1 ..]  -- _Reinhard Zumkeller_, Nov 28 2012",
+			"(Python)",
+			"def A057427(n): return int(n!=0) # _Chai Wah Wu_, Nov 14 2022"
+		],
+		"xref": [
+			"Cf. A000004, A000007, A000012, A000027, A000040, A063524, A152487, A000225 (binomial transf.).",
+			"See also A261012."
+		],
+		"keyword": "nonn,easy,mult,nice,cons",
+		"offset": "0,1",
+		"author": "_Henry Bottomley_, Sep 05 2000",
+		"ext": [
+			"Entry edited at the suggestion of _Robert G. Wilson v_ by _N. J. A. Sloane_, Aug 16 2015"
+		],
+		"references": 261,
+		"revision": 195,
+		"time": "2026-09-01T01:02:18-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 30,
+		"id": "M0470",
+		"data": "0,1,2,3,4,5,6,7,8,9,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+		"name": "Initial digit of n.",
+		"comment": [
+			"When n - a(n)*10^[log_10 n] \u003e= 10^[(log_10 n) - 1], where [] denotes floor, or when n \u003c 100 and 10|n, n is the concatenation of a(n) and A217657(n). - _Reinhard Zumkeller_, Oct 10 2012, improved by _M. F. Hasler_, Nov 17 2018, and corrected by _Glen Whitney_, Jul 01 2022",
+			"Equivalent definition: The initial a(0) = 0 is followed by each digit in S = {1,...,9} once. Thereafter, repeat 10 times each digit in S. Then, repeat 100 times each digit in S, etc."
+		],
+		"reference": [
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"David W. Wilson, \u003ca href=\"/A000030/b000030.txt\"\u003eTable of n, a(n) for n = 0..10000\u003c/a\u003e",
+			"A. Cobham, \u003ca href=\"https://doi.org/10.1007/BF01706087\"\u003eUniform Tag Sequences\u003c/a\u003e, Mathematical Systems Theory, 6 (1972), 164-192."
+		],
+		"formula": [
+			"a(n) = [n / 10^([log_10(n)])] where [] denotes floor and log_10(n) is the logarithm is base 10. - Dan Fux (dan.fux(AT)OpenGaia.com or danfux(AT)OpenGaia.com), Apr 07 2001",
+			"a(n) = k for k*10^j \u003c= n \u003c (k+1)*10^j for some j. - _M. F. Hasler_, Mar 23 2015"
+		],
+		"example": [
+			"23 begins with a 2, so a(23) = 2."
+		],
+		"maple": [
+			"A000030 := proc(n)",
+			"    if n = 0 then",
+			"        0;",
+			"    else",
+			"        convert(n,base,10) ;",
+			"        %[-1] ;",
+			"    end if;",
+			"end proc:",
+			"seq(A000030(n),n=0..200) ;# _N. J. A. Sloane_, Feb 10 2017"
+		],
+		"mathematica": [
+			"Join[{0},First[IntegerDigits[#]]\u0026/@Range[90]] (* _Harvey P. Dale_, Mar 01 2011 *)",
+			"(* Alternative: *)",
+			"Table[Floor[n/10^(Floor[Log10[n]])], {n, 1, 50}] (* _G. C. Greubel_, May 16 2017 *)",
+			"(* Alternative: *)",
+			"Table[NumberDigit[n,IntegerLength[n]-1],{n,0,100}] (* _Harvey P. Dale_, Aug 29 2021 *)"
+		],
+		"program": [
+			"(PARI) a(n)=if(n\u003c10,n,a(n\\10)) \\\\ Mainly for illustration.",
+			"(PARI) A000030(n)=n\\10^logint(n+!n,10) \\\\ Twice as fast as a(n)=digits(n)[1]. Before digits() was added in PARI v.2.6.0 (2013), one could use, e.g., Vecsmall(Str(n))[1]-48. - _M. F. Hasler_, Nov 17 2018",
+			"(Haskell) a000030 = until (\u003c 10) (`div` 10) -- _Reinhard Zumkeller_, Feb 20 2012, Feb 11 2011",
+			"(Magma) [Intseq(n)[#Intseq(n)]: n in [1..100]]; // _Vincenzo Librandi_, Nov 17 2018",
+			"(Python)",
+			"def a(n): return int(str(n)[0])",
+			"print([a(n) for n in range(85)]) # _Michael S. Branicky_, Jul 01 2022"
+		],
+		"xref": [
+			"Cf. A010879 (final digit of n).",
+			"Cf. A061681, A130571, A109453, A134010, A052038.",
+			"Cf. A002993, A089951, A002994, A143464, A098174, A098175, A072543, A072544, A073600, A073601, A037904. - _Reinhard Zumkeller_, Aug 17 2008"
+		],
+		"keyword": "nonn,base,easy,nice,look",
+		"offset": "0,3",
+		"author": "_N. J. A. Sloane_, _Simon Plouffe_",
+		"references": 205,
+		"revision": 94,
+		"time": "2026-07-11T07:20:13-04:00",
+		"created": "1994-09-19T03:00:00-04:00"
+	},
+	{
+		"number": 138121,
+		"data": "1,2,1,3,1,1,4,2,2,1,1,1,5,3,2,1,1,1,1,1,6,3,3,4,2,2,2,2,1,1,1,1,1,1,1,7,4,3,5,2,3,2,2,1,1,1,1,1,1,1,1,1,1,1,8,4,4,5,3,6,2,3,3,2,4,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,9,5,4,6,3,3,3,3,7,2,4,3,2,5,2,2,3,2,2",
+		"name": "Triangle read by rows in which row n lists the partitions of n that do not contain 1 as a part in juxtaposed reverse-lexicographical order followed by A000041(n-1) 1's.",
+		"comment": [
+			"Mirror of triangle A135010."
+		],
+		"link": [
+			"Robert Price, \u003ca href=\"/A138121/b138121.txt\"\u003eTable of n, a(n) for n = 1..16851, 25 rows\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpatru.jpg\"\u003eA modular table of partitions (2D and 3D)\u003c/a\u003e [From _Omar E. Pol_, Sep 07 2008]",
+			"Robert Price, \u003ca href=\"/A138121/a138121.txt\"\u003eMathematica Program to Generate Diagram\u003c/a\u003e"
+		],
+		"example": [
+			"Triangle begins:",
+			"[1];",
+			"[2],[1];",
+			"[3],[1],[1];",
+			"[4],[2,2],[1],[1],[1];",
+			"[5],[3,2],[1],[1],[1],[1],[1];",
+			"[6],[3,3],[4,2],[2,2,2],[1],[1],[1],[1],[1],[1],[1];",
+			"[7],[4,3],[5,2],[3,2,2],[1],[1],[1],[1],[1],[1],[1],[1],[1],[1],[1];",
+			"...",
+			"The illustration of the three views of the modular table of partitions (version \"tree\" with seven sections) shows the connection between several sequences.",
+			"---------------------------------------------------------",
+			"Partitions                A194805            Table 1.0",
+			".  of 7       p(n)        A194551             A135010",
+			"---------------------------------------------------------",
+			"7              15                    7     7 . . . . . .",
+			"4+3                                4       4 . . . 3 . .",
+			"5+2                              5         5 . . . . 2 .",
+			"3+2+2                          3           3 . . 2 . 2 .",
+			"6+1            11    6       1             6 . . . . . 1",
+			"3+3+1                  3     1             3 . . 3 . . 1",
+			"4+2+1                    4   1             4 . . . 2 . 1",
+			"2+2+2+1                    2 1             2 . 2 . 2 . 1",
+			"5+1+1           7            1   5         5 . . . . 1 1",
+			"3+2+1+1                      1 3           3 . . 2 . 1 1",
+			"4+1+1+1         5        4   1             4 . . . 1 1 1",
+			"2+2+1+1+1                  2 1             2 . 2 . 1 1 1",
+			"3+1+1+1+1       3            1 3           3 . . 1 1 1 1",
+			"2+1+1+1+1+1     2          2 1             2 . 1 1 1 1 1",
+			"1+1+1+1+1+1+1   1            1             1 1 1 1 1 1 1",
+			".               1                         ---------------",
+			".               *\u003c------- A000041 -------\u003e 1 1 2 3 5 7 11",
+			".                         A182712 -------\u003e   1 0 2 1 4 3",
+			".                         A182713 -------\u003e     1 0 1 2 2",
+			".                         A182714 -------\u003e       1 0 1 1",
+			".                                                  1 0 1",
+			".                         A141285           A182703  1 0",
+			".                    A182730   A182731                 1",
+			"---------------------------------------------------------",
+			".                              A138137 --\u003e 1 2 3 6 9 15..",
+			"---------------------------------------------------------",
+			".       A182746 \u003c--- 4 . 2 1 0 1 2 . 4 ---\u003e A182747",
+			"---------------------------------------------------------",
+			".",
+			".       A182732 \u003c--- 6 3 4 2 1 3 5 4 7 ---\u003e A182733",
+			".                    . . . . 1 . . . .",
+			".                    . . . 2 1 . . . .",
+			".                    . 3 . . 1 2 . . .",
+			".      Table 2.0     . . 2 2 1 . . 3 .     Table 2.1",
+			".                    . . . . 1 2 2 . .",
+			".                            1 . . . .",
+			".",
+			".  A182982  A182742       A194803       A182983  A182743",
+			".  A182992  A182994       A194804       A182993  A182995",
+			"---------------------------------------------------------",
+			".",
+			"From _Omar E. Pol_, Sep 03 2013: (Start)",
+			"Illustration of initial terms (n = 1..6). The table shows the six sections of the set of partitions of 6. Note that before the dissection the set of partitions was in the ordering mentioned in A026792. More generally, the six sections of the set of partitions of 6 also can be interpreted as the first six sections of the set of partitions of any integer \u003e= 6.",
+			"Illustration of initial terms:",
+			"---------------------------------------",
+			"n  j     Diagram          Parts",
+			"---------------------------------------",
+			".         _",
+			"1  1     |_|              1;",
+			".         _ _",
+			"2  1     |_  |            2,",
+			"2  2       |_|            .  1;",
+			".         _ _ _",
+			"3  1     |_ _  |          3,",
+			"3  2         | |          .  1,",
+			"3  3         |_|          .  .  1;",
+			".         _ _ _ _",
+			"4  1     |_ _    |        4,",
+			"4  2     |_ _|_  |        2, 2,",
+			"4  3           | |        .  1,",
+			"4  4           | |        .  .  1,",
+			"4  5           |_|        .  .  .  1;",
+			".         _ _ _ _ _",
+			"5  1     |_ _ _    |      5,",
+			"5  2     |_ _ _|_  |      3, 2,",
+			"5  3             | |      .  1,",
+			"5  4             | |      .  .  1,",
+			"5  5             | |      .  .  1,",
+			"5  6             | |      .  .  .  1,",
+			"5  7             |_|      .  .  .  .  1;",
+			".         _ _ _ _ _ _",
+			"6  1     |_ _ _      |    6,",
+			"6  2     |_ _ _|_    |    3, 3,",
+			"6  3     |_ _    |   |    4, 2,",
+			"6  4     |_ _|_ _|_  |    2, 2, 2,",
+			"6  5               | |    .  1,",
+			"6  6               | |    .  .  1,",
+			"6  7               | |    .  .  1,",
+			"6  8               | |    .  .  .  1,",
+			"6  9               | |    .  .  .  1,",
+			"6  10              | |    .  .  .  .  1,",
+			"6  11              |_|    .  .  .  .  .  1;",
+			"...",
+			"(End)"
+		],
+		"mathematica": [
+			"less[run1_, run2_] := (lg1 = run1 // Length; lg2 = run2 // Length; lg = Max[lg1, lg2]; r1 = If[lg1 == lg, run1, PadRight[run1, lg, 0]]; r2 = If[lg2 == lg, run2, PadRight[run2, lg, 0]]; Order[r1, r2] != -1); row[n_] := Join[Array[1 \u0026, {PartitionsP[n - 1]}], Sort[Reverse /@ Select[IntegerPartitions[n], FreeQ[#, 1] \u0026], less]] // Flatten // Reverse; Table[row[n], {n, 1, 9}] // Flatten (* _Jean-François Alcover_, Jan 15 2013 *)",
+			"Table[Reverse/@Reverse@DeleteCases[Sort@PadRight[Reverse/@Cases[IntegerPartitions[n], x_ /; Last[x]!=1]], x_ /; x==0, 2]~Join~ConstantArray[{1}, PartitionsP[n - 1]], {n, 1, 9}]  // Flatten (* _Robert Price_, May 11 2020 *)"
+		],
+		"xref": [
+			"Row n has length A138137(n).",
+			"Rows sums give A138879.",
+			"Cf. A000041, A135010, A138879, A138880, A141285, A182703, A194812, A206437, A211009."
+		],
+		"keyword": "nonn,tabf,less",
+		"offset": "1,2",
+		"author": "_Omar E. Pol_, Mar 21 2008",
+		"references": 196,
+		"revision": 65,
+		"time": "2026-07-15T15:53:23-04:00",
+		"created": "2008-06-29T03:00:00-04:00"
+	},
+	{
+		"number": 52409,
+		"data": "0,1,1,2,1,1,1,3,2,1,1,1,1,1,1,4,1,1,1,1,1,1,1,1,2,1,3,1,1,1,1,5,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1",
+		"name": "a(n) = largest integer power m for which a representation of the form n = k^m exists (for some k).",
+		"comment": [
+			"Greatest common divisor of all prime-exponents in canonical factorization of n for n\u003e1: a(n)\u003e1 iff n is a perfect power; a(A001597(k))=A025479(k). - _Reinhard Zumkeller_, Oct 13 2002",
+			"a(1) set to 0 since there is no largest finite integer power m for which a representation of the form 1 = 1^m exists (infinite largest m). - _Daniel Forgues_, Mar 06 2009",
+			"A052410(n)^a(n) = n. - _Reinhard Zumkeller_, Apr 06 2014",
+			"Positions of 1's are A007916. Smallest base is given by A052410. - _Gus Wiseman_, Jun 09 2020"
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A052409/b052409.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"/A278028/a278028.txt\"\u003eMaple programs for A007916, A278028, A278029, A052409, A089723, A277564\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Power.html\"\u003ePower\u003c/a\u003e",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PerfectPower.html\"\u003ePerfect Power\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1) = 0; for n \u003e 1, a(n) = gcd(A067029(n), a(A028234(n))). - _Antti Karttunen_, Aug 07 2017"
+		],
+		"example": [
+			"n = 72 = 2*2*2*3*3: GCD[exponents] = GCD[3,2] = 1. This is the least n for which a(n) \u003c\u003e A051904(n), the minimum of exponents.",
+			"For n = 10800 = 2^4 * 3^3 * 5^2, GCD[4,3,2] = 1, thus a(10800) = 1."
+		],
+		"maple": [
+			"# See link.",
+			"#",
+			"a:= n-\u003e igcd(map(i-\u003e i[2], ifactors(n)[2])[]):",
+			"seq(a(n), n=1..120);  # _Alois P. Heinz_, Oct 20 2019"
+		],
+		"mathematica": [
+			"Table[GCD @@ Last /@ FactorInteger[n], {n, 100}] (* _Ray Chandler_, Jan 24 2006 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a052409 1 = 0",
+			"a052409 n = foldr1 gcd $ a124010_row n",
+			"-- _Reinhard Zumkeller_, May 26 2012",
+			"(PARI) a(n)=my(k=ispower(n)); if(k, k, n\u003e1) \\\\ _Charles R Greathouse IV_, Oct 30 2012",
+			"(Scheme) (define (A052409 n) (if (= 1 n) 0 (gcd (A067029 n) (A052409 (A028234 n))))) ;; _Antti Karttunen_, Aug 07 2017",
+			"(Python)",
+			"from math import gcd",
+			"from sympy import factorint",
+			"def A052409(n): return gcd(*factorint(n).values()) # _Chai Wah Wu_, Aug 31 2022"
+		],
+		"xref": [
+			"Cf. A052410, A005361, A051903, A072411-A072414, A124010, A075802, A072776, A270492.",
+			"Apart from the initial term essentially the same as A253641.",
+			"Differs from A051904 for the first time at n=72, where a(72) = 1, while A051904(72) = 2.",
+			"Differs from A158378 for the first time at n=10800, where a(10800) = 1, while A158378(10800) = 2.",
+			"Cf. A000005, A000961, A001597, A052410, A303386, A327501."
+		],
+		"keyword": "nonn",
+		"offset": "1,4",
+		"author": "_Eric W. Weisstein_",
+		"ext": [
+			"More terms from _Labos Elemer_, Jun 17 2002"
+		],
+		"references": 131,
+		"revision": 59,
+		"time": "2025-02-16T08:32:41-05:00",
+		"created": "2000-05-08T03:00:00-04:00"
+	},
+	{
+		"number": 79944,
+		"data": "0,1,0,0,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1",
+		"name": "A run of 2^n 0's followed by a run of 2^n 1's, for n=0, 1, 2, ...",
+		"comment": [
+			"With offset 2, this is the second bit in the binary expansion of n. - _Franklin T. Adams-Watters_, Feb 13 2009",
+			"a(n) = A173920(n+2,2); in the sequence of nonnegative integers (cf. A001477) substitute all n by 2^floor(n/2) occurrences of (n mod 2). - _Reinhard Zumkeller_, Mar 04 2010"
+		],
+		"reference": [
+			"Michel Rigo, Formal Languages, Automata and Numeration Systems, 2 vols., Wiley, 2014. See Example 1.34."
+		],
+		"link": [
+			"Harvey P. Dale, \u003ca href=\"/A079944/b079944.txt\"\u003eTable of n, a(n) for n = 0..1021\u003c/a\u003e",
+			"Ralph Stephan, \u003ca href=\"/somedcgf.html\"\u003eSome divide-and-conquer sequences ...\u003c/a\u003e",
+			"Ralph Stephan, \u003ca href=\"/A079944/a079944.ps\"\u003eTable of generating functions\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = floor(log[2](4*(n+2)/3)) - floor(log[2](n+2)). - Antonio G. Astudillo (afg_astudillo(AT)hotmail.com), Feb 22 2003",
+			"For n \u003e= 2, a(n-2)=1+floor(log[2](n/3))-floor(log[2](n/2)) - _Benoit Cloitre_, Mar 03 2003",
+			"G.f.: 1/x^2/(1-x) * (1/x + sum(k\u003e=0, x^(3*2^k)-x^2^(k+1))). - _Ralf Stephan_, Jun 04 2003",
+			"a(n) = A000035(A004526(A030101(n+2))). - _Reinhard Zumkeller_, Mar 04 2010"
+		],
+		"mathematica": [
+			"Table[IntegerDigits[n + 2, 2][[2]], {n, 0, 100}] (* _Jean-François Alcover_, Jul 26 2019 *)",
+			"(* Alternative: *)",
+			"Table[Join[{PadRight[{},2^n,0],PadRight[{},2^n,1]}],{n,0,5}]//Flatten (* _Harvey P. Dale_, Mar 09 2026 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a079944 n = a079944_list !! n",
+			"a079944_list =  f [0,1] where f (x:xs) = x : f (xs ++ [x,x])",
+			"-- _Reinhard Zumkeller_, Oct 14 2010, Mar 28 2011",
+			"(PARI) a(n)=binary(n+2)[2] \\\\ _Charles R Greathouse IV_, Nov 07 2016",
+			"(Python)",
+			"def A079944(n): return 2+((n+2)//3).bit_length()-(n+2).bit_length() # _Chai Wah Wu_, May 28 2026"
+		],
+		"xref": [
+			"Cf. A086694, A079882, A079945, A173922, A173923."
+		],
+		"keyword": "nonn,easy",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_, Feb 21 2003",
+		"references": 119,
+		"revision": 39,
+		"time": "2026-05-29T01:04:00-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 51904,
+		"data": "0,1,1,2,1,1,1,3,2,1,1,1,1,1,1,4,1,1,1,1,1,1,1,1,2,1,3,1,1,1,1,5,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1",
+		"name": "Minimal exponent in prime factorization of n.",
+		"comment": [
+			"The asymptotic mean of this sequence is 1 (Niven, 1969). - _Amiram Eldar_, Jul 10 2020",
+			"Let k = A007947(n), then for n \u003e 1 k^a(n) is the greatest power of k which divides n; see example. - _David James Sycamore_, Sep 07 2023"
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A051904/b051904.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e",
+			"Cao Hui-Zhong, \u003ca href=\"http://www.math.bas.bg/infres/MathBalk/MB-05/MB-05-105-108.pdf\"\u003eThe Asymptotic Formulas Related to Exponents in Factoring Integers\u003c/a\u003e, Math. Balkanica, Vol. 5 (1991), Fasc. 2.",
+			"Ivan Niven, \u003ca href=\"https://doi.org/10.1090/S0002-9939-1969-0241373-5\"\u003eAverages of Exponents in Factoring Integers\u003c/a\u003e, Proc. Amer. Math. Soc., Vol. 22, No. 2 (1969), pp. 356-360.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/NivensConstant.html\"\u003eNiven's Constant\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = min_{k=1..A001221(n)} A124010(n,k). - _Reinhard Zumkeller_, Aug 27 2011",
+			"a(1) = 0, for n \u003e 1, if A001221(n) = 1 (when n is in A000961), a(n) = A001222(n), otherwise a(n) = min(A067029(n), a(A028234(n))). - _Antti Karttunen_, Jul 12 2017",
+			"Sum_{k=1..n} a(k) ~ n + zeta(3/2)*n^(1/2)/zeta(3) + (zeta(2/3)/zeta(2) + c0)*n^(1/3), where c0 = A362974 = Product_{p prime} (1 + 1/p^(4/3) + 1/p^(5/3)) [Cao Hui-Zhong, 1991]. - _Vaclav Kotesovec_, Mar 24 2025"
+		],
+		"example": [
+			"For n = 72 = 2^3*3^2, a(72) = min(exponents) = min(3,2) = 2.",
+			"For n = 72, using alternative definition: rad(72) = 6; and 6^2 = 36 divides 72 but no higher power of 6 divides 72, so a(72) = 2.",
+			"For n = 432, rad(432) = 6 and 6^3 = 216 divides 432 but no higher power of 6 divides 432, therefore a(432) = 3. - _David James Sycamore_, Sep 08 2023"
+		],
+		"maple": [
+			"a := proc (n) if n = 1 then 0 else min(seq(op(2, op(j, op(2, ifactors(n)))), j = 1 .. nops(op(2, ifactors(n))))) end if end proc: seq(a(n), n = 1 .. 100); # _Emeric Deutsch_, May 20 2015"
+		],
+		"mathematica": [
+			"Table[If[n == 1, 0, Min @@ Last /@ FactorInteger[n]], {n, 100}] (* _Ray Chandler_, Jan 24 2006 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"a051904 1 = 0",
+			"a051904 n = minimum $ a124010_row n  -- _Reinhard Zumkeller_, Jul 15 2012",
+			"(PARI) a(n)=vecmin(factor(n)[,2]) \\\\ _Charles R Greathouse IV_, Nov 19 2012",
+			"(Scheme) (define (A051904 n) (cond ((= 1 n) 0) ((= 1 (A001221 n)) (A001222 n)) (else (min (A067029 n) (A051904 (A028234 n)))))) ;; _Antti Karttunen_, Jul 12 2017",
+			"(Python)",
+			"from sympy import factorint",
+			"def a(n):",
+			"    f = factorint(n)",
+			"    l = [f[p] for p in f]",
+			"    return 0 if n == 1 else min(l)",
+			"print([a(n) for n in range(1, 51)]) # _Indranil Ghosh_, Jul 13 2017"
+		],
+		"xref": [
+			"Cf. A000961, A001221, A005361, A008479, A051903, A052409, A076558, A124010, A362974.",
+			"Cf. A007947."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,4",
+		"author": "_Labos Elemer_, Dec 16 1999",
+		"references": 103,
+		"revision": 67,
+		"time": "2025-03-24T08:55:09-04:00",
+		"created": "2000-05-08T03:00:00-04:00"
+	},
+	{
+		"number": 206437,
+		"data": "1,2,1,3,1,1,2,4,2,1,1,1,3,5,2,1,1,1,1,1,2,4,2,3,6,3,2,2,1,1,1,1,1,1,1,3,5,2,4,7,3,2,2,1,1,1,1,1,1,1,1,1,1,1,2,4,2,3,6,3,2,2,5,4,8,4,3,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+		"name": "Triangle read by rows: T(j,k) is the k-th part of the j-th region of the set of partitions of n, if 1 \u003c= j \u003c= A000041(n).",
+		"comment": [
+			"Here the j-th \"region\" of the set of partitions of n (or more simply the j-th \"region\" of n) is defined to be the first h elements of the sequence formed by the smallest parts in nonincreasing order of the partitions of the largest part of the j-th partition of n, with the list of partitions in colexicographic order, where h = j - i, and i is the index of the previous partition of n whose largest part is greater than the largest part of the j-th partition of n, or i = 0 if such previous largest part does not exist. The largest part of the j-th region of n is A141285(j) and the number of parts is h = A194446(j).",
+			"Some properties of the regions of n:",
+			"- The number of regions of n equals the number of partitions of n (see A000041).",
+			"- The set of regions of n contain the sets of regions of all positive integers previous to n.",
+			"- The first j regions of n are also first j regions of all integers greater than n.",
+			"- The sums of all largest parts of all regions of n equals the total number of parts of all regions of n. See A006128(n).",
+			"- If T(j,1) is a record in the sequence then the leading diagonals of triangle formed by the first j rows give the partitions of n (see example).",
+			"- The rank of a region is the largest part minus the number of parts (see A194447).",
+			"- The sum of all ranks of the regions of n is equal to zero.",
+			"How to make a diagram of the regions and partitions of n: in the first quadrant of the square grid we draw a horizontal line {[0, 0],[n, 0]} of length n. Then we draw a vertical line {[0, 0],[0, p(n)]} of length p(n) where p(n) is the number of partitions of n. Then, for j = 1..p(n), we draw a horizontal line {[0, j],[g, j]} where g = A141285(j) is the largest part of the j-th partition of n, with the list of partitions in colexicographic order. Then, for n = 1 .. p(n), we draw a vertical line from the point [g,j] down to intercept the next segment in a lower row. So we have a number of closed regions. Then we divide each region of n in horizontal rectangles with shorter sides = 1. We can see that in the original rectangle of area n*p(n) each row contains a set of rectangles whose areas are equal to the parts of one of the partitions of n. Then each region of n is labeled according to the position of its largest part on axis \"y\". Note that each region of n is similar to a mirror version of the Young diagram of one of the partitions of s, where s is the sum of all parts of the region. See the illustrations of the seven regions of 5 in the Links section.",
+			"Note that if row j of triangle contains parts of size 1 then the parts of row j are the smallest parts of all partitions of T(j,1), (see A046746), and also T(j,1) is a record in the sequence and also j is the number of partitions of T(j,1), (see A000041). Otherwise, if row j does not contain parts of size 1 then the parts of row j are the emergent parts of the next record in the sequence (see A183152). Row j is also the partition of A186412(j).",
+			"Also triangle read by rows in which row r lists the parts of the last section of the set of partitions of r, ordered by regions, such that the previous parts to the part of size r are the emergent parts of the partitions of r (see A138152) and the rest are the smallest parts of the partitions of r (see example). - _Omar E. Pol_, Apr 28 2012"
+		],
+		"link": [
+			"Robert Price, \u003ca href=\"/A206437/b206437.txt\"\u003eTable of n, a(n) for n = 1..321\u003c/a\u003e, first 75 regions.",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpar02.jpg\"\u003eIllustration of the seven regions of 5\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpa308.jpg\"\u003eIllustration of initial terms, regions = 1..77 (2D view)\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpa312.jpg\"\u003eIllustration of initial terms, regions = 1..30 (3D view)\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/polpa408.jpg\"\u003eVisualization of regions in a diagram for A006128\u003c/a\u003e",
+			"Robert Price, \u003ca href=\"/A206437/a206437.txt\"\u003eMathematica program to draw diagram up to n=28\u003c/a\u003e"
+		],
+		"example": [
+			"-------------------------------------------",
+			"  Region j   Triangle of parts",
+			"-------------------------------------------",
+			"  1          1;",
+			"  2          2,1;",
+			"  3          3,1,1;",
+			"  4          2;",
+			"  5          4,2,1,1,1;",
+			"  6          3;",
+			"  7          5,2,1,1,1,1,1;",
+			"  8          2;",
+			"  9          4,2;",
+			"  10         3;",
+			"  11         6,3,2,2,1,1,1,1,1,1,1;",
+			"  12         3;",
+			"  13         5,2;",
+			"  14         4;",
+			"  15         7,3,2,2,1,1,1,1,1,1,1,1,1,1,1;",
+			".",
+			"The rotated triangle shows each row as a partition:",
+			"                             7",
+			"                           4   3",
+			"                         5       2",
+			"                       3   2       2",
+			"                     6               1",
+			"                   3   3               1",
+			"                 4       2               1",
+			"               2   2       2               1",
+			"             5               1               1",
+			"           3   2               1               1",
+			"         4       1               1               1",
+			"       2   2       1               1               1",
+			"     3       1       1               1               1",
+			"   2   1       1       1               1               1",
+			" 1   1   1       1       1               1               1",
+			".",
+			"Alternative interpretation of this sequence:",
+			"Triangle read by rows in which row r lists the parts of the last section of the set of partitions of r ordered by regions (see comments):",
+			"   [1];",
+			"   [2,1];",
+			"   [3,1,1];",
+			"   [2],[4,2,1,1,1];",
+			"   [3],[5,2,1,1,1,1,1];",
+			"   [2],[4,2],[3],[6,3,2,2,1,1,1,1,1,1,1];",
+			"   [3],[5,2],[4],[7,3,2,2,1,1,1,1,1,1,1,1,1,1,1];"
+		],
+		"mathematica": [
+			"lex[n_]:=DeleteCases[Sort@PadRight[Reverse /@ IntegerPartitions@n], x_ /; x==0, 2];",
+			"reg = {}; l = {};",
+			"For[j = 1, j \u003c= 22, j++,",
+			"  mx = Max@lex[j][[j]]; AppendTo[l, mx];",
+			"  For[i = j, i \u003e 0, i--, If[l[[i]] \u003e mx, Break[]]];",
+			"  AppendTo[reg, Take[Reverse[First /@ lex[mx]], j - i]];",
+			"  ];",
+			"Flatten@reg  (* _Robert Price_, Apr 21 2020, revised Jul 24 2020 *)"
+		],
+		"xref": [
+			"Positive integers in A193870. Column 1 is A141285. Row j has length A194446(j). Row sums give A186412. Records are A000027.",
+			"Cf. A000041, A046746, A135010, A138121, A182699, A182703, A182709, A183152, A186114, A187219, A194436-A194439, A194447, A194448, A196025, A198381."
+		],
+		"keyword": "nonn,tabf,look",
+		"offset": "1,2",
+		"author": "_Omar E. Pol_, Feb 14 2012",
+		"ext": [
+			"Further edited by _Omar E. Pol_, Mar 31 2012, Jan 27 2013",
+			"Minor edits by _Omar E. Pol_, Apr 23 2020",
+			"Comments corrected (following a suggestion from _Peter Munn_) by _Omar E. Pol_, Jul 20 2025"
+		],
+		"references": 99,
+		"revision": 197,
+		"time": "2025-07-25T19:09:13-04:00",
+		"created": "2012-02-15T12:25:54-05:00"
+	},
+	{
+		"number": 374629,
+		"data": "1,2,1,3,2,1,1,1,4,3,1,2,2,1,1,1,1,1,1,5,4,1,3,2,3,1,2,2,1,2,1,2,1,1,1,1,1,1,1,1,1,1,1,1,6,5,1,4,2,4,1,3,3,2,1,3,1,3,1,2,2,1,2,2,1,2,1,2,1,1,2,1,2,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1",
+		"name": "Irregular triangle listing the leaders of maximal weakly increasing runs in the n-th composition in standard order.",
+		"comment": [
+			"The leaders of maximal weakly increasing runs in a sequence are obtained by splitting it into maximal weakly increasing subsequences and taking the first term of each.",
+			"The k-th composition in standard order (graded reverse-lexicographic, A066099) is obtained by taking the set of positions of 1's in the reversed binary expansion of k, prepending 0, taking first differences, and reversing again. This gives a bijective correspondence between nonnegative integers and integer compositions."
+		],
+		"link": [
+			"Gus Wiseman, \u003ca href=\"/A374629/a374629.txt\"\u003eSequences counting and ranking compositions by their leaders (for six types of runs)\u003c/a\u003e."
+		],
+		"example": [
+			"The 58654th composition in standard order is (1,1,3,2,4,1,1,1,2), with maximal weakly increasing runs ((1,1,3),(2,4),(1,1,1,2)), so row 58654 is (1,2,1).",
+			"The nonnegative integers, corresponding compositions, and leaders of maximal weakly increasing runs begin:",
+			"    0:      () -\u003e ()      15: (1,1,1,1) -\u003e (1)",
+			"    1:     (1) -\u003e (1)     16:       (5) -\u003e (5)",
+			"    2:     (2) -\u003e (2)     17:     (4,1) -\u003e (4,1)",
+			"    3:   (1,1) -\u003e (1)     18:     (3,2) -\u003e (3,2)",
+			"    4:     (3) -\u003e (3)     19:   (3,1,1) -\u003e (3,1)",
+			"    5:   (2,1) -\u003e (2,1)   20:     (2,3) -\u003e (2)",
+			"    6:   (1,2) -\u003e (1)     21:   (2,2,1) -\u003e (2,1)",
+			"    7: (1,1,1) -\u003e (1)     22:   (2,1,2) -\u003e (2,1)",
+			"    8:     (4) -\u003e (4)     23: (2,1,1,1) -\u003e (2,1)",
+			"    9:   (3,1) -\u003e (3,1)   24:     (1,4) -\u003e (1)",
+			"   10:   (2,2) -\u003e (2)     25:   (1,3,1) -\u003e (1,1)",
+			"   11: (2,1,1) -\u003e (2,1)   26:   (1,2,2) -\u003e (1)",
+			"   12:   (1,3) -\u003e (1)     27: (1,2,1,1) -\u003e (1,1)",
+			"   13: (1,2,1) -\u003e (1,1)   28:   (1,1,3) -\u003e (1)",
+			"   14: (1,1,2) -\u003e (1)     29: (1,1,2,1) -\u003e (1,1)"
+		],
+		"mathematica": [
+			"stc[n_]:=Differences[Prepend[Join @@ Position[Reverse[IntegerDigits[n,2]],1],0]]//Reverse;",
+			"Table[First/@Split[stc[n],LessEqual],{n,0,100}]"
+		],
+		"xref": [
+			"Row-leaders are A065120.",
+			"Row-lengths are A124766.",
+			"Row-sums are A374630.",
+			"Positions of constant rows are A374633, counted by A374631.",
+			"Positions of strict rows are A374768, counted by A374632.",
+			"For other types of runs we have A374251, A374515, A374683, A374740, A374757.",
+			"Positions of non-weakly decreasing rows are A375137.",
+			"A011782 counts compositions.",
+			"A238130, A238279, A333755 count compositions by number of runs.",
+			"A335456 counts patterns matched by compositions.",
+			"All of the following pertain to compositions in standard order:",
+			"- Length is A000120.",
+			"- Sum is A029837(n+1).",
+			"- Leader is A065120.",
+			"- Parts are listed by A066099, reverse A228351.",
+			"- Number of adjacent equal pairs is A124762, unequal A333382.",
+			"- Number of max runs: A124765, A124766, A124767, A124768, A124769, A333381.",
+			"- Ranks of anti-run compositions are A333489, counted by A003242.",
+			"- Run-length transform is A333627, length A124767, sum A070939.",
+			"- Run-compression transform is A373948, sum A373953, excess A373954.",
+			"- Ranks of contiguous compositions are A374249, counted by A274174.",
+			"- Ranks of non-contiguous compositions are A374253, counted by A335548.",
+			"Cf. A046660, A106356, A188920, A189076, A238343, A272919, A333213, A373949, A374634, A374635, A374637, A374701, A375123."
+		],
+		"keyword": "nonn,tabf",
+		"offset": "0,2",
+		"author": "_Gus Wiseman_, Jul 20 2024",
+		"references": 89,
+		"revision": 14,
+		"time": "2024-08-21T22:47:08-04:00",
+		"created": "2024-07-22T09:51:01-04:00"
+	}
+]

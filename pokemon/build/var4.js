@@ -1,0 +1,17 @@
+module.exports={
+ o4:[["[1,2,3]","[1,2,3,4]"]],
+ o45:[["[1,2,3]","[1,2,3,4,5]"]],
+ o2:[["[1,2,3]","[1,2]"]],
+ o24:[["[1,2,3]","[2,4]"]],
+ noL:[[",L].map","].map"]],
+ fst:[["L].map","L,s[0]+L].map"]],
+ last1L:[["L].map","L,L+s.slice(-1)].map"]],
+ sk:[["L].map","L,s[L-2]].map"]],
+ V:[["L].map","L,V.slice(L)].map"],["e&&console.log(s)","e&&console.log(V=s)"],["Y=","V=Y="]],
+ V1:[["L].map","L,V[L]].map"],["e&&console.log(s)","e&&console.log(V=s)"],["Y=","V=Y="]],
+ V1o1:[["L].map","L,V[L]+s.slice(-1)].map"],["e&&console.log(s)","e&&console.log(V=s)"],["Y=","V=Y="]],
+ mixL5:[["(L<6?L:6)","(L<5?L:5)"]],
+ mixL7:[["(L<6?L:6)","(L<7?L:7)"]],
+ mixKL:[["c=K[0]+(L<6?L:6)","c=K.slice(0,2)+(L<6?L:6)"]],
+ mixK:[["c=K[0]+(L<6?L:6)","c=K"]],
+};

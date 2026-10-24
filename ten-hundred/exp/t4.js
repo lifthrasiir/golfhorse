@@ -1,0 +1,10 @@
+const {make}=require('./model.js');
+const vc=s=>s.replace(/[aeiouy]/g,'1').replace(/[^1]/g,'0');
+const ord='etaoinshrdlucmfwypvbgkjqxz';
+const ctx=(s,K)=>[K,1+s.slice(-1)+K,2+s.slice(-2)+K,3+s.slice(-3)+K,'w'+vc(s.slice(-4,-1))+s.slice(-1)+K,'D'+Math.min(s.length,4)+K,'v'+vc(s.slice(-3))+K,4+s.slice(-4)+K];
+const ev=o=>{globalThis.ACC={};const r=make({ord,bis:(l,h)=>l,ctx,mix:K=>K.slice(0,2),...o})();return (r.bits/8).toFixed(1)+' '+r.out.length+' '+JSON.stringify(Object.fromEntries(Object.entries(ACC).map(([k,v])=>[k,v|0])))};
+console.log('M-first',ev({}));
+console.log('E-first',ev({efirst:1}));
+console.log('E-first nc1',ev({efirst:1,mk:(n,e)=>Math.min(n,1)+e}));
+console.log('E-first nc2',ev({efirst:1,mk:(n,e)=>Math.min(n,2)+e}));
+console.log('E-first n',ev({efirst:1,mk:(n,e)=>n+e}));

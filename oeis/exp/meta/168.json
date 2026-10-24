@@ -1,0 +1,55 @@
+[
+	{
+		"number": 609,
+		"id": "M1285 N0492",
+		"data": "2,4,14,104,1882,94572,15028134,8378070864,17561539552946,144130531453121108",
+		"name": "Number of threshold functions of n or fewer variables.",
+		"comment": [
+			"a(n) is also equal to the number of self-dual threshold functions of n+1 or fewer variables. - Alastair D. King, Mar 17 2023"
+		],
+		"reference": [
+			"Sze-Tsen Hu, Threshold Logic, University of California Press, 1965 see page 57.",
+			"D. E. Knuth, The Art of Computer Programming, Vol. 4A, Section 7.1.1, p. 79.",
+			"S. Muroga, Threshold Logic and Its Applications. Wiley, NY, 1971, p. 38, Table 2.3.2. - Row 3.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"C. Stenson, Weighted voting, threshold functions, and zonotopes, in The Mathematics of Decisions, Elections, and Games, Volume 625 of Contemporary Mathematics Editors  Karl-Dieter Crisman, Michael A. Jones, American Mathematical Society, 2014, ISBN 0821898663, 9780821898666"
+		],
+		"link": [
+			"Martin Anthony, \u003ca href=\"https://arxiv.org/abs/2606.29477\"\u003eChamber geometry and specification numbers of Boolean threshold functions\u003c/a\u003e, arXiv:2606.29477 [cs.DM], 2026. See p. 29 (Table 2).",
+			"Taylor Brysiewicz, Holger Eble, and Lukas Kühne, \u003ca href=\"https://arxiv.org/abs/2105.14542\"\u003eEnumerating chambers of hyperplane arrangements with symmetry\u003c/a\u003e, arXiv:2105.14542 [math.CO], 2021.",
+			"Nicolle Gruzling, \u003ca href=\"https://doi.org/10.24124/2007/bpgub464\"\u003eLinear separability of the vertices of an n-dimensional hypercube\u003c/a\u003e, M.Sc Thesis, Univ. Northern British Columbia (Canada, 2006). [From W. Lan (wl(AT)fjrtvu.edu.cn), Jun 27 2010]",
+			"Samuel C. Gutekunst, Karola Mészáros, and T. Kyle Petersen, \u003ca href=\"https://arxiv.org/abs/1903.06595\"\u003eRoot Cones and the Resonance Arrangement\u003c/a\u003e, arXiv:1903.06595 [math.CO], 2019.",
+			"Alastair D. King, \u003ca href=\"/A002080/a002080.pdf\"\u003eComments on A002080 and related sequences based on threshold functions\u003c/a\u003e, Mar 17 2023.",
+			"Isaac K. Martin, Andrew G. Moore, John T. Daly, Jess J. Meyer, and Teresa M. Ranadive, \u003ca href=\"https://arxiv.org/abs/2310.16246\"\u003eDesign of General Purpose Minimal-Auxiliary Ising Machines\u003c/a\u003e, arXiv:2310.16246 [math.OC], 2023. See p. 7.",
+			"Chris Mingard, Joar Skalse, Guillermo Valle-Pérez, David Martínez-Rubio, Vladimir Mikulik, and Ard A. Louis, \u003ca href=\"https://arxiv.org/abs/1909.11522\"\u003eNeural networks are a priori biased towards Boolean functions with low entropy\u003c/a\u003e, arXiv:1909.11522 [cs.LG], 2019.",
+			"Guido F. Montufar and Jason Morton, \u003ca href=\"https://arxiv.org/abs/1206.0387\"\u003eWhen Does a Mixture of Products Contain a Product of Mixtures?\u003c/a\u003e, arXiv preprint arXiv:1206.0387 [stat.ML], 2012-2014.",
+			"Saburo Muroga, \u003ca href=\"/A000371/a000371.pdf\"\u003eThreshold Logic and Its Applications\u003c/a\u003e, Wiley, NY, 1971. [Annotated scans of a few pages.]",
+			"Saburo Muroga, Iwao Toda, and Satoru Takasu, \u003ca href=\"/A002079/a002079.pdf\"\u003eTheory of majority decision elements\u003c/a\u003e, Journal of the Franklin Institute 271(5) (1961), 376-418. [Annotated scans of pages 413 and 414 only.]",
+			"Saburo Muroga, Teiìchi Tsuboi and Charles R. Baugh, \u003ca href=\"https://people.eecs.berkeley.edu/~alanmi/publications/other/01671639_002.pdf\"\u003eEnumeration of threshold functions of eight variables\u003c/a\u003e, IEEE Trans. Computers, 19 (1970), 818-825.",
+			"Saburo Muroga, Teiìchi Tsuboi and Charles R. Baugh, \u003ca href=\"/A002077/a002077.pdf\"\u003eEnumeration of threshold functions of eight variables\u003c/a\u003e, IEEE Trans. Computers, 19 (1970), 818-825. [Annotated scanned copy]",
+			"Michael Z. Spivey and Laura L. Steil, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL9/Spivey/spivey7.html\"\u003eThe k-Binomial Transforms and the Hankel Transform\u003c/a\u003e, J. Int. Seq. 9 (2006), Art. 06.1.1.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Linear_separability\"\u003eLinear separability\u003c/a\u003e [From W. Lan (wl(AT)fjrtvu.edu.cn), Jun 27 2010]",
+			"R. O. Winder, \u003ca href=\"https://doi.org/10.1109/PGEC.1965.264136\"\u003eEnumeration of seven-argument threshold functions\u003c/a\u003e, IEEE Trans. Electron. Computers, 14 (1965), 315-325.",
+			"Stephen Wolfram, A New Kind of Science. \u003ca href=\"https://www.wolframscience.com/nks/notes-10-12--neural-network-models/\"\u003epage 1102\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Bo#Boolean\"\u003eIndex entries for sequences related to Boolean functions\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = Sum_{k=0..n} A000615(k)*binomial(n,k) = Sum_{k=0..n} A002079(k)*binomial(n,k)*2^k. Also A002078(n) = (1/2^n)*Sum_{k=0..n} a(k)*binomial(n,k), a(n-1) = Sum_{k=1..n} A002077(k)*binomial(n,k)*2^k, and A002080(n) = (1/2^n)*Sum_{k=1..n} a(k)*binomial(n,k). - Alastair D. King, Mar 17 2023."
+		],
+		"xref": [
+			"Cf. A000615, A002077-A002080, A109456, A116986."
+		],
+		"keyword": "nonn,hard,core,nice,more",
+		"offset": "0,1",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"a(9) from _Minfeng Wang_, Jun 27 2010"
+		],
+		"references": 12,
+		"revision": 102,
+		"time": "2026-09-28T02:19:25-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	}
+]

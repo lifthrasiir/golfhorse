@@ -1,0 +1,641 @@
+[
+	{
+		"number": 5,
+		"id": "M0246 N0086",
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,5,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,6,4,4,4,9,2,4,4,8,2,8,2,6,6,4,2,10,3,6,4,6,2,8,4,8,4,4,2,12,2,4,6,7,4,8,2,6,4,8,2,12,2,4,6,6,4,8,2,10,5,4,2,12,4,4,4,8,2,12,4,6,4,4,4,12,2,6,6,9,2,8,2,8",
+		"name": "d(n) (also called tau(n) or sigma_0(n)), the number of divisors of n.",
+		"comment": [
+			"If the canonical factorization of n into prime powers is Product p^e(p) then d(n) = Product (e(p) + 1). More generally, for k \u003e 0, sigma_k(n) = Product_p ((p^((e(p)+1)*k))-1)/(p^k-1) is the sum of the k-th powers of the divisors of n.",
+			"Number of ways to write n as n = x*y, 1 \u003c= x \u003c= n, 1 \u003c= y \u003c= n. For number of unordered solutions to x*y=n, see A038548.",
+			"Note that d(n) is not the number of Pythagorean triangles with radius of the inscribed circle equal to n (that is A078644). For number of primitive Pythagorean triangles having inradius n, see A068068(n).",
+			"Number of factors in the factorization of the polynomial x^n-1 over the integers. - _T. D. Noe_, Apr 16 2003",
+			"Also equal to the number of partitions p of n such that all the parts have the same cardinality, i.e., max(p)=min(p). - _Giovanni Resta_, Feb 06 2006",
+			"Equals A127093 as an infinite lower triangular matrix * the harmonic series, [1/1, 1/2, 1/3, ...]. - _Gary W. Adamson_, May 10 2007",
+			"For odd n, this is the number of partitions of n into consecutive integers. Proof: For n = 1, clearly true. For n = 2k + 1, k \u003e= 1, map each (necessarily odd) divisor to such a partition as follows: For 1 and n, map k + (k+1) and n, respectively. For any remaining divisor d \u003c= sqrt(n), map (n/d - (d-1)/2) + ... + (n/d - 1) + (n/d) + (n/d + 1) + ... + (n/d + (d-1)/2) {i.e., n/d plus (d-1)/2 pairs each summing to 2n/d}. For any remaining divisor d \u003e sqrt(n), map ((d-1)/2 - (n/d - 1)) + ... + ((d-1)/2 - 1) + (d-1)/2 + (d+1)/2 + ((d+1)/2 + 1) + ... + ((d+1)/2 + (n/d - 1)) {i.e., n/d pairs each summing to d}. As all such partitions must be of one of the above forms, the 1-to-1 correspondence and proof is complete. - _Rick L. Shepherd_, Apr 20 2008",
+			"Number of subgroups of the cyclic group of order n. - _Benoit Jubin_, Apr 29 2008",
+			"Equals row sums of triangle A143319. - _Gary W. Adamson_, Aug 07 2008",
+			"Equals row sums of triangle A159934, equivalent to generating a(n) by convolving A000005 prefaced with a 1; (1, 1, 2, 2, 3, 2, ...) with the INVERTi transform of A000005, (A159933): (1, 1,-1, 0, -1, 2, ...). Example: a(6) = 4 = (1, 1, 2, 2, 3, 2) dot (2, -1, 0, -1, 1, 1) = (2, -1, 0, -2, 3, 2) = 4. - _Gary W. Adamson_, Apr 26 2009",
+			"Number of times n appears in an n X n multiplication table. - _Dominick Cancilla_, Aug 02 2010",
+			"Number of k \u003e= 0 such that (k^2 + k*n + k)/(k + 1) is an integer. - _Juri-Stepan Gerasimov_, Oct 25 2015",
+			"The only numbers k such that tau(k) \u003e= k/2 are 1,2,3,4,6,8,12. - _Michael De Vlieger_, Dec 14 2016",
+			"a(n) is also the number of partitions of 2*n into equal parts, minus the number of partitions of 2*n into consecutive parts. - _Omar E. Pol_, May 03 2017",
+			"From _Tomohiro Yamada_, Oct 27 2020: (Start)",
+			"Let k(n) = log d(n)*log log n/(log 2 * log n), then lim sup k(n) = 1 (Hardy and Wright, Chapter 18, Theorem 317) and k(n) \u003c= k(6983776800) = 1.537939... (the constant A280235) for every n (Nicolas and Robin, 1983).",
+			"There exist infinitely many n such that d(n) = d(n+1) (Heath-Brown, 1984). The number of such integers n \u003c= x is at least c*x/(log log x)^3 (Hildebrand, 1987) but at most O(x/sqrt(log log x)) (Erdős, Carl Pomerance and Sárközy, 1987). (End)",
+			"Number of 2D grids of n congruent rectangles with two different side lengths, in a rectangle, modulo rotation (cf. A038548 for squares instead of rectangles). Also number of ways to arrange n identical objects in a rectangle (NOT modulo rotation, cf. A038548 for modulo rotation); cf. A007425 and A140773 for the 3D case. - _Manfred Boergens_, Jun 08 2021",
+			"The constant quoted above from Nicolas and Robin, 6983776800 = 2^5 * 3^3 * 5^2 * 7 * 11 * 13 * 17 * 19, appears arbitrary, but interestingly equals 2 * A095849(36). That second factor is highly composite and deeply composite. - _Hal M. Switkay_, Aug 08 2025"
+		],
+		"reference": [
+			"M. Abramowitz and I. A. Stegun, eds., Handbook of Mathematical Functions, National Bureau of Standards Applied Math. Series 55, 1964 (and various reprintings), p. 840.",
+			"T. M. Apostol, Introduction to Analytic Number Theory, Springer-Verlag, 1976, page 38.",
+			"G. Chrystal, Algebra: An elementary text-book for the higher classes of secondary schools and for colleges, 6th ed, Chelsea Publishing Co., New York 1959 Part II, p. 345, Exercise XXI(16). MR0121327 (22 #12066)",
+			"G. H. Hardy, Ramanujan: twelve lectures on subjects suggested by his life and work, Cambridge, University Press, 1940, p. 55.",
+			"G. H. Hardy and E. M. Wright, revised by D. R. Heath-Brown and J. H. Silverman, An Introduction to the Theory of Numbers, 6th ed., Oxford Univ. Press, 2008.",
+			"K. Knopp, Theory and Application of Infinite Series, Blackie, London, 1951, p. 451.",
+			"D. S. Mitrinovic et al., Handbook of Number Theory, Kluwer, Chap. II. (For inequalities, etc.)",
+			"S. Ramanujan, Collected Papers, Ed. G. H. Hardy et al., Cambridge 1927; Chelsea, NY, 1962. Has many references to this sequence. - _N. J. A. Sloane_, Jun 02 2014",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"B. Spearman and K. S. Williams, Handbook of Estimates in the Theory of Numbers, Carleton Math. Lecture Note Series No. 14, 1975; see p. 2.1.",
+			"Terence Tao, Poincaré's Legacies, Part I, Amer. Math. Soc., 2009, see pp. 31ff for upper bounds on d(n).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, page 285.",
+			"E. C. Titchmarsh, The Theory of Functions, Oxford, 1938, p. 160.",
+			"J. V. Uspensky and M. A. Heaslet, Elementary Number Theory, McGraw-Hill, NY, 1939, pp. 76-77."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A000005/b000005.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e (first 10000 terms from N. J. A. Sloane)",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"https://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972.",
+			"George E. Andrews, \u003ca href=\"https://www.mat.univie.ac.at/~slc/s/s42andrews.html\"\u003eSome debts I owe\u003c/a\u003e, Séminaire Lotharingien de Combinatoire, Issue 42, 2000, Paper B42a. See (7.1).",
+			"Jordan Bell, \u003ca href=\"https://jordanbell.info/writing/2023/02/22/lambert-series-analytic-number-theory.html\"\u003eLambert series in analytic number theory\u003c/a\u003e.",
+			"Richard Bellman and Harold N. Shapiro, \u003ca href=\"https://www.jstor.org/stable/1969281\"\u003eOn a problem in additive number theory\u003c/a\u003e, Annals Math. 49 (1948), 333-340. [From _N. J. A. Sloane_, Mar 12 2009]",
+			"Soumya Bhattacharya, \u003ca href=\"https://doi.org/10.1080/00029890.2025.2543674\"\u003eAn upper bound on the divisor counting function\u003c/a\u003e, Amer. Math. Monthly 132(8) (Oct. 2025), p. 779.",
+			"Wang Zheng Bing, Robert Fokkink and Wan Fokkink, \u003ca href=\"https://www.jstor.org/stable/2974956\"\u003eA Relation Between Partitions and the Number of Divisors\u003c/a\u003e, Am. Math. Monthly, 102 (Apr., 1995), no. 4, 345-347.",
+			"Henry Bottomley, \u003ca href=\"/A000005/a000005.gif\"\u003eIllustration of initial terms\u003c/a\u003e.",
+			"D. M. Bressoud and M. V. Subbarao, \u003ca href=\"https://doi.org/10.4153/CMB-1984-022-5\"\u003eOn Uchimura's connection between partitions and the number of divisors\u003c/a\u003e, Can. Math. Bull. 27, 143-145 (1984). Zbl 0536.10013.",
+			"Chris K. Caldwell, The Prime Glossary, \u003ca href=\"https://t5k.org/glossary/page.php?sort=Tau\"\u003eNumber of divisors\u003c/a\u003e.",
+			"Imanuel Chen and Michael Z. Spivey, \u003ca href=\"https://core.ac.uk/download/pdf/216861589.pdf\"\u003eIntegral Generalized Binomial Coefficients of Multiplicative Functions\u003c/a\u003e, Preprint 2015; Summer Research Paper 238, Univ. Puget Sound.",
+			"Jimmy Devillet and Gergely Kiss, \u003ca href=\"https://arxiv.org/abs/1806.02073\"\u003eCharacterizations of biselective operations\u003c/a\u003e, arXiv:1806.02073 [math.RA], 2018.",
+			"Paul Erdős and Leon Mirsky, \u003ca href=\"https://www.renyi.hu/~p_erdos/1952-12.pdf\"\u003eThe distribution of values of the divisor function d(n)\u003c/a\u003e, Proc. London Math. Soc. 2 (1952), pp. 257-271.",
+			"Paul Erdős, Carl Pomerance, and András Sárközy, \u003ca href=\"https://doi.org/10.1090/S0002-9939-1987-0897061-6\"\u003eOn locally repeated values of certain arithmetic functions, III\u003c/a\u003e, Proc. Amer. Math. Soc. 101 (1987), 1-7.",
+			"Colin R. Fletcher, \u003ca href=\"https://www.jstor.org/stable/3615885\"\u003eRings of small order\u003c/a\u003e, Math. Gaz. 64 (1980), p. 13.",
+			"Robbert Fokkink and Jan van Neerven, \u003ca href=\"https://www.nieuwarchief.nl/serie5/pdf/naw5-2003-04-3-269.pdf\"\u003eProblemen/UWC\u003c/a\u003e (in Dutch).",
+			"Daniele A. Gewurz and Francesca Merola, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL6/Gewurz/gewurz5.html\"\u003eSequences realized as Parker vectors of oligomorphic permutation groups\u003c/a\u003e, J. Int. Seq. 6 (2003), Art. 03.1.6.",
+			"D. R. Heath-Brown, \u003ca href=\"https://doi.org/10.1112/S0025579300010743\"\u003eThe divisor function at consecutive integers\u003c/a\u003e, Mathematika 31 (1984), 141-149.",
+			"Adolf Hildebrand, \u003ca href=\"https://projecteuclid.org/euclid.pjm/1102690578\"\u003eThe divisor function at consecutive integers\u003c/a\u003e, Pacific J. Math. 129 (1987), 307-319.",
+			"J. J. Holt and J. W. Jones, \u003ca href=\"https://web.archive.org/web/20190310134052/http://www.math.mtu.edu/mathlab/COURSES/holt/dnt/divis4.html\"\u003eCounting Divisors\u003c/a\u003e, Discovering Number Theory, Section 1.4, 2001.",
+			"P. A. MacMahon, \u003ca href=\"https://doi.org/10.1112/plms/s2-19.1.75\"\u003eDivisors of numbers and their continuations in the theory of partitions\u003c/a\u003e, Proc. London Math. Soc. 19 (1919), 75-113.",
+			"Manuel Maia and Miguel Mendez, \u003ca href=\"https://arxiv.org/abs/math/0503436\"\u003eOn the arithmetic product of combinatorial species\u003c/a\u003e, arXiv:math/0503436 [math.CO], 2005.",
+			"R. G. Martinez, Jr., The Factor Zone, \u003ca href=\"https://web.archive.org/web/20230127073428/https://factorzone.tripod.com/factors.htm\"\u003eNumber of Factors for 1 through 600\u003c/a\u003e. [WayBack Machine Archive]",
+			"Mathematics Stack Exchange, \u003ca href=\"https://math.stackexchange.com/questions/3213216/a-question-on-discrete-fourier-transform-of-some-function\"\u003eA question on discrete Fourier Transform of some function\u003c/a\u003e.",
+			"Math Forum, \u003ca href=\"https://web.archive.org/web/20030105141357/http://mathforum.org/library/drmath/view/55741.html\"\u003eDivisor Counting\u003c/a\u003e. [WayBack Machine Archive]",
+			"Keith Matthews, \u003ca href=\"http://www.numbertheory.org/php/factor.html\"\u003eFactorizing n and calculating phi(n), d(n), omega(n), sigma(n), lambda(n) and mu(n)\u003c/a\u003e, Numbertheory.org, 2005.",
+			"Mircea Merca, \u003ca href=\"https://doi.org/10.1016/j.jnt.2014.10.009\"\u003eA new look on the generating function for the number of divisors\u003c/a\u003e, J. Num. Theory 149 (April 2015), 57-69.",
+			"Mircea Merca, \u003ca href=\"https://doi.org/10.1016/j.jnt.2015.08.014\"\u003eCombinatorial interpretations of a recent convolution for the number of divisors of a positive integer\u003c/a\u003e, J. Num. Theory 160 (March 2016), 60-75. See Cor. 2.1.",
+			"Monica Nevins and Susanne Pumluen, \u003ca href=\"https://arxiv.org/abs/2608.21339\"\u003eThe first tight classification of skew-constacyclic codes over finite fields\u003c/a\u003e, arXiv:2608.21339 [cs.IT], 2026. See p. 11 (Cor. 3.8).",
+			"J. L. Nicolas and G. Robin, \u003ca href=\"https://doi.org/10.4153/CMB-1983-078-5\"\u003eMajorations Explicites Pour le Nombre de Diviseurs de N\u003c/a\u003e, Canad. Math. Bull. 26(4) (1 December 1983), 485-492.",
+			"Matthew Parker, \u003ca href=\"https://oeis.org/A000005/a000005_25M.7z\"\u003eThe first 25 million terms (7-Zip compressed file)\u003c/a\u003e.",
+			"Ed Pegg, Jr., \u003ca href=\"https://www.mathpuzzle.com/MAA/07-Sequence%20Pictures/mathgames_12_08_03.html\"\u003eSequence Pictures\u003c/a\u003e, Math Games column, Dec 08 2003.",
+			"Ed Pegg, Jr., \u003ca href=\"/A000043/a000043_2.pdf\"\u003eSequence Pictures\u003c/a\u003e, Math Games column, Dec 08 2003. [Cached copy, with permission (pdf only)]",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv01.jpg\"\u003eIllustration of initial terms: figure 1\u003c/a\u003e, \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv02.jpg\"\u003efigure 2\u003c/a\u003e, \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv03.jpg\"\u003efigure 3\u003c/a\u003e, \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv04.jpg\"\u003efigure 4\u003c/a\u003e, \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv3v.jpg\"\u003efigure 5\u003c/a\u003e, (2009), \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv13.jpg\"\u003efigure 6 (a, b, c)\u003c/a\u003e, (2013).",
+			"Srinivasa Ramanujan, \u003ca href=\"https://www.imsc.res.in/~rao/ramanujan/CamUnivCpapers/Cpaper8/page1.htm\"\u003eOn The Number Of Divisors Of A Number\u003c/a\u003e, 1915.",
+			"Harold B. Reiter, \u003ca href=\"https://webpages.charlotte.edu/~hbreiter/m6105/Divisors.pdf\"\u003eCounting Divisors\u003c/a\u003e, Univ. North Carolina, Charlotte, 2007.",
+			"Wacław Sierpiński, \u003ca href=\"https://matwbn.icm.edu.pl/ksiazki/mon/mon42/mon4204.pdf\"\u003eNumber Of Divisors And Their Sum\u003c/a\u003e, Chapter IV, Elementary theory of numbers (1961), pp. 157-186.",
+			"Terence Tao, \u003ca href=\"https://terrytao.wordpress.com/wp-content/uploads/2009/01/whatsnew.pdf\"\u003ePoincaré's Legacies: pages from year two of a mathematical blog\u003c/a\u003e, see page 59.",
+			"E. C. Titchmarsh, \u003ca href=\"https://doi.org/10.1112/jlms/s1-13.4.248\"\u003eOn a series of Lambert's type\u003c/a\u003e, J. London Math. Soc. 13 (1938), 248-253.",
+			"Keisuke Uchimura, \u003ca href=\"https://doi.org/10.1016/0097-3165(81)90009-1\"\u003eAn identity for the divisor generating function arising from sorting theory\u003c/a\u003e, J. Combin. Theory Ser. A 31(2) (1981), 131-135. MR0629588 (82k:05015)",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/BinomialNumber.html\"\u003eBinomial Number\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/DirichletGeneratingFunction.html\"\u003eDirichlet Generating Function\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/DivisorFunction.html\"\u003eDivisor Function\u003c/a\u003e, and \u003ca href=\"https://mathworld.wolfram.com/MoebiusTransform.html\"\u003eMöbius Transform\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Table_of_divisors\"\u003eTable of divisors\u003c/a\u003e.",
+			"Wolfram Research, \u003ca href=\"https://functions.wolfram.com/NumberTheoryFunctions/Divisors/03/02\"\u003eDivisors of first 50 numbers\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"If n is written as 2^z*3^y*5^x*7^w*11^v*... then a(n)=(z+1)*(y+1)*(x+1)*(w+1)*(v+1)*...",
+			"a(n) = 2 iff n is prime.",
+			"G.f.: Sum_{n \u003e= 1} a(n) x^n = Sum_{k\u003e0} x^k/(1-x^k). This is usually called THE Lambert series (see Knopp, Titchmarsh).",
+			"a(n) = A083888(n) + A083889(n) + A083890(n) + A083891(n) + A083892(n) + A083893(n) + A083894(n) + A083895(n) + A083896(n).",
+			"a(n) = A083910(n) + A083911(n) + A083912(n) + A083913(n) + A083914(n) + A083915(n) + A083916(n) + A083917(n) + A083918(n) + A083919(n).",
+			"Multiplicative with a(p^e) = e+1. - _David W. Wilson_, Aug 01 2001",
+			"a(n) \u003c= 2 sqrt(n) [see Mitrinovich, p. 39, also A046522].",
+			"a(n) is odd iff n is a square. - _Reinhard Zumkeller_, Dec 29 2001",
+			"a(n) = Sum_{k=1..n} f(k, n) where f(k, n) = 1 if k divides n, 0 otherwise (Mobius transform of A000012). Equivalently, f(k, n) = (1/k)*Sum_{l=1..k} z(k, l)^n with z(k, l) the k-th roots of unity. - _Ralf Stephan_, Dec 25 2002",
+			"G.f.: Sum_{k\u003e0} ((-1)^(k+1) * x^(k * (k + 1)/2) / ((1 - x^k) * Product_{i=1..k} (1 - x^i))). - _Michael Somos_, Apr 27 2003",
+			"a(n) = n - Sum_{k=1..n} (ceiling(n/k) - floor(n/k)). - _Benoit Cloitre_, May 11 2003",
+			"a(n) = A032741(n) + 1 = A062011(n)/2 = A054519(n) - A054519(n-1) = A006218(n) - A006218(n-1) = 1 + Sum_{k=1..n-1} A051950(k+1). - _Ralf Stephan_, Mar 26 2004",
+			"G.f.: Sum_{k\u003e0} x^(k^2)*(1+x^k)/(1-x^k). Dirichlet g.f.: zeta(s)^2. - _Michael Somos_, Apr 05 2003",
+			"Sequence = M*V where M = A129372 as an infinite lower triangular matrix and V = ruler sequence A001511 as a vector: [1, 2, 1, 3, 1, 2, 1, 4, ...]. - _Gary W. Adamson_, Apr 15 2007",
+			"Sequence = M*V, where M = A115361 is an infinite lower triangular matrix and V = A001227, the number of odd divisors of n, is a vector: [1, 1, 2, 1, 2, 2, 2, ...]. - _Gary W. Adamson_, Apr 15 2007",
+			"Row sums of triangle A051731. - _Gary W. Adamson_, Nov 02 2007",
+			"Sum_{n\u003e0} a(n)/(n^n) = Sum_{n\u003e0, m\u003e0} 1/(n*m). - _Gerald McGarvey_, Dec 15 2007",
+			"Logarithmic g.f.: Sum_{n\u003e=1} a(n)/n * x^n = -log( Product_{n\u003e=1} (1-x^n)^(1/n) ). - _Joerg Arndt_, May 03 2008",
+			"a(n) = Sum_{k=1..n} (floor(n/k) - floor((n-1)/k)). - _Enrique Pérez Herrero_, Aug 27 2009",
+			"a(s) = 2^omega(s), if s \u003e 1 is a squarefree number (A005117) and omega(s) is: A001221. - _Enrique Pérez Herrero_, Sep 08 2009",
+			"a(n) = A048691(n) - A055205(n). - _Reinhard Zumkeller_, Dec 08 2009",
+			"For n \u003e 1, a(n) = 2 + Sum_{k=2..n-1} floor((cos(Pi*n/k))^2). And floor((cos(Pi*n/k))^2) = floor(1/4 * e^(-(2*i*Pi*n)/k) + 1/4 * e^((2*i*Pi*n)/k) + 1/2). - _Eric Desbiaux_, Mar 09 2010, corrected Apr 16 2011",
+			"a(n) = 1 + Sum_{k=1..n} (floor(2^n/(2^k-1)) mod 2) for every n. - _Fabio Civolani_, Mar 12 2010",
+			"From _Vladimir Shevelev_, May 22 2010: (Start)",
+			"(Sum_{d|n} a(d))^2 = Sum_{d|n} a(d)^3 (J. Liouville).",
+			"Sum_{d|n} A008836(d)*a(d)^2 = A008836(n)*Sum_{d|n} a(d). (End)",
+			"a(n) = sigma_0(n) = 1 + Sum_{m\u003e=2} Sum_{r\u003e=1} (1/m^(r+1))*Sum_{j=1..m-1} Sum_{k=0..m^(r+1)-1} e^(2*k*Pi*i*(n+(m-j)*m^r)/m^(r+1)). - _A. Neves_, Oct 04 2010",
+			"a(n) = 2*A038548(n) - A010052(n). - _Reinhard Zumkeller_, Mar 08 2013",
+			"Sum_{n\u003e=1} a(n)*q^n = (log(1-q) + psi_q(1)) / log(q), where psi_q(z) is the q-digamma function. - _Vladimir Reshetnikov_, Apr 23 2013",
+			"a(n) = Product_{k = 1..A001221(n)} (A124010(n,k) + 1). - _Reinhard Zumkeller_, Jul 12 2013",
+			"a(n) = Sum_{k=1..n} A238133(k)*A000041(n-k). - _Mircea Merca_, Feb 18 2013",
+			"G.f.: Sum_{k\u003e=1} Sum_{j\u003e=1} x^(j*k). - _Mats Granvik_, Jun 15 2013",
+			"The formula above is obtained by expanding the Lambert series Sum_{k\u003e=1} x^k/(1-x^k). - _Joerg Arndt_, Mar 12 2014",
+			"G.f.: Sum_{n\u003e=1} Sum_{d|n} ( -log(1 - x^(n/d)) )^d / d!. - _Paul D. Hanna_, Aug 21 2014",
+			"2*Pi*a(n) = Sum_{m=1..n} Integral_{x=0..2*Pi} r^(m-n)( cos((m-n)*x)-r^m cos(n*x) )/( 1+r^(2*m)-2r^m cos(m*x) )dx, 0 \u003c r \u003c 1 a free parameter. This formula is obtained as the sum of the residues of the Lambert series Sum_{k\u003e=1} x^k/(1-x^k). - _Seiichi Kirikami_, Oct 22 2015",
+			"a(n) = A091220(A091202(n)) = A106737(A156552(n)). - _Antti Karttunen_, circa 2004 \u0026 Mar 06 2017",
+			"a(n) = A034296(n) - A237665(n+1) [Wang, Fokkink, Fokkink]. - _George Beck_, May 06 2017",
+			"G.f.: 2*x/(1-x) - Sum_{k\u003e0} x^k*(1-2*x^k)/(1-x^k). - _Mamuka Jibladze_, Aug 29 2018",
+			"a(n) = Sum_{k=1..n} 1/phi(n / gcd(n, k)). - _Daniel Suteu_, Nov 05 2018",
+			"a(k*n) = a(n)*(f(k,n)+2)/(f(k,n)+1), where f(k,n) is the exponent of the highest power of k dividing n and k is prime. - _Gary Detlefs_, Feb 08 2019",
+			"a(n) = 2*log(p(n))/log(n), n \u003e 1, where p(n)= the product of the factors of n = A007955(n). - _Gary Detlefs_, Feb 15 2019",
+			"a(n) = (1/n) * Sum_{k=1..n} sigma(gcd(n,k)), where sigma(n) = sum of divisors of n. - _Orges Leka_, May 09 2019",
+			"a(n) = A001227(n)*(A007814(n) + 1) = A001227(n)*A001511(n). - _Ivan N. Ianakiev_, Nov 14 2019",
+			"From _Richard L. Ollerton_, May 11 2021: (Start)",
+			"a(n) = A038040(n) / n = (1/n)*Sum_{d|n} phi(d)*sigma(n/d), where phi = A000010 and sigma = A000203.",
+			"a(n) = (1/n)*Sum_{k=1..n} phi(gcd(n,k))*sigma(n/gcd(n,k))/phi(n/gcd(n,k)). (End)",
+			"a(n) = Sum_{i=1..n} Sum_{j=1..i} (1/i)*cos(2*j*n*Pi/i). - _Ridouane Oudra_, Nov 12 2021"
+		],
+		"example": [
+			"G.f. = x + 2*x^2 + 2*x^3 + 3*x^4 + 2*x^5 + 4*x^6 + 2*x^7 + 4*x^8 + 3*x^9 + ..."
+		],
+		"maple": [
+			"with(numtheory): A000005 := tau; [ seq(tau(n), n=1..100) ];"
+		],
+		"mathematica": [
+			"Table[DivisorSigma[0, n], {n, 100}] (* _Enrique Pérez Herrero_, Aug 27 2009 *)",
+			"(* Alternative: *)",
+			"CoefficientList[Series[(Log[1 - q] + QPolyGamma[1, q])/(q Log[q]), {q, 0, 100}], q] (* _Vladimir Reshetnikov_, Apr 23 2013 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ (QPolyGamma[ 1, q] + Log[1 - q]) / Log[q], {q, 0, Abs@n}]; (* _Michael Somos_, Apr 25 2013 *)",
+			"(* Alternative: *)",
+			"a[ n_] := SeriesCoefficient[ q/(1 - q)^2 QHypergeometricPFQ[ {q, q}, {q^2, q^2}, q, q^2], {q, 0, Abs@n}]; (* _Michael Somos_, Mar 05 2014 *)",
+			"(* Alternative: *)",
+			"a[n_] := SeriesCoefficient[q/(1 - q) QHypergeometricPFQ[{q, q}, {q^2}, q, q], {q, 0, Abs@n}] (* _Mats Granvik_, Apr 15 2015 *)",
+			"(* Alternative: *)",
+			"With[{M=500},CoefficientList[Series[(2x)/(1-x)-Sum[x^k (1-2x^k)/(1-x^k),{k,M}],{x,0,M}],x]] (* _Mamuka Jibladze_, Aug 31 2018 *)"
+		],
+		"program": [
+			"(PARI) {a(n) = if( n==0, 0, numdiv(n))}; /* _Michael Somos_, Apr 27 2003 */",
+			"(PARI) {a(n) = n=abs(n); if( n\u003c1, 0, direuler( p=2, n, 1 / (1 - X)^2)[n])}; /* _Michael Somos_, Apr 27 2003 */",
+			"(PARI) {a(n)=polcoeff(sum(m=1, n+1, sumdiv(m, d, (-log(1-x^(m/d) +x*O(x^n) ))^d/d!)), n)} \\\\ _Paul D. Hanna_, Aug 21 2014",
+			"(Magma) [ NumberOfDivisors(n) : n in [1..100] ]; // Sergei Haller (sergei(AT)sergei-haller.de), Dec 21 2006",
+			"(MuPAD) numlib::tau (n)$ n=1..90 // _Zerinvary Lajos_, May 13 2008",
+			"(SageMath) [sigma(n, 0) for n in range(1, 105)]  # _Zerinvary Lajos_, Jun 04 2009",
+			"(Haskell)",
+			"divisors 1 = [1]",
+			"divisors n = (1:filter ((==0) . rem n)",
+			"               [2..n `div` 2]) ++ [n]",
+			"a = length . divisors",
+			"-- _James Spahlinger_, Oct 07 2012",
+			"(Haskell)",
+			"a000005 = product . map (+ 1) . a124010_row  -- _Reinhard Zumkeller_, Jul 12 2013",
+			"(Python)",
+			"from sympy import divisor_count",
+			"for n in range(1, 20): print(divisor_count(n), end=', ') # _Stefano Spezia_, Nov 05 2018",
+			"(GAP) List([1..150],n-\u003eTau(n)); # _Muniru A Asiru_, Mar 05 2019",
+			"(Julia)",
+			"function tau(n)",
+			"    i = 2; num = 1",
+			"    while i * i \u003c= n",
+			"        if rem(n, i) == 0",
+			"            e = 0",
+			"            while rem(n, i) == 0",
+			"                e += 1",
+			"                n = div(n, i)",
+			"            end",
+			"            num *= e + 1",
+			"        end",
+			"        i += 1",
+			"    end",
+			"    return n \u003e 1 ? num + num : num",
+			"end",
+			"println([tau(n) for n in 1:104])  # _Peter Luschny_, Sep 03 2023"
+		],
+		"xref": [
+			"See A002183, A002182 for records. See A000203 for the sum-of-divisors function sigma(n).",
+			"For partial sums see A006218.",
+			"Cf. A007427 (Dirichlet Inverse), A001227, A001826, A001842, A005237, A005238, A006558, A006601, A019273, A027750, A034296, A039665, A049051, A049820, A051731, A061017, A066446, A091202, A091220, A106737, A115361, A127093, A129372, A129510, A143319, A156552, A159933, A159934, A163280, A183063, A237665, A263730.",
+			"Factorizations into given number of factors: writing n = x*y (A038548, unordered, A000005, ordered), n = x*y*z (A034836, unordered, A007425, ordered), n = w*x*y*z (A007426, ordered).",
+			"Cf. A000010, A095849.",
+			"Cf. A098198 (Dgf at s=2), A183030 (Dgf at s=3), A183031 (Dgf at s=4)."
+		],
+		"keyword": "nonn,easy,core,nice,mult,hear",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Incorrect formula deleted by _Ridouane Oudra_, Oct 28 2021"
+		],
+		"references": 5493,
+		"revision": 627,
+		"time": "2026-09-17T16:29:29-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 73668,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,5,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,6,4,4,4,9,2,4,4,8,2,8,2,6,6,4,3,0,3,6,4,6,2,8,4,8,4,4,3,2,2,4,6,7,4,8,2,6,4,8,3,2,2,4,6,6,4,8,3,0,5,4,3,2,4,4,4,8,3,2,4,6,4,4,5,2,2,6,6,9,2,8,2,8,8",
+		"name": "Decimal expansion of Sum_{k\u003e=1} 1/(10^k - 1).",
+		"comment": [
+			"Parallels A000005 up to a(46).",
+			"Sum_{k\u003e=1} x^k/(1-x^k) = Sum_{k\u003e=1} tau(k)*x^k. Choosing x = 1/10 gives the result. - _Amarnath Murthy_, Oct 21 2002"
+		],
+		"reference": [
+			"Amarnath Murthy, Some interesting results on d(N), the number of divisors of a natural number, page 463, Octogon Mathematical Magazine, Vol. 8 No. 2, October 2000."
+		],
+		"link": [
+			"Leonhard Euler, \u003ca href=\"https://scholarlycommons.pacific.edu/euler-works/190\"\u003eConsideratio quarumdam serierum, quae singularibus proprietatibus sunt praeditae\u003c/a\u003e, Novi Commentarii academiae scientiarum Petropolitanae, Vol. 3 (1749), pp. 86-108. See p. 108."
+		],
+		"formula": [
+			"Equals A065444/9.",
+			"From _Eric Desbiaux_, Mar 11 2009: (Start)",
+			"Equals Sum_{k \u003e= 1} 1/((2^k*5^k)-1).",
+			"Equals Sum_{k \u003e= 1} (1/2^k)*(1/5^k)/(1-((1/2^k)*(1/5^k))).",
+			"Sum_{k \u003e= 1} 1/(5^k) = 1/4.",
+			"Sum_{k \u003e= 1} 1/(2^k) = 1.",
+			"Sum_{k \u003e= 1} (1/5^k)/(1-((1/2^k)*(1/5^k))) = 0.2726344339156...",
+			"Sum_{k \u003e= 1} (1/2^k)/(1-((1/2^k)*(1/5^k))) = 1.0582125127815...",
+			"Sum_{k \u003e= 1} 1/(1-((1/2^k)*(1/5^k))) - 1 = A073668. (End)",
+			"Fast computation via Lambert series: 0.122324243426... = Sum_{n\u003e=1} x^(n^2)*(1+x^n)/(1-x^n) where x=1/10. - _Joerg Arndt_, Oct 18 2020"
+		],
+		"example": [
+			"0.122324243426244526264428344628264449244..."
+		],
+		"maple": [
+			"evalf(Sum(1/(10^k - 1), k = 1..infinity), 200); # _Vaclav Kotesovec_, Jul 16 2019",
+			"# Alternative: with faster converging series after _Joerg Arndt_",
+			"evalf( add( (1/10)^(n^2)*(1 + 2/(10^n - 1)), n = 1..8), 105); # _Peter Bala_, Jan 30 2022"
+		],
+		"mathematica": [
+			"RealDigits[ N[ Sum[1/(10^k - 1), {k, 1, Infinity}], 120]] [[1]]"
+		],
+		"program": [
+			"(PARI) suminf(k=1,1/(10^k-1)) \\\\ _Charles R Greathouse IV_, Oct 05 2014"
+		],
+		"xref": [
+			"Cf. A000005, A065442, A065444, A214369, A248721, A248722, A248723, A248724, A248725, A248726."
+		],
+		"keyword": "cons,nonn",
+		"offset": "0,2",
+		"author": "_Robert G. Wilson v_, Aug 29 2002",
+		"references": 17,
+		"revision": 61,
+		"time": "2026-05-16T04:01:58-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 252505,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,4,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,4,4,4,4,9,2,4,4,8,2,8,2,6,6,4,2,8,3,6,4,6,2,8,4,8,4,4,2,12,2,4,6,4,4,8,2,6,4,8,2,12,2,4,6,6,4,8,2,8,4,4,2,12,4,4,4,8,2,12,4,6,4,4,4,8,2,6,6,9",
+		"name": "Number of biquadratefree (4th power free) divisors of n.",
+		"comment": [
+			"Equivalently, a(n) is the number of divisors of n that are in A046100.",
+			"a(n) is also the number of divisors d such that the greatest common square divisor of d and n/d is 1.",
+			"The number of divisors d of n such that gcd(d, n/d) is squarefree. - _Amiram Eldar_, Aug 25 2023"
+		],
+		"reference": [
+			"Paul J. McCarthy, Introduction to Arithmetical Functions, Springer Verlag, 1986, page 37, Exercise 1.27."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A252505/b252505.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Jon Maiga, \u003ca href=\"http://sequencedb.net/s/A252505\"\u003eComputer-generated formulas for A252505\u003c/a\u003e, Sequence Machine.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Biquadratefree.html\"\u003eBiquadratefree\u003c/a\u003e."
+		],
+		"formula": [
+			"Dirichlet g.f.: zeta(s)^2/zeta(4*s).",
+			"Sum_{k=1..n} a(k) ~ 90*n/Pi^4 * (log(n) - 1 + 2*gamma - 360*zeta'(4)/Pi^4), where gamma is the Euler-Mascheroni constant A001620. - _Vaclav Kotesovec_, Feb 02 2019",
+			"a(n) = Sum_{d|n} mu(gcd(d, n/d))^2. - _Ilya Gutkovskiy_, Feb 21 2020",
+			"Multiplicative with a(p^e) = min(e, 3) + 1. - _Amiram Eldar_, Sep 19 2020",
+			"From _Antti Karttunen_, May 14 2025: (Start)",
+			"Following formulas have been generated for this sequence by Sequence Machine:",
+			"a(n) = A000005(A058035(n)).",
+			"a(n) = Sum_{d|n} A307430(d).",
+			"a(n) = Sum_{d|n} A034444(d)*A227291(n/d).",
+			"a(n) = Sum_{d|n} A007427(d)*A286779(n/d).",
+			"a(n) = Sum_{d|n} A008966(d)*A323308(n/d).",
+			"a(n) = Sum_{d|n} A048691(d)*A363552(n/d).",
+			"a(n) = Sum_{d|n} A271102(d)*A322327(n/d).",
+			"a(n) = Sum_{d|n} A307445(d)*A370296(n/d).",
+			"a(n) = Sum_{d|n} A018892(d)*A378214(n/d). [Conjectured]",
+			"(End)"
+		],
+		"example": [
+			"a(16) = 4 because there are 4 divisors of 16 that are 4th power free: 1,2,4,8.",
+			"a(16) = 4 because there are 4 divisors d of 16 such that the greatest common square divisor of d and 16/d is 1: 1,2,8,16."
+		],
+		"mathematica": [
+			"Prepend[Table[Apply[Times, (FactorInteger[n][[All, 2]] /. x_ /; x \u003e 3 -\u003e 3) + 1], {n, 2, 100}], 1]"
+		],
+		"program": [
+			"(PARI) isA046100(n) = (n==1) || vecmax(factor(n)[, 2])\u003c4;",
+			"a(n) = {d = divisors(n); sum(i=1, #d, isA046100(d[i]));} \\\\ _Michel Marcus_, Mar 22 2015",
+			"(PARI) a(n) = vecprod(apply(x-\u003emin(x, 3) + 1, factor(n)[, 2])); \\\\ _Amiram Eldar_, Aug 25 2023"
+		],
+		"xref": [
+			"Cf. A046100 (biquadratefree numbers).",
+			"Cf. A034444 (squarefree divisors), A073184 (cubefree divisors).",
+			"Cf. A001620.",
+			"Cf. A000005, A058035, A307430.",
+			"Also obtained as a Dirichlet convolution of the following pairs: A034444 and A227291, A007427 and A286779, A008966 and A323308, A048691 and A363552, A271102 and A322327, A307445 and A370296, and A018892 and A378214 (conjectured)."
+		],
+		"keyword": "nonn,easy,mult",
+		"offset": "1,2",
+		"author": "_Geoffrey Critzer_, Mar 21 2015",
+		"references": 14,
+		"revision": 51,
+		"time": "2025-05-19T15:56:44-04:00",
+		"created": "2015-03-25T14:18:32-04:00"
+	},
+	{
+		"number": 302051,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,5,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,6,6,4,4,9,2,4,4,8,2,8,2,6,5,4,2,10,3,6,6,6,2,8,4,8,6,4,2,12,2,4,4,7,4,12,2,6,8,8,2,12,2,4,4,6,4,8,2,10,6,4,2,12,6,4,8,8,2,10,4,6,6,4,4,12,2,6,4,9,2,12,2,8,9",
+		"name": "An analog of A000005 for nonstandard factorization based on the sieve of Eratosthenes (A083221).",
+		"comment": [
+			"See A302042, A302044 and A302045 for a description of the factorization process."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A302051/b302051.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e",
+			"\u003ca href=\"/index/Si#sieve\"\u003eIndex entries for sequences generated by sieves\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1) = 1, for n \u003e 1, a(n) = (A302045(n)+1) * a(A302044(n)).",
+			"a(n) = A000005(A250246(n)).",
+			"a(n) = A106737(A252754(n))."
+		],
+		"program": [
+			"(PARI)",
+			"up_to = 65537;",
+			"ordinal_transform(invec) = { my(om = Map(), outvec = vector(length(invec)), pt); for(i=1, length(invec), if(mapisdefined(om,invec[i]), pt = mapget(om, invec[i]), pt = 0); outvec[i] = (1+pt); mapput(om,invec[i],(1+pt))); outvec; };",
+			"A020639(n) = if(n\u003e1, if(n\u003en=factor(n, 0)[1, 1], n, factor(n)[1, 1]), 1); \\\\ From A020639",
+			"v078898 = ordinal_transform(vector(up_to,n,A020639(n)));",
+			"A078898(n) = v078898[n];",
+			"A000265(n) = (n/2^valuation(n, 2));",
+			"A001511(n) = 1+valuation(n,2);",
+			"A302045(n) = A001511(A078898(n));",
+			"A302044(n) = { my(c = A000265(A078898(n))); if(1==c,1,my(p = prime(-1+primepi(A020639(n))+primepi(A020639(c))), d = A078898(c), k=0); while(d, k++; if((1==k)||(A020639(k)\u003e=p),d -= 1)); (k*p)); };",
+			"A302051(n) = if(1==n,n,(A302045(n)+1)*A302051(A302044(n)));",
+			"(PARI)",
+			"\\\\ Or, using also some of the code from above:",
+			"A003961(n) = my(f = factor(n)); for (i=1, #f~, f[i, 1] = nextprime(f[i, 1]+1)); factorback(f); \\\\ From A003961",
+			"A055396(n) = if(1==n,0,primepi(A020639(n)));",
+			"A250246(n) = if(1==n,n,my(k = 2*A250246(A078898(n)), r = A055396(n)); if(1==r, k, while(r\u003e1, k = A003961(k); r--); (k)));",
+			"A302051(n) = numdiv(A250246(n));"
+		],
+		"xref": [
+			"Cf. A000005, A083221, A302042, A302044, A302045, A302052 (reduced modulo 2), A302053 (gives the positions of odd numbers).",
+			"Cf. also A253557, A302041, A302050, A302052, A302039, A302055 for other similar analogs."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Antti Karttunen_, Apr 01 2018",
+		"references": 13,
+		"revision": 11,
+		"time": "2018-04-03T15:10:53-04:00",
+		"created": "2018-04-03T15:10:53-04:00"
+	},
+	{
+		"number": 365173,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,4,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,4,4,4,4,9,2,4,4,8,2,8,2,6,6,4,2,8,3,6,4,6,2,8,4,8,4,4,2,12,2,4,6,5,4,8,2,6,4,8,2,12,2,4,6,6,4,8,2,8,4,4,2,12,4,4",
+		"name": "The number of divisors d of n such that gcd(d, n/d) is an exponentially odd number (A268335).",
+		"comment": [
+			"First differs from A252505 at n = 64.",
+			"The sum of these divisors is A365174(n)."
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A365173/b365173.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Vaclav Kotesovec, \u003ca href=\"/A365173/a365173.jpg\"\u003eGraph - the asymptotic ratio (100000 terms)\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = floor((e+5)/4) + floor((e+6)/4) = A004524(e+5).",
+			"a(n) \u003c= A000005(n), with equality if and only if n is not a biquadrateful number (A046101).",
+			"a(n) \u003e= A034444(n), with equality if and only if n is squarefree (A005117).",
+			"a(n) == 1 (mod 2) if and only if n is a square of an exponentially odd number (i.e., a number whose prime factorization include only exponents e such that e == 2 (mod 4)).",
+			"From _Vaclav Kotesovec_, Jan 20 2024: (Start)",
+			"Dirichlet g.f.: zeta(s)^2 * Product_{p prime} (1 - 1/(p^(2*s)*(1 + p^(2*s)))).",
+			"Let f(s) = Product_{p prime} (1 - 1/(p^(2*s)*(1 + p^(2*s)))).",
+			"Sum_{k=1..n} a(k) ~ f(1) * n * (log(n) + 2*gamma - 1 + f'(1)/f(1)), where",
+			"f(1) = Product_{p prime} (1 - 1/(p^2*(1 + p^2))) = 0.937494282731300250789438325050116436995101826036120273493270589183132928...,",
+			"f'(1) = f(1) * Sum_{p prime} (4*p^2 + 2) * log(p) / (p^6 + 2*p^4 - 1) = f(1) * 0.192452062257404507109731932640803706644036700262364333369815000973104583...",
+			"and gamma is the Euler-Mascheroni constant A001620. (End)"
+		],
+		"mathematica": [
+			"f[p_, e_] := Floor[(e + 5)/4] + Floor[(e + 6)/4]; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100]"
+		],
+		"program": [
+			"(PARI) a(n) = vecprod(apply(x -\u003e (x+5)\\4 + (x+6)\\4, factor(n)[, 2]));",
+			"(PARI) for(n=1, 100, print1(direuler(p=2, n, (1 + X^2 - X^4)/((1 - X)^2*(1 + X^2)))[n], \", \")) \\\\ _Vaclav Kotesovec_, Jan 20 2024"
+		],
+		"xref": [
+			"Cf. A004524, A046101, A005117, A252505, A268335, A350390, A325837, A365171, A365174."
+		],
+		"keyword": "nonn,easy,mult",
+		"offset": "1,2",
+		"author": "_Amiram Eldar_, Aug 25 2023",
+		"references": 12,
+		"revision": 18,
+		"time": "2025-04-27T00:45:25-04:00",
+		"created": "2023-08-25T08:39:53-04:00"
+	},
+	{
+		"number": 365680,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,4,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,5,4,4,4,9,2,4,4,8,2,8,2,6,6,4,2,8,3,6,4,6,2,8,4,8,4,4,2,12,2,4,6,6,4,8,2,6,4,8,2,12,2,4,6,6,4,8,2,8,4,4,2,12,4,4",
+		"name": "The number of exponentially squarefree divisors of n.",
+		"comment": [
+			"First differs from A252505 at n = 32.",
+			"The number of divisors of n that are exponentially squarefree numbers (A209061), i.e., numbers having only squarefree exponents in their canonical prime factorization.",
+			"The sum of these divisors is A365682(n) and the largest of them is A365683(n)."
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A365680/b365680.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = A013928(e+1) + 1.",
+			"a(n) \u003c= A000005(n), with equality if and only if n is a biquadratefree number (A046100)."
+		],
+		"mathematica": [
+			"f[p_, e_] := Count[Range[e], _?SquareFreeQ] + 1; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100]"
+		],
+		"program": [
+			"(PARI) s(n) = sum(k=1, n, issquarefree(k)) + 1;",
+			"a(n) = vecprod(apply(x -\u003e s(x), factor(n)[, 2]));"
+		],
+		"xref": [
+			"Cf. A000005, A013928, A046100, A209061, A252505, A365682, A365683.",
+			"Similar sequences: A325837, A353898."
+		],
+		"keyword": "nonn,easy,mult",
+		"offset": "1,2",
+		"author": "_Amiram Eldar_, Sep 15 2023",
+		"references": 12,
+		"revision": 12,
+		"time": "2023-09-16T02:21:29-04:00",
+		"created": "2023-09-16T02:21:29-04:00"
+	},
+	{
+		"number": 399828,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,4,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,6,4,4,4,9,2,4,4,8,2,8,2,6,6,4,2,8,3,6,4,6,2,8,4,8,4,4,2,12,2,4,6,6,4,8,2,6,4,8,2,12,2,4,6,6,4,8,2,8,4,4,2,12,4,4,4,8,2,12",
+		"name": "The number of divisors d of n such that gcud(d, n/d) is squarefree, where gcud is the greatest common unitary divisor.",
+		"comment": [
+			"First differs from A252505, A365173, A365680, A366991, and A390555 at n = 32, and from A399831 at n = 64.",
+			"The sum of these divisors is A399834(n)."
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A399828/b399828.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Vaclav Kotesovec, \u003ca href=\"/A399828/a399828.jpg\"\u003eGraph - the asymptotic ratio (10000 terms)\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = e + 1 for e \u003c= 2, and a(p^e) = e + e mod 2 for e \u003e= 3.",
+			"Dirichlet g.f.: zeta(s) * zeta(2*s) * Product_{p prime} (1 + 1/p^s - 1/p^(4*s) + 1/p^(5*s)).",
+			"From _Vaclav Kotesovec_, Sep 24 2026: (Start)",
+			"Let f(s) = Product_{p prime} 1 - (p^s - 1) / ((p^s + 1) * p^(4*s)).",
+			"Dirichlet g.f.: zeta(s)^2 * f(s).",
+			"Sum_{k=1..n} a(k) ~ f(1) * n * (log(n) + 2*gamma - 1 + f'(1)/f(1)), where",
+			"f(1) = Product_{p prime} 1 - (p-1) / ((p+1) * p^4) = A393891 = 0.9716720018400523904343598356670186989195235143102572014260177765789918...,",
+			"f'(1) = f(1) * Sum_{p prime} 2*(2*p^2-p-2) * log(p) / ((p+1) * (p^5+p^4-p+1)) = f(1) * 0.0710303451985375815625408260793827448370713199680540232653140469823646...",
+			"and gamma is the Euler-Mascheroni constant A001620. (End)"
+		],
+		"mathematica": [
+			"f[p_, e_] := If[e == 2, 3, e + Mod[e, 2]]; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100]"
+		],
+		"program": [
+			"(PARI) a(n) = vecprod(apply(x -\u003e if(x \u003c 3, x+1, x + x%2), factor(n)[, 2]));"
+		],
+		"xref": [
+			"Cf. A005117, A077610, A165430, A225174, A384244.",
+			"Cf. A252505 (analogous with gcd), A399834.",
+			"Cf. A365173, A365680, A366991, A390555.",
+			"Cf. A393891.",
+			"The number of divisors d of n such that gcud(d, n/d) is: A286324 (1), this sequence (squarefree), A399829 (powerful), A399830 (square), A399831 (exponentially odd), A399832 (odd), A399833 (power of 2)."
+		],
+		"keyword": "nonn,mult,easy",
+		"offset": "1,2",
+		"author": "_Amiram Eldar_, Sep 13 2026",
+		"references": 10,
+		"revision": 13,
+		"time": "2026-09-24T03:35:05-04:00",
+		"created": "2026-09-16T22:30:46-04:00"
+	},
+	{
+		"number": 399831,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,4,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,6,4,4,4,9,2,4,4,8,2,8,2,6,6,4,2,8,3,6,4,6,2,8,4,8,4,4,2,12,2,4,6,7,4,8,2,6,4,8,2,12,2,4,6,6,4,8,2,8,4,4,2,12,4,4,4,8,2,12",
+		"name": "The number of divisors d of n such that gcud(d, n/d) is an exponentially odd number (A268335), where gcud is the greatest common unitary divisor.",
+		"comment": [
+			"First differs from A252505, A365173, A365680, A366991, and A390555 at n = 32, and from A399828 at n = 64.",
+			"The sum of these divisors is A399837(n)."
+		],
+		"link": [
+			"Amiram Eldar, \u003ca href=\"/A399831/b399831.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Vaclav Kotesovec, \u003ca href=\"/A399831/a399831.jpg\"\u003eGraph - the asymptotic ratio (10000 terms)\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = e if e is a multiple of 4, and e + 1 otherwise.",
+			"Dirichlet g.f.: zeta(s) * zeta(4*s) * Product_{p prime} (1 + 1/p^s + 1/p^(2*s) + 1/p^(3*s) - 1/p^(4*s) + 1/p^(5*s)).",
+			"From _Vaclav Kotesovec_, Sep 24 2026: (Start)",
+			"Let f(s) = Product_{p prime} 1 - (p^s - 1)/((p^s + 1)*(p^(2*s) + 1)*p^(2*s)).",
+			"Dirichlet g.f.: zeta(s)^2 * f(s).",
+			"Sum_{k=1..n} a(k) ~ f(1) * n * (log(n) + 2*gamma - 1 + f'(1)/f(1)), where",
+			"f(1) = Product_{p prime} 1 - (p - 1)/((p + 1)*(p^2 + 1)*p^2) = A393897 = 0.9764597623531743379601646228536240762385503022192694203739709649602...,",
+			"f'(1) = f(1) * Sum_{p prime} 2*(2*p^4-p^3-p^2-p-1) * log(p) / ((p^3+p^2+p+1)*(p^5+p^4+p^3+p^2-p+1)) = f(1) * 0.0544312341864715711355958510727299091323871314764971664711166455171...",
+			"and gamma is the Euler-Mascheroni constant A001620. (End)"
+		],
+		"mathematica": [
+			"f[p_, e_] := If[Mod[e, 4] == 0, e, e + 1]; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100]"
+		],
+		"program": [
+			"(PARI) a(n) = vecprod(apply(x -\u003e if(x % 4 == 0, x, x+1), factor(n)[, 2]));"
+		],
+		"xref": [
+			"Cf. A268335, A077610, A165430, A225174, A384244.",
+			"Cf. A365173 (analogous with gcd), A399837.",
+			"Cf. A252505, A365173, A365680, A366991, A390555.",
+			"Cf. A393897.",
+			"The number of divisors d of n such that gcud(d, n/d) is: A286324 (1), A399828 (squarefree), A399829 (powerful), A399830 (square), this sequence (exponentially odd), A399832 (odd), A399833 (power of 2)."
+		],
+		"keyword": "nonn,mult,easy",
+		"offset": "1,2",
+		"author": "_Amiram Eldar_, Sep 13 2026",
+		"references": 10,
+		"revision": 11,
+		"time": "2026-09-24T03:43:46-04:00",
+		"created": "2026-09-16T22:45:24-04:00"
+	},
+	{
+		"number": 66800,
+		"data": "1,1,2,2,3,2,4,2,4,3,4,2,6,4,3,3,5,4,6,3,4,4,4,2,6,6,6,4,6,3,8,4,4,5,6,4,9,6,6,3,8,4,8,4,6,4,4,3,8,6,5,6,6,6,6,4,6,6,4,3,12,8,4,5,6,4,8,5,4,6,8,4,12,9,6,6,8,6,8,3,8,8,4,4,5,8,6,4,8,6,6,4,8,4,9,4,12,8,8,6,9,5,8",
+		"name": "Number of different eventual period lengths for power sequences mod n; i.e., number of different period lengths of repeating digits of 1/n in different bases.",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A066800/b066800.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Florian Luca and Carl Pomerance, \u003ca href=\"https://math.dartmouth.edu/~carlp/PDF/luca030206.pdf\"\u003eOn the average number of divisors of the Euler function\u003c/a\u003e, Publicationes Mathematicae Debrecen, Vol. 70, No. 1-2 (2007), pp. 125-148."
+		],
+		"formula": [
+			"Number of divisors of reduced totient function: a(n) = A000005(A002322(n)).",
+			"Sum_{k=1..n} a(k) ~ n * exp(c(n) * (log(n)/log(log(n)))(1/2) * (1 + O(log(log(log(n)))/log(log(n))))), where c(n) is a number in the interval (1/7, 2*sqrt(2))*exp(-gamma/2) and gamma is A001620 (Luca and Pomerance, 2007). - _Amiram Eldar_, Oct 29 2022"
+		],
+		"example": [
+			"Modulo 5, powers of 1,6,11 etc. are 1,1,1,1,1,1,...; of 2,7,12 etc. are 1,2,4,3,1,2,4,3,...; of 3,8,13 etc. are 1,3,4,2,1,3,4,2,...; of 4,9,14 etc. are 1,4,1,4,1,4,...; of 5,10,15 etc. are 1,0,0,0,0,... So the eventual period lengths are 1,4,4,2,1 giving three distinct lengths, so a(5)=3."
+		],
+		"maple": [
+			"A066800 := proc(n)",
+			"    numtheory[tau](numtheory[lambda](n)) ;",
+			"end proc:",
+			"seq(A066800(n),n=1..100) ; # _R. J. Mathar_, Oct 01 2017"
+		],
+		"mathematica": [
+			"Array[DivisorSigma[0, CarmichaelLambda@ #] \u0026, 103] (* _Michael De Vlieger_, Jul 16 2017 *)"
+		],
+		"program": [
+			"(PARI)",
+			"A002322(n) = lcm(znstar(n)[2]); \\\\ This function from _Charles R Greathouse IV_, Aug 04 2012",
+			"A066800(n) = numdiv(A002322(n)); \\\\ _Antti Karttunen_, Jul 16 2017"
+		],
+		"xref": [
+			"This is the number of different values of rows of the square array A066799.",
+			"Cf. also A206941.",
+			"Cf. A000005, A001620, A002322."
+		],
+		"keyword": "nonn",
+		"offset": "1,3",
+		"author": "_Henry Bottomley_, Dec 20 2001",
+		"ext": [
+			"More terms from _David Wasserman_, Nov 14 2002"
+		],
+		"references": 8,
+		"revision": 22,
+		"time": "2022-10-29T04:51:23-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 74848,
+		"data": "1,2,2,3,2,4,2,4,3,4,2,6,2,4,4,2,2,6,2,6,4,4,2,8,3,4,4,6,2,8,2,4,4,4,4,9,2,4,4,8,2,8,2,6,6,4,2,4,3,6,4,6,2,8,4,8,4,4,2,12,2,4,6,6,4,8,2,6,4,8,2,12,2,4,6,6,4,8,2,4,2,4,2,12,4,4,4,8,2,12,4,6,4,4,4,8,2,6,6,9,2,8,2,8,8",
+		"name": "Number of 4-infinitary divisors of n.",
+		"comment": [
+			"If n = Product p(i)^r(i) and d = Product p(i)^s(i), each s(i) has a digit a\u003c=b in its 4-ary expansion everywhere that the corresponding r(i) has a digit b, then d is a 4-infinitary-divisor of n."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A074848/b074848.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative: If e = sum d_k 4^k, then a(p^e) = prod (d_k+1). - _Christian G. Bower_, May 19 2005",
+			"a(1) = 1; for n \u003e 1, a(n) = A268444(A067029(n)) * a(A028234(n)). [After _Christian G. Bower's 2005 formula.] - _Antti Karttunen_, May 28 2017"
+		],
+		"example": [
+			"2^4*3 is a 4-infinitary-divisor of 2^5*3^2 because 2^4*3 = 2^10*3^1 and 2^5*3^2 = 2^11*3^2 in 4-ary expanded power. All corresponding digits satisfy the condition. 1\u003c=1, 0\u003c=1, 1\u003c=2."
+		],
+		"maple": [
+			"A074848 := proc(n) if n= 1 then 1; else ifa := ifactors(n)[2] ; a := 1; for f in ifa do e := convert(op(2,f),base,4) ; a := a*mul(d+1,d=e) ; end do: end if; end proc:",
+			"seq(A074848(n),n=1..70) ; # _R. J. Mathar_, Feb 08 2011"
+		],
+		"mathematica": [
+			"f[p_, e_] := Times @@ (IntegerDigits[e, 4] + 1); a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100]  (* _Amiram Eldar_, Sep 09 2020 *)"
+		],
+		"program": [
+			"(PARI)",
+			"A268444(n) = { my(m=1, d); while(n, d = (n%4); m *= (1+d); n = (n-d)/4); m; };",
+			"A074848(n) = factorback(apply(e -\u003e A268444(e), factorint(n)[, 2])) \\\\ (After A037445) - _Antti Karttunen_, May 28 2017",
+			"(Scheme) (definec (A074848 n) (if (= 1 n) n (* (A268444 (A067029 n)) (A074848 (A028234 n))))) ;; _Antti Karttunen_, May 28 2017",
+			"(Python)",
+			"from math import prod",
+			"from sympy import factorint",
+			"from gmpy2 import digits",
+			"def A268444(n):",
+			"    s = digits(n,4)",
+			"    return prod((int(d)+1)**s.count(d) for d in '123')",
+			"def A074848(n): return prod(A268444(e) for e in factorint(n).values()) # _Chai Wah Wu_, Apr 24 2025"
+		],
+		"xref": [
+			"Cf. A037445, A038148, A074847, A268444."
+		],
+		"keyword": "nonn,mult",
+		"offset": "1,2",
+		"author": "_Yasutoshi Kohmoto_, Sep 10 2002",
+		"ext": [
+			"More terms from _Antti Karttunen_, May 28 2017",
+			"Name shortened by _Amiram Eldar_, Sep 09 2020"
+		],
+		"references": 8,
+		"revision": 31,
+		"time": "2025-04-25T12:41:08-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	}
+]

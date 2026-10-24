@@ -1,0 +1,820 @@
+[
+	{
+		"number": 40,
+		"id": "M0652 N0241",
+		"data": "2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271",
+		"name": "The prime numbers.",
+		"comment": [
+			"See A065091 for comments, formulas etc. concerning only odd primes. For all information concerning prime powers, see A000961. For contributions concerning \"almost primes\" see A002808.",
+			"A number p is prime if (and only if) it is greater than 1 and has no positive divisors except 1 and p.",
+			"A natural number is prime if and only if it has exactly two (positive) divisors.",
+			"A prime has exactly one proper positive divisor, 1.",
+			"The paper by Kaoru Motose starts as follows: \"Let q be a prime divisor of a Mersenne number 2^p-1 where p is prime. Then p is the order of 2 (mod q). Thus p is a divisor of q - 1 and q \u003e p. This shows that there exist infinitely many prime numbers.\" - Pieter Moree, Oct 14 2004",
+			"1 is not a prime, for if the primes included 1, then the factorization of a natural number n into a product of primes would not be unique, since n = n*1.",
+			"Prime(n) and pi(n) are inverse functions: A000720(a(n)) = n and a(n) is the least number m such that a(A000720(m)) = a(n). a(A000720(n)) = n if (and only if) n is prime.",
+			"Second sequence ever computed by electronic computer, on EDSAC, May 09 1949 (see Renwick link). - _Russ Cox_, Apr 20 2006",
+			"Every prime p \u003e 3 is a linear combination of previous primes prime(n) with nonzero coefficients c(n) and |c(n)| \u003c prime(n). - _Amarnath Murthy_, _Franklin T. Adams-Watters_ and _Joshua Zucker_, May 17 2006; clarified by _Chayim Lowen_, Jul 17 2015",
+			"The Greek transliteration of 'Prime Number' is 'Protos Arithmos'. - _Daniel Forgues_, May 08 2009 [Edited by _Petros Hadjicostas_, Nov 18 2019]",
+			"A number n is prime if and only if it is different from zero and different from a unit and each multiple of n decomposes into factors such that n divides at least one of the factors. This applies equally to the integers (where a prime has exactly four divisors (the definition of divisors is relaxed such that they can be negative)) and the positive integers (where a prime has exactly two distinct divisors). - _Peter Luschny_, Oct 09 2012",
+			"Motivated by his conjecture on representations of integers by alternating sums of consecutive primes, for any positive integer n, Zhi-Wei Sun conjectured that the polynomial P_n(x) = Sum_{k=0..n} a(k+1)*x^k is irreducible over the field of rational numbers with the Galois group S_n, and moreover P_n(x) is irreducible mod a(m) for some m \u003c= n(n+1)/2. It seems that no known criterion on irreducibility of polynomials implies this conjecture. - _Zhi-Wei Sun_, Mar 23 2013",
+			"Questions on a(2n) and Ramanujan primes are in A233739. - _Jonathan Sondow_, Dec 16 2013",
+			"From _Hieronymus Fischer_, Apr 02 2014: (Start)",
+			"Natural numbers such that there is exactly one base b such that the base-b alternate digital sum is 0 (see A239707).",
+			"Equivalently: Numbers p \u003e 1 such that b = p-1 is the only base \u003e= 1 for which the base-b alternate digital sum is 0.",
+			"Equivalently: Numbers p \u003e 1 such that the base-b alternate digital sum is \u003c\u003e 0 for all bases 1 \u003c= b \u003c p-1. (End)",
+			"An integer n \u003e 1 is a prime if and only if it is not the sum of positive integers in arithmetic progression with common difference 2. - _Jean-Christophe Hervé_, Jun 01 2014",
+			"Conjecture: Numbers having prime factors \u003c= prime(n+1) are {k|k^f(n) mod primorial(n)=1}, where f(n) = lcm(prime(i)-1, i=1..n) = A058254(n) and primorial(n) = A002110(n). For example, numbers with no prime divisor \u003c= prime(7) = 17 are {k|k^60 mod 30030=1}. - _Gary Detlefs_, Jun 07 2014",
+			"Cramer conjecture prime(n+1) - prime(n) \u003c C log^2 prime(n) is equivalent to the inequality (log prime(n+1)/log prime(n))^n \u003c e^C, as n tend to infinity, where C is an absolute constant. - _Thomas Ordowski_, Oct 06 2014",
+			"I conjecture that for any positive rational number r there are finitely many primes q_1,...,q_k such that r = Sum_{j=1..k} 1/(q_j-1). For example, 2 = 1/(2-1) + 1/(3-1) + 1/(5-1) + 1/(7-1) + 1/(13-1) with 2, 3, 5, 7 and 13 all prime, 1/7 = 1/(13-1) + 1/(29-1) + 1/(43-1) with 13, 29 and 43 all prime, and 5/7 = 1/(3-1) + 1/(7-1) + 1/(31-1) + 1/(71-1) with 3, 7, 31 and 71 all prime. - _Zhi-Wei Sun_, Sep 09 2015",
+			"I also conjecture that for any positive rational number r there are finitely many primes p_1,...,p_k such that r = Sum_{j=1..k} 1/(p_j+1). For example, 1 = 1/(2+1) + 1/(3+1) + 1/(5+1) + 1/(7+1) + 1/(11+1) + 1/(23+1) with 2, 3, 5, 7, 11 and 23 all prime, and 10/11 = 1/(2+1) + 1/(3+1) + 1/(5+1) + 1/(7+1) + 1/(43+1) + 1/(131+1) + 1/(263+1) with 2, 3, 5, 7, 43, 131 and 263 all prime. - _Zhi-Wei Sun_, Sep 13 2015",
+			"Numbers k such that ((k-2)!!)^2 == +-1 (mod k). - _Thomas Ordowski_, Aug 27 2016",
+			"Does not satisfy Benford's law [Diaconis, 1977; Cohen-Katz, 1984; Berger-Hill, 2017]. - _N. J. A. Sloane_, Feb 07 2017",
+			"Prime numbers are the integer roots of 1 - sin(Pi*Gamma(s)/s)/sin(Pi/s). - _Peter Luschny_, Feb 23 2018",
+			"Conjecture: log log a(n+1) - log log a(n) \u003c 1/n. - _Thomas Ordowski_, Feb 17 2023",
+			"A nonsquare odd positive integer k is prime if and only if Sum_{j=1..(k-1)/2} (floor(sqrt(k+j^2)) - floor(sqrt(k+j^2-1))) = 1. - _Rayhan Ahmed_, Mar 24 2026",
+			"An integer n is prime if and only if A002322(n) = n - 1. - _Rayhan Ahmed_, May 19 2026"
+		],
+		"reference": [
+			"M. Aigner and G. M. Ziegler, Proofs from The Book, Springer-Verlag, Berlin, 2nd. ed., 2001; see p. 3.",
+			"T. M. Apostol, Introduction to Analytic Number Theory, Springer-Verlag, 1976, page 2.",
+			"E. Bach and Jeffrey Shallit, Algorithmic Number Theory, I, Chaps. 8, 9.",
+			"D. M. Bressoud, Factorization and Primality Testing, Springer-Verlag NY 1989.",
+			"M. Cipolla, \"La determinazione asintotica dell'n-mo numero primo.\", Rend. d. R. Acc. di sc. fis. e mat. di Napoli, s. 3, VIII (1902), pp. 132-166.",
+			"John H. Conway and Richard K. Guy, The Book of Numbers, New York: Springer-Verlag, 1996. See pp. 127-149.",
+			"R. Crandall and C. Pomerance, Prime Numbers: A Computational Perspective, Springer, NY, 2001; see p. 1.",
+			"Harold Davenport, The Higher Arithmetic, Cambridge University Press, 8th ed., 2008, pp. 8-9.",
+			"Martin Davis, \"Algorithms, Equations, and Logic\", pp. 4-15 of S. Barry Cooper and Andrew Hodges, Eds., \"The Once and Future Turing: Computing the World\", Cambridge 2016.",
+			"J.-P. Delahaye, Merveilleux nombres premiers, Pour la Science-Belin Paris, 2000.",
+			"J.-P. Delahaye, Savoir si un nombre est premier: facile, Pour La Science, 303(1) 2003, pp. 98-102.",
+			"M. Dietzfelbinger, Primality Testing in Polynomial Time, Springer NY 2004.",
+			"William Dunham, Journey Through Genius, Wiley, 1990, Chapter 3, pp. 61-83.",
+			"M. du Sautoy, The Music of the Primes, Fourth Estate / HarperCollins, 2003; see p. 5.",
+			"J. Elie, \"L'algorithme AKS\", in 'Quadrature', No. 60, pp. 22-32, 2006 EDP-sciences, Les Ulis (France);",
+			"W. \u0026 F. Ellison, Prime Numbers, Hermann Paris 1985",
+			"T. Estermann, Introduction to Modern Prime Number Theory, Camb. Univ. Press, 1969.",
+			"J. M. Gandhi, Formulae for the nth prime. Proc. Washington State Univ. Conf. on Number Theory, 96-106. Wash. St. Univ., Pullman, Wash., 1971.",
+			"Jan Gullberg, Mathematics from the Birth of Numbers, W. W. Norton \u0026 Co., NY \u0026 London, 1997, §3.2 Prime Numbers, pp. 77-78.",
+			"R. K. Guy, Unsolved Problems Number Theory, Section A.",
+			"G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers. 3rd ed., Oxford Univ. Press, 1954, p. 2.",
+			"Stephen Hawking, God Created the Integers: The Mathematical Breakthroughs That Changed History, Running Press, 2007. See p. 4.",
+			"Peter Hilton and Jean Pedersen, A Mathematical Tapestry: Demonstrating the Beautiful Unity of Mathematics, Cambridge University Press, 2010, pp. (260-264).",
+			"H. D. Huskey, Derrick Henry Lehmer [1905-1991]. IEEE Ann. Hist. Comput. 17 (1995), no. 2, 64-68. Math. Rev. 96b:01035, cf. http://www.ams.org/mathscinet-getitem?mr=1336709",
+			"M. N. Huxley, The Distribution of Prime Numbers, Oxford Univ. Press, 1972.",
+			"A. E. Ingham, The distribution of prime numbers, Cambridge, 1932.",
+			"D. S. Jandu, Prime Numbers And Factorization, Infinite Bandwidth Publishing, N. Hollywood CA 2007.",
+			"Konrad Knopp, Theory and application of infinite series, Blackie \u0026 Son Limited, London and Glasgow, 1954. See p. 14.",
+			"E. Landau, Handbuch der Lehre von der Verteilung der Primzahlen, Chelsea, NY, 1974.",
+			"D. H. Lehmer, The sieve problem for all-purpose computers. Math. Tables and Other Aids to Computation, Math. Tables and Other Aids to Computation, 7, (1953). 6-14. Math. Rev. 14:691e",
+			"D. N. Lehmer, \"List of Prime Numbers from 1 to 10,006,721\", Carnegie Institute, Washington, D.C. 1909.",
+			"W. J. LeVeque, Topics in Number Theory. Addison-Wesley, Reading, MA, 2 vols., 1956, Vol. 1, Chap. 6.",
+			"H. Lifchitz, Table des nombres premiers de 0 à 20 millions (Tomes I \u0026 II), Albert Blanchard, Paris 1971.",
+			"R. F. Lukes, C. D. Patterson and H. C. Williams, Numerical sieving devices: their history and some applications. Nieuw Arch. Wisk. (4) 13 (1995), no. 1, 113-139. Math. Rev. 96m:11082, cf http://www.ams.org/mathscinet-getitem?mr=96m:11082",
+			"Hans Rademacher and Otto Toeplitz, The Enjoyment of Mathematics, Princeton Science Library, 1994. See pp. 9-13.",
+			"Paulo Ribenboim, The New Book of Prime Number Records, Springer-Verlag NY 1995.",
+			"Paulo Ribenboim, The Little Book of Bigger Primes, Springer-Verlag NY 2004.",
+			"H. Riesel, Prime Numbers and Computer Methods for Factorization, Birkhäuser Boston, Cambridge MA 1994.",
+			"B. Rittaud, \"31415879. Ce nombre est-il premier?\" ['Is this number prime?'], La Recherche, Vol. 361, pp. 70-73, Feb 15 2003, Paris.",
+			"D. Shanks, Solved and Unsolved Problems in Number Theory, 2nd. ed., Chelsea, 1978, Chap. 1.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, pages 107-119.",
+			"J. V. Uspensky and M. A. Heaslet, Elementary Number Theory, McGraw-Hill, NY, 1939, Chapter IV, pp. 68-104.",
+			"D. Wells, Prime Numbers: The Most Mysterious Figures In Math, J. Wiley NY 2005.",
+			"H. C. Williams and Jeffrey Shallit, Factoring integers before computers. Mathematics of Computation 1943-1993: a half-century of computational mathematics (Vancouver, BC, 1993), 481-531, Proc. Sympos. Appl. Math., 48, AMS, Providence, RI, 1994. Math. Rev. 95m:11143"
+		],
+		"link": [
+			"N. J. A. Sloane, \u003ca href=\"/A000040/b000040.txt\"\u003eTable of n, prime(n) for n = 1..10000\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"/A000040/a000040.txt\"\u003eTable of n, prime(n) for n = 1..100000\u003c/a\u003e",
+			"M. Agrawal, N. Kayal \u0026 N. Saxena, \u003ca href=\"http://annals.math.princeton.edu/2004/160-2/p12\"\u003ePRIMES is in P\u003c/a\u003e, Annals of Maths., 160:2 (2004), pp. 781-793. [\u003ca href=\"https://www.cse.iitk.ac.in/users/manindra/algebra/primality_v6.pdf\"\u003ealternative link\u003c/a\u003e]",
+			"M. Agrawal, \u003ca href=\"http://www.cse.iitk.ac.in/users/manindra/presentations/GodelTalk.pdf \"\u003eA Short History of \"PRIMES is in P\"\u003c/a\u003e",
+			"P. Alfeld, \u003ca href=\"http://www.math.utah.edu/~alfeld/math/prime.html\"\u003eNotes and Literature on Prime Numbers\u003c/a\u003e",
+			"J. W. Andrushkiw, R. I. Andrushkiw and C. E. Corzatt, \u003ca href=\"https://www.jstor.org/stable/2689456\"\u003eRepresentations of Positive Integers as Sums of Arithmetic Progressions\u003c/a\u003e, Mathematics Magazine, Vol. 49, No. 5 (Nov., 1976), pp. 245-248.",
+			"Anonymous, \u003ca href=\"http://www.mathematical.com/primelist1to100kk.html\"\u003ePrime Number Master Index (for primes up to 2*10^7)\u003c/a\u003e",
+			"Anonymous, \u003ca href=\"http://everything2.net/index.pl?node_id=74889\u0026amp;displaytype=printable\u0026amp;lastnode_id=74889\"\u003eprime number\u003c/a\u003e",
+			"Juan Arias de Reyna and Jeremy Toulisse, \u003ca href=\"https://arxiv.org/abs/1203.5413\"\u003eThe n-th prime asymptotically\u003c/a\u003e, arxiv:1203.5413 [math.NT], 2012.",
+			"Christian Axler, \u003ca href=\"https://arxiv.org/abs/1706.03651\"\u003eNew estimates for the n-th prime number\u003c/a\u003e, arXiv:1706.03651 [math.NT], 2017.",
+			"P. T. Bateman \u0026 H. G. Diamond, \u003ca href=\"https://www.jstor.org/stable/2974443\"\u003eA Hundred Years of Prime Numbers\u003c/a\u003e, Amer. Math. Month., Vol. 103 (9), Nov. 1996, pp. 729-741.",
+			"A. Berger and T. P. Hill, \u003ca href=\"http://www.ams.org/publications/journals/notices/201702/rnoti-p132.pdf\"\u003eWhat is Benford's Law?\u003c/a\u003e, Notices, Amer. Math. Soc., 64: 2 (2017), 132-134.",
+			"E. R. Berlekamp, \u003ca href=\"/A257113/a257113.pdf\"\u003eA contribution to mathematical psychometrics\u003c/a\u003e, Unpublished Bell Labs Memorandum, Feb 08 1968 [Annotated scanned copy]",
+			"D. J. Bernstein, \u003ca href=\"http://cr.yp.to/papers/aks.pdf\"\u003eProving Primality After Agrawal-Kayal-Saxena\u003c/a\u003e",
+			"D. J. Bernstein, \u003ca href=\"http://cr.yp.to/primetests.html\"\u003eDistinguishing prime numbers from composite numbers\u003c/a\u003e",
+			"P. Berrizbeitia, \u003ca href=\"http://arXiv.org/abs/math.NT/0211334\"\u003eSharpening \"Primes is in P\" for a large family of numbers\u003c/a\u003e, arXiv:math/0211334 [math.NT], 2002.",
+			"A. Booker, \u003ca href=\"https://t5k.org/nthprime\"\u003eThe Nth Prime Page\u003c/a\u003e",
+			"F. Bornemann, \u003ca href=\"http://www.ams.org/notices/200305/fea-bornemann.pdf\"\u003ePRIMES Is in P: A Breakthrough for \"Everyman\"\u003c/a\u003e, Notices, Amer. Math. Soc., 50: 5 (2003), 545-552.",
+			"A. Bowyer, \u003ca href=\"https://web.archive.org/web/20050214155643/http://www.bath.ac.uk/~ensab/Primes/\"\u003eFormulae for Primes\u003c/a\u003e",
+			"B. M. Bredikhin, \u003ca href=\"http://eom.springer.de/P/p074530.htm\"\u003ePrime number\u003c/a\u003e",
+			"R. P. Brent, \u003ca href=\"http://wwwmaths.anu.edu.au/~brent/pub/pub120.html\"\u003ePrimality testing and integer factorization\u003c/a\u003e",
+			"J. Britton, \u003ca href=\"http://britton.disted.camosun.bc.ca/jbprimelist.htm\"\u003ePrime Number List\u003c/a\u003e [Dead link]",
+			"D. Butler, \u003ca href=\"https://web.archive.org/web/20191118082053/http://www.tsm-resources.com/alists/prim.html\"\u003eThe first 2000 Prime Numbers\u003c/a\u003e",
+			"C. K. Caldwell, \u003ca href=\"https://t5k.org/\"\u003eThe Prime Pages\u003c/a\u003e: \u003ca href=\"https://t5k.org/glossary/page.php?sort=TablesOfPrimes\"\u003eTables of primes\u003c/a\u003e; \u003ca href=\"https://t5k.org/lists/small/\"\u003eLists of small primes\u003c/a\u003e (from the first 1000 primes to all 50,000,000 primes up to 982,451,653.)",
+			"C. K. Caldwell, \u003ca href=\"https://t5k.org/curios/includes/file.php?file=primetest.html\"\u003eA Primality Test\u003c/a\u003e",
+			"C. K. Caldwell and Y. Xiong, \u003ca href=\"https://arxiv.org/abs/1209.2007\"\u003eWhat is the smallest prime?\u003c/a\u003e, J. Integer Seq. 15 (2012), no. 9, Article 12.9.7 and arXiv:1209.2007 [math.HO], 2012.",
+			"Chris K. Caldwell, Angela Reddick, Yeng Xiong and Wilfrid Keller, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL15/Caldwell2/cald6.html\"\u003eThe History of the Primality of One: A Selection of Sources\u003c/a\u003e, Journal of Integer Sequences, Vol. 15 (2012), #12.9.8.",
+			"Ernesto Cesàro, \u003ca href=\"https://gallica.bnf.fr/ark:/12148/bpt6k30752/f848.item\"\u003eSur une formule empirique de M. Pervouchine\u003c/a\u003e, Comptes rendus hebdomadaires des séances de l'Académie des sciences (in French), 119 (1894), 848-849.",
+			"M. Chamness, \u003ca href=\"http://www.alumni.caltech.edu/~chamness/prime.html\"\u003ePrime number generator (Applet)\u003c/a\u003e",
+			"Daniel I. A. Cohen and Talbot M. Katz, \u003ca href=\"https://doi.org/10.1016/0022-314X(84)90061-1\"\u003ePrime numbers and the first digit phenomenon\u003c/a\u003e, J. Number Theory 18 (1984), 261-268.",
+			"P. Cox, \u003ca href=\"http://members.cox.net/mathmistakes/primes.htm\"\u003ePrimes is in P\u003c/a\u003e",
+			"P. J. Davis \u0026 R. Hersh, The Mathematical Experience, \u003ca href=\"http://www.fortunecity.com/emachines/e11/86/mathex5.html\"\u003eThe Prime Number Theorem\u003c/a\u003e",
+			"J.-M. De Koninck, \u003ca href=\"https://web.archive.org/web/20230530182042/https://www.jeanmariedekoninck.mat.ulaval.ca/fileadmin/jmdk/Documents/Conferences/NP_college_stanislas_2013.pdf\"\u003eLes nombres premiers: mystères et consolation\u003c/a\u003e.",
+			"J.-M. De Koninck, \u003ca href=\"https://web.archive.org/web/20180909073006/http://campmath.uqam.ca/2005/nbPremMysEnj.pdf\"\u003eNombres premiers: mystères et enjeux\u003c/a\u003e.",
+			"J.-P. Delahaye, \u003ca href=\"https://web.archive.org/web/20160317231940/http://www.cnrs.fr/Cnrspresse/math2000/html/math10.htm\"\u003eFormules et nombres premiers\u003c/a\u003e.",
+			"Persi Diaconis, \u003ca href=\"https://doi.org/10.1214/aop/1176995891\"\u003eThe distribution of leading digits and uniform distribution mod 1\u003c/a\u003e, Ann. Probability, 5, 1977, 72--81.",
+			"U. Dudley, \u003ca href=\"https://www.jstor.org/stable/2690261\"\u003eFormulas for primes\u003c/a\u003e, Math. Mag., 56 (1983), 17-22.",
+			"Pierre Dusart, \u003ca href=\"http://www.unilim.fr/laco/theses/1998/T1998_01.pdf\"\u003eAutour de la fonction qui compte le nombre de nombres premiers\u003c/a\u003e, Thèse, Université de Limoges, France, (1998).",
+			"Pierre Dusart, \u003ca href=\"https://doi.org/10.1090/S0025-5718-99-01037-6\"\u003eThe k-th prime is greater than k(ln k + ln ln k-1) for k\u003e=2\u003c/a\u003e, Mathematics of Computation 68: (1999), 411-415.",
+			"J. Elie, \u003ca href=\"http://www.trigofacile.com/maths/curiosite/primarite/aks/pdf/algorithme-aks.pdf\"\u003eL'algorithme AKS ou Les nombres premiers sont de classe P\u003c/a\u003e",
+			"Seymour B. Elk, \u003ca href=\"https://doi.org/10.1021/ci00020a031\"\u003ePrime Number Assignment to a Hexagonal Tessellation of a Plane That Generates Canonical Names for Peri-Condensed Polybenzenes\u003c/a\u003e, J. Chem. Inf. Comput. Sci., vol. 34 (1994), pp. 942-946.",
+			"David Eppstein, \u003ca href=\"https://arxiv.org/abs/1804.07396\"\u003eMaking Change in 2048\u003c/a\u003e, arXiv:1804.07396 [cs.DM], 2018.",
+			"Leonhard Euler, \u003ca href=\"https://arxiv.org/abs/math/0501118\"\u003eObservations on a theorem of Fermat and others on looking at prime numbers\u003c/a\u003e, arXiv:math/0501118 [math.HO], 2005-2008.",
+			"W. Fendt, \u003ca href=\"https://www.walter-fendt.de/html5/men/primenumbers_en.htm\"\u003eTable of Primes from 1 to 1000000000000\u003c/a\u003e",
+			"P. Flajolet, S. Gerhold and B. Salvy, \u003ca href=\"https://arxiv.org/abs/math/0501379\"\u003eOn the non-holonomic character of logarithms, powers and the n-th prime function\u003c/a\u003e, arXiv:math/0501379 [math.CO], 2005.",
+			"J. Flamant, \u003ca href=\"http://jocelyn.smoofy.net/np/cache/index.html\"\u003ePrimes up to one million\u003c/a\u003e",
+			"K. Ford, Expositions of the \u003ca href=\"http://www.math.uiuc.edu/~ford\"\u003ePRIMES is in P\u003c/a\u003e theorem.",
+			"H. Furstenberg, \u003ca href=\"https://www.jstor.org/stable/2307043\"\u003eOn the Infinitude of Primes\u003c/a\u003e, The American Mathematical Monthly, Vol. 62, No. 5 (May, 1955), p. 353 (1 page).",
+			"L. \u0026 Y. Gallot, \u003ca href=\"http://yves.gallot.pagesperso-orange.fr/primes/chrrcds.html\"\u003eThe Chronology of Prime Number Records\u003c/a\u003e",
+			"Paul Garrett, \u003ca href=\"http://www.math.umn.edu/~garrett/crypto/overheads01.pdf\"\u003eBig Primes, Factoring Big Integers\u003c/a\u003e",
+			"Paul Garrett, \u003ca href=\"https://web.archive.org/web/20081223090743/http://math.umn.edu:80/~garrett/js/naive_prim_test.html\"\u003eNaive Primality Test\u003c/a\u003e",
+			"Paul Garrett, \u003ca href=\"https://web.archive.org/web/20090212210118/http://math.umn.edu:80/~garrett/js/list_pr.html\"\u003eListing Primes\u003c/a\u003e",
+			"N. Gast, \u003ca href=\"http://web.archive.org/web/20070412005510/http://www.eleves.ens.fr/home/gast/misc/GastCrypto.pdf\"\u003ePRIMES is in P: Manindra Agrawal, Neeraj Kayal and Nitin Saxena\u003c/a\u003e (in French)",
+			"D. A. Goldston, S. W. Graham, J. Pintz and C. Y. Yildirim, \u003ca href=\"http://arXiv.org/abs/math.NT/0506067\"\u003eSmall gaps between primes and almost primes\u003c/a\u003e, arXiv:math/0506067 [math.NT], 2005.",
+			"S. W. Golomb, \u003ca href=\"https://www.jstor.org/stable/2319567\"\u003eA Direct Interpretation of Gandhi's Formula\u003c/a\u003e, Mathematics Magazine, Vol. 81, No. 7 (Aug. - Sep., 1974), pp. 752-754.",
+			"A. Granville, \u003ca href=\"http://www.ams.org/bull/2005-42-01/S0273-0979-04-01037-7/home.html\"\u003eIt is easy to determine whether a given integer is prime\u003c/a\u003e [\u003ca href=\"http://math.stanford.edu/~brubaker/granville.pdf\"\u003ealternate link\u003c/a\u003e]",
+			"G. Hartl Watters, \u003ca href=\"https://veggiebucket.ams3.digitaloceanspaces.com/numbers/veggiePrimes_2T.txt.xz\"\u003eAll prime numbers below 2 trillion\u003c/a\u003e (compressed `.txt.xz` file). \u003ca href=\"https://veggiebucket.ams3.digitaloceanspaces.com/numbers/veggiePrimes_2T.txt.xz.sha512\"\u003eSHA-512 checksum\u003c/a\u003e.",
+			"P. Hartmann, \u003ca href=\"http://www.beweise.mathematic.de/\"\u003ePrime number proofs\u003c/a\u003e (in German) [broken link]",
+			"Haskell Wiki, \u003ca href=\"http://www.haskell.org/haskellwiki/Prime_numbers\"\u003ePrime Numbers\u003c/a\u003e",
+			"ICON Project, \u003ca href=\"http://www.cs.arizona.edu/icon/oddsends/primes.htm\"\u003eList of first 50000 primes grouped within ten columns\u003c/a\u003e",
+			"James P. Jones, Daihachiro Sato, Hideo Wada and Douglas Wiens, \u003ca href=\"https://www.maa.org/sites/default/files/pdf/upload_library/22/Ford/JonesSatoWadaWiens.pdf\"\u003eDiophantine representation of the set of prime numbers\u003c/a\u003e, The American Mathematical Monthly 83, no. 6 (1976): 449-464. DOI: 10.2307/2318339.",
+			"Neeraj Kayal and Nitin Saxena, \u003ca href=\"https://www.ias.ac.in/describe/article/reso/007/11/0077-0079\"\u003eA polynomial time algorithm to test if a number is a prime or not\u003c/a\u003e, Resonance 11-2002.",
+			"E. Landau, Handbuch der Lehre von der Verteilung der Primzahlen, \u003ca href=\"http://name.umdl.umich.edu/ABV2766.0001.001\"\u003evol. 1\u003c/a\u003e and \u003ca href=\"http://name.umdl.umich.edu/ABV2766.0002.001\"\u003evol. 2\u003c/a\u003e, Leipzig, Berlin, B. G. Teubner, 1909.",
+			"W. Liang \u0026 H. Yan, \u003ca href=\"https://arxiv.org/abs/math/0603450\"\u003ePseudo Random test of prime numbers\u003c/a\u003e, arXiv:math/0603450 [math.NT], 2006.",
+			"J. Malkevitch, \u003ca href=\"http://www.ams.org/featurecolumn/archive/primes1.html\"\u003ePrimes\u003c/a\u003e",
+			"Mathworld Headline News, \u003ca href=\"https://mathworld.wolfram.com/news/2002-08-07/primetest/\"\u003ePrimality Testing is Easy\u003c/a\u003e.",
+			"K. Matthews, \u003ca href=\"http://www.numbertheory.org/php/prime_generator.html\"\u003eGenerating prime numbers\u003c/a\u003e",
+			"Y. Motohashi, \u003ca href=\"http://arXiv.org/abs/math.HO/0512143\"\u003ePrime numbers-your gems\u003c/a\u003e, arXiv:math/0512143 [math.HO], 2005.",
+			"Kaoru Motose, \u003ca href=\"http://www.math.okayama-u.ac.jp/mjou/mjou1-46/mjou_pdf/mjou_37/mjou_37_027.pdf\"\u003eOn values of cyclotomic polynomials. II\u003c/a\u003e, Math. J. Okayama Univ. 37 (1995), 27-36.",
+			"J. Moyer, \u003ca href=\"http://www.rsok.com/~jrm/printprimes.html\"\u003eSome Prime Numbers\u003c/a\u003e",
+			"C. W. Neville, \u003ca href=\"http://arXiv.org/abs/math.NT/0210282\"\u003eNew Results on Primes from an Old Proof of Euler's\u003c/a\u003e, arXiv:math/0210282 [math.NT], 2002-2003.",
+			"L. C. Noll, \u003ca href=\"http://www.isthe.com/chongo/tech/math/prime/\"\u003ePrime numbers, Mersenne Primes, Perfect Numbers, etc.\u003c/a\u003e",
+			"M. A. Nyblom and C. Evans, \u003ca href=\"http://ajc.maths.uq.edu.au/pdf/28/ajc_v28_p149.pdf\"\u003eOn the enumeration of partitions with summands in arithmetic progression\u003c/a\u003e, Australasian Journal of Combinatorics, Vol. 28 (2003), pp. 149-159.",
+			"J. J. O'Connor and E. F. Robertson, \u003ca href=\"https://mathshistory.st-andrews.ac.uk/HistTopics/Prime_numbers/\"\u003ePrime Numbers\u003c/a\u003e, MacTutor.",
+			"M. E. O'Neill, \u003ca href=\"http://www.cs.hmc.edu/~oneill/papers/Sieve-JFP.pdf\"\u003eThe Genuine Sieve of Eratosthenes\u003c/a\u003e, J. of Functional Programming, Vol 19 Issue 1, Jan 2009, p. 95ff, CUP NY",
+			"M. Ogihara and S. Radziszowski, \u003ca href=\"http://www.cs.rit.edu/~spr/PUBL/primes.pdf\"\u003eAgrawal-Kayal-Saxena Algorithm for Testing Primality in Polynomial Time\u003c/a\u003e",
+			"P. Papaphilippou, \u003ca href=\"http://www.philippos.info/unit_c/primeg/\"\u003ePlotter of prime numbers frequency graph (flash object)\u003c/a\u003e [From Philippos Papaphilippou (philippos(AT)safe-mail.net), Jun 02 2010]",
+			"J. M. Parganin, \u003ca href=\"http://noe-education.org/D11102.php\"\u003ePrimes less than 50000\u003c/a\u003e",
+			"Matthew Parker, \u003ca href=\"https://oeis.org/A000040/a000040_1B.7z\"\u003eThe first billion primes (7-Zip compressed file)\u003c/a\u003e [a large file]",
+			"Ed Pegg, Jr., \u003ca href=\"http://www.mathpuzzle.com/MAA/07-Sequence%20Pictures/mathgames_12_08_03.html\"\u003eSequence Pictures\u003c/a\u003e, Math Games column, Dec 08 2003. [\u003ca href=\"/A000043/a000043_2.pdf\"\u003eCached copy, with permission (pdf only)\u003c/a\u003e]",
+			"I. Peterson, \u003ca href=\"http://www.fortunecity.com/emachines/e11/86/tourist2b.html\"\u003ePrime Pursuits\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/4.jpg\"\u003eIllustration of initial terms\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com\"\u003eSobre el patrón de los números primos\u003c/a\u003e, and from Jason Davies, \u003ca href=\"https://www.jasondavies.com/primos\"\u003eAn interactive companion (for primes 2..997)\u003c/a\u003e",
+			"Popular Computing (Calabasas, CA), \u003ca href=\"/A003309/a003309.pdf\"\u003eSieves: Problem 43\u003c/a\u003e, Vol. 2 (No. 13, Apr 1974), pp. 6-7. [Annotated and scanned copy]",
+			"Primefan, \u003ca href=\"http://primefan.tripod.com/500Primes1.html\"\u003eThe First 500 Prime Numbers\u003c/a\u003e and \u003ca href=\"http://primefan.tripod.com/PrimeLister.html\"\u003eScript to Calculate Prime Numbers\u003c/a\u003e.",
+			"Project Gutenberg Etext, \u003ca href=\"http://www.gutenberg.org/etext/65\"\u003eFirst 100,000 Prime Numbers\u003c/a\u003e",
+			"C. D. Pruitt, \u003ca href=\"http://www.mathematical.com/mathprimegen.html\"\u003eFormulae for Generating All Prime Numbers\u003c/a\u003e",
+			"R. Ramachandran, Frontline 19 (17) 08-2000, \u003ca href=\"http://www.flonnet.com/fl1917/19171290.htm\"\u003eA Prime Solution\u003c/a\u003e",
+			"W. S. Renwick, \u003ca href=\"http://www.cl.cam.ac.uk/Relics/elog.html\"\u003eEDSAC log\u003c/a\u003e.",
+			"F. Richman, \u003ca href=\"http://math.fau.edu/Richman/primes.htm\"\u003eGenerating primes by the sieve of Eratosthenes\u003c/a\u003e",
+			"Barkley Rosser, \u003ca href=\"https://www.jstor.org/stable/2371291\"\u003eExplicit Bounds for Some Functions of Prime Numbers\u003c/a\u003e, American Journal of Mathematics 63 (1941) 211-232.",
+			"J. Barkley Rosser and Lowell Schoenfeld, \u003ca href=\"http://projecteuclid.org/euclid.ijm/1255631807\"\u003eApproximate formulas for some functions of prime numbers\u003c/a\u003e, Illinois J. Math. Volume 6, Issue 1 (1962), 64-94.",
+			"S. M. Ruiz and J. Sondow, \u003ca href=\"http://arXiv.org/abs/math.NT/0210312\"\u003eFormulas for pi(n) and the n-th prime\u003c/a\u003e, arXiv:math/0210312 [math.NT], 2002-2014.",
+			"S. O. S. Math, \u003ca href=\"http://www.sosmath.com/tables/prime/prime.html\"\u003eFirst 1000 Prime Numbers\u003c/a\u003e",
+			"A. Schulman, \u003ca href=\"http://www.sonic.net/~undoc/java/PrimeCalc.html\"\u003ePrime Number Calculator\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/2301.03149\"\u003e\"A Handbook of Integer Sequences\" Fifty Years Later\u003c/a\u003e, arXiv:2301.03149 [math.NT], 2023, p. 5.",
+			"M. Slone, PlanetMath.Org, \u003ca href=\"https://planetmath.org/primenumbersfirstthousandpositive\"\u003eFirst thousand positive prime numbers\u003c/a\u003e.",
+			"A. Stiglic, \u003ca href=\"http://crypto.cs.mcgill.ca/~stiglic/PRIMES_P_FAQ.html\"\u003eThe PRIMES is in P little FAQ\u003c/a\u003e",
+			"Zhi-Wei Sun, \u003ca href=\"https://doi.org/10.1016/j.jnt.2013.02.003\"\u003eOn functions taking only prime values\u003c/a\u003e, J. Number Theory, 133 (2013), no. 8, 2794-2812.",
+			"Zhi-Wei Sun, \u003ca href=\"http://maths.nju.edu.cn/~zwsun/UnitFraction.pdf\"\u003eA conjecture on unit fractions involving primes\u003c/a\u003e, Preprint 2015.",
+			"J. Teitelbaum, \u003ca href=\"http://www.ams.org/bull/2002-39-03/S0273-0979-02-00947-3/S0273-0979-02-00947-3.pdf\"\u003eReview of \"Prime numbers:A computational perspective\" by R. Crandall \u0026 C. Pomerance\u003c/a\u003e",
+			"J. Thonnard, \u003ca href=\"http://www.proftnj.com/calcprem.htm\"\u003eLes nombres premiers(Primality check; Closest next prime; Factorizer)\u003c/a\u003e",
+			"J. Tramu, \u003ca href=\"http://www.echolalie.org/gbgraph/gb/index.htm\"\u003eMovie of primes scrolling\u003c/a\u003e",
+			"A. Turpel, \u003ca href=\"http://www2.vo.lu/homepages/armand/index.html\"\u003eAesthetics of the Prime Sequence\u003c/a\u003e [broken link ?]",
+			"S. Wagon, \u003ca href=\"http://www.americanscientist.org/bookshelf/pub/prime-time\"\u003ePrime Time: Review of \"Prime Numbers:A Computational Perspective\" by R. Crandall \u0026 C. Pomerance\u003c/a\u003e",
+			"M. R. Watkins, \u003ca href=\"http://www.maths.ex.ac.uk/~mwatkins/zeta/unusual.htm\"\u003eunusual and physical methods for finding prime numbers\u003c/a\u003e",
+			"S. Wedeniwski, \u003ca href=\"http://w210.Ub.uni-tuebingen.de/dbt/volltexte/2001/420/pdf/dissertation.pdf\"\u003ePrimality Tests on Commutator Curves\u003c/a\u003e",
+			"E. Wegrzynowski, \u003ca href=\"https://web.archive.org/web/20160413222527/http://www.lifl.fr/~wegrzyno/FormulPrem/FormulesPremiers23.html\"\u003eLes formules simples qui donnent des nombres premiers en grande quantité\u003c/a\u003e (in French).",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/AlmostPrime.html\"\u003eAlmost Prime\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PrimeNumberTheorem.html\"\u003ePrime Number Theorem\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PrimePower.html\"\u003ePrime Power\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/PrimeZetaFunction.html\"\u003ePrime Zeta Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html\"\u003ePrime-Generating Polynomial\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/PrimeNumber.html\"\u003ePrime Number\u003c/a\u003e, and \u003ca href=\"https://mathworld.wolfram.com/PrimeSpiral.html\"\u003ePrime Spiral\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://www.wikipedia.org/wiki/Prime_number\"\u003ePrime number\u003c/a\u003e and \u003ca href=\"https://www.wikipedia.org/wiki/Prime_number_theorem\"\u003ePrime number theorem\u003c/a\u003e.",
+			"C. P. Willans, \u003ca href=\"https://doi.org/10.2307/3611701\"\u003eOn formulae for the nth prime\u003c/a\u003e, Math. Gazette 48 (1964), 413-415; \u003ca href=\"https://www.jstor.org/stable/3611701\"\u003edoi:10.2307/3611701 available on JSTOR\u003c/a\u003e.",
+			"G. Xiao, Primes server, \u003ca href=\"http://wims.unice.fr/~wims/en_tool~number~primes.html\"\u003eSequential Batches Primes Listing (up to orders not exceeding 10^308)\u003c/a\u003e",
+			"G. Xiao, \u003ca href=\"http://wims.unice.fr/wims/en_tool~number~calcnum.en.html\"\u003eNumerical Calculator\u003c/a\u003e. To display p(n) for n up to 41561, operate on \"prime(n)\".",
+			"\u003ca href=\"/A000040/a000040_1.html\"\u003eAdditional (less important) items -- comments, formulas, references, links, programs, etc. -- related to the prime numbers, A000040. [HTML version]\u003c/a\u003e - \u003ca href=\"/A000040/a000040_2.txt\"\u003e[Plain text (TXT) version]\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Be#Benford\"\u003eIndex entries for sequences related to Benford's law\u003c/a\u003e"
+		],
+		"formula": [
+			"The prime number theorem is the statement that a(n) ~ n * log n as n -\u003e infinity (Hardy and Wright, page 10).",
+			"For n \u003e= 2, n*(log n + log log n - 3/2) \u003c a(n); for n \u003e= 20, a(n) \u003c n*(log n + log log n - 1/2). [Rosser and Schoenfeld]",
+			"For all n, a(n) \u003e n log n. [Rosser]",
+			"n log(n) + n (log log n - 1) \u003c a(n) \u003c n log n + n log log n for n \u003e= 6. [Dusart, quoted in the Wikipedia article]",
+			"a(n) = n log n + n log log n + (n/log n)*(log log n - log n - 2) + O( n (log log n)^2/ (log n)^2). [Cipolla, see also Cesàro or the \"Prime number theorem\" Wikipedia article for more terms in the expansion]",
+			"a(n) = 2 + Sum_{k = 2..floor(2n*log(n)+2)} (1-floor(pi(k)/n)), for n \u003e 1, where the formula for pi(k) is given in A000720 (Ruiz and Sondow 2002). - _Jonathan Sondow_, Mar 06 2004",
+			"I conjecture that Sum_{i\u003e=1} (1/(prime(i)*log(prime(i)))) = Pi/2 = 1.570796327...; Sum_{i=1..100000} (1/(prime(i)*log(prime(i)))) = 1.565585514... It converges very slowly. - _Miklos Kristof_, Feb 12 2007",
+			"The last conjecture has been discussed by the math.research newsgroup recently. The sum, which is greater than Pi/2, is shown in sequence A137245. - _T. D. Noe_, Jan 13 2009",
+			"A000005(a(n)) = 2; A002033(a(n+1)) = 1. - _Juri-Stepan Gerasimov_, Oct 17 2009",
+			"A001222(a(n)) = 1. - _Juri-Stepan Gerasimov_, Nov 10 2009",
+			"From _Gary Detlefs_, Sep 10 2010 [Corrected by _Ali Ramadhan_, Oct 19 2026]: (Start)",
+			"Conjecture [true, follows from Wilson's theorem. - _Rayhan Ahmed_, May 21 2026]:",
+			"This is the list {n| n! mod n^2 = n(n-1), n \u003e 1}.",
+			"This is also the list {n| n!*h(n) mod n = n-1, n \u003e 1}, where h(n) = Sum_{k=1..n} 1/k. (End)",
+			"For n = 1..15, a(n) = p + abs(p-3/2) + 1/2, where p = m + int((m-3)/2), and m = n + int((n-2)/8) + int((n-4)/8). - _Timothy Hopper_, Oct 23 2010",
+			"a(2n) \u003c= A104272(n) - 2 for n \u003e 1, and a(2n) ~ A104272(n) as n -\u003e infinity. - _Jonathan Sondow_, Dec 16 2013",
+			"Satisfies a(n) = 2*n + Sum_{k=1..(a(n)-1)} cot(k*Pi/a(n))*sin(2*k*n^a(n)*Pi/a(n)). - _Ilya Gutkovskiy_, Jun 29 2016",
+			"Sum_{n\u003e=1} 1/a(n)^s = P(s), where P(s) is the prime zeta function. - _Eric W. Weisstein_, Nov 08 2016",
+			"a(n) = floor(1 - log(-1/2 + Sum_{ d | A002110(n-1) } mu(d)/(2^d-1))/log(2)) where mu(d) = A008683(d) [Ghandi, 1971] (see Ribenboim). Golomb gave a proof in 1974: Give each positive integer a probability of W(n) = 1/2^n, then the probability M(d) of the integer multiple of number d equals 1/(2^d-1). Suppose Q = a(1)*a(2)*...*a(n-1) = A002110(n-1), then the probability of random integers that are mutually prime with Q is Sum_{ d | Q } mu(d)*M(d) = Sum_{ d | Q } mu(d)/(2^d-1) = Sum_{ gcd(m, Q) = 1 } W(m) = 1/2 + 1/2^a(n) + 1/2^a(n+1) + 1/2^a(n+2) + ... So ((Sum_{ d | Q } mu(d)/(2^d-1)) - 1/2)*2^a(n) = 1 + x(n), which means that a(n) is the only integer so that 1 \u003c ((Sum_{ d | Q } mu(d)/(2^d-1)) - 1/2)*2^a(n) \u003c 2. - _Jinyuan Wang_, Apr 08 2019",
+			"Conjecture: n * (log(n)+log(log(n))-1+((log(log(n))-A)/log(n))) is asymptotic to a(n) if and only if A=2. - _Alain Rocchelli_, Feb 12 2025",
+			"From _Stefano Spezia_, Apr 13 2025: (Start)",
+			"a(n) = 1 + Sum_{m=1..2^n} floor(floor(n/Sum_{j=1..m} A080339(j))^(1/n)) [Willans, 1964].",
+			"a(n) = 1 + Sum_{m=1..2^n} floor(floor(n/(1 + A000720(m)))^(1/n)) [Willans, 1964]. (End)",
+			"a(n) \u003c 2^(2^n) = A001146(n) (see Ingham at p. 2). - _Stefano Spezia_, Feb 18 2026"
+		],
+		"example": [
+			"From _David A. Corneth_, Oct 22 2024: (Start)",
+			"7 is a prime number as it has exactly two divisors, 1 and 7.",
+			"8 is not a prime number as it does not have exactly two divisors (it has 1, 2, 4 and 8 as divisors though it is sufficient to find one other divisor than 1 and 8)",
+			"55 is not a prime number as it does not have exactly two divisors. One other divisor than 1 and 55 is 5.",
+			"59 is a prime number as it has exactly two divisors; 1 and 59. (End)"
+		],
+		"maple": [
+			"A000040 := n-\u003eithprime(n); [ seq(ithprime(i),i=1..100) ];",
+			"# For illustration purposes only:",
+			"isPrime := s -\u003e is(1 = sin(Pi*GAMMA(s)/s)/sin(Pi/s)):",
+			"select(isPrime, [$2..100]); # _Peter Luschny_, Feb 23 2018"
+		],
+		"mathematica": [
+			"Prime[Range[60]]"
+		],
+		"program": [
+			"(Magma) [n : n in [2..500] | IsPrime(n)];",
+			"(Magma) a := func\u003c n | NthPrime(n) \u003e;",
+			"(PARI) {a(n) = if( n\u003c1, 0, prime(n))};",
+			"(PARI) /* The following functions provide asymptotic approximations, one based on the asymptotic formula cited above (slight overestimate for n \u003e 10^8), the other one based on pi(x) ~ li(x) = Ei(log(x)) (slight underestimate): */",
+			"prime1(n)=n*(log(n)+log(log(n))-1+(log(log(n))-2)/log(n)-((log(log(n))-6)*log(log(n))+11)/log(n)^2/2)",
+			"prime2(n)=solve(X=n*log(n)/2,2*n*log(n),real(eint1(-log(X)))+n)",
+			"\\\\ _M. F. Hasler_, Oct 21 2013",
+			"(PARI) forprime(p=2, 10^3, print1(p, \", \")) \\\\ _Felix Fröhlich_, Jun 30 2014",
+			"(PARI) primes(10^5) \\\\ _Altug Alkan_, Mar 26 2018",
+			"(SageMath) a = sloane.A000040",
+			"a.list(58)  # _Jaap Spies_, 2007",
+			"(SageMath) prime_range(1, 300)  # _Zerinvary Lajos_, May 27 2009",
+			"(Maxima) A000040(n) := block(",
+			"if n = 1 then return(2),",
+			"return( next_prime(A000040(n-1)))",
+			")$ /* recursive, to be replaced if possible - _R. J. Mathar_, Feb 27 2012 */",
+			"(Haskell) -- See also Haskell Wiki Link.",
+			"import Data.List (genericIndex)",
+			"a000040 n = genericIndex a000040_list (n - 1)",
+			"a000040_list = base ++ larger where",
+			"base = [2,3,5,7,11,13,17]",
+			"larger = p : filter prime more",
+			"prime n = all ((\u003e 0) . mod n) $ takeWhile (\\x -\u003e x*x \u003c= n) larger",
+			"_ : p : more = roll $ makeWheels base",
+			"roll (Wheel n rs) = [n * k + r | k \u003c- [0..], r \u003c- rs]",
+			"makeWheels = foldl nextSize (Wheel 1 [1])",
+			"nextSize (Wheel size bs) p = Wheel (size * p)",
+			"[r | k \u003c- [0..p-1], b \u003c- bs, let r = size*k+b, mod r p \u003e 0]",
+			"data Wheel = Wheel Integer [Integer]",
+			"-- _Reinhard Zumkeller_, Apr 07 2014",
+			"(GAP)",
+			"A000040:=Filtered([1..10^5],IsPrime); # _Muniru A Asiru_, Sep 04 2017",
+			"(Python)",
+			"from sympy import primerange",
+			"print(list(primerange(2, 272))) # _Michael S. Branicky_, Apr 30 2022"
+		],
+		"xref": [
+			"For is_prime and next_prime, see A010051 and A151800.",
+			"Cf. A000720 (\"pi\"), A001223 (differences between primes), A002476, A002808, A003627, A006879, A006880, A008578, A080339, A233588.",
+			"Cf. primes in lexicographic order: A210757, A210758, A210759, A210760, A210761.",
+			"Cf. A003558, A179480 (relating to the Quasi-order theorem of Hilton and Pedersen).",
+			"Boustrophedon transforms: A000747, A000732, A230953.",
+			"a(2n) = A104272(n) - A233739(n).",
+			"Related sequences:",
+			"Primes (p) and composites (c): A002808, A000720, A065855.",
+			"Primes between p(n) and 2*p(n): A063124, A070046; between c(n) and 2*c(n): A376761; between n and 2*n: A035250, A060715, A077463, A108954.",
+			"Composites between p(n) and 2*p(n): A246514; between c(n) and 2*c(n): A376760; between n and 2*n: A075084, A307912, A307989, A376759."
+		],
+		"keyword": "core,nonn,nice,easy,changed",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 12038,
+		"revision": 1423,
+		"time": "2026-10-20T21:07:30-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 8578,
+		"data": "1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271",
+		"name": "Prime numbers at the beginning of the 20th century (today 1 is no longer regarded as a prime).",
+		"comment": [
+			"1 together with the primes; also called the noncomposite numbers.",
+			"Also largest sequence of nonnegative integers with the property that the product of 2 or more elements with different indices is never a square. - Ulrich Schimke (ulrschimke(AT)aol.com), Dec 12 2001 [Comment corrected by _Farideh Firoozbakht_, Aug 03 2014]",
+			"Numbers k whose largest divisor \u003c= sqrt(k) equals 1. (See also A161344, A161345, A161424.) - _Omar E. Pol_, Jul 05 2009",
+			"Numbers k such that d(k) \u003c= 2. - _Juri-Stepan Gerasimov_, Oct 17 2009",
+			"Also first column of array in A163280. Also first row of array in A163990. - _Omar E. Pol_, Oct 24 2009",
+			"Possible values of A136548(m) in increasing order, where A136548(m) = the largest numbers h such that A000203(h) \u003c= k (k = 1,2,3,...), where A000203(h) = sum of divisors of h. - _Jaroslav Krizek_, Mar 01 2010",
+			"Where record values of A022404 occur: A086332(n)=A022404(a(n)). - _Reinhard Zumkeller_, Jun 21 2010",
+			"Positive integers that have no divisors other than 1 and itself (the old definition of prime numbers). - _Omar E. Pol_, Aug 10 2012",
+			"Conjecture: the sequence contains exactly those k such that sigma(k) \u003e k*BigOmega(k). - _Irina Gerasimova_, Jun 08 2013",
+			"Note on the Gerasimova conjecture: all terms in the sequence obviously satisfy the inequality, because sigma(p) = 1+p and BigOmega(p) = 1 for primes p, so 1+p \u003e p*1. For composites, the (opposite) inequality is heuristically correct at least up to k \u003c= 4400000. The general proof requires to show that BigOmega(k) is an upper limit of the abundancy sigma(k)/k for composite k. This proof is easy for semiprimes k=p1*p2 in general, where sigma(k)=1+p1+p2+p1*p2 and BigOmega(k)=2 and p1, p2 \u003c= 2. - _R. J. Mathar_, Jun 12 2013",
+			"Numbers k such that phi(k) + sigma(k) = 2k. - _Farideh Firoozbakht_, Aug 03 2014",
+			"isA008578(n) \u003c=\u003e k is prime to n for all k in {1,2,...,n-1}. - _Peter Luschny_, Jun 05 2017",
+			"In 1751 Leonhard Euler wrote: \"Having so established this sign S to indicate the sum of the divisors of the number in front of which it is placed, it is clear that, if p indicates a prime number, the value of Sp will be 1 + p, except for the case where p = 1, because then we have S1 = 1, and not S1 = 1 + 1. From this we see that we must exclude unity from the sequence of prime numbers, so that unity, being the start of whole numbers, it is neither prime nor composite.\" - _Omar E. Pol_, Oct 12 2021",
+			"a(1) = 1; for n \u003e= 2, a(n) is the least unused number that is coprime to all previous terms. - _Jianing Song_, May 28 2022",
+			"A number p is preprime if p = a*b ==\u003e a = 1 or b = 1. This sequence lists the preprimes in the commutative monoid IN \\ {0}. - _Peter Luschny_, Aug 26 2022"
+		],
+		"reference": [
+			"M. Abramowitz and I. A. Stegun, eds., Handbook of Mathematical Functions, National Bureau of Standards Applied Math. Series 55, 1964 (and various reprintings), p. 870.",
+			"Albert H. Beiler, Recreations in the theory of numbers, New York, Dover, (2nd ed.) 1966. See Table 84 at pp. 214-217.",
+			"G. Chrystal, Algebra: An Elementary Textbook. Chelsea Publishing Company, 7th edition, (1964), chap. III.7, p. 38.",
+			"G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers. 3rd ed., Oxford Univ. Press, 1954, p. 11.",
+			"H. D. Huskey, Derrick Henry Lehmer [1905-1991]. IEEE Ann. Hist. Comput. 17 (1995), no. 2, 64-68. Math. Rev. 96b:01035",
+			"D. H. Lehmer, The sieve problem for all-purpose computers. Math. Tables and Other Aids to Computation, Math. Tables and Other Aids to Computation, 7, (1953). 6-14. Math. Rev. 14:691e",
+			"D. N. Lehmer, \"List of Prime Numbers from 1 to 10,006,721\", Carnegie Institute, Washington, D.C. 1909.",
+			"R. F. Lukes, C. D. Patterson and H. C. Williams, Numerical sieving devices: their history and some applications. Nieuw Arch. Wisk. (4) 13 (1995), no. 1, 113-139. Math. Rev. 96m:11082",
+			"H. C. Williams and J. O. Shallit, Factoring integers before computers. Mathematics of Computation 1943-1993: a half-century of computational mathematics (Vancouver, BC, 1993), 481-531, Proc. Sympos. Appl. Math., 48, AMS, Providence, RI, 1994. Math. Rev. 95m:11143"
+		],
+		"link": [
+			"Charles R Greathouse IV, \u003ca href=\"/A008578/b008578.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"http://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972",
+			"Chris K. Caldwell, Angela Reddick, Yeng Xiong, and Wilfrid Keller, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL15/Caldwell2/cald6.html\"\u003eThe History of the Primality of One: A Selection of Sources\u003c/a\u003e, (a dynamic survey), Journal of Integer Sequences, Vol. 15 (2012), #12.9.8.",
+			"C. K. Caldwell and Y. Xiong, \u003ca href=\"https://arxiv.org/abs/1209.2007\"\u003eWhat is the smallest prime?\u003c/a\u003e, arXiv preprint arXiv:1209.2007 [math.HO], 2012, and \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL15/Caldwell1/cald5.html\"\u003eJ. Int. Seq. 15 (2012) #12.9.6\u003c/a\u003e",
+			"Leonhard Euler, \u003ca href=\"http://eulerarchive.maa.org/backup/E175.html\"\u003eDécouverte d’une loi tout extraordinaire des nombres, par rapport à la somme de leurs diviseurs\u003c/a\u003e, in Bibliothèque impartiale, 3, 1751, pp. 10-31. Reprinted in Opera Postuma, 1, 1862, p.76-84. Number 175 in the Eneström index.",
+			"G. P. Michon, \u003ca href=\"http://www.numericana.com/answer/numbers.htm#one\"\u003eIs 1 a prime number?\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv07.jpg\"\u003eIllustration of initial terms\u003c/a\u003e",
+			"Omar E. Pol, \u003ca href=\"http://www.polprimos.com/imagenespub/poldiv06.jpg\"\u003eIllustration of initial terms of A008578, A161344, A161345, A161424\u003c/a\u003e",
+			"PrimeFan, \u003ca href=\"http://primefan.tripod.com/Prime1ProCon.html\"\u003eArguments for and against the primality of 1\u003c/a\u003e",
+			"A. Reddick and Y. Xiong, \u003ca href=\"http://math.furman.edu/~mwoodard/fuejum/content/2012/paper1_2012.pdf\"\u003eThe search for one as a prime number: from ancient Greece to modern times\u003c/a\u003e, Electronic Journal of Undergraduate Mathematics, Volume 16, 1 - 13, 2012. - From _N. J. A. Sloane_, Feb 03 2013",
+			"J. Todd, \u003ca href=\"https://www.jstor.org/stable/2001950\"\u003eReview of Lehmer's tables, Mathematical Tables and Other Aids to Computation, Vol. 11, No. 60, (1957)\u003c/a\u003e (on JSTOR.org).",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Complete_sequence\"\u003e\"Complete\" sequence\u003c/a\u003e. [Wikipedia calls a sequence \"complete\" (sic) if every positive integer is a sum of distinct terms. This name is extremely misleading and should be avoided. - _N. J. A. Sloane_, May 20 2023]",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Dirichlet_convolution\"\u003eDirichlet convolution\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A000040(n-1).",
+			"m is in the sequence iff sigma(m) + phi(m) = A065387(m) = 2m. - _Farideh Firoozbakht_, Jan 27 2005",
+			"a(n) = A158611(n+1) for n \u003e= 1. - _Jaroslav Krizek_, Jun 19 2009",
+			"In the following formulas (based on emails from _Jaroslav Krizek_ and _R. J. Mathar_), the star denotes a Dirichlet convolution between two sequences, and \"This\" is A008578.",
+			"This = A030014 * A008683. (Dirichlet convolution using offset 1 with A030014)",
+			"This = A030013 * A000012. (Dirichlet convolution using offset 1 with A030013)",
+			"This = A034773 * A007427. (Dirichlet convolution)",
+			"This = A034760 * A023900. (Dirichlet convolution)",
+			"This = A034762 * A046692. (Dirichlet convolution)",
+			"This * A000012 = A030014. (Dirichlet convolution using offset 1 with A030014)",
+			"This * A008683 = A030013. (Dirichlet convolution using offset 1 with A030013)",
+			"This * A000005 = A034773. (Dirichlet convolution)",
+			"This * A000010 = A034760. (Dirichlet convolution)",
+			"This * A000203 = A034762. (Dirichlet convolution)",
+			"A002033(a(n))=1. - _Juri-Stepan Gerasimov_, Sep 27 2009",
+			"a(n) = A181363((2*n-1)*2^k), k \u003e= 0. - _Reinhard Zumkeller_, Oct 16 2010",
+			"a(n) = A001747(n)/2. - _Omar E. Pol_, Jan 30 2012",
+			"A060448(a(n)) = 1. - _Reinhard Zumkeller_, Apr 05 2012",
+			"A086971(a(n)) = 0. - _Reinhard Zumkeller_, Dec 14 2012",
+			"Sum_{n\u003e=1} x^a(n) = (Sum_{n\u003e=1} (A002815(n)*x^n))*(1-x)^2. - _L. Edson Jeffery_, Nov 25 2013"
+		],
+		"maple": [
+			"A008578 := n-\u003eif n=1 then 1 else ithprime(n-1); fi :"
+		],
+		"mathematica": [
+			"Join[ {1}, Table[ Prime[n], {n, 1, 60} ] ]",
+			"(* Alternative: *)",
+			"NestList[ NextPrime, 1, 57] (* _Robert G. Wilson v_, Jul 21 2015 *)",
+			"(* Alternative: *)",
+			"oldPrimeQ[n_] := AllTrue[Range[n-1], CoprimeQ[#, n]\u0026];",
+			"Select[Range[271], oldPrimeQ] (* _Jean-François Alcover_, Jun 07 2017, after _Peter Luschny_ *)"
+		],
+		"program": [
+			"(PARI) is(n)=isprime(n)||n==1",
+			"(Magma) [1] cat [n: n in PrimesUpTo(271)];  // _Bruno Berselli_, Mar 05 2011",
+			"(Haskell)",
+			"a008578 n = a008578_list !! (n-1)",
+			"a008578_list = 1 : a000040_list",
+			"-- _Reinhard Zumkeller_, Nov 09 2011",
+			"(SageMath)",
+			"isA008578 = lambda n: all(gcd(k, n) == 1 for k in (1..n-1))",
+			"print([n for n in (1..271) if isA008578(n)]) # _Peter Luschny_, Jun 07 2017",
+			"(GAP)",
+			"A008578:=Concatenation([1],Filtered([1..10^5],IsPrime)); # _Muniru A Asiru_, Sep 07 2017"
+		],
+		"xref": [
+			"The main entry for this sequence is A000040.",
+			"The complement of A002808.",
+			"Cf. A000732 (boustrophedon transform).",
+			"Cf. A000010, A000203.",
+			"Cf. A023626 (self-convolution)."
+		],
+		"keyword": "nonn,easy,nice",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_",
+		"references": 629,
+		"revision": 245,
+		"time": "2026-10-03T11:43:51-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 109611,
+		"data": "2,3,5,7,11,13,17,19,23,29,31,37,41,47,53,59,67,71,83,89,101,107,109,113,127,131,137,139,149,157,167,179,181,191,197,199,211,227,233,239,251,257,263,269,281,293,307,311,317,337,347,353,359,379,389,401,409",
+		"name": "Chen primes: primes p such that p + 2 is either a prime or a semiprime.",
+		"comment": [
+			"43 is the first prime which is not a member (see A102540).",
+			"Contains A001359 = lesser of twin primes.",
+			"A063637 is a subsequence. - _Reinhard Zumkeller_, Mar 22 2010",
+			"In 1966 Chen proved that this sequence is infinite; his proof did not appear until 1973 due to the Cultural Revolution. - _Charles R Greathouse IV_, Jul 12 2016",
+			"Primes p such that p + 2 is a term of A037143. - _Flávio V. Fernandes_, May 08 2021",
+			"Named after the Chinese mathematician Chen Jingrun (1933-1996). - _Amiram Eldar_, Jun 10 2021"
+		],
+		"link": [
+			"R. J. Mathar, \u003ca href=\"/A109611/b109611.txt\"\u003eTable of n, a(n) for n = 1..34076\u003c/a\u003e",
+			"Jing Run Chen, \u003ca href=\"https://doi.org/10.1142/9789814542487_0019\"\u003eOn the representation of a larger even integer as the sum of a prime and the product of at most two primes\u003c/a\u003e, Sci. Sinica 16 (1973), pp. 157-176.",
+			"Ben Green and Terence Tao, \u003ca href=\"http://arXiv.org/abs/math/0405581\"\u003eRestriction theory of the Selberg sieve, with applications\u003c/a\u003e, arXiv:math/0405581 [math.NT], 2004-2005, pp. 5, 14, 18-19, 21.",
+			"Ben Green and Terence Tao, \u003ca href=\"https://doi.org/10.5802/jtnb.538\"\u003eRestriction theory of the Selberg sieve, with applications\u003c/a\u003e, J. Théor. Nombres Bordeaux, Vol. 18, No. 1 (2006), pp. 147-182.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ChensTheorem.html\"\u003eChen's Theorem\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ChenPrime.html\"\u003eChen Prime\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Chen_prime\"\u003eChen prime\u003c/a\u003e.",
+			"Binbin Zhou, \u003ca href=\"https://doi.org/10.4064%2Faa138-4-1\"\u003eThe Chen primes contain arbitrarily long arithmetic progressions\u003c/a\u003e, Acta Arithmetica, Vol. 138 (2009), pp. 301-315."
+		],
+		"formula": [
+			"a(n)+2 = A139690(n).",
+			"Sum_{n\u003e=1} 1/a(n) converges (Zhou, 2009). - _Amiram Eldar_, Jun 10 2021"
+		],
+		"example": [
+			"a(4) = 7 because 7 + 2 = 9 and 9 is a semiprime.",
+			"a(5) = 11 because 11 + 2 = 13, a prime."
+		],
+		"maple": [
+			"A109611 := proc(n)",
+			"    option remember;",
+			"    if n =1 then",
+			"        2;",
+			"    else",
+			"        a := nextprime(procname(n-1)) ;",
+			"        while true do",
+			"            if isprime(a+2) or numtheory[bigomega](a+2) = 2 then",
+			"                return a;",
+			"            end if;",
+			"            a := nextprime(a) ;",
+			"        end do:",
+			"    end if;",
+			"end proc: # _R. J. Mathar_, Apr 26 2013"
+		],
+		"mathematica": [
+			"semiPrimeQ[x_] := TrueQ[Plus @@ Last /@ FactorInteger[ x ] == 2]; Select[Prime[Range[100]], PrimeQ[ # + 2] || semiPrimeQ[ # + 2] \u0026] (* _Alonso del Arte_, Aug 08 2005 *)",
+			"SequencePosition[PrimeOmega[Range[500]], {1, _, 1|2}][[All, 1]] (* _Jean-François Alcover_, Feb 10 2018 *)"
+		],
+		"program": [
+			"(PARI) isA001358(n)= if( bigomega(n)==2, return(1), return(0) );",
+			"isA109611(n)={ if( ! isprime(n), return(0), if( isprime(n+2), return(1), return( isA001358(n+2)) ); ); }",
+			"{ n=1; for(i=1,90000, p=prime(i); if( isA109611(p), print(n,\" \",p); n++; ); ); } \\\\ _R. J. Mathar_, Aug 20 2006",
+			"(PARI) list(lim)=my(v=List([2]),semi=List(),L=lim+2,p=3); forprime(q=3,L\\3, forprime(r=3,min(L\\q,q), listput(semi,q*r))); semi=Set(semi); forprime(q=7,lim, if(setsearch(semi,q+2), listput(v,q))); forprime(q=5,L, if(q-p==2, listput(v,p)); p=q); Set(v) \\\\ _Charles R Greathouse IV_, Aug 25 2017",
+			"(Python)",
+			"from sympy import isprime, primeomega",
+			"def ok(n): return isprime(n) and (primeomega(n+2) \u003c 3)",
+			"print(list(filter(ok, range(1, 410)))) # _Michael S. Branicky_, May 08 2021"
+		],
+		"xref": [
+			"Union of A001359 and A063637.",
+			"Cf. A001358, A112021, A112022, A139689, A269256.",
+			"Cf. A037143."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_Paul Muljadi_, Jul 31 2005",
+		"ext": [
+			"Corrected by _Alonso del Arte_, Aug 08 2005"
+		],
+		"references": 72,
+		"revision": 86,
+		"time": "2026-06-28T15:47:52-04:00",
+		"created": "2005-09-21T03:00:00-04:00"
+	},
+	{
+		"number": 38618,
+		"data": "2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293",
+		"name": "Primes not containing the digit '0'.",
+		"comment": [
+			"Complement of A056709 with respect to primes (A000040). - _Lekraj Beedassy_, Jul 04 2010",
+			"Maynard proves that this sequence is infinite and in particular contains the expected number of elements up to x, on the order of x^(log 9/log 10)/log x. - _Charles R Greathouse IV_, Apr 08 2016"
+		],
+		"link": [
+			"Charles R Greathouse IV, \u003ca href=\"/A038618/b038618.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"René-Louis Clerc, \u003ca href=\"https://zenodo.org/records/19022321\"\u003eNombres premiers primaires et nombres premiers secondaires \u003c/a\u003e, zenodo.19022321, 2026.",
+			"M. F. Hasler, \u003ca href=\"/wiki/Numbers_avoiding_certain_digits\"\u003eNumbers avoiding certain digits\u003c/a\u003e, OEIS Wiki, Jan 12 2020.",
+			"James Maynard, \u003ca href=\"https://arxiv.org/abs/1604.01041\"\u003ePrimes with restricted digits\u003c/a\u003e, arXiv:1604.01041 [math.NT], 2016.",
+			"James Maynard and Brady Haran, \u003ca href=\"https://www.youtube.com/watch?v=eeoBCS7IEqs\"\u003ePrimes without a 7\u003c/a\u003e, Numberphile video (2019).",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/Zerofree.html\"\u003eZerofree\u003c/a\u003e.",
+			"\u003ca href=\"/index/Pri#PrimesWithDigits\"\u003eIndex to entries for primes with digits in a given set\u003c/a\u003e"
+		],
+		"formula": [
+			"Intersection of A052382 (zeroless numbers) and A000040 (primes); A168046(a(n))*A010051(a(n)) = 1. - _Reinhard Zumkeller_, Dec 01 2009",
+			"a(n) ~ n^(log 10/log 9) log n. - _Charles R Greathouse IV_, Aug 03 2023"
+		],
+		"maple": [
+			"remove(t -\u003e member(0,convert(t,base,10)), [seq(ithprime(i),i=1..1000)]); # _Robert Israel_, Apr 01 2026"
+		],
+		"mathematica": [
+			"Select[Prime[Range[70]], DigitCount[#, 10, 0] == 0 \u0026] (* _Vincenzo Librandi_, Aug 09 2011 *)"
+		],
+		"program": [
+			"(Magma) [ p: p in PrimesUpTo(300) | not 0 in Intseq(p) ];  // _Bruno Berselli_, Aug 08 2011",
+			"(PARI) is(n)=if(isprime(n),n=vecsort(eval(Vec(Str(n))),,8);n[1]\u003e0) \\\\ _Charles R Greathouse IV_, Aug 09 2011",
+			"(PARI) lista(nn) = forprime (p=2, nn, if (vecmin(digits(p)), print1(p, \", \"))); \\\\ _Michel Marcus_, Apr 06 2016",
+			"(PARI) next_A038618(n)=until(vecmin(digits(n=nextprime(next_A052382(n)))),);n \\\\ Cf. OEIS Wiki page (LINKS) for other programs. - _M. F. Hasler_, Jan 12 2020",
+			"(Haskell)",
+			"a038618 n = a038618_list !! (n-1)",
+			"a038618_list = filter ((== 1) . a168046) a000040_list",
+			"-- _Reinhard Zumkeller_, Apr 07 2014, Sep 27 2011",
+			"(Python)",
+			"from sympy import primerange",
+			"def aupto(N): return [p for p in primerange(1, N+1) if '0' not in str(p)]",
+			"print(aupto(300)) # _Michael S. Branicky_, Mar 11 2022"
+		],
+		"xref": [
+			"Cf. A010051, A168046, A384793, A384794.",
+			"Subsequence of A000040 (primes), A052382 (zeroless numbers) and A195943.",
+			"Primes having no digit d = 0..9 are this sequence, A038603, A038604, A038611, A038612, A038613, A038614, A038615, A038616, and A038617, respectively."
+		],
+		"keyword": "nonn,easy,base",
+		"offset": "1,1",
+		"author": "Vasiliy Danilov (danilovv(AT)usa.net), Jul 15 1998",
+		"references": 61,
+		"revision": 95,
+		"time": "2026-04-01T14:56:18-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 5180,
+		"id": "M0651",
+		"data": "1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,60,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,168,173,179,181,191,193,197,199,211,223,227,229,233,239,241",
+		"name": "Orders of simple groups.",
+		"comment": [
+			"Officially the group of order 1 is not considered to be simple - see for example Rotman, Group Theory."
+		],
+		"reference": [
+			"J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, ATLAS of Finite Groups. Oxford Univ. Press, 1985 [for best online version see https://oeis.org/wiki/Welcome#Links_to_Other_Sites].",
+			"M. Hall, Jr., A search for simple groups of order less than one million, pp. 137-168 of J. Leech, editor, Computational Problems in Abstract Algebra. Pergamon, Oxford, 1970.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A005180/b005180.txt\"\u003eTable of n, a(n) for n = 1..1000\u003c/a\u003e",
+			"Michael Aschbacher, \u003ca href=\"https://doi.org/10.1090/S0273-0979-97-00703-9\"\u003eReview of \"Classification of the finite simple groups, No. 2\" by D. Gorenstein, R. Lyons, and R. Solomon\u003c/a\u003e, Bull. Amer. Math. Soc. 34 (1997), 39-41.",
+			"Rashid Barket, Enrico Grimaldi, Yacoub Hendi, Edward Hirst, Adam Onus, and Harmeet Singh, \u003ca href=\"https://arxiv.org/abs/2607.12026\"\u003eLearning the Graphical Nature of Symmetries\u003c/a\u003e, arXiv:2607.12026 [stat.ML], 2026. See p. 8.",
+			"Craig Cato, \u003ca href=\"https://doi.org/10.1090/S0025-5718-1977-0430052-X\"\u003eThe orders of the known simple groups as far as one trillion\u003c/a\u003e, Math. Comp. 31 (1977), 574-577.",
+			"Dept. of Pure Math., Univ. Sheffield, \u003ca href=\"https://web.archive.org/web/20040114203153/http://www.shef.ac.uk/~puremath/theorems/simple.html\"\u003eThe Classification of Finite Simple Groups\u003c/a\u003e, 1999.",
+			"Daniel Gorenstein, Richard Lyons, and Ronald Solomon, \u003ca href=\"https://www.ams.org/publications/authors/books/postpub/surv-40\"\u003eThe Classification of the Finite Simple Groups\u003c/a\u003e, AMS Books Online, Providence RI, 1994. (Bookstore \u003ca href=\"https://bookstore.ams.org/surv-40-1\"\u003elink\u003c/a\u003e).",
+			"Daniel Gorenstein, Richard Lyons, and Ronald Solomon, \u003ca href=\"http://www.ams.org/online_bks/surv402\"\u003eThe Classification of the Finite Simple Groups, Number 2\u003c/a\u003e, AMS Books Online, Providence RI, 1996. (Bookstore \u003ca href=\"https://bookstore.ams.org/surv-40-2\"\u003elink\u003c/a\u003e).",
+			"Richard K. Guy and N. J. A. Sloane, \u003ca href=\"/A005180/a005180.pdf\"\u003eCorrespondence\u003c/a\u003e, 1988.",
+			"Ronald Solomon, \u003ca href=\"https://doi.org/10.1090/S0273-0979-01-00909-0\"\u003eA Brief History Of The Classification Of The Finite Simple Groups\u003c/a\u003e, Bull. Amer. Math. Soc. 38 (2001), 315-352.",
+			"\u003ca href=\"/index/Gre#groups\"\u003eIndex entries for sequences related to groups\u003c/a\u003e"
+		],
+		"mathematica": [
+			"(* Recomputation from A001034. *)",
+			"maxOrder = 7789;",
+			"A001034 = Select[Cases[Import[\"https://oeis.org/A001034/b001034.txt\", \"Table\"], {_, _}][[All, 2]], # \u003c= maxOrder\u0026];",
+			"Union[{1}, Prime[Range[PrimePi[maxOrder]]], A001034] (* _Jean-François Alcover_, Aug 19 2019 *)"
+		],
+		"xref": [
+			"Cf. A000001, A001228. Union of {1}, A000040 and A001034."
+		],
+		"keyword": "nonn,nice,easy",
+		"offset": "1,2",
+		"author": "_N. J. A. Sloane_, _R. K. Guy_",
+		"references": 35,
+		"revision": 38,
+		"time": "2026-07-22T01:17:43-04:00",
+		"created": "1991-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 15919,
+		"data": "1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311,313,317,331,337,341,347,349,353,359,367",
+		"name": "Positive integers k such that 2^k == 2 (mod k).",
+		"comment": [
+			"Includes 341 which is first pseudoprime to base 2 and distinguishes sequence from A008578.",
+			"First composite even term is a(14868) = 161038 = A006935(2). - _Max Alekseyev_, Feb 11 2015",
+			"If k is a term, then so is 2^k - 1. - _Max Alekseyev_, Sep 22 2016",
+			"Terms of the form 2^k - 2 correspond to k in A296104. - _Max Alekseyev_, Dec 04 2017",
+			"If 2^k - 1 is a term, then so is k. - _Thomas Ordowski_, Apr 27 2018"
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A015919/b015919.txt\"\u003eTable of n, a(n) for n = 1..20000\u003c/a\u003e"
+		],
+		"formula": [
+			"Equals {1} U A000040 U A001567 U A006935 = A001567 U A006935 U A008578. - _Ray Chandler_, Dec 07 2003; corrected by _Max Alekseyev_, Feb 11 2015"
+		],
+		"mathematica": [
+			"Prepend[ Select[ Range@370, PowerMod[2, #, #] == 2 \u0026], {1, 2}] // Flatten (* _Robert G. Wilson v_, May 16 2018 *)"
+		],
+		"program": [
+			"(PARI) is(n)=Mod(2,n)^n==2 \\\\ _Charles R Greathouse IV_, Mar 11 2014",
+			"(Python)",
+			"def ok(n): return pow(2, n, n) == 2%n",
+			"print([k for k in range(1, 400) if ok(k)]) # _Michael S. Branicky_, Jun 03 2022"
+		],
+		"xref": [
+			"Contains A002997 as a subsequence.",
+			"The odd terms form A176997.",
+			"Cf. A000040, A001567, A008578."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Robert G. Wilson v_",
+		"references": 32,
+		"revision": 52,
+		"time": "2022-06-03T11:06:38-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 158611,
+		"data": "0,1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263",
+		"name": "0, 1 and the primes.",
+		"comment": [
+			"Essentially a duplicate of A008578. - _N. J. A. Sloane_, Mar 27 2009",
+			"Or, nonnegative noncomposite numbers. - _Juri-Stepan Gerasimov_, Nov 22 2009, Dec 12 2009",
+			"Numbers with all divisors in arithmetic progression. - _Charles R Greathouse IV_, Oct 19 2015"
+		],
+		"formula": [
+			"a(n) = A008578(n-1), n \u003e 1."
+		],
+		"mathematica": [
+			"Join[{0, 1}, Table[Prime[n], {n, 400}]] (* _Vladimir Joseph Stephan Orlovsky_, Feb 04 2012 *)"
+		],
+		"program": [
+			"(PARI) a(n)=if(n\u003c3,n-1,prime(n-2)) \\\\ _Charles R Greathouse IV_, Aug 26 2011",
+			"(Magma) [0,1] cat [NthPrime(n): n in [1..100]]; // _Vincenzo Librandi_, Dec 08 2015",
+			"(GAP)",
+			"A158611:=Concatenation([0,1],Filtered([1..10^5],IsPrime)); # _Muniru A Asiru_, Sep 05 2017"
+		],
+		"xref": [
+			"A158611 U A002808 = A141468 U A000040 = A001477. - _Juri-Stepan Gerasimov_, Sep 27 2009",
+			"Cf. A008578."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,3",
+		"author": "_Jaroslav Krizek_, Mar 22 2009",
+		"ext": [
+			"Edited by _R. J. Mathar_, Aug 21 2009",
+			"Further edited by _R. J. Mathar_, _Klaus Brockhaus_ and _N. J. A. Sloane_, Sep 13 2009"
+		],
+		"references": 29,
+		"revision": 38,
+		"time": "2022-09-08T08:45:43-04:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	},
+	{
+		"number": 38614,
+		"data": "2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,271,277,281,283,293,307,311",
+		"name": "Primes not containing the digit '6'.",
+		"comment": [
+			"Subsequence of primes of A052414. - _Michel Marcus_, Feb 22 2015",
+			"Maynard proves that this sequence is infinite and in particular contains the expected number of elements up to x, on the order of x^(log 9/log 10)/log x. - _Charles R Greathouse IV_, Apr 08 2016"
+		],
+		"link": [
+			"Robert Israel, \u003ca href=\"/A038614/b038614.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"M. F. Hasler, \u003ca href=\"/wiki/Numbers_avoiding_certain_digits\"\u003eNumbers avoiding certain digits\u003c/a\u003e OEIS wiki, Jan 12 2020.",
+			"James Maynard, \u003ca href=\"https://arxiv.org/abs/1604.01041\"\u003ePrimes with restricted digits\u003c/a\u003e, arXiv:1604.01041 [math.NT], 2016.",
+			"James Maynard and Brady Haran, \u003ca href=\"https://www.youtube.com/watch?v=eeoBCS7IEqs\"\u003ePrimes without a 7\u003c/a\u003e, Numberphile video (2019).",
+			"\u003ca href=\"/index/Pri#PrimesWithDigits\"\u003eIndex to entries for primes with digits in a given set\u003c/a\u003e"
+		],
+		"formula": [
+			"Intersection of A000040 and A052414. - _M. F. Hasler_, Jan 12 2020",
+			"a(n) ≍ n^(log 10/log 9) log n. - _Charles R Greathouse IV_, Aug 03 2023"
+		],
+		"maple": [
+			"no6:= proc(n) option remember;",
+			"  n mod 10 \u003c\u003e 6 and procname(floor(n/10))",
+			"end proc:",
+			"no6(0):= true:",
+			"select(no6 and isprime, [2,seq(i,i=3..1000,2)]); # _Robert Israel_, Mar 16 2017"
+		],
+		"mathematica": [
+			"Select[Prime[Range[70]], DigitCount[#, 10, 6] == 0 \u0026] (* _Vincenzo Librandi_, Aug 08 2011 *)"
+		],
+		"program": [
+			"(Magma) [ p: p in PrimesUpTo(400) | not 6 in Intseq(p) ]; // _Bruno Berselli_, Aug 08 2011",
+			"(PARI) lista(nn)=forprime(p=2, nn, if (!vecsearch(vecsort(digits(p),,8), 6), print1(p, \", \"));); \\\\ _Michel Marcus_, Feb 22 2015",
+			"(PARI)",
+			"select( {is_A038614(n)=is_A052414(n)\u0026\u0026isprime(n)}, [1..350]) \\\\ see A052414",
+			"(A038614_upto(n)=select( is_A038614, primes([1,n])))(350) \\\\ needs the above",
+			"next_A038614(n)={until(isprime(n), n=next_A052414(nextprime(n+1)-1));n}",
+			"(A038614_vec(n)=vector(n,i,n=next_A038614(if(i\u003e1,n))))(66) \\\\ _M. F. Hasler_, Jan 12 2020"
+		],
+		"xref": [
+			"Intersection of A000040 (primes) and A052414 (numbers with no digit 6).",
+			"Primes having no digit d = 0..9 are A038618, A038603, A038604, A038611, A038612, A038613, this sequence, A038615, A038616, and A038617, respectively."
+		],
+		"keyword": "nonn,easy,base",
+		"offset": "1,1",
+		"author": "Vasiliy Danilov (danilovv(AT)usa.net), Jul 15 1998",
+		"ext": [
+			"Offset corrected by _Arkadiusz Wesolowski_, Aug 07 2011"
+		],
+		"references": 22,
+		"revision": 54,
+		"time": "2025-11-05T15:21:57-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 38612,
+		"data": "2,3,5,7,11,13,17,19,23,29,31,37,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,251,257,263,269,271,277,281,283,293",
+		"name": "Primes not containing the digit '4'.",
+		"comment": [
+			"Subsequence of primes of A052406. - _Michel Marcus_, Feb 22 2015",
+			"Maynard proves that this sequence is infinite and in particular contains the expected number of elements up to x, on the order of x^(log 9/log 10)/log x. - _Charles R Greathouse IV_, Apr 08 2016"
+		],
+		"link": [
+			"Jason Bard, \u003ca href=\"/A038612/b038612.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"M. F. Hasler, \u003ca href=\"/wiki/Numbers_avoiding_certain_digits\"\u003eNumbers avoiding certain digits\u003c/a\u003e OEIS wiki, Jan 12 2020.",
+			"James Maynard, \u003ca href=\"https://arxiv.org/abs/1604.01041\"\u003ePrimes with restricted digits\u003c/a\u003e, arXiv:1604.01041 [math.NT], 2016.",
+			"James Maynard and Brady Haran, \u003ca href=\"https://www.youtube.com/watch?v=eeoBCS7IEqs\"\u003ePrimes without a 7\u003c/a\u003e, Numberphile video (2019).",
+			"\u003ca href=\"/index/Pri#PrimesWithDigits\"\u003eIndex to entries for primes with digits in a given set\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) ≍ n^(log 10/log 9) log n. - _Charles R Greathouse IV_, Aug 03 2023"
+		],
+		"mathematica": [
+			"Select[Prime[Range[70]], DigitCount[#, 10, 4] == 0 \u0026] (* _Vincenzo Librandi_, Aug 08 2011 *)"
+		],
+		"program": [
+			"(Magma) [ p: p in PrimesUpTo(300) | not 4 in Intseq(p) ]; // _Bruno Berselli_, Aug 08 2011",
+			"(PARI) lista(nn)=forprime(p=2, nn, if (!vecsearch(vecsort(digits(p),,8), 4), print1(p, \", \"));); \\\\ _Michel Marcus_, Feb 22 2015",
+			"(PARI) ( {A038612_upto(N)=select( is_A052406, primes([1, N]))} )(444) \\\\ or better:",
+			"next_A038612(n)={until(isprime(n), n=next_A052406(nextprime(n+1)-1)); n}",
+			"( {A038612_vec(n,M=1)=M--;vector(n,i, n=next_A038612(if(i\u003e1, n)))} )(20, 1000)",
+			"\\\\ (See the OEIS wiki page for more.) - _M. F. Hasler_, Jan 12 2020"
+		],
+		"xref": [
+			"Intersection of A000040 (primes) and A052406 (numbers without digit 4).",
+			"Primes having no digit d = 0..9 are A038618, A038603, A038604, A038611, this sequence, A038613, A038614, A038615, A038616, and A038617, respectively."
+		],
+		"keyword": "nonn,easy,base",
+		"offset": "1,1",
+		"author": "Vasiliy Danilov (danilovv(AT)usa.net), Jul 15 1998",
+		"ext": [
+			"Offset corrected by _Arkadiusz Wesolowski_, Aug 07 2011"
+		],
+		"references": 21,
+		"revision": 50,
+		"time": "2025-11-05T15:21:57-05:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 69675,
+		"data": "2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,307,401,409,503,509,601,607,701,709,809,907,1009,2003,3001,4001,4003,4007,5003,5009,6007,7001,8009,9001,9007,10007,10009",
+		"name": "Primes all of whose internal digits (if any) are 0.",
+		"comment": [
+			"Despite their initial density, these primes are rare. The value of a(310) = 9*10^2914 + 7. Beginning with a(54), this is a subsequence of A164968. Indeed, these could be called the \"naughtiest\" primes. - _Harlan J. Brothers_, Aug 17 2015",
+			"There are expected to be infinitely many terms, but growing very rapidly, something like a(n) ~ exp(exp(const * n)). - _Robert Israel_, Aug 17 2015"
+		],
+		"link": [
+			"Charles R Greathouse IV, \u003ca href=\"/A069675/b069675.txt\"\u003eTable of n, a(n) for n = 1..263\u003c/a\u003e",
+			"Makoto Kamada, \u003ca href=\"https://stdkmd.net/nrr/records.htm#k10np1\"\u003ePrime numbers of the form k*10^n+1\u003c/a\u003e",
+			"Seth A. Troisi, \u003ca href=\"/A069675/a069675_1.png\"\u003ePlot of log(log(a(n))) for 1 \u003c= n \u003c= 434\u003c/a\u003e",
+			"Seth A. Troisi, \u003ca href=\"/A069675/a069675.txt\"\u003ea(n) for n = 1 .. 434, a(n) in form \"a * 10 ^ d + b\"\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) \u003e\u003e 10^(n/24). - _Charles R Greathouse IV_, Sep 14 2015"
+		],
+		"example": [
+			"4001 is in the sequence because it is prime and all the internal digits (the digits between 4 and 1) are zero. - _Michael B. Porter_, Aug 11 2016"
+		],
+		"maple": [
+			"A := {}:",
+			"for n to 1000 do",
+			"  p := ithprime(n):",
+			"  d := convert(p, base, 10):",
+			"  s := 0:",
+			"  for m from 2 to nops(d)-1 do",
+			"    s := s+d[m]:",
+			"  end do",
+			"  if s = 0 then",
+			"    A := `union`(A, {p})",
+			"  end if:",
+			"end do:",
+			"A := A",
+			"# _César Eliud Lozada_, Sep 04 2012",
+			"select(isprime, [$1..9, seq(seq(seq(10^d*a+b, b=1..9),a=1..9), d=1..10)]); # _Robert Israel_, Aug 18 2015"
+		],
+		"mathematica": [
+			"Select[Prime[Range[1, 100000]], IntegerLength[#] \u003c 3 || Union@Rest@Most@IntegerDigits[#, 10] == {0} \u0026] (* _Harlan J. Brothers_, Aug 17 2015 *)",
+			"Select[Join[Range[1, 99], Flatten[Table[a*10^d + b, {d, 2, 50}, {a, 1, 9}, {b, 1, 9}]]], PrimeQ[#] \u0026] (* _Seth A. Troisi_, Aug 03 2016 *)"
+		],
+		"program": [
+			"(PARI) go(n)=my(v=List(primes(4)),t); for(d=1,n-1, for(i=1,9, forstep(j=1,9,[2,4,2], if(isprime(t=10^d*i+j), listput(v,t))))); Vec(v) \\\\ _Charles R Greathouse IV_, Sep 14 2015",
+			"(Python)",
+			"from sympy import isprime",
+			"print([2, 3, 5, 7] + list(filter(isprime, (a*10**d+b for d in range(1, 101) for a in range(1, 10) for b in [1, 3, 7, 9])))) # _Michael S. Branicky_, May 08 2021"
+		],
+		"xref": [
+			"Cf. A069676-A069684, A164968."
+		],
+		"keyword": "nonn,base",
+		"offset": "1,1",
+		"author": "_Amarnath Murthy_, Apr 06 2002",
+		"ext": [
+			"Offset corrected and name changed by _Arkadiusz Wesolowski_, Sep 07 2011"
+		],
+		"references": 21,
+		"revision": 82,
+		"time": "2021-07-27T15:47:23-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	}
+]

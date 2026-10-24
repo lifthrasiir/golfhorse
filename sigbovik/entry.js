@@ -1,0 +1,3 @@
+for(w=e=i=2;e=i-e/`a�ڧ~SpEzՔٴmV[}FuIVկTWǫl?LL/ʩ f$"fyj^b%֤Ő5}{%nEY*Yؾ;0R[{֘<SuE5EDr(
+M4*ܠi݂1;XHM٨bz[G @/3Xn{5H۲d0Q{ўs[wO0LCY!N,ښ[0Ţ> y5t:5DWA/+[lm; C-OM8U$n#ૡq=T(H]̯h_7)	P~?5WlDcsȅ}x˶q?pڳ$5CǨKkrIl~t͠X)btRF1-oSɴ=Mɻ+ʛ9+"bxT	ړ;PQ_jH)~:% ;=Z-(S̆׮^1V%U80 ]#Mڒ-N}(k/1AtL'h>i>3˫K"�bʇ-K1ص&{Bn,ԛv2
+v>oC@CƦ>D0YXΎmmWX9P*Zt1NYnOGB捅w'7Pr	MkN1߁Fđ	ZR&IԎQ3M@ų~8(9y}Oauo 7`.charCodeAt(i/2);)w=i++%65?w+e.toString(16)[9]:[console.log(w)]

@@ -1,0 +1,79 @@
+[
+	{
+		"number": 109,
+		"id": "M1469 N0580",
+		"data": "1,1,1,2,5,14,50,233,1249,7595,49566,339722,2406841,17490241,129664753,977526957,7475907149,57896349553,453382272049,3585853662949,28615703421545,230214772514389",
+		"name": "Number of simplicial polyhedra with n vertices; simple planar graphs with n vertices and 3n-6 edges; maximal simple planar graphs with n vertices; planar triangulations with n vertices; triangulations of the sphere with n vertices; 3-connected cubic planar graphs on 2n-4 vertices.",
+		"comment": [
+			"Every planar triangulation on n \u003e= 4 vertices is 3-connected (the connectivity either 3, 4, or 5) and its dual graph is a 3-connected cubic planar graph on 2n-4 vertices. - _Manfred Scheucher_, Mar 17 2023"
+		],
+		"reference": [
+			"G. Brinkmann and Brendan McKay, in preparation. [Looking at http://users.cecs.anu.edu.au/~bdm/publications.html, there are a few papers with Brinkmann that seem relevant, in particular #126 but also #97, 81, 158. Perhaps the right one is 126.]",
+			"M. B. Dillencourt, Polyhedra of small orders and their Hamiltonian properties. Tech. Rep. 92-91, Info. and Comp. Sci. Dept., Univ. Calif. Irvine, 1992.",
+			"C. F. Earl and L. J. March, Architectural applications of graph theory, pp. 327-355 of R. J. Wilson and L. W. Beineke, editors, Applications of Graph Theory. Academic Press, NY, 1979.",
+			"B. Grünbaum, Convex Polytopes. Wiley, NY, 1967, p. 424.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"J. Bokowski and P. Schuchert, \u003ca href=\"https://gdz.sub.uni-goettingen.de/id/PPN362609810_0013\"\u003eEquifacetted 3-spheres as topes of nonpolytopal matroid polytopes\u003c/a\u003e, Discrete Comput. Geom. 13(3-4) (1995), 347-361.",
+			"Rufus Bowen and Stephen Fisk, \u003ca href=\"/A000103/a000103.pdf\"\u003eGeneration of triangulations of the sphere\u003c/a\u003e [Annotated scanned copy]",
+			"Rufus Bowen and Stephen Fisk, \u003ca href=\"https://doi.org/10.1090/S0025-5718-1967-0223277-3\"\u003eGeneration of triangulations of the sphere\u003c/a\u003e, Math. Comp. 21 (1967), 250-252.",
+			"Gunnar Brinkmann and Brendan McKay, \u003ca href=\"https://users.cecs.anu.edu.au/~bdm/plantri/\"\u003eplantri and fullgen\u003c/a\u003e programs for generation of certain types of planar graph.",
+			"Gunnar Brinkmann and Brendan McKay, \u003ca href=\"/A000103/a000103_1.pdf\"\u003eplantri and fullgen\u003c/a\u003e programs for generation of certain types of planar graph [Cached copy, pdf file only, no active links, with permission]",
+			"Suyoung Choi and Mathieu Vallée, \u003ca href=\"https://arxiv.org/abs/2606.29309\"\u003eEnumerating Toric-Colorable Seeds of Picard Number Five via Binary Matroids\u003c/a\u003e, arXiv:2606.29309 [math.CO], 2026. See p. 3.",
+			"CombOS - Combinatorial Object Server, \u003ca href=\"https://combos.org/plantri\"\u003egenerate planar graphs\u003c/a\u003e.",
+			"Aharon Davidson, \u003ca href=\"https://arxiv.org/abs/1907.03090\"\u003eFrom Planck Area to Graph Theory: Topologically Distinct Black Hole Microstates\u003c/a\u003e, arXiv:1907.03090 [gr-qc], 2019.",
+			"M. Deza, M. Dutour and P. W. Fowler, \u003ca href=\"https://doi.org/10.1021/ci049955h\"\u003eZigzags, railroads and knots in fullerenes\u003c/a\u003e, J. Chem. Inf. Comput. Sci. 44 (2004), 1282-1293.",
+			"C. F. Earl and L. J. March, \u003ca href=\"/A005500/a005500_1.pdf\"\u003eArchitectural applications of graph theory\u003c/a\u003e, pp. 327-355 of R. J. Wilson and L. W. Beineke, editors, Applications of Graph Theory. Academic Press, NY, 1979. (Annotated scanned copy)",
+			"P. J. Federico, \u003ca href=\"https://doi.org/10.1016/S0021-9800(69)80050-5\"\u003eEnumeration of polyhedra: the number of 9-hedra\u003c/a\u003e, J. Combin. Theory 7 (1969), 155-161.",
+			"Moritz Firsching, \u003ca href=\"https://doi.org/10.1007/s10107-017-1120-0\"\u003eRealizability and inscribability for simplicial polytopes via nonlinear optimization\u003c/a\u003e, Math. Program. 166(1-2) (A) (2017), 273-295. See Table 1.",
+			"Komei Fukuda, Hiroyuki Miyata, and Sonoko Moriyama, \u003ca href=\"https://arxiv.org/abs/1204.0645\"\u003eComplete Enumeration of Small Realizable Oriented Matroids\u003c/a\u003e. Discrete Comput. Geom. 49(2) (2013), 359-381. MR3017917. Also \u003ca href=\"https://arxiv.org/abs/1204.0645\"\u003earXiv:1204.0645\u003c/a\u003e [math.CO], 2012. - From _N. J. A. Sloane_, Feb 16 2013",
+			"Joseph Geisz, Chris Peterson, and Clayton Shonkwiler, \u003ca href=\"https://arxiv.org/abs/2609.24860\"\u003eTrefoil Probabilities and Polyhedra\u003c/a\u003e, arXiv:2609.24860 [math.GT], 2026. See p. 9.",
+			"Jan Goedgebeur and Patric R. J. Östergård, \u003ca href=\"https://arxiv.org/abs/2105.01363\"\u003eSwitching 3-Edge-Colorings of Cubic Graphs\u003c/a\u003e, arXiv:2105.01363 [math.CO], May 2021. See Table 4.",
+			"Richard K. Guy, \u003ca href=\"/A005347/a005347.pdf\"\u003eThe Second Strong Law of Small Numbers\u003c/a\u003e, Math. Mag. 63(1) (1990), 3-20. [Annotated scanned copy]",
+			"Lee Zheng Han and Chia Vui Leong, \u003ca href=\"https://archive.ymsc.tsinghua.edu.cn/pacm_download/232/8908-A5.The_Walk_of_Maximal_Planar_Graphs.pdf\"\u003eThe Walk of Maximal Planar Graphs\u003c/a\u003e, 2018.",
+			"Jorik Jooken, \u003ca href=\"https://arxiv.org/abs/2508.20825\"\u003eComputer-assisted graph theory: a survey\u003c/a\u003e, arXiv:2508.20825 [math.CO], 2025. See p. 5.",
+			"Paul Jungeblut, \u003ca href=\"https://i11www.iti.kit.edu/_media/teaching/theses/ma-jungeblut-19.pdf\"\u003eEdge Guarding Plane Graphs\u003c/a\u003e, Master Thesis, Karlsruhe Inst. Tech. (Germany, 2019).",
+			"Joshua Lederberg, \u003ca href=\"/A000602/a000602_10.pdf\"\u003eDendral-64, II\u003c/a\u003e, Report to NASA, Dec 1965 [Annotated scanned copy]",
+			"Joshua Lederberg, \u003ca href=\"https://www.jstor.org/stable/2314879\"\u003eHamilton circuits of convex trivalent polyhedra (up to 18 vertices)\u003c/a\u003e, Am. Math. Monthly, 74 (1967), 522-527.",
+			"Joshua Lederberg, \u003ca href=\"/A000109/a000109.pdf\"\u003eHamilton circuits of convex trivalent polyhedra (up to 18 vertices)\u003c/a\u003e, Am. Math. Monthly 74 (1967), 522-527. (Annotated scanned copy)",
+			"Frank H. Lutz, \u003ca href=\"https://arxiv.org/abs/math/0506372\"\u003eTriangulated manifolds with few vertices: Combinatorial Manifolds\u003c/a\u003e, arXiv:math/0506372 [math.CO], 2005.",
+			"G. P. Michon, \u003ca href=\"https://www.numericana.com/data/polyhedra.htm\"\u003eCounting Polyhedra\u003c/a\u003e, 2016.",
+			"Manfred Scheucher, Hendrik Schrezenmaier, and Raphael Steiner, \u003ca href=\"https://arxiv.org/abs/1811.06482\"\u003eA Note On Universal Point Sets for Planar Graphs\u003c/a\u003e, arXiv:1811.06482 [math.CO], 2018.",
+			"Irene Sciriha and Patrick W. Fowler, \u003ca href=\"https://doi.org/10.1021/ci700097j\"\u003eNonbonding Orbitals in Fullerenes: Nuts and Cores in Singular Polyhedral Graphs\u003c/a\u003e, J. Chem. Inf. Model. 47(5) (2007), 1763-1775.",
+			"Alexander Stoimenow, \u003ca href=\"https://doi.org/10.1007/s00493-014-2840-x\"\u003eA theorem on graph embedding with a relation to hyperbolic volume\u003c/a\u003e, Combinatorica 36(5) (October 2016), 557-589.",
+			"Benedikt Stufler, \u003ca href=\"https://arxiv.org/abs/2606.17992\"\u003eAsymptotic enumeration of unlabelled cubic planar graphs\u003c/a\u003e, arXiv:2606.17992 [math.CO], 2026.",
+			"Thom Sulanke, \u003ca href=\"https://tsulanke.pages.iu.edu/graphs/surftri/\"\u003eGenerating triangulations of surfaces (surftri)\u003c/a\u003e, (also subpages).",
+			"William T. Tutte, \u003ca href=\"https://doi.org/10.4153/CJM-1962-002-9\"\u003eA census of planar triangulations\u003c/a\u003e, Canad. J. Math. 14 (1962), 21-38.",
+			"William T. Tutte, \u003ca href=\"https://doi.org/10.1016/0095-8956(80)90059-3\"\u003eOn the enumeration of convex polyhedra\u003c/a\u003e, J. Combin. Theory Ser. B 28 (1980), 105-126.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/CubicPolyhedralGraph.html\"\u003eCubic Polyhedral Graph\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/SimplePolyhedron.html\"\u003eSimple Polyhedron\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/TriangulatedGraph.html\"\u003eTriangulated Graph\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Steinitz%27s_theorem\"\u003eSteinitz's theorem\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"From _William P. Orrick_, Apr 07 2021: (Start)",
+			"a(n) \u003e= A007816(n-3)/n! = binomial(n,2)*(4*n-11)!/(n!*(3*n-6)!) for all n \u003e= 4.",
+			"a(n) ~ A007816(n-3)/n! = binomial(n,2)*(4*n-11)!/(n!*(3*n-6)!) ~ (1/64)*sqrt(1/(6*Pi))*n^(-7/2)*(256/27)^(n-2), using the theorem that the automorphism group of a maximal planar graph is almost certainly trivial as n gets large. (Tutte)",
+			"(End)"
+		],
+		"xref": [
+			"Cf. A005964, A007816, A058378, A253882.",
+			"Cf. A000944, A007021, A111358."
+		],
+		"keyword": "nonn,nice,hard,more,core",
+		"offset": "3,4",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"Extended by _Brendan McKay_ and _Gunnar Brinkmann_ using their program \"plantri\", Dec 19 2000",
+			"Definition clarified by _Manfred Scheucher_, Mar 17 2023",
+			"a(24) using \"plantri\" from _Benedikt Stufler_, Jun 17 2026"
+		],
+		"references": 26,
+		"revision": 169,
+		"time": "2026-09-26T09:25:57-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	}
+]

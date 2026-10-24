@@ -1,0 +1,610 @@
+[
+	{
+		"number": 49310,
+		"data": "1,0,1,-1,0,1,0,-2,0,1,1,0,-3,0,1,0,3,0,-4,0,1,-1,0,6,0,-5,0,1,0,-4,0,10,0,-6,0,1,1,0,-10,0,15,0,-7,0,1,0,5,0,-20,0,21,0,-8,0,1,-1,0,15,0,-35,0,28,0,-9,0,1,0,-6,0,35,0,-56,0,36,0,-10,0,1,1,0,-21,0,70,0,-84,0",
+		"name": "Triangle of coefficients of Chebyshev's S(n,x) := U(n,x/2) polynomials (exponents in increasing order).",
+		"comment": [
+			"G.f. for row polynomials S(n,x) (signed triangle): 1/(1-x*z+z^2). Unsigned triangle |a(n,m)| has Fibonacci polynomials F(n+1,x) as row polynomials with g.f. 1/(1-x*z-z^2). |a(n,m)| triangle has rows of Pascal's triangle A007318 in the even-numbered diagonals (odd-numbered ones have only 0's).",
+			"Row sums (unsigned triangle) A000045(n+1) (Fibonacci). Row sums (signed triangle) S(n,1) sequence = periodic(1,1,0,-1,-1,0) = A010892.",
+			"Alternating row sums A049347(n) = S(n,-1) = periodic(1,-1,0). - _Wolfdieter Lang_, Nov 04 2011",
+			"S(n,x) is the characteristic polynomial of the adjacency matrix of the n-path. - _Michael Somos_, Jun 24 2002",
+			"S(n,x) is also the matching polynomial of the n-path. - _Eric W. Weisstein_, Apr 10 2017",
+			"|T(n,k)| = number of compositions of n+1 into k+1 odd parts. Example: |T(7,3)| = 10 because we have (1,1,3,3), (1,3,1,3), (1,3,3,1), (3,1,1,3), (3,1,3,1), (3,3,1,1), (1,1,1,5), (1,1,5,1), (1,5,1,1) and (5,1,1,1). - _Emeric Deutsch_, Apr 09 2005",
+			"S(n,x)= R(n,x) + S(n-2,x), n \u003e= 2, S(-1,x)=0, S(0,x)=1, R(n,x):=2*T(n,x/2) = Sum_{m=0..n} A127672(n,m)*x^m (monic integer Chebyshev T-Polynomials). This is the rewritten so-called trace of the transfer matrix formula for the T-polynomials. - _Wolfdieter Lang_, Dec 02 2010",
+			"In a regular N-gon inscribed in a unit circle, the side length is d(N,1) = 2*sin(Pi/N). The length ratio R(N,k):=d(N,k)/d(N,1) for the (k-1)-th diagonal, with k from {2,3,...,floor(N/2)}, N \u003e= 4, equals S(k-1,x) = sin(k*Pi/N)/sin(Pi/N) with x=rho(N):=R(N,2) = 2*cos(Pi/N). Example: N=7 (heptagon), rho=R(7,2), sigma:=R(N,3) = S(2,rho) = rho^2 - 1. Motivated by the quoted paper by P. Steinbach. - _Wolfdieter Lang_, Dec 02 2010",
+			"From _Wolfdieter Lang_, Jul 12 2011: (Start)",
+			"In q- or basic analysis, q-numbers are [n]_q := S(n-1,q+1/q) = (q^n-(1/q)^n)/(q-1/q), with the row polynomials S(n,x), n \u003e= 0.",
+			"The zeros of the row polynomials S(n-1,x) are (from those of Chebyshev U-polynomials):",
+			"  x(n-1;k) = +- t(k,rho(n)), k = 1..ceiling((n-1)/2), n \u003e= 2, with t(n,x) the row polynomials of A127672 and rho(n):= 2*cos(Pi/n). The simple vanishing zero for even n appears here as +0 and -0.",
+			"Factorization of the row polynomials S(n-1,x), x \u003e= 1, in terms of the minimal polynomials of cos(2 Pi/2), called Psi(n,x), with coefficients given by A181875/A181876:",
+			"  S(n-1,x) = (2^(n-1))*Product_{n\u003e=1}(Psi(d,x/2), 2 \u003c d | 2n).",
+			"(From the rewritten eq. (3) of the Watkins and Zeitlin reference, given under A181872.) [See the W. Lang ArXiv link, Proposition 9, eq. (62). - _Wolfdieter Lang_, Apr 14 2018]",
+			"  (End)",
+			"The discriminants of the S(n,x) polynomials are found in A127670. - _Wolfdieter Lang_, Aug 03 2011",
+			"This is an example for a subclass of Riordan convolution arrays (lower triangular matrices) called Bell arrays. See the L. W. Shapiro et al. reference under A007318. If a Riordan array is named (G(z),F(z)) with F(z)=z*Fhat(z), the o.g.f. for the row polynomials is G(z)/(1-x*z*Fhat(z)), and it becomes a Bell array if G(z)=Fhat(z). For the present Bell type triangle G(z)=1/(1+z^2) (see the o.g.f. comment above). This leads to the o.g.f. for the column no. k, k \u003e= 0, x^k/(1+x^2)^(k+1) (see the formula section), the one for the row sums and for the alternating row sums (see comments above). The Riordan (Bell) A- and Z-sequences (defined in a W. Lang link under A006232, with references) have o.g.f.s 1-x*c(x^2) and -x*c(x^2), with the o.g.f. of the Catalan numbers A000108. Together they lead to a recurrence given in the formula section. - _Wolfdieter Lang_, Nov 04 2011",
+			"The determinant of the N x N matrix S(N,[x[1], ..., x[N]]) with elements S(m-1,x[n]), for n, m = 1, 2, ..., N, and for any x[n], is identical with the determinant of V(N,[x[1], ..., x[N]]) with elements x[n]^(m-1) (a Vandermondian, which equals Product_{1 \u003c= i \u003c j\u003c= N} (x[j] - x[i])). This is a special instance of a theorem valid for any N \u003e= 1 and any monic polynomial system p(m,x), m\u003e=0, with p(0,x) = 1. For this theorem see the Vein-Dale reference, p. 59. Thanks to _L. Edson Jeffery_ for an email asking for a proof of the non-singularity of the matrix S(N,[x[1], ...., x[N]]) if and only if the x[j], j = 1..N, are pairwise distinct. - _Wolfdieter Lang_, Aug 26 2013",
+			"These S polynomials also appear in the context of modular forms. The rescaled Hecke operator T*_n = n^((1-k)/2)*T_n acting on modular forms of weight k satisfies T*_(p^n) = S(n, T*_p), for each prime p and positive integer n. See the Koecher-Krieg reference, p. 223. - _Wolfdieter Lang_, Jan 22 2016",
+			"For a shifted o.g.f. (mod signs), its compositional inverse, and connections to Motzkin and Fibonacci polynomials, non-crossing partitions and other combinatorial structures, see A097610. - _Tom Copeland_, Jan 23 2016",
+			"From _M. Sinan Kul_, Jan 30 2016; edited by _Wolfdieter Lang_, Jan 31 2016 and Feb 01 2016: (Start)",
+			"Solutions of the Diophantine equation u^2 + v^2 - k*u*v = 1 for integer k given by (u(k,n), v(k,n)) = (S(n,k), S(n-1,k)) because of the Cassini-Simson identity: S(n,x)^2 - S(n+1,x)*S(n-1, x) = 1, after use of the S-recurrence. Note that S(-n, x) = -S(-n-2, x), n \u003e= 1, and the periodicity of some S(n, k) sequences.",
+			"Hence another way to obtain the row polynomials would be to take powers of the matrix [x, -1; 1,0]: S(n, x) = (([x, -1; 1, 0])^n)[1,1], n \u003e= 0.",
+			"See also a Feb 01 2016 comment on A115139 for a well-known S(n, x) sum formula.",
+			"Then we have with the present T triangle",
+			"  A039834(n) = -i^(n+1)*T(n-1, k) where i is the imaginary unit and n \u003e= 0.",
+			"  A051286(n) = Sum_{i=0..n} T(n,i)^2 (see the _Philippe Deléham_, Nov 21 2005 formula),",
+			"  A181545(n) = Sum_{i=0..n+1} abs(T(n,i)^3),",
+			"  A181546(n) = Sum_{i=0..n+1} T(n,i)^4,",
+			"  A181547(n) = Sum_{i=0..n+1} abs(T(n,i)^5).",
+			"S(n, 0) = A056594(n), and for k = 1..10 the sequences S(n-1, k) with offset n = 0 are A128834, A001477, A001906, A001353, A004254, A001109, A004187, A001090, A018913, A004189.",
+			"(End)",
+			"For more on the Diophantine equation presented by Kul, see the Ismail paper. - _Tom Copeland_, Jan 31 2016",
+			"The o.g.f. for the Legendre polynomials L(n,x) is 1 / sqrt(1- 2x*z + z^2), and squaring it gives the o.g.f. of U(n,x), A053117, so Sum_{k=0..n} L(k,x/2) L(n-k,x/2) = S(n,x). This gives S(n,x) = L(n/2,x/2)^2 + 2*Sum_{k=0..n/2-1} L(k,x/2) L(n-k,x/2) for n even and S(n,x) = 2*Sum_{k=0..(n-1)/2} L(k,x/2) L(n-k,x/2) for odd n. For a connection to elliptic curves and modular forms, see A053117. For the normalized Legendre polynomials, see A100258. For other properties and relations to other polynomials, see Allouche et al. - _Tom Copeland_, Feb 04 2016",
+			"LG(x,h1,h2) = -log(1 - h1*x + h2*x^2) = Sum_{n\u003e0} F(n,-h1,h2,0,..,0) x^n/n is a log series generator of the bivariate row polynomials of A127672 with A127672(0,0) = 0 and where F(n,b1,b2,..,bn) are the Faber polynomials of A263916. Exp(LG(x,h1,h2)) = 1 / (1 - h1*x + h2*x^2 ) is the o.g.f. of the bivariate row polynomials of this entry. - _Tom Copeland_, Feb 15 2016 (Instances of the bivariate o.g.f. for this entry are on pp. 5 and 18 of Sunada. - _Tom Copeland_, Jan 18 2021)",
+			"For distinct odd primes p and q the Legendre symbol can be written as Legendre(q,p) = Product_{k=1..P} S(q-1, 2*cos(2*Pi*k/p)), with P = (p-1)/2. See the Lemmermeyer reference, eq. (8.1) on p. 236. Using the zeros of S(q-1, x) (see above) one has S(q-1, x) = Product_{l=1..Q} (x^2 - (2*cos(Pi*l/q))^2), with Q = (q-1)/2. Thus S(q-1, 2*cos(2*Pi*k/p)) = ((-4)^Q)*Product_{l=1..Q} (sin^2(2*Pi*k/p) - sin^2(Pi*l/q)) = ((-4)^Q)*Product_{m=1..Q} (sin^2(2*Pi*k/p) - sin^2(2*Pi*m/q)). For the proof of the last equality see a W. Lang comment on the triangle A057059 for n = Q and an obvious function f. This leads to Eisenstein's proof of the quadratic reciprocity law Legendre(q,p) = ((-1)^(P*Q)) * Legendre(p,q), See the Lemmermeyer reference, pp. 236-237. - _Wolfdieter Lang_, Aug 28 2016",
+			"For connections to generalized Fibonacci polynomials, compare their generating function on p. 5 of the Amdeberhan et al. link with the o.g.f. given above for the bivariate row polynomials of this entry. - _Tom Copeland_, Jan 08 2017",
+			"The formula for Ramanujan's tau function (see A000594) for prime powers is tau(p^k) = p^(11*k/2)*S(k, p^(-11/2)*tau(p)) for k \u003e= 1, and p = A000040(n), n \u003e= 1. See the Hardy reference, p. 164, eqs. (10.3.4) and (10.3.6) rewritten in terms of S. - _Wolfdieter Lang_, Jan 27 2017",
+			"From _Wolfdieter Lang_, May 08 2017: (Start)",
+			"The number of zeros Z(n) of the S(n, x) polynomials in the open interval (-1,+1) is 2*b(n) for even n \u003e= 0 and 1 + 2*b(n) for odd n \u003e= 1, where b(n) = floor(n/2) - floor((n+1)/3). This b(n) is the number of integers k in the interval (n+1)/3 \u003c k \u003c= floor(n/2). See a comment on the zeros of S(n, x) above, and b(n) = A008615(n-2), n \u003e= 0. The numbers Z(n) have been proposed (with a conjecture related to A008611) by _Michel Lagneau_, as the number of zeros of Fibonacci polynomials on the imaginary axis (-I,+I), with I=sqrt(-1). They are Z(n) = A008611(n-1), n \u003e= 0, with A008611(-1) = 0. Also Z(n) = A194960(n-4), n \u003e= 0. Proof using the A008611 version. A194960 follows from this.",
+			"In general the number of zeros Z(a;n) of S(n, x) for n \u003e= 0 in the open interval (-a,+a) for a from the interval (0,2) (x \u003e= 2 never has zeros, and a=0 is trivial: Z(0;n) = 0) is with b(a;n) = floor(n//2) - floor((n+1)*arccos(a/2)/Pi), as above Z(a;n) = 2*b(a;n) for even n \u003e= 0 and 1 + 2*b(a;n) for odd n \u003e= 1. For the closed interval [-a,+a] Z(0;n) = 1 and for a from (0,1) one uses for Z(a;n) the values b(a;n) = floor(n/2) - ceiling((n+1)*arccos(a/2)/Pi) + 1. (End)",
+			"The Riordan row polynomials S(n, x) (Chebyshev S) belong to the Boas-Buck class (see a comment and references in A046521), hence they satisfy the Boas-Buck identity: (E_x - n*1)*S(n, x) = (E_x + 1)*Sum_{p=0..n-1} (1 - (-1)^p)*(-1)^((p+1)/2)*S(n-1-p, x), for n \u003e= 0, where E_x = x*d/dx (Euler operator). For the triangle T(n, k) this entails a recurrence for the sequence of column k, given in the formula section. - _Wolfdieter Lang_, Aug 11 2017",
+			"The e.g.f. E(x,t) := Sum_{n\u003e=0} (t^n/n!)*S(n,x) for the row polynomials is obtained via inverse Laplace transformation from the above given o.g.f. as E(x,t) = ((1/xm)*exp(t/xm) - (1/xp)*exp(t/xp) )/(xp - xm) with xp = (x + sqrt(x^2-4))/2 and xm = (x - sqrt(x^2-4))/2. - _Wolfdieter Lang_, Nov 08 2017",
+			"From _Wolfdieter Lang_, Apr 12 2018: (Start)",
+			"Factorization of row polynomials S(n, x), for n \u003e= 1, in terms of C polynomials (not Chebyshev C) with coefficients given in A187360. This is obtained from the factorization into Psi polynomials (see the Jul 12 2011 comment above) but written in terms of minimal polynomials of 2*cos(2*Pi/n) with coefficients in A232624:",
+			"S(2*k, x) = Product_{2 \u003c= d | (2*k+1)} C(d, x)*(-1)^deg(d)*C(d, -x), with deg(d) = A055034(d) the degree of C(d, x).",
+			"S(2*k+1, x) = Product_{2 \u003c= d | 2*(k+1)} C(d, x) * Product_{3 \u003c= 2*d + 1 | (k+1)} (-1)^(deg(2*d+1))*C(2*d+1, -x).",
+			"Note that (-1)^(deg(2*d+1))*C(2*d+1, -x)*C(2*d+1, x) pairs always appear.",
+			"The number of C factors of S(2*k, x), for k \u003e= 0, is 2*(tau(2*k+1) - 1) = 2*(A099774(k+1) - 1) = 2*A095374(k), and for S(2*k+1, x), for k \u003e= 0, it is tau(2*(k+1)) + tau_{odd}(k+1) - 2 = A302707(k), with tau(2*k+1) = A099774(k+1), tau(n) = A000005 and tau(2*(k+1)) = A099777(k+1).",
+			"For the reverse problem, the factorization of C polynomials into S polynomials, see A255237. (End)",
+			"The S polynomials with general initial conditions S(a,b;n,x) = x*S(a,b;n-1,x) - S(a,b;n-2,x), for n \u003e= 1, with S(a,b;-1,x) = a and S(a,b;0,x) = b are S(a,b;n,x) = b*S(n, x) - a*S(n-1, x), for n \u003e= -1. Recall that S(-2, x) = -1 and S(-1, x) = 0. The o.g.f. is G(a,b;z,x) = (b - a*z)/(1 - x*z + z^2). - _Wolfdieter Lang_, Oct 18 2019",
+			"Also the convolution triangle of A101455. - _Peter Luschny_, Oct 06 2022",
+			"From _Wolfdieter Lang_, Apr 26 2023: (Start)",
+			"Multi-section of S-polynomials: S(m*n+k, x) = S(m+k, x)*S(n-1, R(m, x)) - S(k, x)*S(n-2, R(m, x)), with R(n, x) = S(n, x) - S(n-2, x) (see A127672), S(-2, x) = -1, and S(-1, x) = 0, for n \u003e= 0, m \u003e= 1, and k = 0, 1, ..., m-1.",
+			"O.g.f. of {S(m*n+k, y)}_{n\u003e=0}: G(m,k,y,x) = (S(k, y) - (S(k, y)*R(m, y) - S(m+k, y))*x)/(1 - R(m,y)*x + x^2).",
+			"See eqs. (40) and (49), with r = x or y and s =-1, of the G. Detlefs and W. Lang link at A034807. (End)",
+			"S(n, x) for complex n and complex x: S(n, x) = ((-i/2)/sqrt(1 - (x/2)^2))*(q(x/2)*exp(+n*log(q(x/2))) - (1/q(x/2))*exp(-n*log(q(x/2)))), with q(x) = x + sqrt(1 - x^2)*i. Here log(z) = |z| + Arg(z)*i, with Arg(z) from [-Pi,+Pi) (principal branch). This satisfies the recurrence relation for S because it is derived from the Binet - de Moivre formula for S. Examples: S(n/m, 0) = cos((n/m)*Pi/4), for n \u003e= 0 and m \u003e= 1. S(n*i, 0) = (1/2)*(1 + exp(n*Pi))*exp(-(n/2)*Pi), for n \u003e= 0. S(1+i, 2+i) = 0.6397424847... + 1.0355669490...*i. Thanks to Roberto Alfano for asking a question leading to this formula. - _Wolfdieter Lang_, Jun 05 2023",
+			"Lim_{n-\u003eoo} S(n, x)/S(n-1, x) = r(x) = (x - sqrt(x^2 -4))/2, for |x| \u003e= 2. For x = +-2, this limit is +-1. - _Wolfdieter Lang_, Nov 15 2023"
+		],
+		"reference": [
+			"G. H. Hardy, Ramanujan: twelve lectures on subjects suggested by his life and work, AMS Chelsea Publishing, Providence, Rhode Island, 2002, p. 164.",
+			"Max Koecher and Aloys Krieg, Elliptische Funktionen und Modulformen, 2. Auflage, Springer, 2007, p. 223.",
+			"Franz Lemmermeyer, Reciprocity Laws. From Euler to Eisenstein, Springer, 2000.",
+			"D. S. Mitrinovic, Analytic Inequalities, Springer-Verlag, 1970; p. 232, Sect. 3.3.38.",
+			"Theodore J. Rivlin, Chebyshev polynomials: from approximation theory to algebra and number theory, 2. ed., Wiley, New York, 1990, pp. 60 - 61.",
+			"R. Vein and P. Dale, Determinants and Their Applications in Mathematical Physics, Springer, 1999."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A049310/b049310.txt\"\u003eRows 0 to 100 of the triangle, flattened.\u003c/a\u003e",
+			"M. Abramowitz and I. A. Stegun, eds., \u003ca href=\"http://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards, Applied Math. Series 55, Tenth Printing, 1972 , Table 22.8, p.797.",
+			"J. Allouche and G. Skordev, \u003ca href=\"https://doi.org/10.1016/S0012-365X(99)00195-8\"\u003eSchur congruences, Carlitz sequences of polynomials and automaticity\u003c/a\u003e, Discrete Mathematics, Vol. 214, Issue 1-3, 21 March 2000, p.21-49.",
+			"T. Amdeberhan, X. Chen, V. Moll, and B. Sagan,  \u003ca href=\"https://arxiv.org/abs/1306.6511\"\u003eGeneralized Fibonacci polynomials and Fibonomial coefficients\u003c/a\u003e, arXiv preprint arXiv:1306.6511 [math.CO], 2013.",
+			"Paul Barry, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL12/Barry4/barry64.html\"\u003eSymmetric Third-Order Recurring Sequences, Chebyshev Polynomials, and Riordan Arrays\u003c/a\u003e, JIS 12 (2009) 09.8.6.",
+			"Paul Barry, \u003ca href=\"https://arxiv.org/abs/2101.06713\"\u003eOn the inversion of Riordan arrays\u003c/a\u003e, arXiv:2101.06713 [math.CO], 2021.",
+			"Paul Barry and A. Hennessy, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL13/Barry5/barry96s.html\"\u003eMeixner-Type Results for Riordan Arrays and Associated Integer Sequences\u003c/a\u003e, J. Int. Seq. 13 (2010) # 10.9.4, section 5.",
+			"C. Beck, \u003ca href=\"https://arxiv.org/abs/hep-th/0207081\"\u003eSpatio-temporal Chaos and Vacuum Fluctuations of Quantized Fields \u003c/a\u003e, arXiv preprint arXiv:0207081 [hep-th], 2002.",
+			"Alexander Burstein and Louis W. Shapiro, \u003ca href=\"https://arxiv.org/abs/2112.11595\"\u003ePseudo-involutions in the Riordan group\u003c/a\u003e, arXiv:2112.11595 [math.CO], 2021.",
+			"Tom Copeland, \u003ca href=\"http://tcjpn.wordpress.com/2015/10/12/the-elliptic-lie-triad-kdv-and-ricattt-equations-infinigens-and-elliptic-genera/\"\u003eAddendum to Elliptic Lie Triad\u003c/a\u003e",
+			"Jerry Ray Dias, \u003ca href=\"https://hrcak.srce.hr/102724\"\u003eProperties and relationships of conjugated polyenes having a reciprocal eigenvalue spectrum - dendralene and radialene hydrocarbons\u003c/a\u003e, Croatica Chem. Acta, 77 (2004), 325-330. [p. 328].",
+			"S. R. Finch, P. Sebah and Z.-Q. Bai, \u003ca href=\"http://arXiv.org/abs/0802.2654\"\u003eOdd Entries in Pascal's Trinomial Triangle\u003c/a\u003e, arXiv:0802.2654 [math.NT], 2008.",
+			"Aoife Hennessy, \u003ca href=\"http://repository.wit.ie/1693\"\u003eA Study of Riordan Arrays with Applications to Continued Fractions, Orthogonal Polynomials and Lattice Paths\u003c/a\u003e, Ph. D. Thesis, Waterford Institute of Technology, Oct. 2011.",
+			"M. Ismail, \u003ca href=\"https://arxiv.org/abs/math/0606743\"\u003eOne parameter generalizations of the Fibonacci and Lucas numbers\u003c/a\u003e, arXiv preprint arXiv:0606743v1 [math.CA], 2006.",
+			"Wolfdieter Lang, \u003ca href=\"/A049310/a049310.pdf\"\u003eFirst rows of the triangle.\u003c/a\u003e",
+			"Wolfdieter Lang, \u003ca href=\"/A049310/a049310appl.pdf \"\u003eChebyshev S-polynomials: ten applications\u003c/a\u003e.",
+			"Wolfdieter Lang, \u003ca href=\"https://arxiv.org/abs/1210.1018\"\u003eThe field Q(2cos(pi/n)), its Galois group and length ratios in the regular n-gon\u003c/a\u003e, arXiv:1210.1018 [math.GR], 2012-2017.",
+			"R. Sazdanovic, \u003ca href=\"http://www.math.toronto.edu/~drorbn/SK11/Sazdanovic.pdf\"\u003eA categorification of the polynomial ring\u003c/a\u003e, slide presentation, 2011. [From _Tom Copeland_, Dec 27 2015]",
+			"Peter Steinbach, \u003ca href=\"https://www.jstor.org/stable/2691048\"\u003eGolden fields: a case for the heptagon\u003c/a\u003e, Math. Mag. 70(1) (1997), 22-31.",
+			"Toshikazu Sunada, \u003ca href=\"https://doi.org/10.1090/pspum/077/2459864\"\u003eDiscrete Geometric Analysis\u003c/a\u003e, ResearchGate, 2008.",
+			"Pavel Tikhonov, Elena Tutubalina, Ivan Oseledets, Dmitry I. Ignatov, and Mikhail Seleznyov, \u003ca href=\"https://arxiv.org/abs/2609.32264\"\u003eLANTERN: Illuminating Hidden Mathematical Knowledge in Language Models\u003c/a\u003e, arXiv:2609.32264 [cs.CL], 2026. See pp. 14, 16, 30, 48 (Summary Table).",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/AdjacencyMatrix.html\"\u003eAdjacency Matrix\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/CharacteristicPolynomial.html\"\u003eCharacteristic Polynomial\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/ChebyshevPolynomialoftheSecondKind.html\"\u003eChebyshev Polynomial of the Second Kind\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/FibonacciPolynomial.html\"\u003eFibonacci Polynomial\u003c/a\u003e, \u003ca href=\"https://mathworld.wolfram.com/MatchingPolynomial.html\"\u003eMatching Polynomial\u003c/a\u003e, and \u003ca href=\"https://mathworld.wolfram.com/PathGraph.html\"\u003ePath Graph\u003c/a\u003e.",
+			"\u003ca href=\"/index/Ch#Cheby\"\u003eIndex entries for sequences related to Chebyshev polynomials.\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"T(n,k) := 0 if n \u003c k or n+k odd, otherwise ((-1)^((n+k)/2+k))*binomial((n+k)/2, k); T(n, k) = -T(n-2, k)+T(n-1, k-1), T(n, -1) := 0 =: T(-1, k), T(0, 0)=1, T(n, k)= 0 if n \u003c k or n+k odd; g.f. k-th column: (1 / (1 + x^2)^(k + 1)) * x^k. - _Michael Somos_, Jun 24 2002",
+			"T(n,k) = binomial((n+k)/2, (n-k)/2)*cos(Pi*(n-k)/2)*(1+(-1)^(n-k))/2. - _Paul Barry_, Aug 28 2005",
+			"Sum_{k=0..n} T(n,k)^2 = A051286(n). - _Philippe Deléham_, Nov 21 2005",
+			"Recurrence for the (unsigned) Fibonacci polynomials: F(1)=1, F(2)=x; for n \u003e 2, F(n) = x*F(n-1) + F(n-2).",
+			"From _Wolfdieter Lang_, Nov 04 2011: (Start)",
+			"The Riordan A- and Z-sequences, given in a comment above, lead together to the recurrence:",
+			"T(n,k) = 0 if n \u003c k, if k=0 then T(0,0)=1 and",
+			"  T(n,0)= -Sum_{i=0..floor((n-1)/2)} C(i)*T(n-1,2*i+1), otherwise T(n,k) = T(n-1,k-1) - Sum_{i=1..floor((n-k)/2)} C(i)*T(n-1,k-1+2*i), with the Catalan numbers C(n)=A000108(n).",
+			"(End)",
+			"The row polynomials satisfy also S(n,x) = 2*(T(n+2, x/2) - T(n, x/2))/(x^2-4) with the Chebyshev T-polynomials. Proof: Use the trace formula 2*T(n, x/2) = S(n, x) - S(n-2, x) (see the Dec 02 2010 comment above) and the S-recurrence several times. This is a formula which expresses the S- in terms of the T-polynomials. - _Wolfdieter Lang_, Aug 07 2014",
+			"From _Tom Copeland_, Dec 06 2015: (Start)",
+			"The non-vanishing, unsigned subdiagonals Diag_(2n) contain the elements D(n,k) = Sum_{j=0..k} D(n-1,j) = (k+1) (k+2) ... (k+n) / n! = binomial(n+k,n), so the o.g.f. for the subdiagonal is (1-x)^(-(n+1)). E.g., Diag_4 contains D(2,3) = D(1,0) + D(1,1) + D(1,2) + D(1,3) = 1 + 2 + 3 + 4 = 10 = binomial(5,2). Diag_4 is shifted A000217; Diag_6, shifted A000292: Diag_8, shifted A000332; and Diag_10, A000389.",
+			"The non-vanishing antidiagonals are signed rows of the Pascal triangle A007318.",
+			"For a reversed, unsigned version with the zeros removed, see A011973. (End)",
+			"The Boas-Buck recurrence (see a comment above) for the sequence of column k is: S(n, k) = ((k+1)/(n-k))*Sum_{p=0..n-1-k} (1 - (-1)^p)*(-1)^((p+1)/2) * S(n-1-p, k), for n \u003e k \u003e= 0 and input S(k, k) = 1. - _Wolfdieter Lang_, Aug 11 2017",
+			"The m-th row consecutive nonzero entries in order are (-1)^c*(c+b)!/c!b! with c = m/2, m/2-1, ..., 0 and b = m-2c if m is even and with c = (m-1)/2, (m-1)/2-1, ..., 0 with b = m-2c if m is odd. For the 8th row starting at a(36) the 5 consecutive nonzero entries in order are 1,-10,15,-7,1 given by c = 4,3,2,1,0 and b = 0,2,4,6,8. - _Richard Turk_, Aug 20 2017",
+			"O.g.f.: exp( Sum_{n \u003e= 0} 2*T(n,x/2)*t^n/n ) = 1 + x*t + (-1 + x^2)*t^2 + (-2*x + x^3)*t^3 + (1 - 3*x^2 + x^4)*t^4 + ..., where T(n,x) denotes the n-th Chebyshev polynomial of the first kind. - _Peter Bala_, Aug 15 2022"
+		],
+		"example": [
+			"The triangle T(n, k) begins:",
+			"  n\\k  0  1   2   3   4   5   6    7   8   9  10  11",
+			"  0:   1",
+			"  1:   0  1",
+			"  2:  -1  0   1",
+			"  3:   0 -2   0   1",
+			"  4:   1  0  -3   0   1",
+			"  5:   0  3   0  -4   0   1",
+			"  6:  -1  0   6   0  -5   0   1",
+			"  7:   0 -4   0  10   0  -6   0    1",
+			"  8:   1  0 -10   0  15   0  -7    0   1",
+			"  9:   0  5   0 -20   0  21   0   -8   0   1",
+			"  10: -1  0  15   0 -35   0  28    0  -9   0   1",
+			"  11:  0 -6   0  35   0 -56   0   36   0 -10   0   1",
+			"  ... Reformatted and extended by _Wolfdieter Lang_, Oct 24 2012",
+			"For more rows see the link.",
+			"E.g., fourth row {0,-2,0,1} corresponds to polynomial S(3,x)= -2*x + x^3.",
+			"From _Wolfdieter Lang_, Jul 12 2011: (Start)",
+			"Zeros of S(3,x) with rho(4)= 2*cos(Pi/4) = sqrt(2):",
+			"  +- t(1,sqrt(2)) = +- sqrt(2) and",
+			"  +- t(2,sqrt(2)) = +- 0.",
+			"Factorization of S(3,x) in terms of Psi polynomials:",
+			"S(3,x) = (2^3)*Psi(4,x/2)*Psi(8,x/2) = x*(x^2-2).",
+			"(End)",
+			"From _Wolfdieter Lang_, Nov 04 2011: (Start)",
+			"A- and Z- sequence recurrence:",
+			"T(4,0) = - (C(0)*T(3,1) + C(1)*T(3,3)) = -(-2 + 1) = +1,",
+			"T(5,3) = -3 - 1*1 = -4.",
+			"(End)",
+			"Boas-Buck recurrence for column k = 2, n = 6: S(6, 2) = (3/4)*(0 - 2* S(4 ,2) + 0 + 2*S(2, 2)) = (3/4)*(-2*(-3) + 2) = 6. - _Wolfdieter Lang_, Aug 11 2017",
+			"From _Wolfdieter Lang_, Apr 12 2018: (Start)",
+			"Factorization into C polynomials (see the Apr 12 2018 comment):",
+			"S(4, x) = 1 - 3*x^2 + x^4 = (-1 + x + x^2)*(-1 - x + x^2) = (-C(5, -x)) * C(5, x); the number of factors is 2 = 2*A095374(2).",
+			"S(5, x) = 3*x - 4*x^3 + x^5 = x*(-1 + x)*(1 + x)*(-3 + x^2) = C(2, x)*C(3, x)*(-C(3, -x))*C(6, x); the number of factors is 4 = A302707(2). (End)"
+		],
+		"maple": [
+			"A049310 := proc(n,k): binomial((n+k)/2,(n-k)/2)*cos(Pi*(n-k)/2)*(1+(-1)^(n-k))/2 end: seq(seq(A049310(n,k), k=0..n),n=0..11); # _Johannes W. Meijer_, Aug 08 2011",
+			"# Alternative:",
+			"# Uses function PMatrix from A357368. Adds a row above and a column to the left.",
+			"PMatrix(10, n -\u003e ifelse(irem(n, 2) = 0, 0, (-1)^iquo(n-1, 2))); # _Peter Luschny_, Oct 06 2022"
+		],
+		"mathematica": [
+			"t[n_, k_] /; EvenQ[n+k] = ((-1)^((n+k)/2+k))*Binomial[(n+k)/2, k]; t[n_, k_] /; OddQ[n+k] = 0; Flatten[Table[t[n, k], {n, 0, 12}, {k, 0, n}]][[;; 86]] (* _Jean-François Alcover_, Jul 05 2011 *)",
+			"Table[Coefficient[(-I)^n Fibonacci[n + 1, - I x], x, k], {n, 0, 10}, {k, 0, n}] //Flatten (* _Clark Kimberling_, Aug 02 2011; corrected by _Eric W. Weisstein_, Apr 06 2017 *)",
+			"CoefficientList[ChebyshevU[Range[0, 10], -x/2], x] // Flatten (* _Eric W. Weisstein_, Apr 06 2017 *)",
+			"CoefficientList[Table[(-I)^n Fibonacci[n + 1, -I x], {n, 0, 10}], x] // Flatten (* _Eric W. Weisstein_, Apr 06 2017 *)"
+		],
+		"program": [
+			"(PARI) {T(n, k) = if( k\u003c0 || k\u003en || (n + k)%2, 0, (-1)^((n + k)/2 + k) * binomial((n + k)/2, k))} /* _Michael Somos_, Jun 24 2002 */",
+			"(SageMath)",
+			"@CachedFunction",
+			"def A049310(n,k):",
+			"    if n\u003c 0: return 0",
+			"    if n==0: return 1 if k == 0 else 0",
+			"    return A049310(n-1,k-1) - A049310(n-2,k)",
+			"for n in (0..9): [A049310(n,k) for k in (0..n)] # _Peter Luschny_, Nov 20 2012",
+			"(Magma)",
+			"A049310:= func\u003c n,k | ((n+k) mod 2) eq 0 select (-1)^(Floor((n+k)/2)+k)*Binomial(Floor((n+k)/2), k) else 0 \u003e;",
+			"[A049310(n,k): k in [0..n], n in [0..15]]; // _G. C. Greubel_, Jul 25 2022"
+		],
+		"xref": [
+			"Cf. A000005, A000217, A000292, A000332, A000389, A001227, A007318, A008611, A008615, A101455, A010892, A011973, A053112 (without zeros), A053117, A053119 (reflection), A053121 (inverse triangle), A055034, A097610, A099774, A099777, A100258, A112552 (first column clipped), A127672, A168561 (absolute values), A187360. A194960, A232624, A255237.",
+			"Triangles of coefficients of Chebyshev's S(n,x+k) for k = 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5: A207824, A207823, A125662, A078812, A101950, A049310, A104562, A053122, A207815, A159764, A123967."
+		],
+		"keyword": "easy,nice,sign,tabl,core",
+		"offset": "0,8",
+		"author": "_Wolfdieter Lang_",
+		"references": 491,
+		"revision": 366,
+		"time": "2026-10-07T10:24:44-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 337939,
+		"data": "1,1,1,1,0,1,1,0,1,1,0,1,2,1,0,1,-1,0,1,1,0,1,-1,0,1,0,-2,0,1,1,0,1,-1,0,1,1,1,1,0,1,-1,0,1,0,-2,0,1,-4,0,2,1,0,1,-1,0,1,0,-2,0,1,1,0,-3,0,1,1,0,1,-1,0,1,0,-2,0,1,0,0,1,0,2",
+		"name": "Irregular triangle T(n, m) read by rows: row n gives the distinct length ratios diagonal/side of regular n-gons, DSR(n, k), for n \u003e= 2, k = 1, 2, ..., floor(n/2), expressed by the coefficients in the power basis of the Galois group Gal(Q(rho(n))/Q), where rho(n) = 2*cos(Pi/n), for n \u003e= 2. T(1, 1) is set to 1.",
+		"comment": [
+			"The length of row n is given in A338431(n), for n \u003e= 1.",
+			"The length of the sublists t(n, k) of the power basis coefficients of DSR(n, k), for k = 1, 2, ..., floor(n/2), is 1 if n = 1, for n \u003e= 2 it is k except for n = n(j) = A111774(j) for which the final A219839(n) sublists have fewer than k members.",
+			"Trailing vanishing coefficients of the delta(n) = A055034(n) power base elements \u003c1 = rho(n)^0, rho(n)^1, ..., rho(n)^{delta(n)-1}\u003e are not recorded. The coefficients of the minimal polynomial C(n, x) of rho(n) = 2*cos(Pi/n) of degree delta(n) are given in A187360. C(n, rho(n)) = 0 is used to eliminate all powers of rho with exponent \u003e= delta(n).",
+			"The length ratios DSR(n, k) := diagonal(n, k)/side(n) of regular n-gons, for n \u003e= 2, and k = 1, 2, ..., floor(n/2) (distinct diagonals, starting with the side for k = 1, in increasing order) are given by DSR(n, k) = S(k-1, rho(n)), with the Chebyshev S polynomials (A049310). See the W. Lang link.",
+			"For n = 2, the degenerate case, diagonal/side = side/side = 1 for k = 1. For n = 1 (a point) diagonal/side is undetermined, and T(1, 1) is set to 1.",
+			"For the power basis sublists t(n, k), for k = 1, 2, ..., delta(n), only the k coefficients of S(k-1, x) are present (trailing vanishing coefficients are not recorded). For k = delta(n)+1, ..., floor(n/2) less than k coefficients appear due to elimination via C(n, rho(n)) = 0. E.g., for n = 6 with delta(6) = 2 the only coefficient for k = 3 is 2 (coefficient of rho^0). This appears for n = n(j) = A111774(j), because then floor(n/2) - delta(n) = A219839(n) \u003e 0.",
+			"Because A219839(n) = 0 means that n is from A174090, i.e., a prime or a power of 2 (complement of A111774), these rows n have all the sublists t(n, k) with the k coefficients of S(k-1, x), hence they are identical (but the basis differs). See especially the table for the pairs of consecutive numbers n with identical coefficients, like (2, 3), (4, 5), (16, 17), (256, 267), (65536, 65537), ?... (cf. Fermat primes A019434)."
+		],
+		"link": [
+			"Wolfdieter Lang, \u003ca href=\"https://arxiv.org/abs/1210.1018\"\u003eThe field Q(2cos(pi/n)), its Galois group and length ratios in the regular n-gon\u003c/a\u003e, arXiv:1210.1018 [math.GR], 2012-2017."
+		],
+		"formula": [
+			"T(1, 1) = 1, and in row n, for n \u003e= 2, the power base coefficients of Gal(Q(2*cos(Pi/n))/Q) for DSR(n, k) := diagonal(n, k)/side(n) of regular n-gons, for k = 1, 2, ..., floor(n/2), are listed as t(n, k) in this order, with trailing vanishing coefficients omitted."
+		],
+		"example": [
+			"The irregular triangle T(n, m) begins: (For n \u003e= 4 the bar divides the DSR(n, k) power basis coefficients, the sublists t(n, k), for k = 1, 2, ..., floor(n/2))",
+			"n \\ m  1   2 3    4  5  6   7  8 9 10   11 12 12  13 14  15 16 17 18 19 20 ...",
+			"1:     1",
+			"2:     1",
+			"3:     1",
+			"4:     1 | 0 1",
+			"5:     1 | 0 1",
+			"6:     1 | 0 1 |  2",
+			"7:     1 | 0 1 | -1  0  1",
+			"8:     1 | 0 1 | -1  0  1 | 0 -2 0  1",
+			"9:     1 | 0 1 | -1  0  1 | 1  1",
+			"10:    1 | 0 1 | -1  0  1 | 0 -2 0  1 | -4  0  2",
+			"11:    1 | 0 1 | -1  0  1 | 0 -2 0  1 |  1  0 -3   0  1",
+			"12:    1 | 0 1 | -1  0  1 | 0 -2 0  1 |  0  0  1 | 0  2",
+			"13:    1 | 0 1 | -1  0  1 | 0 -2 0  1 |  1  0 -3   0  1 | 0  3  0 -4  0  1",
+			"...",
+			"n = 14: 1 | 0 1 | -1 0 1 | 0 -2 0 1 | 1 0 -3 0 1 | 0 3 0 -4 0 1 | 6 0 -8 0 2,",
+			"n = 15: 1 | 0 1 | -1 0 1 | 0 -2 0 1 | 0 4 1 -1 | 1 -2 0 1 | -1 1 1,",
+			"n = 16 and n = 17: 1 | 0 1 | -1  0 1 | 0 -2 0 1 | 1 0 -3 0 1 | 0 3 0 -4 0 1 | -1 0 6 0 -5 0 1 | 0 -4 0 10 0 -6 0 1,",
+			"--------------------------------------------------------------------------------",
+			"n = 5: DSR(5, 1) = 1 = side(5)/side(5), DSR(5, 2) = 1*rho(5) = A001622 (golden section).",
+			"n = 8: DSR(8, 1) = 1 = side(8)/side(8), DSR(8, 2) = 1*rho(8) = sqrt(2+sqrt(2)) = A179260, DSR(8, 3) = -1 + rho(8)^2 = 1 + sqrt(2) = A014176, DSR(8, 4) = -2*rho(8) + 1*rho(8)^3 = sqrt(2)*rho(8) = A121601."
+		],
+		"xref": [
+			"Cf. A001622, A055034, A014176, A049310, A019434, A111774, A121601, A179260, A187360, A219839, A338429, A337940, A338431."
+		],
+		"keyword": "sign,tabf,easy",
+		"offset": "1,13",
+		"author": "_Wolfdieter Lang_, Jan 15 2021",
+		"references": 1,
+		"revision": 10,
+		"time": "2025-11-05T15:22:47-05:00",
+		"created": "2021-01-22T22:45:43-05:00"
+	},
+	{
+		"number": 168561,
+		"data": "1,0,1,1,0,1,0,2,0,1,1,0,3,0,1,0,3,0,4,0,1,1,0,6,0,5,0,1,0,4,0,10,0,6,0,1,1,0,10,0,15,0,7,0,1,0,5,0,20,0,21,0,8,0,1,1,0,15,0,35,0,28,0,9,0,1,0,6,0,35,0,56,0,36,0,10,0,1,1,0,21,0,70,0,84,0,45,0,11,0,1",
+		"name": "Triangle of coefficients of the Fibonacci polynomials, starting with F(0, x) = 1, F(1, x) = x.",
+		"comment": [
+			"Riordan array (1/(1-x^2), x/(1-x^2)). Unsigned version of A049310.",
+			"T(n, k) is the number of compositions of n+1 into k+1 odd parts. Example: T(4,2)=3 because we have 5 = 1+1+3 = 1+3+1 = 3+1+1.",
+			"Coefficients of monic Fibonacci polynomials (rising powers of x). Ftilde(n, x) = x*Ftilde(n-1, x) + Ftilde(n-2, x), n \u003e=0, Ftilde(-1,x) = 0, Ftilde(0, x) = 1. G.f.: 1/(1 - x*z - z^2). Compare with Chebyshev S-polynomials (A049310). - _Wolfdieter Lang_, Jul 29 2014"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A168561/b168561.txt\"\u003eTable of n, a(n) for the first 50 rows, flattened\u003c/a\u003e",
+			"Jean-Paul Allouche and M. Mendès France, \u003ca href=\"https://arxiv.org/abs/1202.0211\"\u003eStern-Brocot polynomials and power series\u003c/a\u003e, arXiv preprint arXiv:1202.0211 [math.NT], 2012. - From _N. J. A. Sloane_, May 10 2012",
+			"Tom Copeland, \u003ca href=\"https://tcjpn.wordpress.com/2015/10/12/the-elliptic-lie-triad-kdv-and-ricattt-equations-infinigens-and-elliptic-genera/\"\u003eAddendum to Elliptic Lie Triad\u003c/a\u003e, Shadows of Simplicity (blog), 2015.",
+			"Milan Janjić, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL21/Janjic/janjic93.html\"\u003eWords and Linear Recurrences\u003c/a\u003e, J. Int. Seq. 21 (2018), Art. 18.1.4.",
+			"Pavel Tikhonov, Elena Tutubalina, Ivan Oseledets, Dmitry I. Ignatov, and Mikhail Seleznyov, \u003ca href=\"https://arxiv.org/abs/2609.32264\"\u003eLANTERN: Illuminating Hidden Mathematical Knowledge in Language Models\u003c/a\u003e, arXiv:2609.32264 [cs.CL], 2026. See pp. 15, 17, 45-46, 49 (Summary Table)."
+		],
+		"formula": [
+			"Row sums: A000045(n+1), shifted Fibonacci numbers.",
+			"A168561*A007318 = A037027, as lower triangular matrices. Diagonal sums : A077957. - _Philippe Deléham_, Dec 02 2009",
+			"T(n, k) = binomial((n+k)/2, k) if (n+k) is even; otherwise T(n, k)=0.",
+			"G.f.: (1-z^2)/(1-t*z-z^2) if offset is 1.",
+			"T(n, k) = T(n-1,k-1) + T(n-2,k), T(0,0) = 1, T(0,1) = 0. - _Philippe Deléham_, Feb 09 2012",
+			"Sum_{k=0..n} T(n, k)^2 = A051286(n). - _Philippe Deléham_, Feb 09 2012",
+			"From _R. J. Mathar_, Feb 04 2022: (Start)",
+			"Sum_{k=0..n} T(n, k)*k = A001629(n+1).",
+			"Sum_{k=0..n} T(n, k)*k^2 = 0,1,4,11,... = 2*A055243(n)-A099920(n+1).",
+			"Sum_{k=0..n} T(n, k)*k^3 = 0,1,8,29,88,236,... = 12*A055243(n) -6*A001629(n+2) +A001629(n+1)-6*(A001872(n)-2*A001872(n-1)). (End)"
+		],
+		"example": [
+			"The triangle T(n,k) begins:",
+			"n\\k 0  1   2   3   4    5    6    7    8    9  10  11  12  13 14 15 ...",
+			"0:  1",
+			"1:  0  1",
+			"2:  1  0   1",
+			"3:  0  2   0   1",
+			"4:  1  0   3   0   1",
+			"5:  0  3   0   4   0    1",
+			"6:  1  0   6   0   5    0    1",
+			"7:  0  4   0  10   0    6    0    1",
+			"8:  1  0  10   0  15    0    7    0    1",
+			"9:  0  5   0  20   0   21    0    8    0    1",
+			"10: 1  0  15   0  35    0   28    0    9    0   1",
+			"11: 0  6   0  35   0   56    0   36    0   10   0   1",
+			"12: 1  0  21   0  70    0   84    0   45    0  11   0   1",
+			"13: 0  7   0  56   0  126    0  120    0   55   0  12   0   1",
+			"14: 1  0  28   0 126    0  210    0  165    0  66   0  13   0  1",
+			"15: 0  8   0  84   0  252    0  330    0  220   0  78   0  14  0  1",
+			"... reformatted by _Wolfdieter Lang_, Jul 29 2014.",
+			"------------------------------------------------------------------------"
+		],
+		"maple": [
+			"A168561 := proc(n, k) if n-k mod 2 = 0 then binomial((n + k)/2, k) else 0 fi end proc:",
+			"seq(seq(A168561(n, k), k = 0..n), n = 0..12) ; # yields sequence in triangular form",
+			"(* Alternative: *)",
+			"F := combinat:-fibonacci: Trow := n -\u003e seq(coeff(F(n + 1, x), x, k), k = 0..n):",
+			"seq(print([n], Trow(n)), n = 0..12); # _Peter Luschny_, Jun 05 2026"
+		],
+		"mathematica": [
+			"Table[If[EvenQ[n + k], Binomial[(n + k)/2, k], 0], {n, 0, 10}, {k, 0, n}] // Flatten (* _G. C. Greubel_, Apr 16 2017 *)",
+			"(* Alternative: *)",
+			"F[n_, x_] := Fibonacci[n, x]; Table[CoefficientList[F[n + 1, x], x], {n, 0, 12}] // Flatten",
+			"(* _Peter Luschny_, Jun 05 2026 *)"
+		],
+		"program": [
+			"(PARI) T(n,k) = if ((n+k) % 2, 0, binomial((n+k)/2,k));",
+			"tabl(nn) = for (n=0, nn, for (k=0, n, print1(T(n,k), \", \")); print();); \\\\ _Michel Marcus_, Oct 09 2016"
+		],
+		"xref": [
+			"From _Philippe Deléham_, Dec 02 2009: (Start)",
+			"Sum_{k=0..n} T(n, k)*x^k = A059841(n), A000045(n+1), A000129(n+1), A006190(n+1), A001076(n+1), A052918(n), A005668(n+1), A054413(n), A041025(n), A099371(n+1), A041041(n), A049666(n+1), A041061(n), A140455(n+1), A041085(n), A154597(n+1), A041113(n) for x = 0..16 respectively.",
+			"Sum_{k=0..n} T(n,k)*x^(n-k) = A000012(n), A000045(n+1), A006131(n), A015445(n), A168579(n), A122999(n) for x = 0..5 respectively.",
+			"T(2n, 2k) = A085478(n, k). T(2n+1,2k+1) = A078812(n, k). (End)",
+			"Cf. A162515 (rows reversed), A112552, A102426 (deflated)."
+		],
+		"keyword": "easy,nonn,tabl",
+		"offset": "0,8",
+		"author": "_Philippe Deléham_, Nov 29 2009",
+		"ext": [
+			"Typo in name corrected (1(1-x^2) changed to 1/(1-x^2)) by _Wolfdieter Lang_, Nov 20 2010",
+			"Name adapted to its most frequent use. - _Peter Luschny_, Jun 05 2026"
+		],
+		"references": 32,
+		"revision": 88,
+		"time": "2026-10-03T19:56:07-04:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	},
+	{
+		"number": 185249,
+		"data": "1,0,1,1,0,1,0,2,0,1,1,0,5,0,1,0,3,0,14,0,1,1,0,14,0,42,0,1,0,4,0,84,0,132,0,1,1,0,30,0,594,0,429,0,1,0,5,0,330,0,4719,0,1430,0,1,1,0,55,0,4719,0,40898,0,4862,0,1,0,6,0,1001,0,81796,0,379236,0,16796,0,1,1,0,91,0,26026,0,1643356,0,3711916,0,58786,0,1",
+		"name": "Triangle read by rows: Table III.5 of Myriam de Sainte-Catherine's 1983 thesis.",
+		"comment": [
+			"I have a photocopy of certain pages of the thesis, but unfortunately not enough to find the definition of this table. I have written to the author.",
+			"(Added later) However, _Alois P. Heinz_ found a formula involving Catalan numbers which matches all the data and is surely correct, so the triangle is no longer a mystery.",
+			"Reading upwards along antidiagonals gives A123352.",
+			"From _Petros Hadjicostas_, Sep 04 2019: (Start)",
+			"Consider \"Young tableaux with entries from the set {1,...,n}, strictly increasing in rows and not decreasing in columns. Note that usually the reverse convention between rows and columns is used.\"",
+			"de Sainte-Catherine and Viennot (1986) proved that \"the number b_{n,k} of such Young tableaux having only columns with an even number of elements and bounded by height p = 2*k\" is given by b_{n,k} = Product_{1 \u003c= i \u003c= j \u003c= n} (2*k + i + j)/(i + j).\" In Section 6 of their paper, they give an interpretation of this formula in terms of Pfaffians and perfect matchings.",
+			"It turns out that for the current array, T(n,k) = b_{k, (n-k)/2} if n-k is even, and 0 otherwise (for n \u003e= 0 and 0 \u003c= k \u003c= n). It is unknown, however, what kind of interpretation Myriam de Sainte-Catherine gave to the number T(n,k) three years earlier in her 1983 Ph.D. dissertation. It may be distantly related to the numbers b_{n,k} that are found in her 1986 paper with G. Viennot.",
+			"(End)",
+			"The T(n, k) for n and k same parity are the numbers in the upper triangle of the Catalan Number Wall in \"Number Walls in Combinatorics\". Thus 0 = T(n-1, k+1)*T(n+1, k-1) - T(n-1, k-1)*T(n+1, k+1) + T(n, k)^2 for all n, k. - _Michael Somos_, Aug 15 2023"
+		],
+		"reference": [
+			"Myriam de Sainte-Catherine, Couplages et Pfaffiens en Combinatoire, Physique et Informatique. Ph.D. Dissertation, Université Bordeaux I, 1983."
+		],
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A185249/b185249.txt\"\u003eRows n = 0..100, flattened\u003c/a\u003e",
+			"M. de Sainte-Catherine and G. Viennot, \u003ca href=\"https://doi.org/10.1007/BFb0072509\"\u003eEnumeration of certain Young tableaux with bounded height\u003c/a\u003e, in: G. Labelle and P. Leroux (eds), \u003ca href=\"https://doi.org/10.1007/BFb0072503\"\u003eCombinatoire énumérative\u003c/a\u003e, Lecture Notes in Mathematics, vol. 1234, Springer, Berlin, Heidelberg, 1986, pp. 58-67.",
+			"M. Somos, \u003ca href=\"https://grail.eecs.csuohio.edu/~somos/nwic.html\"\u003eNumber Walls in Combinatorics\u003c/a\u003e, 2000."
+		],
+		"formula": [
+			"T(n,k) = Product_{1 \u003c= i \u003c= j \u003c= k} (n-k + i + j)/(i + j) if n - k is even, and = 0 otherwise (for n \u003e= 0 and 0 \u003c= k \u003c= n). - _Petros Hadjicostas_, Sep 04 2019"
+		],
+		"example": [
+			"Triangle begins:",
+			"  1",
+			"  0 1",
+			"  1 0  1",
+			"  0 2  0    1",
+			"  1 0  5    0     1",
+			"  0 3  0   14     0     1",
+			"  1 0 14    0    42     0       1",
+			"  0 4  0   84     0   132       0      1",
+			"  1 0 30    0   594     0     429      0       1",
+			"  0 5  0  330     0  4719       0   1430       0     1",
+			"  1 0 55    0  4719     0   40898      0    4862     0     1",
+			"  0 6  0 1001     0 81796       0 379236       0 16796     0 1",
+			"  1 0 91    0 26026     0 1643356      0 3711916     0 58786 0 1",
+			"  ..."
+		],
+		"maple": [
+			"with(LinearAlgebra):",
+			"ctln:= proc(n) option remember; binomial(2*n, n)/(n+1) end:",
+			"T := proc(n, k)",
+			"       if n=k then 1",
+			"     elif irem(n+k, 2)=1 then 0",
+			"     else Determinant(Matrix((n-k)/2, (i, j)-\u003e ctln(i+j-1+k)))",
+			"       fi",
+			"     end:",
+			"seq(seq(T(n,k), k=0..n), n=0..12);  # _Alois P. Heinz_, Feb 15 2011"
+		],
+		"mathematica": [
+			"t[n_, n_] = 1; t[n_, k_] /; Mod[n+k, 2] == 1 = 0; t[n_, k_] := Array[CatalanNumber[#1 + #2 - 1 + k]\u0026, {(n-k)/2, (n-k)/2}] // Det; Table[t[n, k], {n, 0, 12}, {k, 0, n}] // Flatten (* _Jean-François Alcover_, Jan 14 2014, after _Alois P. Heinz_ *)"
+		],
+		"program": [
+			"(PARI)  {T(n, k) = if((n-k)%2||k\u003c0||k\u003en, 0, prod(i=1, k, prod(j=i, k, (n-k+i+j)/(i+j))))}; /* _Michael Somos_, Aug 15 2023 */"
+		],
+		"xref": [
+			"Diagonals give A000108, A005700, A006149, A006150, A006151, A000330, A006858, A091962.",
+			"Row sums give A186232. Nonzero diagonals give columns in A078920.",
+			"Cf. A179898."
+		],
+		"keyword": "tabl,nonn",
+		"offset": "0,8",
+		"author": "_N. J. A. Sloane_, Feb 15 2011",
+		"ext": [
+			"Typo in data corrected by _Alois P. Heinz_, Feb 15 2011"
+		],
+		"references": 6,
+		"revision": 77,
+		"time": "2024-09-19T16:10:18-04:00",
+		"created": "2011-01-25T22:43:09-05:00"
+	},
+	{
+		"number": 25463,
+		"data": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,1,0,1,0,0,0,0,1,0,1,0,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,2,0,0,1,0,1,0,2,0,0,1,0,1,0,1,1,0,1,0,1,0,1,1,0,1,0,2,0,1,1,0,1,0,1,0",
+		"name": "Number of partitions of n into 10 positive cubes.",
+		"link": [
+			"Alois P. Heinz, \u003ca href=\"/A025463/b025463.txt\"\u003eTable of n, a(n) for n = 0..65536\u003c/a\u003e",
+			"\u003ca href=\"/index/Su#ssq\"\u003eIndex entries for sequences related to sums of cubes\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = [x^n y^10] Product_{k\u003e=1} 1/(1 - y*x^(k^3)). - _Ilya Gutkovskiy_, Apr 23 2019"
+		],
+		"maple": [
+			"b:= proc(n, i, t) option remember; `if`(n=0, `if`(t=0, 1, 0),",
+			"      `if`(i\u003c1 or t\u003c1, 0, b(n, i-1, t)+",
+			"      `if`(i^3\u003en, 0, b(n-i^3, i, t-1))))",
+			"    end:",
+			"a:= n-\u003e b(n, iroot(n, 3), 10):",
+			"seq(a(n), n=0..120);  # _Alois P. Heinz_, Dec 21 2018"
+		],
+		"mathematica": [
+			"b[n_, i_, t_] := b[n, i, t] = If[n == 0, If[t == 0, 1, 0], If[i \u003c 1 || t \u003c 1, 0, b[n, i - 1, t] + If[i^3 \u003e n, 0, b[n - i^3, i, t - 1]]]];",
+			"a[n_] := b[n, n^(1/3) // Floor, 10];",
+			"a /@ Range[0, 120] (* _Jean-François Alcover_, Dec 04 2020, after _Alois P. Heinz_ *)",
+			"Table[Count[IntegerPartitions[n,{10}],_?(AllTrue[CubeRoot[#],IntegerQ]\u0026)],{n,0,110}] (* _Harvey P. Dale_, Jul 26 2025 *)"
+		],
+		"xref": [
+			"Cf. A000578 (cubes).",
+			"Column k=10 of A320841."
+		],
+		"keyword": "nonn",
+		"offset": "0,74",
+		"author": "_David W. Wilson_",
+		"references": 3,
+		"revision": 20,
+		"time": "2025-07-26T18:53:34-04:00",
+		"created": "1999-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 158924,
+		"data": "0,0,0,0,0,1,0,0,0,1,-1,1,0,1,0,0,0,0,1,0,-1,1,0,0,1,-1,1,0,0,-1,0,1,1,0,-1,0,2,0,1,-1,0,0,0,0,1,0,0,0,-1,1,1,-1,-1,0,-1,0,1,0,0,1,-1,0,1,0,1,0,1,0,0,-1,0,1,0,-1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,-1,1,-1,1,0,0,0,0,1,0",
+		"name": "Number of prime powers - 1 in interval (A158923(n-1), A158923(n)] expressing the excess or deficit relative to the asymptotic average of 1.",
+		"comment": [
+			"The first interval is assumed to be (1, A158923(1)]."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A158924/b158924.txt\"\u003eTable of n, a(n) for n=1..9696\u003c/a\u003e"
+		],
+		"xref": [
+			"Cf. A158923: a(1) = 2, a(n) = a(n-1) + round(log(a(n-1))), n \u003e= 2, for which each (a(n-1), a(n)] interval asymptotically contains one prime power on average.",
+			"Cf. A158925: Accumulated excess or deficit of prime powers in (1, A158924(n)] (Partial sums of A158924).",
+			"Cf. A000961 Prime powers p^k (p prime, k \u003e= 0).",
+			"Cf. A025528 Number of prime powers \u003c= n with exponents \u003e0."
+		],
+		"keyword": "sign",
+		"offset": "1,37",
+		"author": "_Daniel Forgues_, Mar 31 2009",
+		"ext": [
+			"Corrected and edited by _Daniel Forgues_, Apr 21 2009"
+		],
+		"references": 3,
+		"revision": 7,
+		"time": "2015-07-06T23:34:21-04:00",
+		"created": "2010-06-01T03:00:00-04:00"
+	},
+	{
+		"number": 253190,
+		"data": "1,0,1,1,0,1,0,2,0,1,1,0,3,0,1,0,3,0,4,0,1,2,0,6,0,5,0,1,0,6,0,10,0,6,0,1,3,0,13,0,15,0,7,0,1,0,11,0,24,0,21,0,8,0,1,5,0,27,0,40,0,28,0,9,0,1,0,20,0,55,0,62,0,36,0,10,0,1",
+		"name": "Triangle T(n, m)=Sum_{k=1..(n-m)/2} C(m+k-1, k)*T((n-m)/2, k), T(n,n)=1.",
+		"formula": [
+			"G.f.: A(x)^m=Sum_{n\u003e=m} T(n,m)x^n, A(x)=Sum_{n\u003e0} a(n)*x^(2*n-1), a(n) - is A000621."
+		],
+		"example": [
+			"1;",
+			"0, 1;",
+			"1, 0, 1;",
+			"0, 2, 0, 1;",
+			"1, 0, 3, 0, 1;",
+			"0, 3, 0, 4, 0, 1;",
+			"2, 0, 6, 0, 5, 0, 1;"
+		],
+		"maple": [
+			"A253190 := proc(n,m)",
+			"    option remember;",
+			"    if n = m then",
+			"        1;",
+			"    elif type(n-m,'odd') then",
+			"        0 ;",
+			"    else",
+			"        add(binomial(m+k-1,k)*procname((n-m)/2,k),k=1..(n-m)/2) ;",
+			"    end if;",
+			"end proc: # _R. J. Mathar_, Dec 16 2015"
+		],
+		"program": [
+			"(Maxima)",
+			"T(n, m):=if n=m then 1 else sum(binomial(m+k-1, k)*T((n-m)/2, k), k, 1, (n-m)/2);"
+		],
+		"xref": [
+			"Cf. A000621 (row sums), A003600, A253184, A253189."
+		],
+		"keyword": "nonn,tabl",
+		"offset": "1,8",
+		"author": "_Vladimir Kruchinin_, Mar 24 2015",
+		"references": 3,
+		"revision": 16,
+		"time": "2023-12-13T08:53:22-05:00",
+		"created": "2015-03-25T15:25:55-04:00"
+	},
+	{
+		"number": 191238,
+		"data": "1,0,1,1,0,1,0,2,0,1,1,0,3,0,1,0,3,0,4,0,1,0,0,6,0,5,0,1,0,2,0,10,0,6,0,1,0,0,7,0,15,0,7,0,1,0,1,0,16,0,21,0,8,0,1,0,0,6,0,30,0,28,0,9,0,1,0,0,0,19,0,50,0,36,0,10,0,1,0,0,3,0,45,0,77,0,45,0,11,0,1,0,0,0,16,0,90,0,112,0,55,0,12,0,1",
+		"name": "Triangle T(n,k) = coefficient of x^n in expansion of (x+x^3+x^5)^k.",
+		"comment": [
+			"1. Riordan Array (1,x+x^3+x^5) without first column.",
+			"2. Riordan Array (1+x^2+x^4,x+x^3+x^5) numbering triangle (0,0).",
+			"3. For the g.f. 1/(1-x-x^3-x^5) we have a(n)=sum(k=1..n, T(n,k)) (see A060961).",
+			"4. For the e.g.f. exp(1-x-x^3-x^5) we have a(n)=n!*sum(k=1..n, T(n,k)/k!) (see A191237).",
+			"5. Bell Polynomial of second kind B(n,k){1,0,6,0,120,0,0,...,0}=n!/k!*T(n,k).",
+			"For more formulas see preprints."
+		],
+		"link": [
+			"Milan Janjic, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL19/Janjic/janjic73.html\"\u003eBinomial Coefficients and Enumeration of Restricted Words\u003c/a\u003e, Journal of Integer Sequences, 2016, Vol 19, #16.7.3.",
+			"Vladimir Kruchinin, \u003ca href=\"https://arxiv.org/abs/1104.5065\"\u003eDerivation of Bell Polynomials of the Second Kind\u003c/a\u003e, arXiv:1104.5065 [math.CO], 2011.",
+			"Vladimir Kruchinin and D. V. Kruchinin, \u003ca href=\"https://arxiv.org/abs/1103.2582\"\u003eComposita and their properties\u003c/a\u003e, arXiv:1103.2582 [math.CO], 2011-2013."
+		],
+		"formula": [
+			"T(n,k) = Sum_{j=0..k} binomial(j,((n-k-2*j)/2))*binomial(k,j)*((-1)^(n-k)+1)/2."
+		],
+		"example": [
+			"Triangle begins:",
+			"  1,",
+			"  0,1,",
+			"  1,0,1,",
+			"  0,2,0,1,",
+			"  1,0,3,0,1,",
+			"  0,3,0,4,0,1,",
+			"  0,0,6,0,5,0,1,",
+			"  0,2,0,10,0,6,0,1,",
+			"  0,0,7,0,15,0,7,0,1,",
+			"  0,1,0,16,0,21,0,8,0,1"
+		],
+		"maple": [
+			"A191238 := proc(n,k)",
+			"    add(binomial(j,((n-k-2*j)/2))*binomial(k,j)*((-1)^(n-k)+1),j=0..k)/2 ;",
+			"end proc:",
+			"seq(seq(A191238(n,m),m=1..n),n=1..10) ;# _R. J. Mathar_, Dec 16 2015"
+		],
+		"program": [
+			"(Maxima)",
+			"T(n,k):=sum(binomial(j,((n-k-2*j)/2))*binomial(k,j)*((-1)^(n-k)+1),j,0,k)/2;"
+		],
+		"xref": [
+			"Cf. A060961 (row sums)."
+		],
+		"keyword": "nonn,tabl",
+		"offset": "1,8",
+		"author": "_Vladimir Kruchinin_, May 27 2011",
+		"references": 1,
+		"revision": 32,
+		"time": "2025-11-05T15:22:20-05:00",
+		"created": "2011-06-03T05:00:44-04:00"
+	},
+	{
+		"number": 337048,
+		"data": "1,0,1,1,0,1,0,2,0,1,1,0,3,0,1,1,3,0,4,0,1,1,2,6,0,5,0,1,2,4,3,10,0,6,0,1,2,6,10,4,15,0,7,0,1,4,7,12,20,5,21,0,8,0,1,4,14,18,20,35,6,28,0,9,0,1,7,15,33,39,30,56,7,36,0,10,0,1,9,28,39,64,75,42,84,8,45,0,11,0,1,13,35,75,86,110",
+		"name": "Triangle T(n,k) read by rows: the number of fountains of n coins composed of k inseparable fountains of coins placed side-by-side.",
+		"comment": [
+			"A fountain of coins is called \"inseparable\" here if it cannot be split into 2 fountains of coins by a vertical cut without slicing a coin. That means: inseparable fountains have \"full\" second rows. They are basically counted in A291148 (apart from a sign).",
+			"The ordinary generating function of column k is g(x)^k, where g(x) = x +x^3 +x5 +x^6+.. is the ordinary generating function of column k=1 and g(x) is also the INVERTi transform of A005169."
+		],
+		"example": [
+			"The triangle starts for n\u003e=1, 1\u003c=k\u003c=n (row sums after semicolons) as",
+			"   1 ; 1",
+			"   0   1 ; 1",
+			"   1   0   1 ; 2",
+			"   0   2   0   1 ; 3",
+			"   1   0   3   0   1 ; 5",
+			"   1   3   0   4   0   1 ; 9",
+			"   1   2   6   0   5   0   1 ; 15",
+			"   2   4   3  10   0   6   0   1 ; 26",
+			"   2   6  10   4  15   0   7   0   1 ; 45",
+			"   4   7  12  20   5  21   0   8   0   1 ; 78",
+			"   4  14  18  20  35   6  28   0   9   0   1 ; 135",
+			"   7  15  33  39  30  56   7  36   0  10   0   1 ; 234",
+			"   9  28  39  64  75  42  84   8  45   0  11   0   1 ; 406",
+			"  13  35  75  86 110 132  56 120   9  55   0  12   0   1 ; 704",
+			"  19  56  94 164 171 174 217  72 165  10  66   0  13   0   1 ; 1222",
+			"  25  80 162 212 315 315 259 338  90 220  11  78   0  14   0   1 ; 2120",
+			"  38 114 228 384 430 552 546 368 504 110 286  12  91   0  15   0   1 ; 3679",
+			"  51 174 349 538 800 810 903 900 504 725 132 364  13 105   0  16   0   1 ; 6385"
+		],
+		"xref": [
+			"Cf. A005169 (row sums), A291148 (k=1, reversed sign)."
+		],
+		"keyword": "nonn,tabl,easy",
+		"offset": "1,8",
+		"author": "_R. J. Mathar_, Aug 12 2020",
+		"references": 0,
+		"revision": 11,
+		"time": "2020-12-06T06:26:37-05:00",
+		"created": "2020-08-13T04:54:23-04:00"
+	}
+]

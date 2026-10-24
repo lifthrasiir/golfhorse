@@ -1,0 +1,645 @@
+[
+	{
+		"number": 8683,
+		"data": "1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,1,0,-1,0,-1,0,1,1,-1,0,0,1,0,0,-1,-1,-1,0,1,1,1,0,-1,1,1,0,-1,-1,-1,0,0,1,-1,0,0,0,1,0,-1,0,1,0,1,1,-1,0,-1,1,0,0,1,-1,-1,0,1,-1,-1,0,-1,1,0,0,1,-1",
+		"name": "Möbius (or Moebius) function mu(n). mu(1) = 1; mu(n) = (-1)^k if n is the product of k different primes; otherwise mu(n) = 0.",
+		"comment": [
+			"Moebius inversion: f(n) = Sum_{d|n} g(d) for all n \u003c=\u003e g(n) = Sum_{d|n} mu(d)*f(n/d) for all n.",
+			"a(n) depends only on prime signature of n (cf. A025487). So a(24) = a(375) since 24 = 2^3 * 3 and 375 = 3 * 5^3 both have prime signature (3, 1).",
+			"A008683 = A140579^(-1) * A140664. - _Gary W. Adamson_, May 20 2008",
+			"Coons \u0026 Borwein prove that Sum_{n\u003e=1} mu(n) z^n is transcendental. - _Jonathan Vos Post_, Jun 11 2008; edited by _Charles R Greathouse IV_, Sep 06 2017",
+			"Equals row sums of triangle A144735 (the square of triangle A054533). - _Gary W. Adamson_, Sep 20 2008",
+			"For n \u003e= 2, a(n) is the determinant of Redheffer matrix A143104 where T(n, n) = 0. Verified for n=2..51 by _Mats Granvik_, Jul 25 2008.",
+			"Proof: Let R_n be the n X n Redheffer matrix (A143104), for which det(R_n) = M(n) = Sum_{k=1..n} mu(k) (Redheffer 1977). In row n of R_n, entries are 1 only for j=1 and j=n. Replacing entry (n,n) with 0 gives the modified matrix R~_n. By multilinearity of the determinant in row n, det(R_n) = det(R~_n) + det(E_n), where E_n has row n equal to (0, ..., 0, 1). Expanding det(E_n) along row n yields det(R_{n-1}) = M(n-1) because the (n-1) X (n-1) leading principal submatrix of R_n is identically R_{n-1}. Hence det(R~_n) = det(R_n) - det(R_{n-1}) = M(n) - M(n-1) = mu(n) for all n \u003e= 2. - _Hriday Rungta_, Oct 18 2026",
+			"From _Mats Granvik_, Dec 06 2008: (Start)",
+			"The Editorial Office of the Journal of Number Theory kindly provided (via B. Conrey) the following proof of the conjecture: Let A be A143104 and B be A143104 where T(n, n) = 0.",
+			"\"Suppose you expand det(B_n) along the bottom row. There is only a 1 in the first position and so the answer is (-1)^(n+1) times det(C_{n-1}) say, where C_{n-1} is the (n-1) by (n-1) matrix obtained from B_n by deleting the first column and the last row. Now the determinant of the Redheffer matrix is det(A_n) = M(n) where M(n) is the sum of mu(m) for 1 \u003c= m \u003c= n. Expanding det(A_n) along the bottom row, we see that det(A_n) = (-1)^(n+1) * det(C_{n-1}) + M(n-1). So we have det(B_n) = (-1)^(n+1) * det(C_{n-1}) = det(A_n) - M(n-1) = M(n) - M(n-1) = mu(n).\" (End)",
+			"Conjecture: Consider the table A051731 and treat 1 as a divisor. Move the value in the lower right corner vertically to a divisor position in the transpose of the table and you will find that the determinant is the Moebius function. The number of permutation matrices that contribute to the Moebius function appears to be A074206. - _Mats Granvik_, Dec 08 2008",
+			"Convolved with A152902 = A000027, the natural numbers. - _Gary W. Adamson_, Dec 14 2008",
+			"[Pickover, p. 226]: \"The probability that a number falls in the -1 mailbox turns out to be 3/Pi^2 - the same probability as for falling in the +1 mailbox\". - _Gary W. Adamson_, Aug 13 2009",
+			"Let A = A176890 and B = A * A * ... * A, then the leftmost column in matrix B converges to the Moebius function. - _Mats Granvik_, _Gary W. Adamson_, Apr 28 2010 and May 28 2020",
+			"Equals row sums of triangle A176918. - _Gary W. Adamson_, Apr 29 2010",
+			"Calculate matrix powers: A175992^0 - A175992^1 + A175992^2 - A175992^3 + A175992^4 - ... Then the Mobius function is found in the first column. Compare this to the binomial series for (1+x)^-1 = 1 - x + x^2 - x^3 + x^4 - ... . - _Mats Granvik_, _Gary W. Adamson_, Dec 06 2010",
+			"From _Richard L. Ollerton_, May 08 2021: (Start)",
+			"Formulas for the numerous OEIS entries involving the Möbius transform (Dirichlet convolution of a(n) and some sequence h(n)) can be derived using the following (n \u003e= 1):",
+			"Sum_{d|n} mu(d)*h(n/d) = Sum_{k=1..n} h(gcd(n,k))*mu(n/gcd(n,k))/phi(n/gcd(n,k)) = Sum_{k=1..n} h(n/gcd(n,k))*mu(gcd(n,k))/phi(n/gcd(n,k)), where phi = A000010.",
+			"Use of gcd(n,k)*lcm(n,k) = n*k provides further variations. (End)",
+			"Formulas for products corresponding to the sums above are also available for sequences f(n) \u003e 0: Product_{d|n} f(n/d)^mu(d) = Product_{k=1..n} f(gcd(n,k))^(mu(n/gcd(n,k))/phi(n/gcd(n,k))) = Product_{k=1..n} f(n/gcd(n,k))^(mu(gcd(n,k))/phi(n/gcd(n,k))). - _Richard L. Ollerton_, Nov 08 2021"
+		],
+		"reference": [
+			"T. M. Apostol, Introduction to Analytic Number Theory, Springer-Verlag, 1976, page 24.",
+			"L. Comtet, Advanced Combinatorics, Reidel, 1974, p. 161, #16.",
+			"G. H. Hardy, Ramanujan: twelve lectures on subjects suggested by his life and work, Cambridge, University Press, 1940, pp. 64-65.",
+			"G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers, 5th ed., Oxford Univ. Press, 1979, th. 262 and 287.",
+			"Clifford A. Pickover, \"The Math Book, from Pythagoras to the 57th Dimension, 250 Milestones in the History of Mathematics\", Sterling Publishing, 2009, p. 226. - _Gary W. Adamson_, Aug 13 2009",
+			"G. Pólya and G. Szegő, Problems and Theorems in Analysis Volume II. Springer_Verlag 1976.",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, pages 98-99.",
+			"J. V. Uspensky and M. A. Heaslet, Elementary Number Theory, McGraw-Hill, NY, 1939, pp. 109-112."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A008683/b008683.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e (first 10000 terms from N. J. A. Sloane)",
+			"Milton Abramowitz and Irene A. Stegun, eds., \u003ca href=\"http://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards Applied Math. Series 55, Tenth Printing, 1972, p. 826.",
+			"All Angles, \u003ca href=\"https://www.youtube.com/watch?v=fGbJrY75LU8\"\u003eWhat is the Moebius function?\u003c/a\u003e, video, 2024.",
+			"Joerg Arndt, \u003ca href=\"http://www.jjj.de/fxt/#fxtbook\"\u003eMatters Computational (The Fxtbook)\u003c/a\u003e, pp. 705-707.",
+			"Yu Hin (Gary) Au, \u003ca href=\"https://arxiv.org/abs/2205.03680\"\u003eDecompositions of Unit Hypercubes and the Reversion of a Generalized Möbius Series\u003c/a\u003e, arXiv:2205.03680 [math.CO], 2022.",
+			"Anders Björner and Richard P. Stanley, \u003ca href=\"http://www-math.mit.edu/~rstan/papers/comb.pdf\"\u003eA combinatorial miscellany\u003c/a\u003e.",
+			"Olivier Bordellès, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL18/Bordelles2/bordelles21.html\"\u003eSome Explicit Estimates for the Mobius Function \u003c/a\u003e, J. Int. Seq. 18 (2015), Article 15.11.1",
+			"G. J. Chaitin, \u003ca href=\"https://arxiv.org/abs/math/0306042\"\u003eThoughts on the Riemann hypothesis\u003c/a\u003e arXiv:math/0306042 [math.HO], 2003.",
+			"Michael Coons and Peter Borwein, \u003ca href=\"https://arxiv.org/abs/0806.1563\"\u003eTranscendence of Power Series for Some Number Theoretic Functions\u003c/a\u003e, arXiv:0806.1563 [math.NT], 2008.",
+			"Marc Deléglise and Joël Rivat, \u003ca href=\"http://projecteuclid.org/euclid.em/1047565447\"\u003eComputing the summation of the Mobius function\u003c/a\u003e, Experiment. Math. 5(4) (1996), 291-295.",
+			"Tom Edgar, \u003ca href=\"http://www.plu.edu/~edgartj/\"\u003ePosets and Möbius Inversion\u003c/a\u003e, slides, (2008).",
+			"Mats Granvik, \u003ca href=\"http://mobiusfunction.wordpress.com/2010/08/07/the-inverse-of-triangular-matrix-using-determinants/\"\u003eInverse of a triangular matrix using determinants\u003c/a\u003e, \u003ca href=\"http://mobiusfunction.wordpress.com/2010/08/07/the-inverse-of-a-triangular-matrix/\"\u003eInverse of a triangular matrix using matrix multiplication\u003c/a\u003e, \u003ca href=\"http://mobiusfunction.wordpress.com/2010/12/08/the-inverse-of-triangular-matrix-as-a-binomial-series/\"\u003eInverse of a triangular matrix as a binomial series\u003c/a\u003e, \u003ca href=\"http://mobiusfunction.wordpress.com/2011/03/08/the-ordinary-generating-function-for-the-mobius-function/\"\u003eThe ordinary generating function for the Mobius function\u003c/a\u003e.",
+			"Roman Le Lan, \u003ca href=\"https://rorolelan.wordpress.com/wp-content/uploads/2025/10/note_on_mobius_function-1.pdf\"\u003eNote on the Möbius function\u003c/a\u003e, 2025.",
+			"Keith Matthews, \u003ca href=\"http://www.numbertheory.org/php/factor.html\"\u003eFactorizing n and calculating phi(n),omega(n),d(n),sigma(n) and mu(n)\u003c/a\u003e.",
+			"A. F. Möbius, \u003ca href=\"http://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002138654\"\u003eÜber eine besondere Art von Umkehrung der Reihen\u003c/a\u003e, Journal für die reine und angewandte Mathematik 9 (1832), 105-123.",
+			"Ed Pegg Jr., \u003ca href=\"https://www.mathpuzzle.com/MAA/02-Mobius%20Function/mathgames_11_03_03.html\"\u003eThe Mobius function (and squarefree numbers)\u003c/a\u003e.",
+			"Maxie Dion Schmidt, \u003ca href=\"https://arxiv.org/abs/2604.23517\"\u003ePicking up the partial sums of the Möbius function problem with probabilistic number theory\u003c/a\u003e, arXiv:2604.23517 [math.NT], 2026. See p. 1 (Def. 1.2).",
+			"Paul Tarau, \u003ca href=\"https://doi.org/10.1007/978-3-642-23283-1_15\"\u003eEmulating Primality with Multiset Representations of Natural Numbers\u003c/a\u003e, in Theoretical Aspects Of Computing, ICTAC 2011, Lecture Notes in Computer Science, 2011, Volume 6916/2011, 218-238.",
+			"Paul Tarau, \u003ca href=\"https://doi.org/10.1016/j.tcs.2014.04.025\"\u003eTowards a generic view of primality through multiset decompositions of natural numbers\u003c/a\u003e, Theor. Comp. Sci. 537 (Jun 05 2014), 105-124.",
+			"Gerard Villemin's Almanac of Numbers, \u003ca href=\"http://villemin.gerard.free.fr/TABLES/aaaFArit/MobiusMe.htm\"\u003eNombres de Moebius et de Mertens\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/DirichletGeneratingFunction.html\"\u003eDirichlet Generating Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/MoebiusFunction.html\"\u003eMoebius Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/RedhefferMatrix.html\"\u003eRedheffer Matrix\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Mobius_function\"\u003eMoebius function\u003c/a\u003e.",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"Sum_{d|n} mu(d) = 1 if n = 1 else 0.",
+			"Dirichlet generating function: Sum_{n \u003e= 1} mu(n)/n^s = 1/zeta(s). Also Sum_{n \u003e= 1} mu(n)*x^n/(1-x^n) = x.",
+			"In particular, Sum_{n \u003e 0} mu(n)/n = 0. - _Franklin T. Adams-Watters_, Jun 20 2014",
+			"phi(n) = Sum_{d|n} mu(d)*n/d.",
+			"a(n) = A091219(A091202(n)).",
+			"Multiplicative with a(p^e) = -1 if e = 1; 0 if e \u003e 1. - _David W. Wilson_, Aug 01 2001",
+			"abs(a(n)) = Sum_{d|n} 2^A001221(d)*a(n/d). - _Benoit Cloitre_, Apr 05 2002",
+			"Sum_{d|n} (-1)^(n/d)*mobius(d) = 0 for n \u003e 2. - _Emeric Deutsch_, Jan 28 2005",
+			"a(n) = (-1)^omega(n) * 0^(bigomega(n) - omega(n)) for n \u003e 0, where bigomega(n) and omega(n) are the numbers of prime factors of n with and without repetition (A001222, A001221, A046660). - _Reinhard Zumkeller_, Apr 05 2003",
+			"Dirichlet generating function for the absolute value: zeta(s)/zeta(2s). - _Franklin T. Adams-Watters_, Sep 11 2005",
+			"mu(n) = A129360(n) * (1, -1, 0, 0, 0, ...). - _Gary W. Adamson_, Apr 17 2007",
+			"mu(n) = -Sum_{d \u003c n, d|n} mu(d) if n \u003e 1 and mu(1) = 1. - _Alois P. Heinz_, Aug 13 2008",
+			"a(n) = A174725(n) - A174726(n). - _Mats Granvik_, Mar 28 2010",
+			"a(n) = first column in the matrix inverse of a triangular table with the definition: T(1, 1) = 1, n \u003e 1: T(n, 1) is any number or sequence, k = 2: T(n, 2) = T(n, k-1) - T(n-1, k), k \u003e 2 and n \u003e= k: T(n,k) = (Sum_{i = 1..k-1} T(n-i, k-1)) - (Sum_{i = 1..k-1} T(n-i, k)). - _Mats Granvik_, Jun 12 2010",
+			"Product_{n \u003e= 1} (1-x^n)^(-a(n)/n) = exp(x) (product form of the exponential function). - _Joerg Arndt_, May 13 2011",
+			"a(n) = Sum_{k=1..n, gcd(k,n)=1} exp(2*Pi*i*k/n), the sum over the primitive n-th roots of unity. See the Apostol reference, p. 48, Exercise 14 (b). - _Wolfdieter Lang_, Jun 13 2011",
+			"mu(n) = Sum_{k=1..n} A191898(n,k)*exp(-i*2*Pi*k/n)/n. (conjecture). - _Mats Granvik_, Nov 20 2011",
+			"Sum_{k=1..n} a(k)*floor(n/k) = 1 for n \u003e= 1. - _Peter Luschny_, Feb 10 2012",
+			"a(n) = floor(omega(n)/bigomega(n))*(-1)^omega(n) = floor(A001221(n)/A001222(n))*(-1)^A001221(n). - _Enrique Pérez Herrero_, Apr 27 2012",
+			"Multiplicative with a(p^e) = binomial(1, e) * (-1)^e. - _Enrique Pérez Herrero_, Jan 19 2013",
+			"G.f. A(x) satisfies: x^2/A(x) = Sum_{n\u003e=1} A( x^(2*n)/A(x)^n ). - _Paul D. Hanna_, Apr 19 2016",
+			"a(n) = -A008966(n)*A008836(n)/(-1)^A005361(n) = -floor(rad(n)/n)Lambda(n)/(-1)^tau(n/rad(n)). - _Anthony Browne_, May 17 2016",
+			"a(n) = Kronecker delta of A001221(n) and A001222(n) (which is A008966) multiplied by A008836(n). - _Eric Desbiaux_, Mar 15 2017",
+			"a(n) = A132971(A156552(n)). - _Antti Karttunen_, May 30 2017",
+			"a(n) = Sum_{k\u003e=0} (-1)^(k-1)*binomial(A001222(n)-1, k)*binomial(A001221(n)-1+k, k), for n \u003e 1. [Conjectured by _Mats Granvik_, Sep 08 2018 and proved by _Roman Le Lan_, Oct 10 2025]",
+			"From _Peter Bala_, Mar 15 2019: (Start)",
+			"Sum_{n \u003e= 1} mu(n)*x^n/(1 + x^n) = x - 2*x^2. See, for example, Pólya and Szegő, Part V111, Chap. 1, No. 71.",
+			"Sum_{n \u003e= 1} (-1)^(n+1)*mu(n)*x^n/(1 - x^n) = x + 2*(x^2 + x^4 + x^8 + x^16 + ...).",
+			"Sum_{n \u003e= 1} (-1)^(n+1)*mu(n)*x^n/(1 + x^n) = x - 2*(x^4 + x^8 + x^16 + x^32 + ...).",
+			"Sum_{n \u003e= 1} |mu(n)|*x^n/(1 - x^n) = Sum_{n \u003e= 1} (2^w(n))*x^n, where w(n) is the number of different prime factors of n (Hardy and Wright, Chapter XVI, Theorem 264).",
+			"Sum_{n odd} |mu(n)|*x^n/(1 + x^(2*n)) = Sum_{n in S_1} (2^w_1(n))*x^n, where S_1 = {1, 5, 13, 17, 25, 29, ...} is the multiplicative semigroup of positive integers generated by 1 and the primes p = 1 (mod 4), and w_1(n) is the number of different prime factors p = 1 (mod 4) of n.",
+			"Sum_{n odd} (-1)^((n-1)/2)*mu(n)*x^n/(1 - x^(2*n)) = Sum_{n in S_3} (2^w_3(n))*x^n, where S_3 = {1, 3, 7, 9, 11, 19, 21, ...} is the multiplicative semigroup of positive integers generated by 1 and the primes p = 3 (mod 4), and where w_3(n) is the number of different prime factors p = 3 (mod 4) of n. (End)",
+			"G.f. A(x) satisfies: A(x) = x - Sum_{k\u003e=2} A(x^k). - _Ilya Gutkovskiy_, May 11 2019",
+			"a(n) = sign(A023900(n)) * [A007947(n) = n] where [] is the Iverson bracket. - _I. V. Serov_, May 15 2019",
+			"a(n) = Sum_{k = 1..n} gcd(k, n)*a(gcd(k, n)) = Sum_{d divides n} a(d)*d*phi(n/d). - _Peter Bala_, Jan 16 2024"
+		],
+		"example": [
+			"G.f. = x - x^2 - x^3 - x^5 + x^6 - x^7 + x^10 - x^11 - x^13 + x^14 + x^15 + ..."
+		],
+		"maple": [
+			"with(numtheory): A008683 := n-\u003emobius(n);",
+			"with(numtheory): [ seq(mobius(n), n=1..100) ];",
+			"# Note that older versions of Maple define mobius(0) to be -1.",
+			"# This is unwise! Moebius(0) is better left undefined.",
+			"with(numtheory):",
+			"mu:= proc(n::posint) option remember; `if`(n=1, 1,",
+			"       -add(mu(d), d=divisors(n) minus {n}))",
+			"     end:",
+			"seq(mu(n), n=1..100);  # _Alois P. Heinz_, Aug 13 2008"
+		],
+		"mathematica": [
+			"Array[ MoebiusMu, 100]",
+			"(* Alternative: *)",
+			"m = 100; A[_] = 0;",
+			"Do[A[x_] = x - Sum[A[x^k], {k, 2, m}] + O[x]^m // Normal, {m}];",
+			"CoefficientList[A[x]/x, x] (* _Jean-François Alcover_, Oct 20 2019, after _Ilya Gutkovskiy_ *)"
+		],
+		"program": [
+			"(Axiom) [moebiusMu(n) for n in 1..100]",
+			"(Magma) [ MoebiusMu(n) : n in [1..100]];",
+			"(PARI) a=n-\u003eif(n\u003c1,0,moebius(n));",
+			"(PARI) {a(n) = if( n\u003c1, 0, direuler( p=2, n, 1 - X)[n])};",
+			"(PARI) list(n)=my(v=vector(n,i,1)); forprime(p=2, sqrtint(n), forstep(i=p, n, p, v[i]*=-1); forstep(i=p^2, n, p^2, v[i]=0)); forprime(p=sqrtint(n)+1, n, forstep(i=p, n, p, v[i]*=-1)); v \\\\ _Charles R Greathouse IV_, Apr 27 2012",
+			"(Maxima) A008683(n):=moebius(n)$ makelist(A008683(n),n,1,30); /* _Martin Ettl_, Oct 24 2012 */",
+			"(Haskell)",
+			"import Math.NumberTheory.Primes.Factorisation (factorise)",
+			"a008683 = mu . snd . unzip . factorise where",
+			"mu [] = 1; mu (1:es) = - mu es; mu (_:es) = 0",
+			"-- _Reinhard Zumkeller_, Dec 13 2015, Oct 09 2013",
+			"(Haskell)",
+			"a008683 1 = 1",
+			"a008683 n = - sum [a008683 d | d \u003c- [1..(n-1)], n `mod` d == 0]",
+			"-- _Harry Richman_, Jun 13 2025",
+			"(SageMath)",
+			"@cached_function",
+			"def mu(n):",
+			"    if n \u003c 2: return n",
+			"    return -sum(mu(d) for d in divisors(n)[:-1])",
+			"# Changing the sign of the sum gives the number of ordered factorizations of n A074206.",
+			"print([mu(n) for n in (1..96)])  # _Peter Luschny_, Dec 26 2016",
+			"(Python)",
+			"from sympy import mobius",
+			"print([mobius(i) for i in range(1, 101)])  # _Indranil Ghosh_, Mar 18 2017"
+		],
+		"xref": [
+			"Variants of a(n) are A178536, A181434, A181435.",
+			"Cf. A000010, A001221, A008966, A007423, A080847, A002321 (partial sums), A069158, A055615, A129360, A140579, A140664, A140254, A143104, A152902, A206706, A063524, A007427, A007428, A124010, A073776, A074206, A132971, A156552.",
+			"Cf. A059956 (Dgf at s=2), A088453 (Dgf at s=3), A215267 (Dgf at s=4), A343308 (Dgf at s=5)."
+		],
+		"keyword": "core,sign,easy,mult,nice,changed",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_",
+		"references": 1715,
+		"revision": 418,
+		"time": "2026-10-22T23:18:34-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 54534,
+		"data": "1,1,-1,1,1,-1,1,-1,-1,0,1,1,2,-2,-1,1,-1,-1,0,-1,1,1,1,-1,2,-1,-1,-1,1,-1,2,0,-1,-2,-1,0,1,1,-1,-2,4,-1,-1,0,0,1,-1,-1,0,-1,1,-1,0,0,1,1,1,2,2,-1,2,-1,-4,-3,-1,-1,1,-1,-1,0,-1,1,-1,0,0,1,-1,0,1,1,-1,-2,-1,-1,6,0,0,-1,-1,2,-1,1,-1,2,0,4,-2,-1,0,-3,-4,-1,0,-1,1",
+		"name": "Square array giving Ramanujan sum T(n,k) = c_k(n) = Sum_{m=1..k, (m,k)=1} exp(2 Pi i m n / k), read by antidiagonals upwards (n \u003e= 1, k \u003e= 1).",
+		"comment": [
+			"The Ramanujan sum is also known as the von Sterneck arithmetic function. Robert Daublebsky von Sterneck introduced it around 1900. - _Petros Hadjicostas_, Jul 20 2019",
+			"T(n, k) = c_k(n) is the sum of the n-th powers of the k-th primitive roots of unity. - _Petros Hadjicostas_, Jul 27 2019"
+		],
+		"reference": [
+			"T. M. Apostol, Introduction to Analytic Number Theory, Springer-Verlag, page 160.",
+			"H. Rademacher, Collected Papers of Hans Rademacher, vol. II, MIT Press, 1974, p. 435.",
+			"S. Ramanujan, On Certain Trigonometrical Sums and their Applications in the Theory of Numbers, pp. 179-199 of Collected Papers of Srinivasa Ramanujan, Ed. G. H. Hardy et al., AMS Chelsea Publishing 2000.",
+			"R. D. von Sterneck, Ein Analogon zur additiven Zahlentheorie, Sitzungsber. Acad. Wiss. Sapientiae Math.-Naturwiss. Kl. 111 (1902), 1567-1601 (Abt. IIa)."
+		],
+		"link": [
+			"Seiichi Manyama, \u003ca href=\"/A054534/b054534.txt\"\u003eAntidiagonals n = 1..140, flattened\u003c/a\u003e",
+			"Tom M. Apostol, \u003ca href=\"https://projecteuclid.org/download/pdf_1/euclid.pjm/1102968273\"\u003eArithmetical properties of generalized Ramanujan sums\u003c/a\u003e, Pacific J. Math. 41 (1972), 281-293.",
+			"Austrian Biographical Encyclopedia from 1815 onwards, \u003ca href=\"https://www.biographien.ac.at/oebl/oebl_D/Daublebsky-Sterneck_Robert_1871_1928.xml\"\u003eDaublebsky von Sterneck, Robert\u003c/a\u003e.",
+			"Eckford Cohen, \u003ca href=\"https://dx.doi.org/10.1073/pnas.41.11.939\"\u003eA class of arithmetic functions\u003c/a\u003e, Proc. Natl. Acad. Sci. USA 41 (1955), 939-944.",
+			"A. Elashvili, M. Jibladze, and D. Pataraia, \u003ca href=\"https://doi.org/10.1023/A:1018727630642\"\u003eCombinatorics of necklaces and \"Hermite reciprocity\"\u003c/a\u003e, J. Algebraic Combin. 10 (1999), 173-188.",
+			"M. L. Fredman, \u003ca href=\"https://doi.org/10.1016/0097-3165(75)90008-4\"\u003eA symmetry relationship for a class of partitions\u003c/a\u003e, J. Combinatorial Theory Ser. A 18 (1975), 199-202.",
+			"Emiliano Gagliardo, \u003ca href=\"http://www.bdim.eu/item?id=BUMI_1953_3_8_3_269_0\"\u003eLe funzioni simmetriche semplici delle radici n-esime primitive dell'unità\u003c/a\u003e, Bollettino dell'Unione Matematica Italiana Serie 3, 8(3) (1953), 269-273.",
+			"Otto Hölder, \u003ca href=\"http://matwbn.icm.edu.pl/ksiazki/pmf/pmf43/pmf4312.pdf\"\u003eZur Theorie der Kreisteilungsgleichung K_m(x)=0\u003c/a\u003e, Prace mat.-fiz. 43 (1936), 13-23.",
+			"Peter H. van der Kamp, \u003ca href=\"https://math.colgate.edu/~integers/n24/n24.Abstract.html\"\u003eOn the Fourier transform of the greatest common divisor\u003c/a\u003e, Integers 13 (2013), #A24. [See Section 3 for historical remarks.]",
+			"C. A. Nicol, \u003ca href=\"https://dx.doi.org/10.1073/pnas.39.9.963\"\u003eOn restricted partitions and a generalization of the Euler phi number and the Moebius function\u003c/a\u003e, Proc. Natl. Acad. Sci. USA 39(9) (1953), 963-968.",
+			"C. A. Nicol and H. S. Vandiver, \u003ca href=\"https://dx.doi.org/10.1073/pnas.40.9.825 \"\u003eA von Sterneck arithmetical function and restricted partitions with respect to a modulus\u003c/a\u003e, Proc. Natl. Acad. Sci. USA 40(9) (1954), 825-835.",
+			"K. G. Ramanathan, \u003ca href=\"https://www.ias.ac.in/article/fulltext/seca/020/01/0062-0069\"\u003eSome applications of Ramanujan's trigonometrical sum C_m(n)\u003c/a\u003e, Proc. Indian Acad. Sci., Sect. A 20 (1944), 62-69.",
+			"Srinivasa Ramanujan, \u003ca href=\"http://ramanujan.sirinudi.org/Volumes/published/ram21.pdf\"\u003eOn certain trigonometric sums and their applications in the theory of numbers\u003c/a\u003e, Trans. Camb. Phil. Soc. 22 (1918), 259-276.",
+			"M. V. Subbarao, \u003ca href=\"https://www.jstor.org/stable/2310974\"\u003eThe Brauer-Rademacher identity\u003c/a\u003e, Amer. Math. Monthly 72 (1965), 135-138.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Ramanujan%27s_sum\"\u003eRamanujan's sum\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://de.wikipedia.org/wiki/Robert_Daublebsky_von_Sterneck_der_J%C3%BCngere\"\u003eRobert Daublebsky von Sterneck der Jüngere\u003c/a\u003e.",
+			"Aurel Wintner, \u003ca href=\"https://www.jstor.org/stable/2371672\"\u003eOn a statistics of the Ramanujan sums\u003c/a\u003e, Amer. J. Math., 64(1) (1942), 106-114."
+		],
+		"formula": [
+			"T(n, 1) = c_1(n) = 1. T(n, 2) = c_2(n) = A033999(n). T(n, 3) = c_3(n) = A099837(n) if n\u003e1. T(n, 4) = c_4(n) = A176742(n) if n\u003e1. T(n, 6) = c_6(n) = A100051(n) if n\u003e1. - _Michael Somos_, Mar 21 2011",
+			"T(1, n) = c_n(1) = A008683(n). T(2, n) = c_n(2) = A086831(n). T(3, n) = c_n(3) = A085097(n). T(4, n) = c_n(4) = A085384(n). T(5, n) = c_n(5) = A085639(n). T(6, n) = c_n(6) = A085906(n). - _Michael Somos_, Mar 21 2011",
+			"T(n, n) = T(k * n, n) = A000010(n), T(n, 2*n) = -A062570(n). - _Michael Somos_, Mar 21 2011",
+			"Lambert series and a consequence: Sum_{k \u003e= 1} c_k(n) * z^k / (1 - z^k) = Sum_{s|n} s * z^s and -Sum_{k \u003e= 1} (c_k(n) / k) * log(1 - z^k) = Sum_{s|n} z^s for |z| \u003c 1 (using the principal value of the logarithm). - _Petros Hadjicostas_, Aug 15 2019"
+		],
+		"example": [
+			"Array T(n,k) (with rows n \u003e= 1 and columns k \u003e= 1) begins as follows:",
+			"  1, -1, -1,  0, -1,  1, -1,  0,  0,  1, -1, ...",
+			"  1,  1, -1, -2, -1, -1, -1,  0,  0, -1, -1, ...",
+			"  1, -1,  2,  0, -1, -2, -1,  0, -3,  1, -1, ...",
+			"  1,  1, -1,  2, -1, -1, -1, -4,  0, -1, -1, ...",
+			"  1, -1, -1,  0,  4,  1, -1,  0,  0, -4, -1, ...",
+			"  1,  1,  2, -2, -1,  2, -1,  0, -3, -1, -1, ...",
+			"  1, -1, -1,  0, -1,  1,  6,  0,  0,  1, -1, ...",
+			"  ..."
+		],
+		"mathematica": [
+			"nmax = 14; mu[n_Integer] = MoebiusMu[n]; mu[_] = 0; t[n_, k_] := Total[ #*mu[k/#]\u0026 /@ Divisors[n]]; Flatten[ Table[ t[n-k+1, k], {n, 1, nmax}, {k, 1, n}]] (* _Jean-François Alcover_, Nov 14 2011, after Pari *)",
+			"TableForm[Table[t[n, k], {n, 1, 7}, {k, 1, 11}]] (* to print a table like the one in the example - _Petros Hadjicostas_, Jul 27 2019 *)"
+		],
+		"program": [
+			"(PARI) {T(n, k) = if( n\u003c1 || k\u003c1, 0, sumdiv( n, d, if( k%d==0, d * moebius(k / d))))} /* _Michael Somos_, Dec 05 2002 */",
+			"(PARI) {T(n, k) = if( n\u003c1 || k\u003c1, 0, polsym( polcyclo( k), n) [n + 1])} /* _Michael Somos_, Mar 21 2011 */",
+			"(PARI) /*To get an array like in the example above using _Michael Somos_' programs:*/",
+			"{for (n=1, 20, for (k=1, 40, print1(T(n,k), \",\"); ); print(); ); } /* _Petros Hadjicostas_, Jul 27 2019 */"
+		],
+		"xref": [
+			"Cf. A000010, A033999, A054532, A054533, A054535, A062570, A085097, A058384, A085639, A085906, A099837, A100051, A176742, A282634."
+		],
+		"keyword": "sign,tabl,nice",
+		"offset": "1,13",
+		"author": "_N. J. A. Sloane_, Apr 09 2000",
+		"references": 15,
+		"revision": 100,
+		"time": "2026-05-30T16:40:05-04:00",
+		"created": "2000-05-08T03:00:00-04:00"
+	},
+	{
+		"number": 54532,
+		"data": "1,1,1,1,-1,2,1,1,-1,2,1,-1,-1,0,4,1,1,2,-2,-1,2,1,-1,-1,0,-1,1,6,1,1,-1,2,-1,-1,-1,4,1,-1,2,0,-1,-2,-1,0,6,1,1,-1,-2,4,-1,-1,0,0,4,1,-1,-1,0,-1,1,-1,0,0,1,10,1,1,2,2,-1,2,-1,-4,-3,-1,-1,4,1,-1,-1,0,-1,1,-1,0,0,1,-1,0,12,1",
+		"name": "Ramanujan sum T(n, k) = c_k(n) = Sum_{m=1..k, (m,k)=1} exp(2*Pi*i*m*n / k), triangular array read by rows for n \u003e= 1 and 1 \u003c= k \u003c= n.",
+		"comment": [
+			"T(n, k) = c_k(n) = sum of the n-th powers of the k-th primitive roots of unity. - _Petros Hadjicostas_, Jul 27 2019"
+		],
+		"reference": [
+			"T. M. Apostol, Introduction to Analytic Number Theory, Springer-Verlag, page 160."
+		],
+		"link": [
+			"T. D. Noe, \u003ca href=\"/A054532/b054532.txt\"\u003eRows n=1..50 of triangle, flattened\u003c/a\u003e",
+			"Tom M. Apostol, \u003ca href=\"https://doi.org/10.2140/pjm.1972.41.281\"\u003eArithmetical properties of generalized Ramanujan sums\u003c/a\u003e, Pacific J. Math. 41 (1972), 281-293.",
+			"Eckford Cohen, \u003ca href=\"https://dx.doi.org/10.1073/pnas.41.11.939\"\u003eA class of arithmetic functions\u003c/a\u003e, Proc. Natl. Acad. Sci. USA 41 (1955), 939-944.",
+			"A. Elashvili, M. Jibladze, and D. Pataraia, \u003ca href=\"https://doi.org/10.1023/A:1018727630642\"\u003eCombinatorics of necklaces and \"Hermite reciprocity\"\u003c/a\u003e, J. Algebraic Combin. 10 (1999), 173-188.",
+			"M. L. Fredman, \u003ca href=\"https://doi.org/10.1016/0097-3165(75)90008-4\"\u003eA symmetry relationship for a class of partitions\u003c/a\u003e, J. Combinatorial Theory Ser. A 18 (1975), 199-202.",
+			"H. G. Gadiyar and R. Padma, \u003ca href=\"https://arxiv.org/abs/math/0601574\"\u003eLinking the circle and the sieve: Ramanujan-Fourier series\u003c/a\u003e, arXiv:math/0601574 [math.NT], 2006.",
+			"Emiliano Gagliardo, \u003ca href=\"http://www.bdim.eu/item?id=BUMI_1953_3_8_3_269_0\"\u003eLe funzioni simmetriche semplici delle radici n-esime primitive dell'unità\u003c/a\u003e, Bollettino dell'Unione Matematica Italiana Serie 3, 8(3) (1953), 269-273.",
+			"Otto Hölder, \u003ca href=\"http://matwbn.icm.edu.pl/ksiazki/pmf/pmf43/pmf4312.pdf\"\u003eZur Theorie der Kreisteilungsgleichung K_m(x)=0\u003c/a\u003e, Prace mat.-fiz. 43 (1936), 13-23.",
+			"Peter H. van der Kamp, \u003ca href=\"https://math.colgate.edu/~integers/n24/n24.Abstract.html\"\u003eOn the Fourier transform of the greatest common divisor\u003c/a\u003e, Integers 13 (2013), #A24. [See Section 3 for historical remarks.]",
+			"J. C. Kluyver, \u003ca href=\"https://www.dwc.knaw.nl/DL/publications/PU00013765.pdf\"\u003eSome formulae concerning the integers less than n and prime to n\u003c/a\u003e, in: KNAW, Proceedings, 9 I, 1906, Amsterdam, 1906, pp. 408-414; see p. 410.",
+			"P. Moree and H. Hommerson, \u003ca href=\"https://arxiv.org/abs/math/0307352\"\u003eValue distribution of Ramanujan sums and of cyclotomic polynomial coefficients\u003c/a\u003e, arXiv:math/0307352 [math.NT], 2003.",
+			"K. Motose, \u003ca href=\"http://escholarship.lib.okayama-u.ac.jp/mjou/vol47/iss1/5\"\u003eRamanujan's sums and cyclotomic polynomials\u003c/a\u003e, Math. J. Okayama U. 47, no 1, (2005), Article 5.",
+			"C. A. Nicol, \u003ca href=\"https://dx.doi.org/10.1073/pnas.39.9.963\"\u003eOn restricted partitions and a generalization of the Euler phi number and the Moebius function\u003c/a\u003e, Proc. Natl. Acad. Sci. USA 39(9) (1953), 963-968.",
+			"C. A. Nicol and H. S. Vandiver, \u003ca href=\"https://dx.doi.org/10.1073/pnas.40.9.825 \"\u003eA von Sterneck arithmetical function and restricted partitions with respect to a modulus\u003c/a\u003e, Proc. Natl. Acad. Sci. USA 40(9) (1954), 825-835.",
+			"K. G. Ramanathan, \u003ca href=\"https://www.ias.ac.in/article/fulltext/seca/020/01/0062-0069\"\u003eSome applications of Ramanujan's trigonometrical sum C_m(n)\u003c/a\u003e, Proc. Indian Acad. Sci., Sect. A 20 (1944), 62-69.",
+			"Srinivasa Ramanujan, \u003ca href=\"http://ramanujan.sirinudi.org/Volumes/published/ram21.pdf\"\u003eOn certain trigonometric sums and their applications in the theory of numbers\u003c/a\u003e, Trans. Camb. Phil. Soc. 22 (1918), 259-276.",
+			"R. D. von Sterneck, \u003ca href=\"https://play.google.com/books/reader?id=V1I-AQAAMAAJ\u0026amp;hl=de\u0026amp;printsec=frontcover\u0026amp;pg=GBS.PA1567\"\u003eEin Analogon zur additiven Zahlentheorie\u003c/a\u003e, Sitzungsber. Akad. Wiss. Sapientiae Math.-Naturwiss. Kl. 111 (1902), 1567-1601 (Abt. IIa). [It may not be universally accessible.]",
+			"R. D. von Sterneck, \u003ca href=\"https://eudml.org/doc/144877\"\u003eÜber ein Analogon zur additiven Zahlentheorie\u003c/a\u003e, Jahresbericht der Deutschen Mathematiker-Vereinigung 12 (1903), 110-113. [Summary of the 1902 paper.]",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Ramanujan%27s_sum\"\u003eRamanujan's sum\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://de.wikipedia.org/wiki/Robert_Daublebsky_von_Sterneck_der_J%C3%BCngere\"\u003eRobert Daublebsky von Sterneck der Jüngere\u003c/a\u003e.",
+			"Aurel Wintner, \u003ca href=\"https://www.jstor.org/stable/2371672\"\u003eOn a statistics of the Ramanujan sums\u003c/a\u003e, Amer. J. Math., 64(1) (1942), 106-114."
+		],
+		"formula": [
+			"T(n, k) = c_k(n) = Sum_{m=1..k, (m,k)=1} cos(2*Pi*m*n / k) = mu(k/gcd(k,n)) * phi(k) / phi(k/gcd(k,n)) = Sum_{d | gcd(k,n)} mu(k/d) * d. (All formulas were proved by Kluyver (1906, p. 410).) - _Petros Hadjicostas_, Aug 20 2019"
+		],
+		"example": [
+			"Triangle T(n,k) (with rows n \u003e= 1 and columns k \u003e= 1) begins as follows:",
+			"  1;",
+			"  1,  1;",
+			"  1, -1,  2;",
+			"  1,  1, -1,  2;",
+			"  1, -1, -1,  0,  4;",
+			"  1,  1,  2, -2, -1,  2;",
+			"  1, -1, -1,  0, -1,  1,  6;",
+			"  1,  1, -1,  2, -1, -1, -1, 4;",
+			"  1, -1,  2,  0, -1, -2, -1, 0, 6;",
+			"  ..."
+		],
+		"mathematica": [
+			"t[n_, k_] := Sum[ c = Exp[2*Pi*I*m*(n/k)]; If[ GCD[m, k] == 1, c, 0], {m, 1, k}] // FullSimplify; Flatten[ Table[ t[n, k], {n, 1, 15}, {k, 1, n}]] (* _Jean-François Alcover_, Mar 15 2012 *)",
+			"(* to get the triangle in the example *)",
+			"TableForm[Table[t[n, k], {n, 1, 9}, {k, 1, n}]]",
+			"(* _Petros Hadjicostas_, Jul 27 2019 *)"
+		],
+		"xref": [
+			"Cf. A054533, A054534, A054535, A282634."
+		],
+		"keyword": "sign,easy,nice,tabl",
+		"offset": "1,6",
+		"author": "_N. J. A. Sloane_, Apr 09 2000",
+		"references": 14,
+		"revision": 66,
+		"time": "2026-05-30T16:40:05-04:00",
+		"created": "2000-05-08T03:00:00-04:00"
+	},
+	{
+		"number": 302050,
+		"data": "1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,1,0,-1,0,-1,0,0,1,-1,0,0,1,1,0,-1,-1,-1,0,0,1,1,0,-1,1,1,0,-1,0,-1,0,0,1,-1,0,0,0,0,0,-1,-1,0,0,0,1,-1,0,-1,1,1,0,1,0,-1,0,0,-1,-1,0,-1,1,1,0,1,-1,-1,0,0,1,-1,0,0,1,-1,0,-1,0,0,0,0,1,1,0,-1,0,1,0,-1,0,-1,0,0",
+		"name": "An analog of Möbius function (A008683) for nonstandard factorization based on the sieve of Eratosthenes (A083221).",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A302050/b302050.txt\"\u003eTable of n, a(n) for n = 1..65537\u003c/a\u003e",
+			"\u003ca href=\"/index/Si#sieve\"\u003eIndex entries for sequences generated by sieves\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1) = 1; for n \u003e 1, if A302045(n) \u003e 1, then a(n) = 0, otherwise a(n) = -1*a(A302044(n)).",
+			"a(n) = A008683(A250246(n))."
+		],
+		"program": [
+			"(PARI)",
+			"up_to = 65537;",
+			"ordinal_transform(invec) = { my(om = Map(), outvec = vector(length(invec)), pt); for(i=1, length(invec), if(mapisdefined(om,invec[i]), pt = mapget(om, invec[i]), pt = 0); outvec[i] = (1+pt); mapput(om,invec[i],(1+pt))); outvec; };",
+			"A020639(n) = if(n\u003e1, if(n\u003en=factor(n, 0)[1, 1], n, factor(n)[1, 1]), 1); \\\\ From A020639",
+			"v078898 = ordinal_transform(vector(up_to,n,A020639(n)));",
+			"A078898(n) = v078898[n];",
+			"A000265(n) = (n/2^valuation(n, 2));",
+			"A001511(n) = 1+valuation(n,2);",
+			"A302045(n) = A001511(A078898(n));",
+			"A302044(n) = { my(c = A000265(A078898(n))); if(1==c,1,my(p = prime(-1+primepi(A020639(n))+primepi(A020639(c))), d = A078898(c), k=0); while(d, k++; if((1==k)||(A020639(k)\u003e=p),d -= 1)); (k*p)); };",
+			"A302050(n) = if(1==n,n,if(A302045(n)\u003e1,0,-1*A302050(A302044(n))));",
+			"(PARI)",
+			"\\\\ Or, using also some of the code from above:",
+			"A003961(n) = my(f = factor(n)); for (i=1, #f~, f[i, 1] = nextprime(f[i, 1]+1)); factorback(f); \\\\ From A003961",
+			"A055396(n) = if(1==n,0,primepi(A020639(n)));",
+			"A250246(n) = if(1==n,n,my(k = 2*A250246(A078898(n)), r = A055396(n)); if(1==r, k, while(r\u003e1, k = A003961(k); r--); (k)));",
+			"A302050(n) = moebius(A250246(n));"
+		],
+		"xref": [
+			"Cf. A008683, A083221, A250246, A302044, A302045.",
+			"Cf. also A253557, A302041, A302051, A302052, A302039, A302055 for other similar analogs."
+		],
+		"keyword": "sign",
+		"offset": "1",
+		"author": "_Antti Karttunen_, Apr 01 2018",
+		"references": 11,
+		"revision": 10,
+		"time": "2018-04-03T15:10:45-04:00",
+		"created": "2018-04-03T15:10:45-04:00"
+	},
+	{
+		"number": 219009,
+		"data": "1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,1,1,-1,0,-1,0,1,1,-1,0,0,1,0,0,-1,-1,-1,-1,1,1,1,0,-1,1,1,0,-1,-1,-1,0,0,1,-1,-1,0,0,1,0,-1,0,1,0,1,1,-1,0,-1,1,0,0,1,-1,-1,0,1,-1,-1,0,-1,1,0,0,1,-1,-1,-1,1,1,-1,0,1,1,1,0,-1,0,1,0,1,1,1,1,-1",
+		"name": "Coefficients of the Dirichlet series for zeta(4s)/zeta(s).",
+		"comment": [
+			"Different from A197774.",
+			"Möbius transform of the characteristic function of A000583. - _Amiram Eldar_, May 03 2022"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A219009/b219009.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e"
+		],
+		"formula": [
+			"G.f.: Sum_{n\u003e=1} a(n)*x^n/(1 - x^n)  =  Sum_{n\u003e=1} x^(n^4). - _Geoffrey Critzer_, Mar 20 2015",
+			"Multiplicative with a(p^e) = (-1)^e if e == {0, 1} mod 4, and 0 if e == {2, 3} mod 4. [deduced from _R. J. Mathar_'s Maple-program] - _Antti Karttunen_, May 03 2022"
+		],
+		"maple": [
+			"Z := proc(n,k)",
+			"    local a,pf,e ;",
+			"    a := 1 ;",
+			"    for pf in ifactors(n)[2] do",
+			"        e := pf[2] ;",
+			"        if modp(e,k) = 0 then",
+			"            ;",
+			"        elif modp(e,k) = 1 then",
+			"            a := -a ;",
+			"        else",
+			"            a := 0 ;",
+			"        end if;",
+			"    end do;",
+			"    a;",
+			"end proc:",
+			"A219009 := proc(n)",
+			"    Z(n,4) ;",
+			"end proc: # _R. J. Mathar_, May 28 2016"
+		],
+		"mathematica": [
+			"nn = 100;f[x_] := Sum[a[n] x^n/(1 - x^n), {n, 1, nn}]; sol = SolveAlways[0 == Series[f[x] - Sum[x^(n^4), {n, 1, nn}], {x, 0, nn}], x]; Table[a[n], {n, 1, nn}] /. sol // Flatten (* _Geoffrey Critzer_, Mar 20 2015 *)",
+			"f[p_, e_] := If[Mod[e, 4] \u003c 2, (-1)^e, 0]; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100] (* _Amiram Eldar_, May 03 2022, after Maple-program *)"
+		],
+		"program": [
+			"(PARI) a(n)=sumdiv(n,d,if(issquare(d),issquare(sqrtint(d)),0)*moebius(n/d))",
+			"(PARI) for(n=1, 100, print1(direuler(p=2, n, (1-X)/(1-X^4))[n], \", \")) \\\\ _Vaclav Kotesovec_, Jun 14 2020",
+			"(PARI) A219009(n) = { my(f=factor(n)); prod(k=1,#f~,if((f[k,2]%4)\u003e1,0,((-1)^f[k,2]))); }; \\\\ _Antti Karttunen_, May 03 2022, after Maple-program."
+		],
+		"xref": [
+			"Absolute values of these terms is given by A353519, which is the characteristic function of A252895. The complement of the latter, A252849, gives the positions of zeros.",
+			"Cf. A000583, A008683, A008836, A046951, A063775, A210826, A253206, A307430 (Dirichlet inverse).",
+			"Differs from A197774 for the first time at n=32, where a(32) = -1, while A197774(32) = 0."
+		],
+		"keyword": "sign,mult",
+		"offset": "1",
+		"author": "_Benoit Cloitre_, Nov 09 2012",
+		"references": 8,
+		"revision": 44,
+		"time": "2022-05-03T11:05:35-04:00",
+		"created": "2012-11-11T13:49:47-05:00"
+	},
+	{
+		"number": 69158,
+		"data": "1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,1,0,-1,0,-1,0,1,1,-1,0,0,1,0,0,-1,1,-1,0,1,1,1,0,-1,1,1,0,-1,1,-1,0,0,1,-1,0,0,0,1,0,-1,0,1,0,1,1,-1,0,-1,1,0,0,1,1,-1,0,1,1,-1,0,-1,1,0,0,1,1,-1,0,0,1,-1,0,1,1,1,0,-1,0,1,0,1,1,1,0,-1,0,0,0,-1,1,-1,0,1,1",
+		"name": "a(n) = Product_{d|n} mu(d), product over positive divisors, d, of n, where mu(d) = Moebius function (A008683).",
+		"comment": [
+			"Absolute value of a(n) = absolute value of mu(n).",
+			"Differs from A080323 at n=2, 105, 165, 195, 231, ..., 15015,..., 19635,.. (cf. A046389, A046391, ...) - _R. J. Mathar_, Dec 15 2008",
+			"Not multiplicative: For example a(2)*a(15) \u003c\u003e a(30). - _R. J. Mathar_, Mar 31 2012",
+			"Row products of table A225817. - _Reinhard Zumkeller_, Jul 30 2013",
+			"a(n) is the determinant of the symmetric tau(n) X tau(n) matrix M(n) defined by M(n) = [tau(d_i*d_j)], where d_i, d_j run through the divisors of n. - _Ridouane Oudra_, Apr 26 2026"
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A069158/b069158.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = 0 if mu(n) = 0 (A013929); a(n) = -1 if n = prime; a(n) = 1 if n = squarefree composite (A120944) or 1.",
+			"a(n) = A008966(n) - 2*A010051(n). - _Amiram Eldar_, Feb 10 2025"
+		],
+		"example": [
+			"a(6) = mu(1)*mu(2)*mu(3)*mu(6) = 1*(-1)*(-1)*1 = 1."
+		],
+		"maple": [
+			"A069158 := proc(n)",
+			"    mul(numtheory[mobius](d),d=numtheory[divisors](n)) ;",
+			"end proc: # _R. J. Mathar_, May 28 2016"
+		],
+		"mathematica": [
+			"a[n_] := Product[MoebiusMu[d], {d, Divisors[n]}]; Array[a, 106] (* _Jean-François Alcover_, Feb 22 2018 *)"
+		],
+		"program": [
+			"(Magma) f := function(n); t1 := \u0026*[MoebiusMu(d) : d in Divisors(n) ]; return t1; end function;",
+			"(Haskell)",
+			"a069158 = product . a225817_row  -- _Reinhard Zumkeller_, Jul 30 2013",
+			"(PARI) a(n) = vecprod(apply(moebius, divisors(n))); \\\\ _Amiram Eldar_, Feb 10 2025",
+			"(Python)",
+			"from sympy import mobius, isprime",
+			"def A069158(n): return 0 if not mobius(n) else -1 if isprime(n) else 1 # _Chai Wah Wu_, Apr 25 2026"
+		],
+		"xref": [
+			"Cf. A008683, A008966, A010051, A013929, A046389, A046391, A080323, A225817, A000005, A190902."
+		],
+		"keyword": "sign,easy",
+		"offset": "1,1",
+		"author": "_Leroy Quet_, Apr 08 2002",
+		"references": 5,
+		"revision": 45,
+		"time": "2026-04-27T01:20:14-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 354824,
+		"data": "1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,-3,0,-1,0,-1,-4,1,1,-1,0,-24,1,0,0,-1,7,-1,0,1,1,1,0,-1,1,1,8,-1,-1,-1,0,4,1,-1,0,0,24,1,0,-1,0,-3,0,1,1,-1,4,-1,1,-6,0,1,-1,-1,0,1,-7,-1,0,-1,1,52,0,-5,-1,-1,-8,0,1,-1,-6,-3,1,1,0,-1,-8,-5,0",
+		"name": "Dirichlet inverse of A351084, where A351084(n) = gcd(n, A328572(n)), and A328572 converts the primorial base expansion of n into its prime product form, but with 1 subtracted from all nonzero digits.",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A354824/b354824.txt\"\u003eTable of n, a(n) for n = 1..30030\u003c/a\u003e",
+			"\u003ca href=\"/index/Pri#primorialbase\"\u003eIndex entries for sequences related to primorial base\u003c/a\u003e"
+		],
+		"formula": [
+			"a(1) = 1, and for n \u003e 1, a(n) = -Sum_{d|n, d\u003cn} A351084(n/d) * a(d)."
+		],
+		"program": [
+			"(PARI)",
+			"A328572(n) = { my(m=1, p=2); while(n, if(n%p, m *= p^((n%p)-1)); n = n\\p; p = nextprime(1+p)); (m); };",
+			"A351084(n) = gcd(n, A328572(n));",
+			"memoA354824 = Map();",
+			"A354824(n) = if(1==n,1,my(v); if(mapisdefined(memoA354824,n,\u0026v), v, v = -sumdiv(n,d,if(d\u003cn,A351084(n/d)*A354824(d),0)); mapput(memoA354824,n,v); (v)));"
+		],
+		"xref": [
+			"Cf. A351084.",
+			"Cf. also A346242, A354347, A354348, A354823."
+		],
+		"keyword": "sign",
+		"offset": "1,15",
+		"author": "_Antti Karttunen_, Jun 09 2022",
+		"references": 5,
+		"revision": 8,
+		"time": "2022-06-09T11:41:28-04:00",
+		"created": "2022-06-09T08:45:11-04:00"
+	},
+	{
+		"number": 197774,
+		"data": "1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,1,1,-1,0,-1,0,1,1,-1,0,0,1,0,0,-1,-1,-1,0,1,1,1,0,-1,1,1,0,-1,-1,-1,0,0,1,-1,-1,0,0,1,0,-1,0,1,0,1,1,-1,0,-1,1,0,0,1,-1,-1,0,1,-1,-1,0,-1,1,0,0,1,-1,-1,-1,1,1,-1,0,1,1,1,0,-1,0,1,0,1,1,1,0,-1,0,0,0,-1,-1,-1,0,-1",
+		"name": "Suppose n has prime factorization n = p1^a1 * p2^a2 * ... * pk^ak. Then a(n) = (-1)^(n1 + n2 + ... + nk) if all the ai are ni^2 and a(n) = 0 otherwise.",
+		"comment": [
+			"Differs from A219009 at n=32, 96, 160, 224, 243, 256, 352, ... - _R. J. Mathar_, May 28 2016"
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A197774/b197774.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Mathematics StackExchange, \u003ca href=\"http://math.stackexchange.com/questions/73354/two-dirichlets-series-related-to-the-divisor-summatory-function-and-to-the-riem\"\u003eTwo Dirichlet's series related to the Divisor Summatory Function and to the Riemann's zeta-function\u003c/a\u003e.",
+			"\u003ca href=\"/index/Eu#epf\"\u003eIndex entries for sequences computed from exponents in factorization of n\u003c/a\u003e."
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = (-1)^sqrt(e) if e is a square, 0 otherwise. - _Franklin T. Adams-Watters_, Oct 18 2011",
+			"From _Amiram Eldar_, Nov 09 2023: (Start)",
+			"a(n) = (-1)^A001222(n) if n is in A197680 and 0 otherwise.",
+			"Limit_{m-\u003eoo} (1/m) * Sum_{k=1..m} abs(a(k)) = 0.64111516... (A357016). (End)"
+		],
+		"example": [
+			"From _Michael De Vlieger_, Jul 24 2017: (Start)",
+			"a(5) = -1 since 5^1 has an exponent 1 that is a perfect square, thus (-1)^sqrt(1) = -1.",
+			"a(6) = 1 since 6 = 2^1 * 3^1; both exponents are perfect squares thus (-1)^sqrt(1) * (-1)^sqrt(1) = -1 * -1 = 1.",
+			"a(12) = 0 since 12 = 2^2 * 3^1. One exponent (1) is a perfect square but the other (2) is not, thus 0 * (-1)^sqrt(1) = 0. (End)"
+		],
+		"maple": [
+			"A197774 := proc(n)",
+			"    local a,pf,e ;",
+			"    a := 1 ;",
+			"    for pf in ifactors(n)[2] do",
+			"        e := pf[2] ;",
+			"        if issqr(e) then",
+			"            a := a*(-1)^sqrt(e) ;",
+			"        else",
+			"            a := 0 ;",
+			"        end if;",
+			"    end do;",
+			"    a;",
+			"end proc: # _R. J. Mathar_, May 28 2016"
+		],
+		"mathematica": [
+			"Table[If[n == 1, 1, Apply[Times, FactorInteger[n] /. {p_, e_} /; p \u003e 0 :\u003e If[IntegerQ@ Sqrt@ e, (-1)^Sqrt@ e, 0]]], {n, 105}] (* _Michael De Vlieger_, Jul 24 2017 *)"
+		],
+		"program": [
+			"(PARI) A197774(n) = { my(f=factor(n)[, 2]); prod(i=1, #f, if(issquare(f[i]),(-1)^sqrtint(f[i]),0)); }; \\\\ _Antti Karttunen_, Jul 24 2017"
+		],
+		"xref": [
+			"Cf. A001222, A197680, A219009, A357016."
+		],
+		"keyword": "sign,easy,mult",
+		"offset": "1",
+		"author": "_A. Neves_, Oct 18 2011",
+		"ext": [
+			"More terms from _Antti Karttunen_, Jul 24 2017"
+		],
+		"references": 3,
+		"revision": 48,
+		"time": "2025-08-16T18:20:36-04:00",
+		"created": "2011-10-18T15:22:14-04:00"
+	},
+	{
+		"number": 253206,
+		"data": "1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,1,0,-1,0,-1,0,1,1,-1,0,0,1,0,0,-1,-1,-1,1,1,1,1,0,-1,1,1,0,-1,-1,-1,0,0,1,-1,0,0,0,1,0,-1,0,1,0,1,1,-1,0,-1,1,0,-1,1,-1,-1,0,1,-1,-1,0,-1,1,0,0,1,-1,-1,0,0,1,-1,0,1,1,1,0,-1,0,1,0,1,1,1,-1,-1",
+		"name": "Coefficients of the Dirichlet series for zeta(5*s)/zeta(s).",
+		"comment": [
+			"First formula works also for zeta(k*s)/zeta(s), with k \u003e 5, thus generating a whole class of sequences.",
+			"Inverse Mobius transform gives the characteristic function of 5th powers. - _R. J. Mathar_, Jun 05 2020"
+		],
+		"link": [
+			"Wolfgang Hintze, \u003ca href=\"/A253206/b253206.txt\"\u003eTable of n, a(n) for n = 1..500\u003c/a\u003e",
+			"StackExchange, \u003ca href=\"http://mathematica.stackexchange.com/questions/77711/what-are-the-terms-of-the-sequence-generated-by-zeta3s-zetas/77731\"\u003eQuestion 77711\u003c/a\u003e."
+		],
+		"formula": [
+			"a(k,n) = Sum_{d^k divides n} MoebiusMu[n/d^k], k = 5 gives this sequence. - _Wolfgang Hintze_, Mar 27 2015",
+			"Multiplicative with a(p^d) = 1 if d == 0 mod 5, -1 if d == 1 mod 5, 0 otherwise. - _Robert Israel_, Mar 27 2015",
+			"Dirichlet g.f.: defining relation: zeta(5s)/zeta(s) = Sum_{n\u003e=1} a(n)/n^s.",
+			"G.f.: Sum_{n\u003e=1} a(n)*x^n/(1 - x^n) = Sum_{n\u003e=1} x^(n^5)."
+		],
+		"maple": [
+			"g:= [1,-1,0,0,0]:",
+			"[seq(mul(g[x[2] mod 5 + 1], x = ifactors(n)[2]),n=1..100)]; # _Robert Israel_, Mar 27 2015"
+		],
+		"mathematica": [
+			"(* Number theoretical approach *)",
+			"a[k_,n_]:=Plus@@(MoebiusMu[n/#^k]\u0026/@Select[(Divisors[n])^(1/k),IntegerQ[#]\u0026])",
+			"nn=200; Table[a[5,n],{n,1,nn}] (* _Wolfgang Hintze_, Mar 27 2015 *)",
+			"(* Comparison of \"Dirichlet\"-powers n^-x *)",
+			"fqZeta[k_, nn_] := Module[{z, d, x, g, eqs, sol, t, p},",
+			"z[x_, p_] := Sum[1/n^x, {n, 1, p}]; d[x_, p_] := Sum[f[n]/n^x, {n, 1, p}];",
+			"g[k] = Expand[z[k*x, nn] - z[x, nn]*d[x, nn]] /. (a_)^((c_)*(b_)) -\u003e",
+			"Simplify[a^b]^c; eqs[k] =",
+			"Table[Simplify[0 == (1/m^(-x))*Plus @@ Cases[g[k], (_.)/m^x]], {m, 2, nn}];",
+			"sol[k] = Solve[Join[{f[1] == 1}, eqs[k]]][[1]];",
+			"t[k] = Table[f[n], {n, 1, nn}] /. sol[k]]",
+			"fqZeta[5,200]",
+			"(* Using G.f. (beyond nn = 73 numerical problems appear) *)",
+			"nn = 73; f[x_] := Sum[a[n]*(x^n/(1 - x^n)), {n, 1, nn}];",
+			"sol = SolveAlways[0 == Series[f[x] - Sum[x^n^5, {n, 1, nn}], {x, 0, nn}], x];",
+			"Flatten[Table[a[n], {n, 1, nn}] /. sol]",
+			"(* alternative program *)",
+			"f[p_, e_] := Switch[Mod[e, 5], 0, 1, 1, -1, _, 0]; a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100] (* _Amiram Eldar_, Jan 16 2026 *)"
+		],
+		"program": [
+			"(PARI) a(n) = sumdiv(n, d, if (ispower(d, 5), moebius(n/d), 0)); \\\\ _Michel Marcus_, Mar 27 2015",
+			"(PARI) for(n=1, 100, print1(direuler(p=2, n, (1-X)/(1-X^5))[n], \", \")) \\\\ _Vaclav Kotesovec_, Jun 14 2020"
+		],
+		"xref": [
+			"Cf. A219009 (k=4), A210826 (k=3), A008836 (k=2)."
+		],
+		"keyword": "sign,mult",
+		"offset": "1",
+		"author": "_Wolfgang Hintze_, Mar 25 2015",
+		"references": 3,
+		"revision": 69,
+		"time": "2026-01-16T03:46:29-05:00",
+		"created": "2015-03-25T18:50:36-04:00"
+	},
+	{
+		"number": 54527,
+		"data": "1,1,-1,1,-1,-1,1,-1,-1,0,1,-1,-1,0,-1,1,-1,-1,0,-1,1,1,-1,-1,0,-1,1,-1,1,-1,-1,0,-1,1,-1,0,1,-1,-1,0,-1,1,-1,0,0,1,-1,-1,0,-1,1,-1,0,0,1,1,-1,-1,0,-1,1,-1,0,0,1,-1,1,-1,-1,0,-1,1,-1,0,0,1,-1,0,1,-1,-1,0,-1,1,-1,0,0,1,-1,0,-1,1,-1",
+		"name": "Triangle read by rows: T(n,k) = Moebius mu(k) (n \u003e= 1, 1 \u003c= k \u003c= n).",
+		"comment": [
+			"Row sums = Mertens sequence = A002321; right border = mu(n) = A008683. - _Gary W. Adamson_, Jan 17 2007",
+			"M * Q as infinite lower triangular matrices; M = (1; 1, 1; 1, 1, 1; ...); Q = mu(n) in the main diagonal and the rest zeros. - _Gary W. Adamson_, Jan 17 2007",
+			"Terms in rows of this table appears to be the values of the minors in the first expansion of the determinant of the Redheffer matrix. - _Mats Granvik_, Aug 24 2008"
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A054527/b054527.txt\"\u003eRows n = 1..125 of triangle, flattened\u003c/a\u003e"
+		],
+		"example": [
+			"First few rows of the triangle:",
+			"  1;",
+			"  1, -1;",
+			"  1, -1, -1;",
+			"  1, -1, -1,  0;",
+			"  1, -1, -1,  0, -1;",
+			"  1, -1, -1,  0, -1,  1;",
+			"  ..."
+		],
+		"mathematica": [
+			"Table[#[[1 ;; n]], {n, Length[#]}] \u0026@ Array[MoebiusMu, 12] // Flatten (* _Michael De Vlieger_, Feb 05 2022 *)"
+		],
+		"program": [
+			"(Haskell)",
+			"import Data.List (inits)",
+			"a054527 n k = a054527_tabl !! (n-1) !! (k-1)",
+			"a054527_row n = a054527_tabl !! (n-1)",
+			"a054527_tabl = tail $ inits a008683_list",
+			"-- _Reinhard Zumkeller_, Sep 03 2015"
+		],
+		"xref": [
+			"Cf. A008683, A002321, A054521."
+		],
+		"keyword": "sign,tabl",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_, Apr 09 2000",
+		"ext": [
+			"Edited by _N. J. A. Sloane_, Jul 03 2008 at the suggestion of _R. J. Mathar_"
+		],
+		"references": 2,
+		"revision": 16,
+		"time": "2022-02-06T10:08:17-05:00",
+		"created": "2000-05-08T03:00:00-04:00"
+	}
+]

@@ -1,0 +1,517 @@
+[
+	{
+		"number": 10,
+		"id": "M0299 N0111",
+		"data": "1,1,2,2,4,2,6,4,6,4,10,4,12,6,8,8,16,6,18,8,12,10,22,8,20,12,18,12,28,8,30,16,20,16,24,12,36,18,24,16,40,12,42,20,24,22,46,16,42,20,32,24,52,18,40,24,36,28,58,16,60,30,36,32,48,20,66,32,44",
+		"name": "Euler totient function phi(n): count numbers \u003c= n and prime to n.",
+		"comment": [
+			"Number of elements in a reduced residue system modulo n.",
+			"Degree of the n-th cyclotomic polynomial (cf. A013595). - _Benoit Cloitre_, Oct 12 2002",
+			"Number of distinct generators of a cyclic group of order n. Number of primitive n-th roots of unity. (A primitive n-th root x is such that x^k is not equal to 1 for k = 1, 2, ..., n - 1, but x^n = 1.) - _Lekraj Beedassy_, Mar 31 2005",
+			"Also number of complex Dirichlet characters modulo n; Sum_{k=1..n} a(k) is asymptotic to (3/Pi^2)*n^2. - _Steven Finch_, Feb 16 2006",
+			"For n \u003e= 2, a(n) is the highest degree of irreducible polynomial dividing 1 + x + x^2 + ... + x^(n-1) = (x^n - 1)/(x - 1). - _Alexander Adamchuk_, Sep 02 2006, corrected Sep 27 2006",
+			"a(p) = p - 1 for prime p. a(n) is even for n \u003e 2. For n \u003e 2, a(n)/2 = A023022(n) = number of partitions of n into 2 unordered relatively prime parts. - _Alexander Adamchuk_, Jan 25 2007",
+			"Number of automorphisms of the cyclic group of order n. - _Benoit Jubin_, Aug 09 2008",
+			"a(n+2) equals the number of palindromic Sturmian words of length n which are \"bispecial\", prefix or suffix of two Sturmian words of length n + 1. - _Fred Lunnon_, Sep 05 2010",
+			"Suppose that a and n are coprime positive integers, then by Euler's totient theorem, any factor of n divides a^phi(n) - 1. - _Lei Zhou_, Feb 28 2012",
+			"If m has k prime factors, (p_1, p_2, ..., p_k), then phi(m*n) = (Product_{i=1..k} phi (p_i*n))/phi(n)^(k-1). For example, phi(42*n) = phi(2*n)*phi(3*n)*phi(7*n)/phi(n)^2. - _Gary Detlefs_, Apr 21 2012",
+			"Sum_{n\u003e=1} a(n)/n! = 1.954085357876006213144... This sum is referenced in Plouffe's inverter. - _Alexander R. Povolotsky_, Feb 02 2013 (see A336334. - _Hugo Pfoertner_, Jul 22 2020)",
+			"The order of the multiplicative group of units modulo n. - _Michael Somos_, Aug 27 2013",
+			"From _Eric Desbiaux_, Jan 01 2017: (Start)",
+			"a(n) equals the Ramanujan sum c_n(n) (last term on n-th row of triangle A054533).",
+			"a(n) equals the Jordan function J_1(n) (cf. A007434, A059376, A059377, which are the Jordan functions J_2, J_3, J_4, respectively). (End)",
+			"For n \u003e 1, a(n) appears to be equal to the number of semi-meander solutions for n with top arches containing exactly 2 mountain ranges and exactly 2 arches of length 1. - _Roger Ford_, Oct 11 2017",
+			"a(n) is the minimum dimension of a lattice able to generate, via cut-and-project, the quasilattice whose diffraction pattern features n-fold rotational symmetry. The case n=15 is the first n \u003e 1 in which the following simpler definition fails: \"a(n) is the minimum dimension of a lattice with n-fold rotational symmetry\". - _Felix Flicker_, Nov 08 2017",
+			"Number of cyclic Latin squares of order n with the first row in ascending order. - _Eduard I. Vatutin_, Nov 01 2020",
+			"a(n) is the number of rational numbers p/q \u003e= 0 (in lowest terms) such that p + q = n. - _Rémy Sigrist_, Jan 17 2021",
+			"From _Richard L. Ollerton_, May 08 2021: (Start)",
+			"Formulas for the numerous OEIS entries involving Dirichlet convolution of a(n) and some sequence h(n) can be derived using the following (n \u003e= 1):",
+			"Sum_{d|n} phi(d)*h(n/d) = Sum_{k=1..n} h(gcd(n,k)) [see P. H. van der Kamp link] = Sum_{d|n} h(d)*phi(n/d) = Sum_{k=1..n} h(n/gcd(n,k))*phi(gcd(n,k))/phi(n/gcd(n,k)). Similarly,",
+			"Sum_{d|n} phi(d)*h(d) = Sum_{k=1..n} h(n/gcd(n,k)) = Sum_{k=1..n} h(gcd(n,k))*phi(gcd(n,k))/phi(n/gcd(n,k)).",
+			"More generally,",
+			"Sum_{d|n} h(d) = Sum_{k=1..n} h(gcd(n,k))/phi(n/gcd(n,k)) = Sum_{k=1..n} h(n/gcd(n,k))/phi(n/gcd(n,k)).",
+			"In particular, for sequences involving the Möbius transform:",
+			"Sum_{d|n} mu(d)*h(n/d) = Sum_{k=1..n} h(gcd(n,k))*mu(n/gcd(n,k))/phi(n/gcd(n,k)) = Sum_{k=1..n} h(n/gcd(n,k))*mu(gcd(n,k))/phi(n/gcd(n,k)), where mu = A008683.",
+			"Use of gcd(n,k)*lcm(n,k) = n*k and phi(gcd(n,k))*phi(lcm(n,k)) = phi(n)*phi(k) provide further variations. (End)",
+			"From _Richard L. Ollerton_, Nov 07 2021: (Start)",
+			"Formulas for products corresponding to the sums above may found using the substitution h(n) = log(f(n)) where f(n) \u003e 0 (for example, cf. formulas for the sum A018804 and product A067911 of gcd(n,k)):",
+			"Product_{d|n} f(n/d)^phi(d) = Product_{k=1..n} f(gcd(n,k)) = Product_{d|n} f(d)^phi(n/d) = Product_{k=1..n} f(n/gcd(n,k))^(phi(gcd(n,k))/phi(n/gcd(n,k))),",
+			"Product_{d|n} f(d)^phi(d) = Product_{k=1..n} f(n/gcd(n,k)) = Product_{k=1..n} f(gcd(n,k))^(phi(gcd(n,k))/phi(n/gcd(n,k))),",
+			"Product_{d|n} f(d) = Product_{k=1..n} f(gcd(n,k))^(1/phi(n/gcd(n,k))) = Product_{k=1..n} f(n/gcd(n,k))^(1/phi(n/gcd(n,k))),",
+			"Product_{d|n} f(n/d)^mu(d) = Product_{k=1..n} f(gcd(n,k))^(mu(n/gcd(n,k))/phi(n/gcd(n,k))) = Product_{k=1..n} f(n/gcd(n,k))^(mu(gcd(n,k))/phi(n/gcd(n,k))), where mu = A008683. (End)",
+			"a(n+1) is the number of binary words with exactly n distinct subsequences (when n \u003e 0). - _Radoslaw Zak_, Nov 29 2021"
+		],
+		"reference": [
+			"M. Abramowitz and I. A. Stegun, eds., Handbook of Mathematical Functions, National Bureau of Standards Applied Math. Series 55, 1964 (and various reprintings), p. 840.",
+			"T. M. Apostol, Introduction to Analytic Number Theory, Springer-Verlag, 1976, page 24.",
+			"M. Baake and U. Grimm, Aperiodic Order Vol. 1: A Mathematical Invitation, Encyclopedia of Mathematics and its Applications 149, Cambridge University Press, 2013: see Tables 3.1 and 3.2.",
+			"Miklos Bona, Introduction to Enumerative and Analytic Combinatorics, CRC Press, 2025, pp. 88-90.",
+			"Florian Cajori, A History of Mathematical Notations, Dover edition (2012), par. 409.",
+			"L. Comtet, Advanced Combinatorics, Reidel, 1974, p. 193.",
+			"John H. Conway and Richard K. Guy, The Book of Numbers, New York: Springer-Verlag, 1996. See pp. 154-156.",
+			"C. W. Curtis, Pioneers of Representation Theory ..., Amer. Math. Soc., 1999; see p. 3.",
+			"J.-M. De Koninck \u0026 A. Mercier, 1001 Problèmes en Théorie Classique des Nombres, Ellipses, Paris, 2004, Problème 529, pp. 71-257.",
+			"L. E. Dickson, History of the Theory of Numbers. Carnegie Institute Public. 256, Washington, DC, Vol. 1, 1919; Vol. 2, 1920; Vol. 3, 1923, see vol. 1, Chapter V.",
+			"S. R. Finch, Mathematical Constants, Cambridge, 2003, pp. 115-119.",
+			"Carl Friedrich Gauss, \"Disquisitiones Arithmeticae\", Yale University Press, 1965; see p. 21.",
+			"Ronald L. Graham, Donald E. Knuth and Oren Patashnik, Concrete Math., 2n-d ed.; Addison-Wesley, 1994, p. 137.",
+			"R. K. Guy, Unsolved Problems in Number Theory, Springer, 1st edition, 1981. See section B36.",
+			"G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers, 5th ed., Oxford Univ. Press, 1979, th. 60, 62, 63, 288, 323, 328, 330.",
+			"Peter Hilton and Jean Pedersen, A Mathematical Tapestry, Demonstrating the Beautiful Unity of Mathematics, Cambridge University Press, pages 261-264, the Coach theorem.",
+			"Jean-Marie Monier, Analyse, Exercices corrigés, 2ème année MP, Dunod, 1997, Exercice 3.2.21 pp. 281-294.",
+			"G. Pólya and G. Szegő, Problems and Theorems in Analysis, Springer-Verlag, New York, Heidelberg, Berlin, 2 vols., 1976, Vol. II, problem 71, p. 126.",
+			"Paulo Ribenboim, The New Book of Prime Number Records.",
+			"Paulo Ribenboim, The Little Book of Bigger Primes, Springer-Verlag NY 2004. See pp. 28-33.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"James J. Tattersall, Elementary Number Theory in Nine Chapters, Cambridge University Press, 1999, pages 162-167.",
+			"J. V. Uspensky and M. A. Heaslet, Elementary Number Theory, McGraw-Hill, NY, 1939, pp. 107-109, 113-116."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A000010/b000010.txt\"\u003eTable of n, phi(n) for n = 1..100000\u003c/a\u003e (first 10000 terms from N. J. A. Sloane)",
+			"Milton Abramowitz and Irene A. Stegun, eds., \u003ca href=\"https://www.convertit.com/Go/ConvertIt/Reference/AMS55.ASP\"\u003eHandbook of Mathematical Functions\u003c/a\u003e, National Bureau of Standards Applied Math. Series 55, Tenth Printing, 1972.",
+			"Dario A. Alpern, \u003ca href=\"https://www.alpertron.com.ar/ECM.HTM\"\u003eFactorization using the Elliptic Curve Method (along with sigma_0, sigma_1 and phi functions)\u003c/a\u003e.",
+			"Joerg Arndt, \u003ca href=\"https://www.jjj.de/fxt/#fxtbook\"\u003eMatters Computational (The Fxtbook)\u003c/a\u003e, section 39.7, pp. 776-778.",
+			"F. Bayart, \u003ca href=\"https://www.bibmath.net/dico/index.php?action=affiche\u0026amp;quoi=./i/indicateureuler.html\"\u003eIndicateur d'Euler\u003c/a\u003e (in French).",
+			"Alexander Bogomolny, \u003ca href=\"https://www.cut-the-knot.org/blue/Euler.shtml\"\u003eEuler Function and Theorem\u003c/a\u003e.",
+			"Chris K. Caldwell, The Prime Glossary, \u003ca href=\"https://t5k.org/glossary/page.php?sort=EulersPhi\"\u003eEuler's phi function\u003c/a\u003e.",
+			"Robert D. Carmichael, \u003ca href=\"/A002180/a002180.pdf\"\u003eA table of the values of m corresponding to given values of phi(m)\u003c/a\u003e, Amer. J. Math., 30 (1908), 394-400. [Annotated scanned copy]",
+			"Paul Erdős, Andrew Granville, Carl Pomerance and Claudia Spiro, \u003ca href=\"https://math.dartmouth.edu/~carlp/iterate.pdf\"\u003eOn the normal behavior of the iterates of some arithmetic functions\u003c/a\u003e, Analytic number theory, Birkhäuser Boston, 1990, pp. 165-204.",
+			"Paul Erdős, Andrew Granville, Carl Pomerance and Claudia Spiro, \u003ca href=\"/A000010/a000010_1.pdf\"\u003eOn the normal behavior of the iterates of some arithmetic functions\u003c/a\u003e, Analytic number theory, Birkhäuser Boston, 1990, pp. 165-204. [Annotated copy with A-numbers]",
+			"Kevin Ford, \u003ca href=\"https://arxiv.org/abs/math/9907204\"\u003eThe number of solutions of phi(x)=m\u003c/a\u003e, arXiv:math/9907204 [math.NT], 1999.",
+			"Kevin Ford, Florian Luca and Pieter Moree, \u003ca href=\"https://arxiv.org/abs/1108.3805\"\u003eValues of the Euler phi-function not divisible by a given odd prime, and the distribution of Euler-Kronecker constants for cyclotomic fields\u003c/a\u003e, arXiv:1108.3805 [math.NT], 2011-2012.",
+			"Sela Fried, \u003ca href=\"/A000010/a000010_3.pdf\"\u003eProof of a conjecture stated in A000010\u003c/a\u003e, 2025.",
+			"Sela Fried, \u003ca href=\"https://arxiv.org/abs/2607.24832\"\u003eFurther proofs of conjectures from the OEIS\u003c/a\u003e, arXiv:2607.24832 [math.GM], 2026. See pp. 2-3.",
+			"H. Fripertinger, \u003ca href=\"https://web.archive.org/web/20150910232858/http://www.uni-graz.at/~fripert/fga/k1euler.html\"\u003eThe Euler phi function\u003c/a\u003e.",
+			"Daniele A. Gewurz and Francesca Merola, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL6/Gewurz/gewurz5.html\"\u003eSequences realized as Parker vectors of oligomorphic permutation groups\u003c/a\u003e, J. Integer Seqs., Vol. 6, 2003.",
+			"E. Pérez Herrero, \u003ca href=\"https://psychedelic-geometry.blogspot.com/2010/07/totient-carnival.html\"\u003eTotient Carnival partitions\u003c/a\u003e, Psychedelic Geometry Blogspot.",
+			"Peter H. van der Kamp, \u003ca href=\"https://arxiv.org/abs/1201.3139\"\u003eOn the Fourier transform of the greatest common divisor\u003c/a\u003e, arXiv:1201.3139 [math.NT], 2012.",
+			"M. Lal and P. Gillard, \u003ca href=\"https://doi.org/10.1090/S0025-5718-69-99858-5\"\u003eTable of Euler's phi function, n \u003c 10^5\u003c/a\u003e, Math. Comp., 23 (1969), 682-683.",
+			"Eric Lehman, F. Thomson Leighton, and Albert R. Meyer, \u003ca href=\"https://people.csail.mit.edu/meyer/mcs.pdf\"\u003eMathematics for Computer Science\u003c/a\u003e, Massachusetts Institute of Technology, 2015. See pp. 586-587.",
+			"Derrick N. Lehmer, \u003ca href=\"https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society-new-series/volume-26/issue-3/Dicksons-History-of-the-Theory-of-Numbers/bams/1183425137.full\"\u003eReview of Dickson's History of the Theory of Numbers\u003c/a\u003e, Bull. Amer. Math. Soc., 26 (1919), 125-132.",
+			"Roman Le Lan, \u003ca href=\"https://rorolelan.wordpress.com/wp-content/uploads/2025/09/theorem.pdf\"\u003eA limit definition of J_z(n)\u003c/a\u003e, Sep 14 2025.",
+			"Peter Luschny, \u003ca href=\"https://oeis.org/wiki/User:Peter_Luschny/EulerTotient\"\u003eSequences related to Euler's totient function\u003c/a\u003e.",
+			"R. J. Mathar, \u003ca href=\"/A000010/a000010_2.pdf\"\u003eGraphical representation among sequences closely related to this one\u003c/a\u003e (cf. N. J. A. Sloane, \"Families of Essentially Identical Sequences\").",
+			"Mathematics Stack Exchange, \u003ca href=\"https://math.stackexchange.com/questions/301837/is-the-euler-phi-function-bounded-below\"\u003eIs the Euler phi function bounded below?\u003c/a\u003e (2013).",
+			"Mathforum, \u003ca href=\"https://web.archive.org/web/20200729151301/http://mathforum.org/library/drmath/view/51541.html\"\u003eProving phi(m) Is Even\u003c/a\u003e.",
+			"Keith Matthews, \u003ca href=\"http://www.numbertheory.org/php/factor.html\"\u003eFactorizing n and calculating phi(n), d(n), omega(n), sigma(n), lambda(n) and mu(n)\u003c/a\u003e.",
+			"Graeme McRae, \u003ca href=\"https://web.archive.org/web/20130508193928/http://2000clicks.com/MathHelp/NumberFactorsTotientFunction.aspx\"\u003eEuler's Totient Function\u003c/a\u003e.",
+			"François Nicolas, \u003ca href=\"https://arxiv.org/abs/0806.2068\"\u003eA simple, polynomial-time algorithm for the matrix torsion problem\u003c/a\u003e, arXiv:0806.2068 [cs.DM], 2008-2009.",
+			"Matthew Parker, \u003ca href=\"https://oeis.org/A000010/a000010_5M.7z\"\u003eThe first 5 million terms (7-Zip compressed file)\u003c/a\u003e.",
+			"Carl Pomerance and Hee-Sung Yang, \u003ca href=\"https://math.dartmouth.edu/~carlp/uupaper7.pdf\"\u003eVariant of a theorem of Erdős on the sum-of-proper-divisors function\u003c/a\u003e, Math. Comp., to appear (2014).",
+			"Primefan, \u003ca href=\"https://primefan.tripod.com/Phi500.html\"\u003eEuler's Totient Function Values For n=1 to 500, with Divisor Lists\u003c/a\u003e.",
+			"Marko Riedel, \u003ca href=\"https://web.archive.org/web/20170406154901/http://www.mathematik.uni-stuttgart.de/~riedelmo/combnumth.html\"\u003eCombinatorics and number theory page\u003c/a\u003e.",
+			"J. Barkley Rosser and Lowell Schoenfeld, \u003ca href=\"https://doi.org/10.1215/ijm/1255631807\"\u003eApproximate formulas for some functions of prime numbers\u003c/a\u003e, Illinois J. Math. 6 (1962), no. 1, 64-94.",
+			"K. Schneider, \u003ca href=\"https://planetmath.org/eulerphifunction\"\u003eEuler phi-function\u003c/a\u003e, PlanetMath.org.",
+			"Wacław F. Sierpiński, \u003ca href=\"http://matwbn.icm.edu.pl/ksiazki/mon/mon42/mon4206.pdf\"\u003eEuler's Totient Function And The Theorem Of Euler\u003c/a\u003e.",
+			"N. J. A. Sloane, \u003ca href=\"/A115004/a115004.txt\"\u003eFamilies of Essentially Identical Sequences\u003c/a\u003e, Mar 24 2021 (Includes this sequence)",
+			"N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/2301.03149\"\u003e\"A Handbook of Integer Sequences\" Fifty Years Later\u003c/a\u003e, arXiv:2301.03149 [math.NT], 2023, p. 14.",
+			"Ulrich Sondermann, \u003ca href=\"https://web.archive.org/web/20110823215228/http://home.earthlink.net/~usondermann/eulertot.html\"\u003eEuler's Totient Function\u003c/a\u003e.",
+			"William A. Stein, \u003ca href=\"https://wstein.org/edu/Fall2001/124/lectures/lecture6/html/node3.html\"\u003ePhi is a Multiplicative Function\u003c/a\u003e.",
+			"Pinthira Tangsupphathawat, Takao Komatsu and Vichian Laohakosol, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL21/Laohakosol/lao8.html\"\u003eMinimal Polynomials of Algebraic Cosine Values, II\u003c/a\u003e, J. Int. Seq., Vol. 21 (2018), Article 18.9.5.",
+			"László Tóth, \u003ca href=\"https://arxiv.org/abs/1310.7053\"\u003eMultiplicative arithmetic functions of several variables: a survey\u003c/a\u003e, arXiv preprint arXiv:1310.7053 [math.NT], 2013-2014.",
+			"G. Villemin, \u003ca href=\"http://villemin.gerard.free.fr/Wwwgvmm/Nombre/TotEuler.htm\"\u003eTotient d'Euler\u003c/a\u003e.",
+			"K. W. Wegner, \u003ca href=\"/A002180/a002180_1.pdf\"\u003eValues of phi(x) = n for n from 2 through 1978\u003c/a\u003e, mimeographed manuscript, no date. [Annotated scanned copy]",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/DirichletGeneratingFunction.html\"\u003eDirichlet Generating Function\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/ModuloMultiplicationGroup.html\"\u003eModulo Multiplication Group\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/MoebiusTransform.html\"\u003eMoebius Transform\u003c/a\u003e.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/TotientFunction.html\"\u003eTotient Function\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Euler%27s_totient_function\"\u003eEuler's totient function\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n\"\u003eMultiplicative group of integers modulo n\u003c/a\u003e.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Ramanujan%27s_sum\"\u003eRamanujan's sum\u003c/a\u003e.",
+			"Wolfram Research, \u003ca href=\"https://functions.wolfram.com/NumberTheoryFunctions/EulerPhi/03/02/\"\u003eFirst 50 values of phi(n)\u003c/a\u003e.",
+			"Gang Xiao, \u003ca href=\"https://wims.univ-cotedazur.fr/wims/en_tool~number~calcnum.en.html\"\u003eNumerical Calculator\u003c/a\u003e. To display phi(n) operate on \"eulerphi(n)\".",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e",
+			"\u003ca href=\"/index/Di#divseq\"\u003eIndex to divisibility sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"phi(n) = n*Product_{distinct primes p dividing n} (1 - 1/p).",
+			"Sum_{d divides n} phi(d) = n.",
+			"phi(n) = Sum_{d divides n} mu(d)*n/d, i.e., the Moebius transform of the natural numbers; mu() = Moebius function A008683().",
+			"Dirichlet generating function Sum_{n\u003e=1} phi(n)/n^s = zeta(s-1)/zeta(s). Also Sum_{n \u003e= 1} phi(n)*x^n/(1 - x^n) = x/(1 - x)^2.",
+			"Multiplicative with a(p^e) = (p - 1)*p^(e-1). - _David W. Wilson_, Aug 01 2001",
+			"Sum_{n\u003e=1} (phi(n)*log(1 - x^n)/n) = -x/(1 - x) for -1 \u003c x \u003c 1 (cf. A002088) - _Henry Bottomley_, Nov 16 2001",
+			"a(n) = binomial(n+1, 2) - Sum_{i=1..n-1} a(i)*floor(n/i) (see A000217 for inverse). - _Jon Perry_, Mar 02 2004",
+			"It is a classical result (certainly known to Landau, 1909) that lim inf n/phi(n) = 1 (taking n to be primes), lim sup n/(phi(n)*log(log(n))) = e^gamma, with gamma = Euler's constant (taking n to be products of consecutive primes starting from 2 and applying Mertens' theorem). See e.g. Ribenboim, pp. 319-320. - Pieter Moree, Sep 10 2004",
+			"a(n) = Sum_{i=1..n} |k(n, i)| where k(n, i) is the Kronecker symbol. Also a(n) = n - #{1 \u003c= i \u003c= n : k(n, i) = 0}. - _Benoit Cloitre_, Aug 06 2004 [Corrected by _Jianing Song_, Sep 25 2018]",
+			"Conjecture: Sum_{i\u003e=2} (-1)^i/(i*phi(i)) exists and is approximately 0.558 (A335319). - Orges Leka (oleka(AT)students.uni-mainz.de), Dec 23 2004",
+			"From _Enrique Pérez Herrero_, Sep 07 2010: (Start)",
+			"a(n) = Sum_{i=1..n} floor(sigma_k(i*n)/sigma_k(i)*sigma_k(n)), where sigma_2 is A001157.",
+			"a(n) = Sum_{i=1..n} floor(tau_k(i*n)/tau_k(i)*tau_k(n)), where tau_3 is A007425.",
+			"a(n) = Sum_{i=1..n} floor(rad(i*n)/rad(i)*rad(n)), where rad is A007947. (End)",
+			"a(n) = A173557(n)*A003557(n). - _R. J. Mathar_, Mar 30 2011",
+			"a(n) = A096396(n) + A096397(n) for n \u003e= 2. - _Reinhard Zumkeller_, Mar 24 2012",
+			"phi(p*n) = phi(n)*(floor(((n + p - 1) mod p)/(p - 1)) + p - 1), for primes p. - _Gary Detlefs_, Apr 21 2012",
+			"For odd n, a(n) = 2*A135303((n-1)/2)*A003558((n-1)/2) or phi(n) = 2*c*k; the Coach theorem of Pedersen et al. Cf. A135303. - _Gary W. Adamson_, Aug 15 2012",
+			"G.f.: Sum_{n\u003e=1} mu(n)*x^n/(1 - x^n)^2, where mu(n) = A008683(n). - _Mamuka Jibladze_, Apr 05 2015",
+			"a(n) = n - cototient(n) = n - A051953(n). - _Omar E. Pol_, May 14 2016",
+			"a(n) = lim_{s-\u003e1} n*zeta(s)*(Sum_{d divides n} A008683(d)/(e^(1/d))^(s-1)), for n \u003e 1. - _Mats Granvik_, Jan 26 2017",
+			"Conjecture: a(n) = Sum_{a=1..n} Sum_{b=1..n} Sum_{c=1..n} 1 for n \u003e 1. The sum is over a,b,c such that n*c - a*b = 1. - _Benedict W. J. Irwin_, Apr 03 2017",
+			"Irwin's conjecture is true (see Fried link). - _Sela Fried_, Dec 04 2025",
+			"a(n) = Sum_{j=1..n} gcd(j, n) cos(2*Pi*j/n) = Sum_{j=1..n} gcd(j, n) exp(2*Pi*i*j/n) where i is the imaginary unit. Notice that the Ramanujan's sum c_n(k) := Sum_{j=1..n, gcd(j, n) = 1} exp(2*Pi*i*j*k/n) gives a(n) = Sum_{k|n} k*c_(n/k)(1) = Sum_{k|n} k*mu(n/k). - _Michael Somos_, May 13 2018",
+			"G.f.: x*d/dx(x*d/dx(log(Product_{k\u003e=1} (1 - x^k)^(-mu(k)/k^2)))), where mu(n) = A008683(n). - _Mamuka Jibladze_, Sep 20 2018",
+			"a(n) = Sum_{d|n} A007431(d). - _Steven Foster Clark_, May 29 2019",
+			"G.f. A(x) satisfies: A(x) = x/(1 - x)^2 - Sum_{k\u003e=2} A(x^k). - _Ilya Gutkovskiy_, Sep 06 2019",
+			"a(n) \u003e= sqrt(n/2) (Nicolas). - _Hugo Pfoertner_, Jun 01 2020",
+			"a(n) \u003e n/(exp(gamma)*log(log(n)) + 5/(2*log(log(n)))), except for n=223092870 (Rosser, Schoenfeld). - _Hugo Pfoertner_, Jun 02 2020",
+			"From _Bernard Schott_, Nov 28 2020: (Start)",
+			"Sum_{m=1..n} 1/a(m) = A028415(n)/A048049(n) -\u003e oo when n-\u003eoo.",
+			"Sum_{n \u003e= 1} 1/a(n)^2 = A109695.",
+			"Sum_{n \u003e= 1} 1/a(n)^3 = A335818.",
+			"Sum_{n \u003e= 1} 1/a(n)^k is convergent iff k \u003e 1.",
+			"a(2n) = a(n) iff n is odd, and, a(2n) \u003e a(n) iff n is even. (End) [Actually, a(2n) = 2*a(n) for even n. - _Jianing Song_, Sep 18 2022]",
+			"a(n) = 2*A023896(n)/n, n \u003e 1. - _Richard R. Forberg_, Feb 03 2021",
+			"From _Richard L. Ollerton_, May 09 2021: (Start)",
+			"For n \u003e 1, Sum_{k=1..n} phi^{(-1)}(n/gcd(n,k))*a(gcd(n,k))/a(n/gcd(n,k)) = 0, where phi^{(-1)} = A023900.",
+			"For n \u003e 1, Sum_{k=1..n} a(gcd(n,k))*mu(rad(gcd(n,k)))*rad(gcd(n,k))/gcd(n,k) = 0.",
+			"For n \u003e 1, Sum_{k=1..n} a(gcd(n,k))*mu(rad(n/gcd(n,k)))*rad(n/gcd(n,k))*gcd(n,k) = 0.",
+			"Sum_{k=1..n} a(gcd(n,k))/a(n/gcd(n,k)) = n. (End)",
+			"a(n) = Sum_{d|n, e|n} gcd(d, e)*mobius(n/d)*mobius(n/e) (the sum is a multiplicative function of n by Tóth, and takes the value p^e - p^(e-1) for n = p^e, a prime power). - _Peter Bala_, Jan 22 2024",
+			"Sum_{n \u003e= 1} phi(n)*x^n/(1 + x^n) = x + 3*x^3 + 5*x^5 + 7*x^7 + ... = Sum_{n \u003e= 1} phi(2*n-1)*x^(2*n-1)/(1 - x^(4*n-2)). For the first equality see Pólya and Szegő, problem 71, p. 126. - _Peter Bala_, Feb 29 2024",
+			"a(n) = lim_{k-\u003eoo} (n^(k + 1))/A000203(n^k). conjectured by _Velin Yanev_, Dec 04 2024 and proved by _Roman Le Lan_ Sep 14 2025 [A000010(p) = p-1, A000203(p^k) = (p^(k+1)-1)/(p-1), so the conjecture is true if n is prime. - _Vaclav Kotesovec_, Dec 19 2024]"
+		],
+		"example": [
+			"G.f. = x + x^2 + 2*x^3 + 2*x^4 + 4*x^5 + 2*x^6 + 6*x^7 + 4*x^8 + 6*x^9 + 4*x^10 + ...",
+			"a(8) = 4 with {1, 3, 5, 7} units modulo 8. a(10) = 4 with {1, 3, 7, 9} units modulo 10. - _Michael Somos_, Aug 27 2013",
+			"From _Eduard I. Vatutin_, Nov 01 2020: (Start)",
+			"The a(5)=4 cyclic Latin squares with the first row in ascending order are:",
+			"  0 1 2 3 4   0 1 2 3 4   0 1 2 3 4   0 1 2 3 4",
+			"  1 2 3 4 0   2 3 4 0 1   3 4 0 1 2   4 0 1 2 3",
+			"  2 3 4 0 1   4 0 1 2 3   1 2 3 4 0   3 4 0 1 2",
+			"  3 4 0 1 2   1 2 3 4 0   4 0 1 2 3   2 3 4 0 1",
+			"  4 0 1 2 3   3 4 0 1 2   2 3 4 0 1   1 2 3 4 0",
+			"(End)"
+		],
+		"maple": [
+			"with(numtheory): A000010 := phi; [ seq(phi(n), n=1..100) ];",
+			"# Alternative:",
+			"with(numtheory): phi := proc(n) local i,t1,t2; t1 := ifactors(n)[2]; t2 := n*mul((1-1/t1[i][1]),i=1..nops(t1)); end;",
+			"# Alternative: without library function",
+			"A000010List := proc(N) local i, j, phi;",
+			"    phi := Array([seq(i, i = 1 .. N+1)]);",
+			"    for i from 2 to N + 1 do",
+			"        if phi[i] = i then",
+			"            for j from i by i to N + 1 do",
+			"                phi[j] := phi[j] - iquo(phi[j], i) od",
+			"        fi od;",
+			"return phi end:",
+			"A000010List(68);  # _Peter Luschny_, Sep 03 2023"
+		],
+		"mathematica": [
+			"Array[EulerPhi, 70]"
+		],
+		"program": [
+			"(Axiom) [eulerPhi(n) for n in 1..100]",
+			"(Magma) [ EulerPhi(n) : n in [1..100] ]; // Sergei Haller (sergei(AT)sergei-haller.de), Dec 21 2006",
+			"(PARI) {a(n) = if( n==0, 0, eulerphi(n))}; /* _Michael Somos_, Feb 05 2011 */",
+			"(SageMath) def A000010(n): return euler_phi(n) # _Jaap Spies_, Jan 07 2007",
+			"(SageMath) [euler_phi(n) for n in range(1, 70)]  # _Zerinvary Lajos_, Jun 06 2009",
+			"(Maxima) makelist(totient(n),n,0,1000); /* _Emanuele Munarini_, Mar 26 2011 */",
+			"(Haskell) a n = length (filter (==1) (map (gcd n) [1..n])) -- _Allan C. Wechsler_, Dec 29 2014",
+			"(Python)",
+			"from sympy.ntheory import totient",
+			"print([totient(i) for i in range(1, 70)])  # _Indranil Ghosh_, Mar 17 2017",
+			"(Python) # Note also the implementation in A365339.",
+			"(Julia) # Computes the first N terms of the sequence.",
+			"function A000010List(N)",
+			"    phi = [i for i in 1:N + 1]",
+			"    for i in 2:N + 1",
+			"        if phi[i] == i",
+			"            for j in i:i:N + 1",
+			"                phi[j] -= div(phi[j], i)",
+			"    end end end",
+			"return phi end",
+			"println(A000010List(68))  # _Peter Luschny_, Sep 03 2023"
+		],
+		"xref": [
+			"Cf. A002088 (partial sums), A008683, A003434 (steps to reach 1), A007755, A049108, A002202 (values), A011755 (Sum k*phi(k)).",
+			"Cf. also A005277 (nontotient numbers). For inverse see A002181, A006511, A058277.",
+			"Jordan function J_k(n) is a generalization - see A059379 and A059380 (triangle of values of J_k(n)), this sequence (J_1), A007434 (J_2), A059376 (J_3), A059377 (J_4), A059378 (J_5).",
+			"Cf. A054521, A023022, A054525.",
+			"Row sums of triangles A134540, A127448, A143239, A143353 and A143276.",
+			"Equals right and left borders of triangle A159937.",
+			"Values for prime powers p^e: A006093 (e=1), A036689 (e=2), A135177 (e=3), A138403 (e=4), A138407 (e=5), A138412 (e=6).",
+			"Values for perfect powers n^e: A002618 (e=2), A053191 (e=3), A189393 (e=4), A238533 (e=5), A306411 (e=6), A239442 (e=7), A306412 (e=8), A239443 (e=9).",
+			"Cf. A003558, A135303.",
+			"Cf. A152455, A080737.",
+			"Cf. A076479.",
+			"Cf. A023900 (Dirichlet inverse of phi), A306633 (Dgf at s=3)."
+		],
+		"keyword": "easy,core,nonn,mult,nice,hear,changed",
+		"offset": "1,3",
+		"author": "_N. J. A. Sloane_",
+		"references": 4478,
+		"revision": 647,
+		"time": "2026-10-14T09:38:02-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 372673,
+		"data": "1,1,1,1,2,2,1,1,2,2,1,2,3,4,4,1,1,2,2,4,2,1,2,2,4,4,4,6,1,1,3,2,4,3,6,4,1,2,2,4,5,4,6,8,6,1,1,2,2,4,2,6,4,6,4,1,2,3,4,4,6,6,8,9,8,10,1,1,2,2,4,2,6,4,6,4,10,4,1,2,2,4,4,4,7,8,6,8,10,8,12,1,1,3,2,5,3,6,4,9,5,10,6,12,6",
+		"name": "Square array T(n,k), n \u003e= 1, k \u003e= 1, read by antidiagonals downwards, where T(n,k) = phi(k*n) / phi(k).",
+		"link": [
+			"Seiichi Manyama, \u003ca href=\"/A372673/b372673.txt\"\u003eAntidiagonals n = 1..140, flattened\u003c/a\u003e"
+		],
+		"example": [
+			"Square array T(n,k) begins:",
+			"  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...",
+			"  1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, ...",
+			"  2, 2, 3, 2, 2, 3, 2, 2, 3, 2, 2, 3, 2, 2, 3, 2, 2, 3, ...",
+			"  2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, ...",
+			"  4, 4, 4, 4, 5, 4, 4, 4, 4, 5, 4, 4, 4, 4, 5, 4, 4, 4, ...",
+			"  2, 4, 3, 4, 2, 6, 2, 4, 3, 4, 2, 6, 2, 4, 3, 4, 2, 6, ...",
+			"  6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6, ...",
+			"  4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, ...",
+			"  6, 6, 9, 6, 6, 9, 6, 6, 9, 6, 6, 9, 6, 6, 9, 6, 6, 9, ..."
+		],
+		"program": [
+			"(PARI) T(n, k) = eulerphi(k*n)/eulerphi(k);"
+		],
+		"xref": [
+			"Columns k=1..18 give: A000010, A062570, A195459, A062570, A359101, A372671, A359102, A062570, A195459, A372672, A372676, A372671, A372677, A372678, A372679, A062570, A372681, A372671.",
+			"Main diagonal gives A000027.",
+			"Cf. A005117, A372619."
+		],
+		"keyword": "nonn,tabl",
+		"offset": "1,5",
+		"author": "_Seiichi Manyama_, May 10 2024",
+		"references": 9,
+		"revision": 26,
+		"time": "2024-05-10T09:26:01-04:00",
+		"created": "2024-05-10T08:48:44-04:00"
+	},
+	{
+		"number": 293484,
+		"data": "1,1,2,2,4,2,6,4,6,4,10,4,12,6,8,8,16,6,18,8,12,10,22,8,20,12,18,12,4,8,30,16,20,16,24,12,36,18,24,16,40,12,6,20,24,22,46,16,6,20,32,24,52,18,40,24,36,4,58,16,60,30,36,32,48,20,66,32,44,24,10,24,72,36,40,36",
+		"name": "The number of 7th powers in the multiplicative group modulo n.",
+		"comment": [
+			"The size of the set of numbers j^7 mod n, gcd(j,n)=1, 1 \u003c= j \u003c= n.",
+			"A000010(n) / a(n) is another multiplicative integer sequence (size of the kernel of the isomorphism of the multiplicative group modulo n to the multiplicative group of 7th powers modulo n)."
+		],
+		"link": [
+			"R. J. Mathar, \u003ca href=\"/A293484/b293484.txt\"\u003eTable of n, a(n) for n = 1..10116\u003c/a\u003e",
+			"Richard J. Mathar, \u003ca href=\"/A293482/a293482.pdf\"\u003eSize of the Set of Residues of Integer Powers of Fixed Exponent\u003c/a\u003e, 2017."
+		],
+		"formula": [
+			"Conjecture: a(2^e) = 1 for e \u003c= 1; a(2^e) = 2^(e-1) for e \u003e= 1; a(7^e) = 6 for e=1; a(7^e) = 6*7^(e-2) for e \u003e= 2; a(p^e) = (p-1)*p^(e-1) for p == {2,3,4,5,6} (mod 7); a(p^e) = (p-1)*p^(e-1)/7 for p == 1 (mod 7). - _R. J. Mathar_, Oct 13 2017",
+			"a(n) = A000010(n)/A319101(n). This implies that the conjecture above is true. - _Jianing Song_, Nov 10 2019"
+		],
+		"maple": [
+			"A293484 := proc(n)",
+			"    local r,j;",
+			"    r := {} ;",
+			"    for j from 1 to n do",
+			"        if igcd(j,n)= 1 then",
+			"            r := r union { modp(j \u0026^ 7,n) } ;",
+			"        end if;",
+			"    end do:",
+			"    nops(r) ;",
+			"end proc:",
+			"seq(A293484(n),n=1..120) ;"
+		],
+		"mathematica": [
+			"a[n_] := EulerPhi[n]/Count[Range[0, n - 1]^7 - 1, k_ /; Divisible[k, n]];",
+			"Array[a, 100] (* _Jean-François Alcover_, May 24 2023 *)",
+			"f[p_, e_] := (p-1)*p^(e-1)/If[Mod[p, 7] == 1, 7, 1]; f[2, e_] := 2^(e-1); f[7, 1] = 6; f[7, e_] := 6*7^(e-2); a[1] = 1; a[n_] := Times @@ f @@@ FactorInteger[n]; Array[a, 100] (* _Amiram Eldar_, Aug 10 2023 *)"
+		],
+		"xref": [
+			"The number of k-th powers in the multiplicative group modulo n: A046073 (k=2), A087692 (k=3), A250207 (k=4), A293482 (k=5), A293483 (k=6), this sequence (k=7), A293485 (k=8).",
+			"Cf. A085310, A319101, A000010."
+		],
+		"keyword": "nonn,mult",
+		"offset": "1,3",
+		"author": "_R. J. Mathar_, Oct 10 2017",
+		"references": 5,
+		"revision": 34,
+		"time": "2023-08-10T02:21:05-04:00",
+		"created": "2017-10-10T07:03:15-04:00"
+	},
+	{
+		"number": 3978,
+		"data": "1,1,2,2,4,2,6,4,6,4,10,4,14,6,8,8,21,6,29,8,12,10,41,8,20,14,18,12,55,8,76,16,20,21,24,12,100,29,28,16,134,12,175,20,24,41,230,16,42,20,42,28,296,18,40,24,58,55,384,16,489,76,36,32,56,20,626,42,82,24,791,24",
+		"name": "Möbius transform of A003964.",
+		"link": [
+			"Andrew Howroyd, \u003ca href=\"/A003978/b003978.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"Multiplicative with a(p^e) = (q-1)q^(e-1) where q = partition(pi(p)+1) = A000041(A000720(p)+1). - _David W. Wilson_, Sep 01 2001"
+		],
+		"mathematica": [
+			"f[p_, e_] := Module[{q = PartitionsP[PrimePi[p] + 1]}, (q-1)*q^(e-1)]; a[n_] := Times @@ f @@@ FactorInteger[n]; a[1] = 1; Array[a, 100] (* _Amiram Eldar_, Sep 04 2023 *)"
+		],
+		"program": [
+			"(PARI) a(n)=my(f=factor(n)); prod(i=1, #f~, my([p,e]=f[i,], q=numbpart(primepi(p)+1)); (q-1)*q^(e-1)); \\\\ _Andrew Howroyd_, Nov 16 2025"
+		],
+		"xref": [
+			"Cf. A000041, A000720, A003964, A003979."
+		],
+		"keyword": "nonn,easy,mult",
+		"offset": "1,3",
+		"author": "_Marc LeBrun_",
+		"ext": [
+			"More terms from _David W. Wilson_, Aug 29 2001"
+		],
+		"references": 2,
+		"revision": 24,
+		"time": "2026-09-19T06:16:38-04:00",
+		"created": "1996-03-15T03:00:00-05:00"
+	},
+	{
+		"number": 144379,
+		"data": "1,1,1,1,1,2,1,1,1,2,1,1,2,2,4,1,1,1,1,1,2,1,1,2,2,4,2,6,1,1,1,2,2,2,3,4,1,1,2,1,3,2,4,3,6,1,1,1,2,2,1,2,3,2,4,1,1,2,2,4,2,6,4,6,4,10,1,1,1,1,1,2,2,3,3,2,3,4,1,1,2,2,4,2,6,4,6,4,10,4,12,1,1,1,2,2,2,3,3,2,3,4,3,5",
+		"name": "Triangle read by rows, first n terms of an array formed by A054521 * A054521(transform).",
+		"comment": [
+			"Right border = phi(n): (1, 1, 2, 2, 4, 2, 6, 4, 6, 4, 10,...).",
+			"Row sums = A125728: (1, 2, 4, 5, 10, 7, 18, 16, 23,...) = the number of positive integers less \u003c=k coprime to both k and n."
+		],
+		"formula": [
+			"Given A054521 as an infinite lower triangular matrix, perform A054521(transform). Multiply the result by A054521 getting an array, then extract the first n terms of each row to form a new triangle."
+		],
+		"example": [
+			"A054521 * A054521(transform) =",
+			"1, 1, 1, 1, 1, 1, 1,...",
+			"1, 1, 1, 1, 1, 1, 1,...",
+			"1, 1, 2, 1, 2, 1, 2,...",
+			"1, 1, 1, 2, 2, 1, 2,...",
+			"1, 1, 2, 2, 4, 1, 4,...",
+			"...",
+			"Then extract the lower half of the array including the diagonal, A000010, phi(n); getting triangle A144379:",
+			"1;",
+			"1, 1;",
+			"1, 1, 2",
+			"1, 1, 1, 2;",
+			"1, 1, 2, 2, 4;",
+			"1, 1, 1, 1, 1, 2;",
+			"1, 1, 2, 2, 4, 2, 6;",
+			"1, 1, 1, 2, 2, 2, 3, 4;",
+			"1, 1, 2, 1, 3, 2, 4, 3, 6;",
+			"1, 1, 1, 2, 2, 1, 2, 3, 2, 4;",
+			"1, 1, 2, 2, 4, 2, 6, 4, 6, 4, 10;",
+			"..."
+		],
+		"xref": [
+			"A054521, Cf. A000010, A125728"
+		],
+		"keyword": "nonn,tabl",
+		"offset": "1,6",
+		"author": "_Gary W. Adamson_, Sep 19 2008",
+		"references": 2,
+		"revision": 2,
+		"time": "2012-03-30T17:25:32-04:00",
+		"created": "2009-01-09T03:00:00-05:00"
+	},
+	{
+		"number": 372677,
+		"data": "1,1,2,2,4,2,6,4,6,4,10,4,13,6,8,8,16,6,18,8,12,10,22,8,20,13,18,12,28,8,30,16,20,16,24,12,36,18,26,16,40,12,42,20,24,22,46,16,42,20,32,26,52,18,40,24,36,28,58,16,60,30,36,32,52,20,66,32,44,24,70,24,72,36,40,36",
+		"name": "a(n) = phi(13 * n)/12.",
+		"link": [
+			"Andrew Howroyd, \u003ca href=\"/A372677/b372677.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"G.f.: -Sum_{k\u003e=1} mu(13 * k) * x^k / (1 - x^k)^2, where mu() is the Moebius function (A008683).",
+			"Multiplicative with a(13^e) = 13^e, and a(p^e) = (p-1)*p^(e-1) if p != 13.",
+			"Sum_{k=1..n} a(k) ~ (169/(56*Pi^2)) * n^2. - _Amiram Eldar_, May 10 2024"
+		],
+		"mathematica": [
+			"a[n_] := EulerPhi[13 * n]/12; Array[a, 100] (* _Amiram Eldar_, May 10 2024 *)"
+		],
+		"program": [
+			"(PARI) a(n) = eulerphi(13*n)/12;",
+			"(PARI) my(N=80, x='x+O('x^N)); Vec(-sum(k=1, N, moebius(13*k)*x^k/(1-x^k)^2))"
+		],
+		"xref": [
+			"Column k=13 of A372673.",
+			"Cf. A008683."
+		],
+		"keyword": "nonn,mult,easy",
+		"offset": "1,3",
+		"author": "_Seiichi Manyama_, May 10 2024",
+		"references": 2,
+		"revision": 17,
+		"time": "2025-11-11T12:07:14-05:00",
+		"created": "2024-05-10T08:48:55-04:00"
+	},
+	{
+		"number": 372681,
+		"data": "1,1,2,2,4,2,6,4,6,4,10,4,12,6,8,8,17,6,18,8,12,10,22,8,20,12,18,12,28,8,30,16,20,17,24,12,36,18,24,16,40,12,42,20,24,22,46,16,42,20,34,24,52,18,40,24,36,28,58,16,60,30,36,32,48,20,66,34,44,24,70,24,72,36,40,36,60,24",
+		"name": "a(n) = phi(17 * n)/16.",
+		"link": [
+			"Andrew Howroyd, \u003ca href=\"/A372681/b372681.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"G.f.: -Sum_{k\u003e=1} mu(17 * k) * x^k / (1 - x^k)^2, where mu() is the Moebius function (A008683).",
+			"Multiplicative with a(17^e) = 17^e, and a(p^e) = (p-1)*p^(e-1) if p != 17.",
+			"Sum_{k=1..n} a(k) ~ (289/(96*Pi^2)) * n^2. - _Amiram Eldar_, May 10 2024"
+		],
+		"mathematica": [
+			"a[n_] := EulerPhi[17 * n]/16; Array[a, 100] (* _Amiram Eldar_, May 10 2024 *)"
+		],
+		"program": [
+			"(PARI) a(n) = eulerphi(17*n)/16;",
+			"(PARI) my(N=80, x='x+O('x^N)); Vec(-sum(k=1, N, moebius(17*k)*x^k/(1-x^k)^2))"
+		],
+		"xref": [
+			"Column k=17 of A372673.",
+			"Cf. A008683."
+		],
+		"keyword": "nonn,mult,easy",
+		"offset": "1,3",
+		"author": "_Seiichi Manyama_, May 10 2024",
+		"references": 2,
+		"revision": 17,
+		"time": "2025-11-11T12:07:02-05:00",
+		"created": "2024-05-10T08:48:50-04:00"
+	},
+	{
+		"number": 122645,
+		"data": "1,1,2,2,4,2,6,4,6,4,10,4,14,6,8,8,22,6,26,8,14,10,46,8,40,14,26,14,64,8,90,22,40,22,52,14,114,26,52,22,160,14,170,40,52,46,190,22,170,40,98,52,262,26,160,52,114,64,298,22,360,90,114,98,200,40,402,98,180,52,490",
+		"name": "a(n) = phi(n)_phi(n) where phi() = A000010.",
+		"comment": [
+			"See A122618 for notation."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A122645/b122645.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = A122618(A000010(n)). - _Antti Karttunen_, Dec 05 2017"
+		],
+		"maple": [
+			"a:= n-\u003e (b-\u003e (l-\u003e add(l[i]*b^(i-1), i=1..nops(l)))(",
+			"         convert(b, base, 10)))(numtheory[phi](n)):",
+			"seq(a(n), n=1..80);  # _Alois P. Heinz_, Jul 04 2022"
+		],
+		"program": [
+			"(PARI)",
+			"A122618(n, d=digits(n)) = d*vectorv(#d, i, n^(#d-i)); \\\\ _M. F. Hasler_, Apr 22 2015",
+			"A122645(n) = A122618(eulerphi(n)); \\\\ _Antti Karttunen_, Dec 05 2017"
+		],
+		"xref": [
+			"Cf. A000010, A122618."
+		],
+		"keyword": "nonn,base,look",
+		"offset": "1,3",
+		"author": "_N. J. A. Sloane_, Sep 21 2006",
+		"references": 1,
+		"revision": 15,
+		"time": "2022-07-04T12:18:31-04:00",
+		"created": "2006-09-29T03:00:00-04:00"
+	},
+	{
+		"number": 54526,
+		"data": "1,1,1,1,1,2,1,1,2,2,1,1,2,2,4,1,1,2,2,4,2,1,1,2,2,4,2,6,1,1,2,2,4,2,6,4,1,1,2,2,4,2,6,4,6,1,1,2,2,4,2,6,4,6,4,1,1,2,2,4,2,6,4,6,4,10,1,1,2,2,4,2,6,4,6,4,10,4,1,1,2,2,4,2,6,4,6,4,10,4,12",
+		"name": "Triangle T(n,k): T(n,k) = phi(k) (n \u003e= 1, 1 \u003c= k \u003c= n).",
+		"maple": [
+			"seq(seq(phi(k), k=1..n), n=0..13); # _Zerinvary Lajos_, Oct 07 2007"
+		],
+		"xref": [
+			"Cf. A054521."
+		],
+		"keyword": "nonn,tabl",
+		"offset": "1,6",
+		"author": "_N. J. A. Sloane_, Apr 09 2000",
+		"references": 0,
+		"revision": 10,
+		"time": "2019-05-04T23:09:36-04:00",
+		"created": "2000-05-08T03:00:00-04:00"
+	}
+]

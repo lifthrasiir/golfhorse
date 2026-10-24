@@ -1,0 +1,203 @@
+[
+	{
+		"number": 1034,
+		"id": "M5318 N2311",
+		"data": "60,168,360,504,660,1092,2448,2520,3420,4080,5616,6048,6072,7800,7920,9828,12180,14880,20160,25308,25920,29120,32736,34440,39732,51888,58800,62400,74412,95040,102660,113460,126000,150348,175560,178920",
+		"name": "Orders of noncyclic simple groups (without repetition).",
+		"comment": [
+			"An alternative definition, to assist in searching: Orders of non-cyclic finite simple groups.",
+			"This comment is about the three sequences A001034, A060793, A056866: The Feit-Thompson theorem says that a finite group with odd order is solvable, hence all numbers in this sequence are even. - Ahmed Fares (ahmedfares(AT)my-deja.com), May 08 2001 [Corrected by _Isaac Saffold_, Aug 09 2021]",
+			"The primitive elements are A257146. These are also the primitive elements of A056866. - _Charles R Greathouse IV_, Jan 19 2017",
+			"Conjecture: This is a subsequence of A083207 (Zumkeller numbers). Verified for n \u003c= 156. A fast provisional test was used, based on Proposition 17 from Rao/Peng JNT paper (see A083207). For those few cases where the fast test failed (such as 2588772 and 11332452) the comprehensive (but much slower) test by _T. D. Noe_ at A083207 was used for result confirmation. - _Ivan N. Ianakiev_, Jan 11 2020",
+			"From _M. Farrokhi D. G._, Aug 11 2020: (Start)",
+			"The conjecture is not true. The smallest and the only counterexample among the first 457 terms of the sequence is a(175) = 138297600.",
+			"On the other hand, the orders of sporadic simple groups are Zumkeller. And with the exception of the smallest two orders 7920 and 95040, the odd part of the other orders are also Zumkeller. (End)",
+			"Every term in this sequence is divisible by 4*p*q, where p and q are distinct odd primes. - _Isaac Saffold_, Oct 24 2021"
+		],
+		"reference": [
+			"J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, ATLAS of Finite Groups. Oxford Univ. Press, 1985 [for best online version see https://oeis.org/wiki/Welcome#Links_to_Other_Sites].",
+			"Dickson L.E. Linear groups, with an exposition of the Galois field theory (Teubner, 1901), p. 309.",
+			"M. Hall, Jr., A search for simple groups of order less than one million, pp. 137-168 of J. Leech, editor, Computational Problems in Abstract Algebra. Pergamon, Oxford, 1970.",
+			"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+		],
+		"link": [
+			"M. Farrokhi D. G., \u003ca href=\"/A001034/b001034.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"C. Cato, \u003ca href=\"https://doi.org/10.1090/S0025-5718-1977-0430052-X\"\u003eThe orders of the known simple groups as far as one trillion\u003c/a\u003e, Math. Comp., 31 (1977), 574-577.",
+			"L. E. Dickson, \u003ca href=\"https://hdl.handle.net/2027/coo.31924062612092\"\u003eLinear Groups with an Exposition of the Galois Field Theory\u003c/a\u003e (page images), Dover, NY, 1958, p. 309.",
+			"M. Farrokhi D. G., \u003ca href=\"/A001034/a001034.txt\"\u003eA GAP function generating the smallest non-cyclic finite simple group order greater than a given number m\u003c/a\u003e.",
+			"Walter Feit and J. G. Thompson, \u003ca href=\"https://doi.org/10.1073/pnas.48.6.968\"\u003eA solvability criterion for finite groups and some consequences\u003c/a\u003e, Proc. N. A. S. 48 (6) (1962) 968.",
+			"M. Hall Jr., \u003ca href=\"https://doi.org/10.1016/0021-8693(72)90090-7\"\u003eSimple groups of order less than one million\u003c/a\u003e, J. Alg. 20 (1) (1972) 98-102",
+			"David A. Madore, \u003ca href=\"http://www.madore.org/~david/math/simplegroups.html\"\u003eMore terms\u003c/a\u003e",
+			"N. J. A. Sloane, \u003ca href=\"https://arxiv.org/abs/2301.03149\"\u003e\"A Handbook of Integer Sequences\" Fifty Years Later\u003c/a\u003e, arXiv:2301.03149 [math.NT], 2023, p. 5.",
+			"\u003ca href=\"/index/Gre#groups\"\u003eIndex entries for sequences related to groups\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"xref": [
+			"Cf. A000001, A000679, A005180, A001228, A060793, A056866, A056868, A119630.",
+			"Cf. A109379 (orders with repetition), A119648 (orders that are repeated)."
+		],
+		"keyword": "nonn,nice,core",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_, _Simon Plouffe_",
+		"references": 26,
+		"revision": 77,
+		"time": "2026-05-30T16:39:41-04:00",
+		"created": "1991-04-30T03:00:00-04:00"
+	},
+	{
+		"number": 109379,
+		"data": "60,168,360,504,660,1092,2448,2520,3420,4080,5616,6048,6072,7800,7920,9828,12180,14880,20160,20160,25308,25920,29120,32736,34440,39732,51888,58800,62400,74412,95040,102660,113460,126000,150348",
+		"name": "Orders of non-cyclic simple groups (with repetition).",
+		"comment": [
+			"The first repetition is at 20160 (= 8!/2) and the first proof that there exist two nonisomorphic simple groups of this order was given by the American mathematician Ida May Schottenfels (1869-1942). - _David Callan_, Nov 21 2006",
+			"By the Feit-Thompson theorem, all terms in this sequence are even. - _Robin Jones_, Dec 25 2023"
+		],
+		"reference": [
+			"See A001034 for references and other links."
+		],
+		"link": [
+			"David A. Madore, \u003ca href=\"/A109379/b109379.txt\"\u003eTable of n, a(n) for n = 1..493\u003c/a\u003e [taken from link below]",
+			"David A. Madore, \u003ca href=\"http://www.eleves.ens.fr:8080/home/madore/math/simplegroups.html\"\u003eMore terms\u003c/a\u003e",
+			"John McKay, \u003ca href=\"https://doi.org/10.1080/00927877908822410\"\u003eThe non-abelian simple groups g, |g|\u003c10^6 - character tables\u003c/a\u003e, Commun. Algebra 7 (1979) no. 13, 1407-1445.",
+			"Ida May Schottenfels, \u003ca href=\"https://www.jstor.org/stable/1967281\"\u003eTwo Non-Isomorphic Simple Groups of the Same Order 20,160\u003c/a\u003e, Annals of Math., 2nd Ser., Vol. 1, No. 1/4 (1899), pp. 147-152.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Feit%E2%80%93Thompson_theorem\"\u003eFeit-Thompson theorem\u003c/a\u003e.",
+			"\u003ca href=\"/index/Gre#groups\"\u003eIndex entries for sequences related to groups\u003c/a\u003e"
+		],
+		"xref": [
+			"Cf. A000001, A000679, A005180, A001228, A060793, A056866, A056868, A119630.",
+			"Cf. A001034 (orders without repetition), A119648 (orders that are repeated)."
+		],
+		"keyword": "nonn,nice",
+		"offset": "1,1",
+		"author": "_N. J. A. Sloane_, Jul 29 2006",
+		"references": 7,
+		"revision": 26,
+		"time": "2026-05-30T16:40:25-04:00",
+		"created": "2005-09-21T03:00:00-04:00"
+	},
+	{
+		"number": 330583,
+		"data": "60,168,360,504,660,1092,2448,2520,3420,4080,5616,6048,6072,7800,7920,9828,20160,20160,25920,29120,58800,62400,95040,126000,175560,181440,262080,443520,604800,979200,1451520,1814400",
+		"name": "The orders, with repetition, of the non-cyclic finite simple groups whose orders are 23-smooth.",
+		"comment": [
+			"This is the intersection of A109379 and A080683. It should be a finite set; a proof thereof would be welcome."
+		],
+		"reference": [
+			"J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, ATLAS of Finite Groups. Oxford Univ. Press, 1985 [for best online version see https://oeis.org/wiki/Welcome#Links_to_Other_Sites]."
+		],
+		"link": [
+			"Hal M. Switkay, \u003ca href=\"/A330583/b330583.txt\"\u003eTable of n, a(n) for n = 1..102\u003c/a\u003e",
+			"David A. Madore, \u003ca href=\"http://www.madore.org/~david/math/simplegroups.html\"\u003eOrders of non-abelian simple groups\u003c/a\u003e",
+			"R. A. Wilson et al., \u003ca href=\"http://brauer.maths.qmul.ac.uk/Atlas/v3/\"\u003eATLAS of Finite Group Representations - Version 3\u003c/a\u003e"
+		],
+		"example": [
+			"This list contains the orders of all non-cyclic finite simple groups \u003c 12180. However, 29|12180, which is the order of L2(29)."
+		],
+		"xref": [
+			"Cf. A109379, A080683."
+		],
+		"keyword": "nonn",
+		"offset": "1,1",
+		"author": "_Hal M. Switkay_, Dec 18 2019",
+		"references": 2,
+		"revision": 15,
+		"time": "2024-06-14T22:31:10-04:00",
+		"created": "2020-01-02T08:44:57-05:00"
+	},
+	{
+		"number": 330584,
+		"data": "60,168,360,504,660,1092,2448,2520,3420,4080,5616,6048,6072,7800,7920,20160,20160,25920,62400,95040,126000,181440,443520,604800,979200,1451520,1814400,3265920,4245696,10200960",
+		"name": "The orders, with repetition, of the non-cyclic finite simple groups that are subquotients of the automorphism groups of sublattices of the Leech lattice.",
+		"comment": [
+			"Note: not every sublattice of the Leech lattice is necessarily a section of the Leech lattice. For example, every Niemeyer lattice is commensurable with the Leech lattice; thus the orders of the simple components of their automorphism groups are in this list, even when those groups are not sections of Co0.",
+			"By a theorem of Conway and Sloane, any simple group with a cover that has a crystallographic representation in \u003c= 21 dimensions is in this list.",
+			"This is a subsequence of A330583."
+		],
+		"reference": [
+			"J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, ATLAS of Finite Groups. Oxford Univ. Press, 1985 [for best online version see https://oeis.org/wiki/Welcome#Links_to_Other_Sites].",
+			"J. H. Conway, N. J. A. Sloane, Sphere Packings, Lattices, and Groups. Springer, 3rd ed., 1999."
+		],
+		"link": [
+			"Hal M. Switkay, \u003ca href=\"/A330584/b330584.txt\"\u003eTable of n, a(n) for n = 1..56\u003c/a\u003e",
+			"J. H. Conway, N. J. A. Sloane, \u003ca href=\"https://doi.org/10.1098/rspa.1989.0124\"\u003eLow-dimensional lattices V: Integral coordinates for integral lattices\u003c/a\u003e, Proc. Royal Soc. A 426 (1989), 211-232.",
+			"David A. Madore, \u003ca href=\"http://www.madore.org/~david/math/simplegroups.html\"\u003eOrders of non-abelian simple groups\u003c/a\u003e",
+			"R. A. Wilson et al., \u003ca href=\"http://brauer.maths.qmul.ac.uk/Atlas/v3/\"\u003eATLAS of Finite Group Representations - Version 3\u003c/a\u003e"
+		],
+		"example": [
+			"All simple groups of order less than 9828 have crystallographic representations within sublattices of the Leech lattice. The smallest nontrivial crystallographic representation of L2(27), of order 9828, is 26-dimensional."
+		],
+		"xref": [
+			"Cf. A109379, A080683, A330583."
+		],
+		"keyword": "nonn,fini,full",
+		"offset": "1,1",
+		"author": "_Hal M. Switkay_, Dec 18 2019",
+		"references": 2,
+		"revision": 16,
+		"time": "2024-06-14T22:31:10-04:00",
+		"created": "2019-12-27T07:44:53-05:00"
+	},
+	{
+		"number": 330585,
+		"data": "60,168,360,504,660,1092,2448,2520,3420,4080,5616,6048,6072,7800,7920,12180,14880,20160,20160,25920,29120,32736,58800,62400,95040,102660,126000,175560,178920,181440,265680,372000,443520,604800",
+		"name": "The orders, with repetition, of the non-cyclic finite simple groups that are subquotients of the sporadic finite simple groups.",
+		"comment": [
+			"By the classification theorem for finite simple groups, there are exactly 26 sporadic finite simple groups, whose orders form A001228. The online ATLAS includes lists of the maximal subgroups of these groups, and entries for their simple subquotients.",
+			"Subsequence of A083207. - _Ivan N. Ianakiev_, Jan 02 2020"
+		],
+		"reference": [
+			"J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, ATLAS of Finite Groups. Oxford Univ. Press, 1985 [for best online version see https://oeis.org/wiki/Welcome#Links_to_Other_Sites]."
+		],
+		"link": [
+			"Hal M. Switkay, \u003ca href=\"/A330585/b330585.txt\"\u003eTable of n, a(n) for n = 1..82\u003c/a\u003e",
+			"Ivan N. Ianakiev, \u003ca href=\"/A330585/a330585.txt\"\u003eSubsequence of A083207, Proof\u003c/a\u003e",
+			"David A. Madore, \u003ca href=\"http://www.madore.org/~david/math/simplegroups.html\"\u003eOrders of non-abelian simple groups\u003c/a\u003e",
+			"R. A. Wilson et al., \u003ca href=\"http://brauer.maths.qmul.ac.uk/Atlas/v3/\"\u003eATLAS of Finite Group Representations - Version 3\u003c/a\u003e"
+		],
+		"example": [
+			"This list includes the orders of all non-cyclic simple groups of order less than 9828. L2(27), of order 9828, does not appear as a subquotient of any of the sporadic finite simple groups."
+		],
+		"xref": [
+			"Cf. A109379, A001228, A083207."
+		],
+		"keyword": "nonn,fini,full",
+		"offset": "1,1",
+		"author": "_Hal M. Switkay_, Dec 18 2019",
+		"references": 2,
+		"revision": 30,
+		"time": "2024-06-14T22:31:10-04:00",
+		"created": "2020-01-02T08:45:50-05:00"
+	},
+	{
+		"number": 330586,
+		"data": "60,168,360,504,660,1092,2448,2520,3420,4080,5616,6048,6072,7800,7920,20160,20160,25920,62400,95040,126000,181440,443520,604800,979200,1451520,1814400,3265920,4245696,10200960,13685760,19958400",
+		"name": "The intersection of A330584 and A330585.",
+		"comment": [
+			"This sequence is a proper subsequence of A330584 and A330585. It includes the orders of the 35 non-cyclic simple subquotients of Co1, as well as the orders of 8 other simple groups: L2(17), L2(19), L2(16), S4(4), Alt(10), G2(3), Alt(11), and Alt(12).",
+			"Subsequence of Zumkeller numbers (A083207). Found by exhaustive check. - _Ivan N. Ianakiev_, Feb 02 2020"
+		],
+		"reference": [
+			"J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, ATLAS of Finite Groups. Oxford Univ. Press, 1985 [for best online version see https://oeis.org/wiki/Welcome#Links_to_Other_Sites].",
+			"J. H. Conway, N. J. A. Sloane, Sphere Packings, Lattices, and Groups. Springer, 3rd ed., 1999."
+		],
+		"link": [
+			"Hal M. Switkay, \u003ca href=\"/A330586/b330586.txt\"\u003eTable of n, a(n) for n = 1..43\u003c/a\u003e",
+			"David A. Madore, \u003ca href=\"http://www.madore.org/~david/math/simplegroups.html\"\u003eOrders of non-abelian simple groups\u003c/a\u003e",
+			"R. A. Wilson et al., \u003ca href=\"http://brauer.maths.qmul.ac.uk/Atlas/v3/\"\u003eATLAS of Finite Group Representations - Version 3\u003c/a\u003e"
+		],
+		"example": [
+			"This list includes the orders of all non-cyclic simple groups of order less than 9828."
+		],
+		"xref": [
+			"Cf. A330584, A330585."
+		],
+		"keyword": "nonn,fini,full",
+		"offset": "1,1",
+		"author": "_Hal M. Switkay_, Jan 02 2020",
+		"references": 1,
+		"revision": 16,
+		"time": "2024-06-14T22:31:10-04:00",
+		"created": "2020-01-31T22:15:18-05:00"
+	}
+]

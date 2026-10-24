@@ -1,0 +1,50 @@
+[
+	{
+		"number": 6966,
+		"id": "M1486",
+		"data": "1,1,1,1,2,5,15,53,222,1078,5994,37622,262776,2018305,16873364,152233518,1471613387,15150569446,165269824761,1901910625578,23003059864006",
+		"name": "Number of lattices on n unlabeled nodes.",
+		"comment": [
+			"Also commutative idempotent monoids. Also commutative idempotent semigroups of order n-1.",
+			"Commutative idempotent semigroups are also called semilattices, so A(n) counts semilattices of order n-1. - _Dennis Sweeney_, Jul 19 2024"
+		],
+		"reference": [
+			"J. Heitzig and J. Reinhold, Counting finite lattices, Algebra Universalis, 48 (2002), 43-53.",
+			"P. D. Lincoln, personal communication.",
+			"N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+			"J. R. Stembridge, personal communication."
+		],
+		"link": [
+			"David Wasserman and Nathan Lawless, \u003ca href=\"/A006966/b006966.txt\"\u003eTable of n, a(n) for n = 0..20\u003c/a\u003e (a(20) from _Volker Gebhardt_)",
+			"R. Belohlavek and V. Vychodil, \u003ca href=\"https://doi.org/10.1007/s11083-010-9143-7\"\u003eResiduated lattices of size \u003c=12\u003c/a\u003e, Order 27 (2010) 147-161 doi:10.1007/s11083-010-9143-7, Table 2.",
+			"V. Gebhardt and S. Tawn, \u003ca href=\"https://arxiv.org/abs/1609.08255\"\u003eConstructing unlabelled lattices\u003c/a\u003e, arXiv:1609.08255 [math.CO], 2016.",
+			"D. J. Greenhoe, \u003ca href=\"https://peerj.com/preprints/520v1.pdf\"\u003eMRA-Wavelet subspace architecture for logic, probability, and symbolic sequence processing\u003c/a\u003e, 2014.",
+			"J. Heitzig and J. Reinhold, \u003ca href=\"http://www-ifm.math.uni-hannover.de/forschung/preprintsifm.html\"\u003eCounting finite lattices\u003c/a\u003e, preprint no. 298, Institut für Mathematik, Universität Hannover, Germany, 1999.",
+			"J. Heitzig and J. Reinhold, \u003ca href=\"https://citeseerx.ist.psu.edu/pdf/4186ccb354bdd7f32931eabef3c85f8459f5b292\"\u003eCounting finite lattices\u003c/a\u003e, CiteSeer 1999.",
+			"P. Jipsen and N. Lawless, \u003ca href=\"http://math.chapman.edu/~jipsen/preprints/JipsenLawlessModularLattices20130905.pdf\"\u003eGenerating all modular lattices of a given size (preprint)\u003c/a\u003e",
+			"D. J. Kleitman and K. J. Winston, \u003ca href=\"https://doi.org/10.1016/S0167-5060(08)70708-8\"\u003eThe asymptotic number of lattices\u003c/a\u003e, in: Combinatorial mathematics, optimal designs and their applications (Proc. Sympos. Combin. Math. and Optimal Design, Colorado State Univ., Fort Collins, Colo., 1978), Ann. Discrete Math. 6 (1980), 243-249.",
+			"S. Kyuno, \u003ca href=\"https://www.jstor.org/stable/2006054\"\u003eAn inductive algorithm to construct finite lattices\u003c/a\u003e, Math. Comp. 33 (1979), no. 145, 409-421.",
+			"N. Lawless, \u003ca href=\"http://www.cs.unm.edu/~veroff/ADAM/2013/lawless.pdf\"\u003eGenerating all modular lattices of a given size\u003c/a\u003e, Slides, ADAM 2013.",
+			"Arman Shamsgovara, \u003ca href=\"https://doi.org/10.1007/978-3-031-28083-2_14\"\u003eEnumerating, Cataloguing and Classifying All Quantales on up to Nine Elements\u003c/a\u003e, In: Glück, R., Santocanale, L., and Winter, M. (eds), Relational and Algebraic Methods in Computer Science (RAMiCS 2023) Lecture Notes in Computer Science, Springer, Cham, Vol. 13896.",
+			"Wikipedia, \u003ca href=\"https://en.wikipedia.org/wiki/Semilattice\"\u003eSemilattice\u003c/a\u003e.",
+			"Richard Stanley, \u003ca href=\"https://mathoverflow.net/a/55660/285346\"\u003eMathOverflow: Semilattices with n elements\u003c/a\u003e",
+			"\u003ca href=\"/index/Se#semigroups\"\u003eIndex entries for sequences related to semigroups\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"xref": [
+			"Cf. A006981, A006982, A055512. Main diagonal of A058142. a(n+1) is main diagonal of A058116."
+		],
+		"keyword": "nonn,hard,more,nice,core",
+		"offset": "0,5",
+		"author": "_N. J. A. Sloane_",
+		"ext": [
+			"More terms from Jobst Heitzig (heitzig(AT)math.uni-hannover.de), Jul 03 2000",
+			"a(19) from _Nathan Lawless_, Sep 15 2013",
+			"a(20) from _Volker Gebhardt_, Sep 28 2016"
+		],
+		"references": 25,
+		"revision": 76,
+		"time": "2026-05-30T16:39:55-04:00",
+		"created": "1994-04-28T03:00:00-04:00"
+	}
+]

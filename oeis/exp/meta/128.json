@@ -1,0 +1,350 @@
+[
+	{
+		"number": 20639,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,2,3,2,17,2,19,2,3,2,23,2,5,2,3,2,29,2,31,2,3,2,5,2,37,2,3,2,41,2,43,2,3,2,47,2,7,2,3,2,53,2,5,2,3,2,59,2,61,2,3,2,5,2,67,2,3,2,71,2,73,2,3,2,7,2,79,2,3,2,83,2,5,2,3,2,89,2,7,2,3,2,5,2,97",
+		"name": "Lpf(n): least prime dividing n (when n \u003e 1); a(1) = 1. Or, smallest prime factor of n, or smallest prime divisor of n.",
+		"comment": [
+			"Also, the largest number of distinct integers such that all their pairwise differences are coprime to n. - _Max Alekseyev_, Mar 17 2006",
+			"The unit 1 is not a prime number (although it has been considered so in the past). 1 is the empty product of prime numbers, thus 1 has no least prime factor. - _Daniel Forgues_, Jul 05 2011",
+			"a(n) = least m \u003e 0 for which n! + m and n - m are not relatively prime. - _Clark Kimberling_, Jul 21 2012",
+			"For n \u003e 1, a(n) = the smallest k \u003e 1 that divides n. - _Antti Karttunen_, Feb 01 2014",
+			"For n \u003e 1, records are at prime indices. - _Zak Seidov_, Apr 29 2015",
+			"The initials \"lpf\" might be mistaken for \"largest prime factor\" (A009190), using \"spf\" for \"smallest prime factor\" would avoid this. - _M. F. Hasler_, Jul 29 2015",
+			"n = 89 is the first index \u003e 1 for which a(n) differs from the smallest k \u003e 1 such that (2^k + n - 2)/k is an integer. - _M. F. Hasler_, Aug 11 2015",
+			"From _Stanislav Sykora_, Jul 29 2017: (Start)",
+			"For n \u003e 1, a(n) is also the smallest k, 1 \u003c k \u003c= n, for which the binomial(n,k) is not divisible by n.",
+			"Proof: (A) When k and n are relatively prime then binomial(n,k) is divisible by n because k*binomial(n,k) = n*binomial(n-1,k-1). (B) When gcd(n,k) \u003e 1, one of its prime factors is the smallest; let us denote it p, p \u003c= k, and consider the binomial(n,p) = (1/p!)*Product_{i=0..p-1} (n-i). Since p is a divisor of n, it cannot be a divisor of any of the remaining numerator factors. It follows that, denoting as e the largest e \u003e 0 such that p^e|n, the numerator is divisible by p^e but not by p^(e+1). Hence, the binomial is divisible by p^(e-1) but not by p^e and therefore not divisible by n. Applying (A), (B) to all considered values of k completes the proof. (End)",
+			"From _Bob Selcoe_, Oct 11 2017, edited by _M. F. Hasler_, Nov 06 2017: (Start)",
+			"a(n) = prime(j) when n == J (mod A002110(j)), n, j \u003e= 1, where J is the set of numbers \u003c= A002110(j) with smallest prime factor = prime(j). The number of terms in J is A005867(j-1). So:",
+			"a(n) = 2 when n == 0 (mod 2);",
+			"a(n) = 3 when n == 3 (mod 6);",
+			"a(n) = 5 when n == 5 or 25 (mod 30);",
+			"a(n) = 7 when n == 7, 49, 77, 91, 119, 133, 161 or 203 (mod 210);",
+			"etc. (End)",
+			"For n \u003e 1, a(n) is the leftmost term, other than 0 or 1, in the n-th row of A127093. - _Davis Smith_, Mar 05 2019"
+		],
+		"reference": [
+			"D. S. Mitrinovic et al., Handbook of Number Theory, Kluwer, Section IV.1."
+		],
+		"link": [
+			"Daniel Forgues, \u003ca href=\"/A020639/b020639.txt\"\u003eTable of n, a(n) for n = 1..100000\u003c/a\u003e (terms 1..10000 from T. D. Noe)",
+			"A. E. Brouwer, \u003ca href=\"/A046670/a046670.pdf\"\u003eTwo number theoretic sums\u003c/a\u003e, Stichting Mathematisch Centrum. Zuivere Wiskunde, Report ZW 19/74 (1974): 3 pages. [Copy included with the permission of the author.]",
+			"OEIS Wiki, \u003ca href=\"/wiki/Least_prime_factor_of_n\"\u003eLeast prime factor of n\u003c/a\u003e",
+			"David Singmaster, \u003ca href=\"/A005178/a005178.pdf\"\u003eLetter to N. J. A. Sloane\u003c/a\u003e, Oct 3 1982.",
+			"Eric Weisstein's World of Mathematics, \u003ca href=\"https://mathworld.wolfram.com/LeastPrimeFactor.html\"\u003eLeast Prime Factor\u003c/a\u003e",
+			"\u003ca href=\"/index/Cor#core\"\u003eIndex entries for \"core\" sequences\u003c/a\u003e"
+		],
+		"formula": [
+			"A014673(n) = a(A032742(n)); A115561(n) = a(A054576(n)). - _Reinhard Zumkeller_, Mar 10 2006",
+			"A028233(n) = a(n)^A067029(n). - _Reinhard Zumkeller_, May 13 2006",
+			"a(n) = A027746(n,1) = A027748(n,1). - _Reinhard Zumkeller_, Aug 27 2011",
+			"For n \u003e 1: a(n) = A240694(n,2). - _Reinhard Zumkeller_, Apr 10 2014",
+			"a(n) = A000040(A055396(n)) = n / A032742(n). - _Antti Karttunen_, Mar 07 2017",
+			"a(n) has average order n/(2 log n) [Brouwer]. - _N. J. A. Sloane_, Sep 03 2017",
+			"a(n) = A008578(A055396(n) + 1). - _Flávio V. Fernandes_, Nov 14 2025 [corrected by _Falk Hüffner_, Jun 14 2026]"
+		],
+		"maple": [
+			"A020639 := proc(n) if n = 1 then 1; else min(op(numtheory[factorset](n))) ; end if; end proc: seq(A020639(n),n=1..20) ; # _R. J. Mathar_, Oct 25 2010",
+			"# Alternative: use this version for n \u003e 1 to avoid complete prime factorization:",
+			"spf := n -\u003e ifactors(n, easy)[2][1][1]: seq(spf(n), n = 2..97); # _Peter Luschny_, Feb 01 2026"
+		],
+		"mathematica": [
+			"f[n_]:=FactorInteger[n][[1,1]]; Join[{1}, Array[f,120,2]]  (* _Robert G. Wilson v_, Apr 06 2011 *)",
+			"(* Alternative: *)",
+			"Join[{1}, Table[If[EvenQ[n], 2, FactorInteger[n][[1,1]]], {n, 2, 120}]] (* _Zak Seidov_, Nov 17 2013 *)",
+			"(* Alternative: *)",
+			"Riffle[Join[{1},Table[FactorInteger[n][[1,1]],{n,3,101,2}]],2] (* _Harvey P. Dale_, Dec 16 2021 *)"
+		],
+		"program": [
+			"(PARI) A020639(n) = { vecmin(factor(n)[,1]) } \\\\ [Will yield an error for n = 1.] - _R. J. Mathar_, Mar 02 2012",
+			"(PARI) A020639(n)=if(n\u003e1, if(n\u003en=factor(n,0)[1,1], n, factor(n)[1,1]), 1) \\\\ Avoids complete factorization if possible. Often the smallest prime factor can be found quickly even if it is larger than primelimit. If factoring takes too long for large n, use debugging level \u003e= 3 (\\g3) to display the smallest factor as soon as it is found. - _M. F. Hasler_, Jul 29 2015",
+			"(Haskell)",
+			"a020639 n = spf a000040_list where",
+			"  spf (p:ps) | n \u003c p^2      = n",
+			"             | mod n p == 0 = p",
+			"             | otherwise    = spf ps",
+			"-- _Reinhard Zumkeller_, Jul 13 2011",
+			"(SageMath)",
+			"def A020639_list(n) : return [1] + [prime_divisors(n)[0] for n in (2..n)]",
+			"A020639_list(97) # _Peter Luschny_, Jul 16 2012",
+			"(Scheme) (define (A020639 n) (if (\u003c n 2) n (let loop ((k 2)) (cond ((zero? (modulo n k)) k) (else (loop (+ 1 k))))))) ;; _Antti Karttunen_, Feb 01 2014",
+			"(SageMath) [trial_division(n) for n in (1..100)] # _Giuseppe Coppoletta_, May 25 2016",
+			"(Python)",
+			"from sympy import factorint",
+			"def a(n): return 1 if n == 1 else min(factorint(n))",
+			"print([a(n) for n in range(1, 98)]) # _Michael S. Branicky_, Dec 09 2021"
+		],
+		"xref": [
+			"Cf. A090368 (bisection).",
+			"Cf. A000040, A009190, A006530, A034684, A028233, A034699, A053585.",
+			"See also A032742, A055396, A068319, A088377, A007978, A053669, A117818.",
+			"Cf. A046669 (partial sums), A072486 (partial products).",
+			"Cf. A002110, A005867.",
+			"Cf. A127093."
+		],
+		"keyword": "nonn,easy,nice,core",
+		"offset": "1,2",
+		"author": "_David W. Wilson_",
+		"ext": [
+			"Deleted wrong comment from M. Lagneau in 2012, following an observation by _Gionata Neri_. - _M. F. Hasler_, Aug 11 2015",
+			"Edited by _M. F. Hasler_, Nov 06 2017",
+			"Expanded definition to make this easier to find. - _N. J. A. Sloane_, Sep 21 2020"
+		],
+		"references": 1134,
+		"revision": 268,
+		"time": "2026-06-15T09:00:55-04:00",
+		"created": "1996-12-11T03:00:00-05:00"
+	},
+	{
+		"number": 272565,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,2,3,2,17,2,5,2,3,2,23,2,25,2,3,2,29,2,7,2,3,2,5,2,37,2,3,2,41,2,43,2,3,2,47,2,5,2,3,2,53,2,11,2,3,2,7,2,61,2,3,2,5,2,67,2,3,2,71,2,13,2,3,2,77,2,5,2,3",
+		"name": "Smallest ludic factor of n.",
+		"comment": [
+			"This sequence is somewhat analogous to the smallest prime factor of n (A020639). However, each natural number has only one ludic factor, because once it is crossed off in the k-th step of the sieve process, it is not a member of the terms considered in the (k+1)-th step.",
+			"On the other hand, by iteratively invoking A302032 it is possible to factor n to its constituent \"Ludic factors\", with each natural number having a unique such decomposition, analogous to prime factorization of n. See comments and examples given in A302032. - _Antti Karttunen_, Apr 08 2018",
+			"The \"ludic factor\" here is the k which either yields one of the ludic numbers A003309, or is used to cross out a non ludic number. In that case, this \"ludic factor\" often does not divide n, see A276569. But in the usual sieve of Eratosthenes, the fact that numbers are crossed out from the list does not mean they don't have other factors, so exactly the same could be considered here, which makes disputable the assertion that numbers have only one ludic factor. - _M. F. Hasler_, Nov 03 2024"
+		],
+		"link": [
+			"Max Barrentine, \u003ca href=\"/A272565/b272565.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"OEIS Wiki, \u003ca href=\"https://oeis.org/wiki/Ludic_numbers\"\u003eLudic numbers\u003c/a\u003e.",
+			"\u003ca href=\"/index/Si#sieve\"\u003eIndex entries for sequences generated by sieves\u003c/a\u003e"
+		],
+		"formula": [
+			"From _Antti Karttunen_, Sep 11 2016: (Start)",
+			"a(n) = A003309(1 + A260738(n)).",
+			"For all n \u003e= 1, a(A276347(n)) = A020639(A276347(n)). (End)",
+			"From _M. F. Hasler_, Nov 04 2024: (Start)",
+			"To rephrase the above: By definition, k is in A276347 iff a(k) = A020639(k).",
+			"Particular cases: a(2n) = 2 and a(6n-3) = 3 for all n. (End)"
+		],
+		"program": [
+			"(Scheme) (define (A272565 n) (A003309 (+ 1 (A260738 n)))) ;; _Antti Karttunen_, Sep 11 2016",
+			"(PARI) apply( {A272565(n)=A003309(A260738(n)+1)}, [1..99]) \\\\ _M. F. Hasler_, Nov 03 2024"
+		],
+		"xref": [
+			"Cf. A003309 (ludic numbers), A020639 (least prime factor), A027748 (prime factors of n), A192607, A255127, A260738, A276440, A276568, A276569, A302032.",
+			"Cf. A276347, A276447, A276448 (ludic factor is equal, less than or greater than the smallest prime factor).",
+			"Cf. A260739 (ordinal transform), A302036 (numbers with all Ludic factors equal).",
+			"Cf. A264940 (analogous version for lucky numbers)."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Max Barrentine_, May 09 2016",
+		"ext": [
+			"Added \"smallest\" in the definition because the explanation of \"only one...\" in the first comment might be disputable. - _M. F. Hasler_, Nov 03 2024"
+		],
+		"references": 18,
+		"revision": 63,
+		"time": "2025-11-10T21:50:42-05:00",
+		"created": "2016-05-22T00:09:14-04:00"
+	},
+	{
+		"number": 79879,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,2,3,2,17,3,19,2,3,2,23,2,5,2,3,2,29,3,31,2,3,2,5,2,37,2,3,2,41,3,43,2,3,2,47,2,7,5,3,2,53,3,5,2,3,2,59,2,61,2,3,2,5,3,67,2,3,5,71,2,73,2,5,2,7,3,79,2,3,2,83,2,5,2,3,2,89,3,7,2,3,2,5,2",
+		"name": "Median prime factor: a(1)=1 and for n\u003e1: least prime p such that not more than floor(Omega(n)/2) prime factors are greater than p; Omega(n) is the total number of prime factors of n (A001222).",
+		"link": [
+			"Robert Israel, \u003ca href=\"/A079879/b079879.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e",
+			"Jean-Marie De Koninck and Florian Luca, \u003ca href=\"https://cs.uwaterloo.ca/journals/JIS/VOL16/DeKoninck/dek14.html\"\u003eOn the Middle Prime Factor of an Integer\u003c/a\u003e, Journal of Integer Sequences, Vol. 16 (2013), Article 13.5.5.",
+			"Nicolas Doyon and Vincent Ouellet, \u003ca href=\"http://ac.inf.elte.hu/Vol_047_2018/249_47.pdf\"\u003eOn the sum of the reciprocals of the middle prime factor counting multiplicity\u003c/a\u003e, Annales Univ. Sci. Budapest., Sect. Comp. 47 (2018) 249-259."
+		],
+		"formula": [
+			"A020639(n) \u003c= a(n) \u003c= A006530(n);",
+			"a(m) = A020639(m) = A006530(m) iff m is a prime power (A000961)."
+		],
+		"example": [
+			"a(30)=a(2*3*5)=3; a(60)=a(2*2*3*5)=2; a(72)=a(2*2*2*3*3)=2; a(90)=a(2*3*3*5)=3; a(108)=a(2*2*3*3*3)=3; a(144)=a(2*2*2*2*3*3)=2; a(216)=a(2*2*2*3*3*3)=2."
+		],
+		"maple": [
+			"f:= proc(n) local F,F2,m,i;",
+			"    F:= sort(ifactors(n)[2],(i,j) -\u003e i[1]\u003cj[1]);",
+			"    F2:= ListTools:-PartialSums(map2(op,2,F));",
+			"    for i from 1 do",
+			"      if 2*F2[i]\u003e=F2[-1] then return F[i][1] fi",
+			"    od",
+			"end proc:",
+			"1, seq(f(n), n=2..100); # _Robert Israel_, Aug 25 2015"
+		],
+		"mathematica": [
+			"f[n_] := Block[{p = Flatten[Table[#1, {#2}] \u0026 @@@ FactorInteger@ n], len}, len = Length@ p; If[OddQ@ len, p[[1 + Floor[len/2]]], p[[len/2]]]]; {1}~Join~Table[f@ n, {n, 2, 96}] (* _Michael De Vlieger_, Aug 25 2015 *)"
+		],
+		"program": [
+			"(PARI) a(n) = {if (n==1, return(1)); my(f=factor(n), v=vector(bigomega(f)), j=1); for (k=1, #f~, for (i=1, f[k,2], v[j]=f[k,1]; j++);); v[(#v+1)\\2];} \\\\ _Michel Marcus_, Apr 15 2022"
+		],
+		"xref": [
+			"Cf. A027746, A033676, A001222, A079880, A079881."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Reinhard Zumkeller_, Jan 13 2003",
+		"ext": [
+			"Typo fixed by _Franklin T. Adams-Watters_, Jul 10 2012"
+		],
+		"references": 7,
+		"revision": 24,
+		"time": "2022-04-15T13:03:13-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 71889,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,7,3,2,17,3,19,2,3,2,23,2,5,2,3,2,29,3,31,2,3,2,7,2,37,2,3,2,41,2,43,2,3,2,47,3,7,5,3,2,53,3,5,2,3,2,59,2,61,2,3,2,5,3,67,2,3,2,71,2,73,2,3,2,7,2,79,2,3,2,83,2,5,2,3",
+		"name": "a(n) = gcd(A071888(n), n).",
+		"comment": [
+			"For n \u003e 1: a(n)=n iff n is prime."
+		],
+		"link": [
+			"Reinhard Zumkeller, \u003ca href=\"/A071889/b071889.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"program": [
+			"(Haskell)",
+			"a071889 n = gcd n $ a071888 n  -- _Reinhard Zumkeller_, Jun 10 2012",
+			"(PARI) a(n)=if(n\u003c2, return(1)); my(m=n+1); while(gcd(m++,n)==1 || !issquarefree(m), ); gcd(n, m-n) \\\\ _Charles R Greathouse IV_, May 29 2014"
+		],
+		"xref": [
+			"Cf. A071888, A071892."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Reinhard Zumkeller_, Jun 10 2002",
+		"references": 6,
+		"revision": 16,
+		"time": "2019-10-18T10:24:32-04:00",
+		"created": "2003-05-16T03:00:00-04:00"
+	},
+	{
+		"number": 325643,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,2,3,2,17,2,19,2,7,2,23,2,25,2,3,2,29,2,31,2,3,2,7,2,37,2,3,2,41,2,43,2,3,2,47,2,7,2,3,2,53,2,55,2,3,2,59,2,61,2,3,2,5,2,67,2,69,2,71,2,73,2,3,2,77,2,79,2,81,2,83,2,5,2,87,2,89,2,91,2,31,2,5,2,97,2,3,2,101,2,103,2,3",
+		"name": "a(1) = 1; for n \u003e 1, a(n) is the least divisor d \u003e 1 of n such that A048720(d,k) = n for some k.",
+		"comment": [
+			"For n \u003e 1, a(n) is the least divisor d of n that is larger than 1 and for which it holds that when the binary expansion of d is converted to a (0,1)-polynomial (e.g., 13=1101[2] encodes X^3 + X^2 + 1), then that polynomial is a divisor of (0,1)-polynomial similarly converted from n, when the division is done over GF(2). See the example."
+		],
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A325643/b325643.txt\"\u003eTable of n, a(n) for n = 1..16384\u003c/a\u003e",
+			"\u003ca href=\"/index/Ge#GF2X\"\u003eIndex entries for sequences related to polynomials in ring GF(2)[X]\u003c/a\u003e"
+		],
+		"formula": [
+			"a(2n) = 2.",
+			"For all n \u003e= 1, a(A325559(n)) = A325559(n).",
+			"For all n \u003e= 1, n = a(n) * A325641(n) = A048720(a(n), A325642(n))."
+		],
+		"example": [
+			"For n = 21 = 3*7, 3 is not the answer because X^1 + 1 does not divide X^4 + X^2 + 1 (21 is \"10101\" in binary) over GF(2). However, the next larger divisor 7 works because X^4 + X^2 + 1 = (X^2 + X^1 + 1)^2 when multiplication is done over GF(2) (note that A048720(7,7) = 21). Thus a(21) = 7."
+		],
+		"program": [
+			"(PARI) A325643(n) = if(1==n,n, my(p = Pol(binary(n))*Mod(1, 2)); fordiv(n,d,if((d\u003e1),my(q = Pol(binary(d))*Mod(1, 2)); if(0==(p%q), return(d)))));"
+		],
+		"xref": [
+			"Cf. A048720, A325559 (fixed points after 1), A325563, A325641, A325642."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Antti Karttunen_, May 11 2019",
+		"references": 6,
+		"revision": 16,
+		"time": "2019-05-11T18:33:44-04:00",
+		"created": "2019-05-11T18:33:44-04:00"
+	},
+	{
+		"number": 353270,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,2,3,2,17,2,19,10,3,2,23,6,5,2,3,14,29,2,31,2,3,2,5,2,37,2,3,10,41,6,43,22,3,2,47,6,7,2,3,26,53,6,5,14,3,2,59,2,61,2,21,2,5,2,67,34,3,2,71,6,73,2,3,38,7,2,79,10,3,2,83,2,5,2,3,22,89,2,7,46,3,2,5,6",
+		"name": "a(n) = gcd(n, A332449(n)), where A332449(n) = A005940(1+(3*A156552(n))).",
+		"link": [
+			"Antti Karttunen, \u003ca href=\"/A353270/b353270.txt\"\u003eTable of n, a(n) for n = 1..16384\u003c/a\u003e",
+			"\u003ca href=\"/index/Pri#prime_indices\"\u003eIndex entries for sequences computed from indices in prime factorization\u003c/a\u003e"
+		],
+		"formula": [
+			"a(n) = gcd(n, A332449(n)) = gcd(n, A005940(1+(3*A156552(n)))).",
+			"a(n) = n / A353271(n) = A332449(n) / A353272(n)."
+		],
+		"program": [
+			"(PARI)",
+			"A005940(n) = { my(p=2, t=1); n--; until(!n\\=2, if((n%2), (t*=p), p=nextprime(p+1))); (t); };",
+			"A156552(n) = { my(f = factor(n), p, p2 = 1, res = 0); for(i = 1, #f~, p = 1 \u003c\u003c (primepi(f[i, 1]) - 1); res += (p * p2 * (2^(f[i, 2]) - 1)); p2 \u003c\u003c= f[i, 2]); res };",
+			"A332449(n) = A005940(1+(3*A156552(n)));",
+			"A353270(n) = gcd(n, A332449(n));"
+		],
+		"xref": [
+			"Cf. A005940, A156552, A332449, A353271, A353272, A353274."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Antti Karttunen_, Apr 09 2022",
+		"references": 6,
+		"revision": 10,
+		"time": "2022-04-13T16:49:40-04:00",
+		"created": "2022-04-11T12:48:10-04:00"
+	},
+	{
+		"number": 135679,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,2,3,2,17,2,19,2,3,2,23,2,3,2,3,2,29,2,31,2,3,2,3,2,37,2,3,2,41,2,43,2,3,2,47,2,3,2,3,2,53,2,3,2,3,2,59,2,61,2,3,2,3,2,67,2,3,2,71,2,73",
+		"name": "a(n) = n if n = 1 or if n is prime. Otherwise, a(n) = 2 if n is even and a(n) = 3 if n is odd.",
+		"comment": [
+			"The average value of a(n) is n/(2 log n) + O(n log log n/log^2 n). - _Charles R Greathouse IV_, May 29 2014"
+		],
+		"link": [
+			"G. C. Greubel, \u003ca href=\"/A135679/b135679.txt\"\u003eTable of n, a(n) for n = 1..1000\u003c/a\u003e"
+		],
+		"mathematica": [
+			"a[n_] := If[PrimeQ[n] || n == 1, n, If[EvenQ[n], 2, 3] ]; Table[a[n], {n,1,25}] (* _G. C. Greubel_, Oct 26 2016 *)"
+		],
+		"program": [
+			"(PARI) a(n)=if(isprime(n)||n==1, n, if(n%2, 3, 2)) \\\\ _Charles R Greathouse IV_, May 29 2014"
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,2",
+		"author": "_Mohammad K. Azarian_, Dec 01 2007",
+		"references": 5,
+		"revision": 17,
+		"time": "2016-10-26T11:42:38-04:00",
+		"created": "2007-12-09T03:00:00-05:00"
+	},
+	{
+		"number": 214606,
+		"data": "1,2,3,2,5,2,7,2,3,2,11,2,13,2,3,2,17,2,19,2,3,2,23,2,5,2,3,14,29,2,31,2,3,2,1,2,37,2,3,2,41,2,43,2,15,2,47,2,7,2,3,2,53,2,1,2,3,2,59,2,61,2,3,2,5,2,67,2,3,14,71,2,73,2,3,2,1,2,79",
+		"name": "a(n) = gcd(n, 2^n - 2).",
+		"comment": [
+			"Greatest common divisor of n and 2^n - 2.",
+			"a(n)=n iff n=1 or n is prime or n is Fermat pseudoprime to base 2 or even pseudoprime to base 2. - Corrected by _Thomas Ordowski_, Jan 25 2016",
+			"Indices of 1's: A121707 preceded by 1. - False, see A267999.",
+			"Numbers n such that a(n) does not equal A020639(n) (the least prime factor of n): A146077."
+		],
+		"link": [
+			"Charles R Greathouse IV, \u003ca href=\"/A214606/b214606.txt\"\u003eTable of n, a(n) for n = 1..10000\u003c/a\u003e"
+		],
+		"example": [
+			"a(3) = 3 because 2^3 - 2 = 6 and gcd(3, 6) = 3.",
+			"a(4) = 2 because 2^4 - 2 = 14 and gcd(4, 14) = 2."
+		],
+		"maple": [
+			"seq(igcd(n, (2\u0026^n - 2) mod n), n=1 .. 1000); # _Robert Israel_, Jan 26 2016"
+		],
+		"mathematica": [
+			"Table[GCD[n, 2^n - 2], {n, 1, 59}] (* _Alonso del Arte_, Jul 22 2012 *)"
+		],
+		"program": [
+			"(Java)",
+			"import java.math.BigInteger;",
+			"public class A214606 {",
+			"  public static void main (String[] args) {",
+			"    BigInteger c1 = BigInteger.valueOf(1);",
+			"    BigInteger c2 = BigInteger.valueOf(2);",
+			"    for (int n=0; n\u003c222; n++) {",
+			"      BigInteger bn=BigInteger.valueOf(n),pm2=c1.shiftLeft(n).subtract(c2);",
+			"      System.out.printf(\"%s, \", bn.gcd(pm2).toString());",
+			"    }",
+			"  }",
+			"}",
+			"(PARI) a(n)=gcd(n,lift(Mod(2,n)^n-2)) \\\\ _Charles R Greathouse IV_, May 29 2014",
+			"(Magma) [GCD(n, 2^n-2): n in [1..80]]; // _Vincenzo Librandi_, Jan 26 2016"
+		],
+		"xref": [
+			"Cf. A000918, A064535, A121707, A020639, A146077."
+		],
+		"keyword": "nonn,easy",
+		"offset": "1,2",
+		"author": "_Alex Ratushnyak_, Jul 22 2012",
+		"references": 1,
+		"revision": 37,
+		"time": "2022-09-08T08:46:02-04:00",
+		"created": "2012-07-24T17:52:51-04:00"
+	}
+]
