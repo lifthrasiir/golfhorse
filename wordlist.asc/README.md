@@ -1,9 +1,9 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **87,941 bytes** (1,645 code + 86,296 data). The payload is a comment holding raw 7-bit bytes (NUL/CR included, plus 6 U+00AF escapes), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload (= `build/v5.tmpl.js`).
+- `entry.js` — the submission, **87,873 bytes** (1,460 code + 86,413 data). The payload is a comment holding raw 7-bit bytes (NUL/CR included, plus 5 U+00AF escapes), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload (= `build/v6.tmpl.js`).
 - `build/build.js` — encoder: `node --max-old-space-size=4000 build/build.js entry.tmpl.js entry.js` (~25 s).
-- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js` (~23 s, ~1.05 GB peak RSS here).
+- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js` (~5.5 s, ~0.97 GB peak RSS here; v5 took ~23 s and timed out on the golf.horse server).
 
 ## Representation
 
@@ -30,13 +30,24 @@ Contexts (each combined with the decision key):
 
 The mixer output is a sum of 10 weight vectors. Each vector is selected by a small context: the key, depth, suffix-since-word length, last 1–3 letters, previous sibling, and the previous word's next letter. These selectors gave about 3 KB on their own.
 
-The mixer output then goes through 2 interpolated APMs (keyed by the decision key, with and without the last letter). They are averaged 50/50 with the mixer.
+There is no APM stage: v5 had two, but they saved less (167 B of data) than their code cost (244 B).
 
 ## Coding
 
 - A binary range coder with 128 digits per char reads the payload back via `g+0`.
 - The trailing `*/00` of the source doubles as the last digits.
 - A `/` that would follow `*` (which would close the comment) is written as U+00AF instead. The decoder masks every char with `&127`.
+
+## Speed
+
+The golf.horse limit is 100 s on a machine several times slower than the one used here, so v6 trades a few bytes for speed (v5 → v6: 22.4 s → 5.5 s). v6 passed on the server. The changes:
+
+- Every variable is an implicit global, and hot float globals are boxed on every write. The variables of `G` and `A` are therefore extra arrow parameters, i.e. locals. This alone halved the runtime.
+- The 24 context strings depend only on the node state, not on the decision key. Their hashes are cached in `H` and reset only after an emission or a returning child. The key is hashed in afterwards (about 3.1 decisions per recompute).
+- The family context takes the last 3 words before restricting to the current node (`O.slice(-3).slice(r-O.length||9)`), instead of copying every word emitted under the node first. `r` is undefined during `E`, so v5 copied the whole output list on every `E` decision.
+- The mixer loops are plain `for` loops instead of nested `map`s.
+
+`build/v7.tmpl.js` is a spare for a stricter limit: 87,947 bytes, ~3.8 s. It caches the mixer selector hashes the same way and keeps their weights in a hashed 2^20-slot `Float32Array` instead of `Z`. It also seeds the hash with the context index (`A(c+'',j<<8)`) and shortens the `M` key to `'M'+(e+2*!k)` (e.g. `Mfalsetrue` before).
 
 ## Workflow
 

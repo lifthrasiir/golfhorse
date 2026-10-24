@@ -8,7 +8,7 @@
 |----------|------:|------:|
 | **[ten-hundred](http://golf.horse/ten-hundred/)** | 1,986 | 1st |
 | **[sigbovik](http://golf.horse/sigbovik/)** | 551 | 3rd |
-| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 87,941 | 1st |
+| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 87,873 | 1st |
 | **[pokemon](http://golf.horse/pokemon/)** | 2,833 | 1st |
 | **[wordle](http://golf.horse/wordle/)** | 10,427 | 1st |
 | **[oeis](http://golf.horse/oeis/)** | 4,214 | 1st |
