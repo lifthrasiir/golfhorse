@@ -1,6 +1,6 @@
 # golf.horse submissions
 
-[golf.horse](http://golf.horse/) is a website that hosts scoreboards for the shortest known programs that print particular wordlists. This repository contains my ([Kang Seonghoon](https://mearie.org/), formerly known as [Hasegawa Sayuri](https://sayuri.tx0.org/)[^1]) submissions to golf.horse, all but one of which placed first as of 2026-10-24:
+[golf.horse](http://golf.horse/) is a website that hosts scoreboards for the shortest known programs that print particular wordlists. This repository contains my ([Kang Seonghoon](https://mearie.org/), formerly known as [Hasegawa Sayuri](http://sayuri.tx0.org/golfhorse/)[^1]) submissions to golf.horse, all but one of which placed first as of 2026-10-24:
 
 [^1]: Yup, I have too many pseudonyms to count.
 
