@@ -1,0 +1,13 @@
+start 85272
+b_o5:-42 b_f2s3:-39 a_s1k:-36 b_f2w:-35 a_o3k:-34 b_s1L:-31 b_wl:-27 b_f4:-24 a_cnt:-18 b_f3s4:8 b_f2D:10 b_f3s:18 b_f5s2:18 s_kf:25 s_kf1:25 b_f3k:27 b_f3l:40
+ADD b_o5 85230 -> var/g1_r1.tmpl.js
+a_s1k:-40 b_f2w:-39 b_f2s3:-35 b_s1L:-35 a_o3k:-30 b_wl:-30 b_f4:-24 a_cnt:-21 b_f2D:4 b_f3s4:15
+ADD a_s1k 85190 -> var/g1_r2.tmpl.js
+b_f2w:-38 b_f2s3:-36 b_s1L:-34 b_wl:-27 a_o3k:-22 b_f4:-16 a_cnt:-16 b_f3s4:9 b_f2D:10
+ADD b_f2w 85152 -> var/g1_r3.tmpl.js
+b_s1L:-28 b_wl:-24 a_o3k:-21 b_f2s3:-12 a_cnt:-12 b_f4:-9 b_f3s4:19 b_f2D:49
+ADD b_s1L 85124 -> var/g1_r4.tmpl.js
+a_o3k:-23 b_wl:-18 b_f2s3:-17 a_cnt:-13 b_f4:-10 b_f3s4:16
+ADD a_o3k 85101 -> var/g1_r5.tmpl.js
+b_wl:-14 b_f4:-7 b_f2s3:12 a_cnt:17 b_f3s4:20
+stop

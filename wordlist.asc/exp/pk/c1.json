@@ -1,0 +1,5 @@
+{"b_f2s3":"O.slice(-2).map(x=>x.slice(L,L+2))+s.slice(-3)","b_f4":"O.slice(-4).map(x=>x.slice(L,L+1))+s.slice(-1)","b_f3s":"O.slice(-3).map(x=>x.slice(L,L+2))+s.slice(-1)",
+"b_o5":"s.slice(-5)+l","a_o3k":"s.slice(-3)+k","b_s1L":"D+L","b_wl":"w+s.slice(-1)","b_f3s4":"O.slice(-3).map(x=>x.slice(L,L+3))+s.slice(-4)",
+"b_f5s2":"O.slice(-5).map(x=>x.slice(L,L+2))+s.slice(-2)","b_f2D":"O.slice(-2).map(x=>x.slice(L,L+2))+D","b_f3k":"O.slice(-3).map(x=>x.slice(L,L+3))+k+s.slice(-2)",
+"b_f3l":"O.slice(-3).map(x=>x.slice(L,L+3))+s.slice(-2)+l","s_kf":"K+O.slice(-2).map(x=>x[L])","s_kf1":"K+V[L]+O.slice(-2,-1).map(x=>x[L])","a_cnt":"s.slice(-2)+(O.length-r)",
+"a_s1k":"D+k","b_f2w":"O.slice(-2).map(x=>x.slice(L-1,L+2))+D"}

@@ -1,0 +1,5 @@
+[
+["sg-cube",[["q*(q*q-1)/(q%2+1)","(q**3-q)/(q%2+1)"]]],
+["sg-slice",[["R(72).filter(q=>q>4&&Y(q))","R(72).slice(5).filter(Y)"]]],
+["sg-both",[["q*(q*q-1)/(q%2+1)","(q**3-q)/(q%2+1)"],["R(72).filter(q=>q>4&&Y(q))","R(72).slice(5).filter(Y)"]]]
+]

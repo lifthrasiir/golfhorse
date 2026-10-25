@@ -1,0 +1,10 @@
+module.exports=[
+['k4',[["k>2?2:k]","k]"]]],
+['cap2',[["k+=k<3","k+=k<2"],["k>2?2:k]","k]"]]],
+['xltm',[["Y.search(x)<6","x<'m'"]]],
+['v5',[["Y.search(x)<6","Y.search(x)<5"]]],
+['v7',[["Y.search(x)<6","Y.search(x)<7"]]],
+['v8',[["Y.search(x)<6","Y.search(x)<8"]]],
+['wslen',[["e=[s.length,k>2?2:k]","e=s.length"]]],
+['wk',[["e=[s.length,k>2?2:k]","e=k+'.'"]]],
+];

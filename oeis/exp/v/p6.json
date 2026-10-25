@@ -1,0 +1,5 @@
+[
+["loesch",[["F(64,n=>R(n+1).some(x=>R(n+1).some(y=>x*x+x*y+y*y==n)))","F(64,n=>R(n+1).some(x=>R(x+1).some(y=>x*x+x*y+y*y==n)))"]]],
+["loesch-move",[["F(64,n=>R(n+1).some(x=>R(n+1).some(y=>x*x+x*y+y*y==n)))\n",""],["S(108,n=>R(n+1).filter(x=>R(x+1).some(y=>x*x+y*y==n)).length)\n","S(108,n=>R(n+1).filter(x=>R(x+1).some(y=>x*x+y*y==n)).length)\nF(64,n=>R(n+1).some(x=>R(x+1).some(y=>x*x+x*y+y*y==n)))\n"]]],
+["lcm",[["S(29,n=>n?o[n-1]*n/G(o[n-1],n):1)","S(29,n=>n?(x=o[n-1])*n/G(x,n):1)"]]]
+]

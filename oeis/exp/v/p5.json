@@ -1,0 +1,6 @@
+[
+["M-w",[["M=n=>n<2?1:-Z(D(n).slice(0,-1).map(M))","M=n=>W(n)>w(n)?0:(-1)**w(n)"]]],
+["M-w2",[["M=n=>n<2?1:-Z(D(n).slice(0,-1).map(M))","M=n=>W(n)>w(n)?0:1-w(n)%2*2"]]],
+["eloop",[["for(e=0n,t=10n**110n,k=1n;t;)e+=t,t/=k++","for(e=0n,t=10n**110n,k=1n;t;k++)e+=t,t/=k"]]],
+["eloop2",[["for(e=0n,t=10n**110n,k=1n;t;)e+=t,t/=k++","for(e=0n,t=10n**110n,k=1n;t;k++)e+=t,t=t/k"]]]
+]

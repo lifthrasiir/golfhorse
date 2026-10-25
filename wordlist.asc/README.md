@@ -1,9 +1,20 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **87,873 bytes** (1,460 code + 86,413 data). The payload is a comment holding raw 7-bit bytes (NUL/CR included, plus 5 U+00AF escapes), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload (= `build/v6.tmpl.js`).
-- `build/build.js` — encoder: `node --max-old-space-size=4000 build/build.js entry.tmpl.js entry.js` (~25 s).
-- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js` (~5.5 s, ~0.97 GB peak RSS here; v5 took ~23 s and timed out on the golf.horse server).
+- `entry.js` — the submission, **85,683 bytes** (15 prefix + 84,597 data + 1,071 packed code). The payload is a comment holding raw 7-bit bytes (NUL/CR included, plus 9 U+00AF escapes); the packed code is a template literal with raw control chars. Upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder (= `build/v9o.tmpl.js`, 1,589 B of code; v8 plus the v9 changes below). `build/v8u.tmpl.js` is the same before variable renaming (readable names, identical trace).
+- `build/packentry.sh entry.tmpl.js entry.js` — full build (~1 min): `build.js` encodes the payload with the unpacked template, `pack.js` packs the code, `mkpacked.js` checks that the packed code expands to exactly the template's code and swaps it in. The model code that encodes is therefore byte-identical to what the packed decoder evals.
+- `build/build.js` — encoder alone: `node --max-old-space-size=4000 build/build.js tmpl.js out.js` (unpacked entry).
+- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js` (v8: ~1.09 GB peak RSS, 106.6 G instructions retired vs 82.1 G for v6, i.e. ~7 s here unloaded; v6 ran ~5.5 s and passed on the server; v5 took ~23 s and timed out).
+
+## Packing (v8)
+
+`build/pack.js` is a RegPack-format packer with its own optimizer:
+``for(J=`...`;G=/[^ -FLMU[-~]/.exec(J);)with(J.split(G))J=join(shift());(0,eval)(J)``.
+The dictionary is a set of substrings of the code; every string is parsed optimally (DP) into literals and tokens for shorter entries, and the set is chosen by simulated annealing (deterministic, 4M iterations). It beats RegPack 5.0.1 by ~10 B on the same input (1,096 vs 1,102 B for the v6 code with 32 tokens).
+
+- Tokens are control chars, DEL and freed printable chars; the regexp is a negated class. The variables were renamed (`exp/pk/rename.js`, scope-aware merging) so that only `A C F M U` of the capitals remain (they occur in `Float32Array`, `Math` etc.), which frees 17 capitals as tokens for 6 more bytes of class: 49 tokens, ~10 B net.
+- `(0,eval)` costs 4 B. A direct `eval` was +22 % instructions (every global lookup in the evaled closures goes through the sloppy-eval scope).
+- `with(Math)` around the code saved 1 B packed but made the run 12.5x slower. Tagged templates (``q`E` ``) do not apply: the key reaches `A()`, which needs a real string.
 
 ## Representation
 
@@ -17,7 +28,7 @@ The alphabet order `seiarntloudygcmpbhfvkwzxjq` was found by local search. It ma
 
 ## Model
 
-Each decision is predicted by logistic mixing of 24 adaptive bit counters. The counters are hashed into a single 2^27-slot `Float32Array`. Each counter has an adaptive rate `1/(n+1.5)`, with n capped at 250.
+Each decision is predicted by logistic mixing of 32 adaptive bit counters (v6: 24). The counters are hashed into a single 2^27-slot `Float32Array`. Each counter has an adaptive rate `1/(n+1.25)`, with n saturating at 255 (`Uint8ClampedArray`, so `++N[j]` needs no cap test).
 
 Contexts (each combined with the decision key):
 
@@ -30,13 +41,33 @@ Contexts (each combined with the decision key):
 
 The mixer output is a sum of 10 weight vectors. Each vector is selected by a small context: the key, depth, suffix-since-word length, last 1–3 letters, previous sibling, and the previous word's next letter. These selectors gave about 3 KB on their own.
 
+v8 changes against v6 (data 86,407 -> 84,595 ideal, code 1,450 -> 1,112 packed):
+
+- Untuned constants: weight init -.03 -> -.007, bias input -.3 -> -5, mixer rate 1/1000 -> 1/2300, counter offset 1.5 -> 1.25: about -550 B.
+- The stretch clip `Math.min(Math.max(P,1e-4),1-1e-4)` is gone (+4 B data, -32 B code). Float32 rounding keeps P strictly inside (0,1).
+- "No word ancestor" is now ancestor depth 0 (`F('',[0,0])`) instead of a `'#'` marker: +17 B data, -31 B code.
+- Removed the order-0, order-9, `o2^l`, `s1cc` contexts and the `K[0]+o1` selector (all were useless with the tuned mixer).
+- New "column" contexts from the last 2-3 output words regardless of the current node (`O.slice(-2).map(x=>x.slice(L,L+2))` and variants with the path suffix, the suffix since the word ancestor, and 1-2 letters before the depth), plus the previous-sibling-free variants `D+k`, `o1+k`, `o3+k`, `D+L`, `o5+l`, `w+o1`, and a column selector `K+O.slice(-3).map(x=>x[L])`: about -1,100 B. Found by greedy forward selection (`exp/pk/greedy.js`, logs `greedy*.log`) and pruning (`exp/pk/rm.js`, `rm*.log`).
+- Selector/context constants retuned (`exp/pk/tune.js`, `tune*.log`), alphabet order re-searched (`seiarlntoudygmcpbhfvwkzxjq`, -46 B, `ord1.log`).
+- v9: `f=0` and `t=''` moved into the top-level call, `F(t='',[f=0,0])`: −5 packed (85,729 → 85,724). `f` is only read inside `v`, which F calls first.
+- v9: the output list `m` is merged into the mixer weight table: `z=[]`, with `z.push`/`z.slice`/`z.length` for the output words. The weight keys are `j+selector` and every selector starts with the decision key letter, so they never look like array indices: −5 packed (85,724 → 85,719), +1.3% instructions.
+- v9: stretch clip `Math.exp(t<-9?9:t>9?-9:-t)` replaced by `.99999/(1+Math.exp(-t))` plus `y=d*p|1` (p < 1 keeps y < d, `|1` keeps y ≥ 1): −15 packed, data unchanged within 1 B.
+- v9: the plain assignments at the start of `v` (`x=`, `q=`, `w=`, `t=0`) moved into its parameter defaults, which also drops their bare names from the list: −7 packed, +0.5% instructions.
+- v9: `+(a.charCodeAt(i++)&127)` → `+a.charCodeAt(i++)%128` (char codes are ≤ 175): −2.
+- v9: `p=m=…` → `p=…` (`m` was an exact copy of `p`): −4.
+- v9: `e=s&&q('E')` moved into a default after `q` (`r` stays declared before `q`, which reads it), and `if(e)…;for(r=z.length;` folded into `for(r=e?(…,z.push(s)):z.length;` (`push` returns the new length): −4.
+- v9: `!k&&!e&&s` → `!k&!e&&s`: −1.
+- v9: the hash `A` as recursion, `k?A(c,Math.imul(h^c.charCodeAt(--k),16777619),k):h`: −3 packed, +19% instructions (108.7 G → 129.1 G; 7.6 s → 8.4 s here). It was first kept as a separate `entry-slow.js`, passed on the golf.horse server, and then replaced `entry.js`. `build/v9n.tmpl.js` is the faster variant (85,686 B).
+- v9, dropped: ``q`E` `` (the hash needs a real string, and the packed code sits in a template literal, so each backtick costs an escape: +2 at best). `d=i=5` (an early decision needs the upper part of the initial range, so the encoder overflows).
+- Tried and dropped: APM after the mixer (+27 B data even before code), unbounded counts (+44), other FNV multipliers (+16 to +1,500), other key letters (+13 to +19), vowel pattern variants (+49, +140).
+
 There is no APM stage: v5 had two, but they saved less (167 B of data) than their code cost (244 B).
 
 ## Coding
 
 - A binary range coder with 128 digits per char reads the payload back via `g+0`.
 - The trailing `*/00` of the source doubles as the last digits.
-- A `/` that would follow `*` (which would close the comment) is written as U+00AF instead. The decoder masks every char with `&127`.
+- A `/` that would follow `*` (which would close the comment) is written as U+00AF instead. The decoder reduces every char with `%128`.
 
 ## Speed
 
@@ -53,7 +84,8 @@ The golf.horse limit is 100 s on a machine several times slower than the one use
 
 - `exp/h1.js` builds the true decision sequence from the word list.
 - `exp/cm2.js` + `exp/c5.js` form a fast parametric harness used for context, selector and order search (`greedy2.sh`, `ordsearch.sh`; the logs are kept).
-- `build/lib.js` runs the decoder template in trace mode: true bits in, probabilities out. Encoder and decoder therefore share one model implementation by construction.
+- `build/lib.js` runs the decoder template in trace mode: true bits in, probabilities out. Encoder and decoder therefore share one model implementation by construction. Its coder patterns no longer depend on variable names, and the range-coder `for(` may carry an init statement.
+- `exp/pk/var.sh` and `exp/pk/tune.js` run template variants through the tracer, 3 at a time (each ~1.1 GB).
 
 ## Prior art (strategy only)
 

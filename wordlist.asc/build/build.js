@@ -2,7 +2,8 @@
 // Range encoder matching the decoder's `for(;R<TH;R*=128)X=X*128+(S.charCodeAt(i++)&127)` / `R=(b=X<(y=R*p|0))?y:(X-=y,R-y)`.
 const fs = require('fs'); const { trace } = require('./lib.js');
 const { tmpl, bits, Q, ideal7 } = trace(fs.readFileSync(process.argv[2], 'utf8'));
-const TH = +tmpl.match(/R<(\de\d)/)[1];
+const TH = +tmpl.match(/;\w<(\de\d);\w\*=128/)[1];
+const OR1 = /\w=\w\*\w\|1\)/.test(tmpl);
 // the source after the payload ("*/0" + the "0" appended by g+0) supplies the last digits
 const TAIL = tmpl.slice(tmpl.indexOf('DATA') + 4).match(/^\*\/[^;]*/)[0] + '0';
 
@@ -11,7 +12,7 @@ const L = []; let R = 1;
 const add = y => { for (let j = L.length - 1; y; j--) { y += L[j]; L[j] = y % 128; y = Math.floor(y / 128); } };
 for (let j = 0; j < Q.length; j++) {
   for (; R < TH; R *= 128) L.push(0);
-  const y = R * Q[j] | 0;
+  const y = OR1 ? R * Q[j] | 1 : R * Q[j] | 0;
   if (y < 1 || y >= R) throw 'degenerate split at ' + j;
   if (bits[j]) R = y; else { add(y); R -= y; }
 }
@@ -34,7 +35,7 @@ fs.writeFileSync(process.argv[3], prog);
   const S = '_=>/*' + payload + TAIL; let i = 5, R = 1, X = 0;
   for (let j = 0; j < Q.length; j++) {
     for (; R < TH; R *= 128) X = X * 128 + (S.charCodeAt(i++) & 127);
-    const y = R * Q[j] | 0, b = X < y; R = b ? y : (X -= y, R - y);
+    const y = OR1 ? R * Q[j] | 1 : R * Q[j] | 0, b = X < y; R = b ? y : (X -= y, R - y);
     if (+b !== bits[j]) throw 'selfcheck failed at ' + j;
   }
 }

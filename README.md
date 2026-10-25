@@ -6,16 +6,16 @@
 
 | Wordlist | Bytes | Place |
 |----------|------:|------:|
-| **[ten-hundred](http://golf.horse/ten-hundred/)** | 1,986 | 1st |
+| **[ten-hundred](http://golf.horse/ten-hundred/)** | 1,942 | 1st |
 | **[sigbovik](http://golf.horse/sigbovik/)** | 551 | 3rd |
-| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 87,873 | 1st |
-| **[pokemon](http://golf.horse/pokemon/)** | 2,833 | 1st |
-| **[wordle](http://golf.horse/wordle/)** | 10,427 | 1st |
-| **[oeis](http://golf.horse/oeis/)** | 4,214 | 1st |
+| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 85,683 | 1st |
+| **[pokemon](http://golf.horse/pokemon/)** | 2,753 | 1st |
+| **[wordle](http://golf.horse/wordle/)** | 10,341 | 1st |
+| **[oeis](http://golf.horse/oeis/)** | 4,038 | 1st |
 
 Submissions before 2026 were all done by hand (they can be found in the git history), while 2026 submissions and onwards use Claude Code... mainly because [winning submissions](https://github.com/joseprio/golfhorse) as of 2026-09 are clearly AI-assisted too. Yes, I know the tide has changed.
 
-For the sake of curiosity I've used a single Claude Opus 5.5 agent with the following prompt (in its final form) for the 2026-10-24 submissions:
+For the sake of curiosity I've used a single Claude Opus 5.5 agent with the following prompt (in its final form) for the 2026-10-24 submissions (later submissions *are* human-assisted):
 
 > There exists a website called http://golf.horse/. Make a submission for WORDLIST under the directory WORDLIST/. Several people have uploaded their own submissions; don't copy them, you are only allowed to study their strategies. In particular DO NOT EVER COPY OR RECONSTRUCT THEM VERBATIM!
 

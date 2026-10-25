@@ -1,0 +1,1 @@
+module.exports={"d.9":[["Math.log(q,F[c+=b]","Math.log(q,F[c+!b]*=.9,F[c+=b]"]],"d.95":[["Math.log(q,F[c+=b]","Math.log(q,F[c+!b]*=.95,F[c+=b]"]],"d.98":[["Math.log(q,F[c+=b]","Math.log(q,F[c+!b]*=.98,F[c+=b]"]]}

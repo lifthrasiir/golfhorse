@@ -1,0 +1,4 @@
+{"b_wl":"w+s.slice(-1)","b_f4":"O.slice(-4).map(x=>x.slice(L,L+1))+s.slice(-1)","a_cnt":"s.slice(-2)+(O.length-r)","b_f2s3":"O.slice(-2).map(x=>x.slice(L,L+2))+s.slice(-3)",
+"b_fb2":"O.slice(-2).map(x=>x.slice(L-2,L+2))","b_fln":"O.slice(-2).map(x=>x.length-L)+s.slice(-1)","b_ftail":"O.slice(-2).map(x=>x.slice(L))",
+"a_s2c":"s.slice(w[1]-1)","a_s1c3":"s.slice(w[0]-3)","b_pwD":"V.slice(L,L+2)+D","s_kk":"K+Math.min(k,3)","s_kl":"K+l","s_kD":"K+D","s_kf2":"K+O.slice(-2).map(x=>x.slice(L,L+2))",
+"b_f2l":"O.slice(-2).map(x=>x.slice(L,L+2))+s.slice(-1)+l","b_o6l":"s.slice(-6)+l","b_o4l":"s.slice(-4)+l","b_f1D":"O.slice(-1).map(x=>x.slice(L,L+3))+D"}

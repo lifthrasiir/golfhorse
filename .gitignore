@@ -7,3 +7,5 @@ node_modules/
 /sigbovik/build/enc
 /wordlist.asc/build/bits-*.bin
 /wordlist.asc/exp/cost*.bin
+/wordlist.asc/exp/pk/var/*
+!/wordlist.asc/exp/pk/var/.gitkeep

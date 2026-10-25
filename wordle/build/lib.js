@@ -3,7 +3,7 @@
 // renormalizes with `R<T&&(R*=B,X=X*B+U[i++]),` and decides with `R=(b=X<(y=R*p|0))?y:(X-=y,R-y)`.
 const { bits: mk, W } = require('../exp/bits.js');
 const DEC = /R=\(b=X<\(y=R\*p\|0\)\)\?y:\(X-=y,R-y\)/;
-const RN = /R<(\d+e\d+|\d+)&&\(R\*=(\d+),X=X\*\2\+U\[i\+\+\]\),/;
+const RN = /R<(\d+e\d+|\d+)&&\(R\*=(\d+),X=(?:~~)?X\*\2\+U\[i\+\+\]\),/;
 const EXP = /c\+=(\d+)\)\/(\d+)\|0,c%\2\]/;
 function trace(tmpl) {
   tmpl = tmpl.replace(/\n$/, '');

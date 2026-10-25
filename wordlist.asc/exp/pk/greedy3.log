@@ -1,0 +1,11 @@
+start 84840
+b_fb3:-60 a_o1k:-59 b_wl:-39 a_famr2:-29 s_ks1V:-23 a_s2c:-21 a_o2k:-5 s_kV2:4 b_f6:9 b_f2o4:9 s_kDV:10 b_Vl:15 s_kfam:79
+ADD b_fb3 84780 -> var/g3_r1.tmpl.js
+a_o1k:-50 b_wl:-33 a_famr2:-21 s_ks1V:-18 a_s2c:-7 a_o2k:4
+ADD a_o1k 84730 -> var/g3_r2.tmpl.js
+b_wl:-26 a_famr2:-20 a_s2c:-1 s_ks1V:0 a_o2k:22
+ADD b_wl 84704 -> var/g3_r3.tmpl.js
+a_famr2:-19 a_s2c:6 s_ks1V:9 a_o2k:22
+ADD a_famr2 84685 -> var/g3_r4.tmpl.js
+s_ks1V:12 a_s2c:13 a_o2k:28
+stop

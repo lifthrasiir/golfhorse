@@ -18,7 +18,7 @@ function encode(T) {
   for (let tl = Math.min(TAIL.length, D); tl >= 0; tl--) {
     let tv = 0n; for (const d of TAIL.slice(0, tl)) tv = tv * BB + BigInt(d);
     const M = BB ** BigInt(tl), V = L + ((tv - L) % M + M) % M;
-    if (V >= L + BigInt(R)) continue;
+    if (V >= L + BigInt(R) || V >= BB ** BigInt(D)) continue; // the decoder starts with X=0: no digit above the D read ones
     const dg = []; let v = V; for (let j = 0; j < D; j++) { dg.push(Number(v % BB)); v /= BB; } dg.reverse();
     const pd = dg.slice(0, D - tl);
     const s = pack(pd); if (s == null || s.includes('*/')) continue;
