@@ -1,7 +1,7 @@
 # golf.horse sigbovik entry
 
 - `entry.js` — the submission, **551 bytes** (83 code + 468 data). The data string holds raw UTF-8 and one invalid byte (0xFF → U+FFFD), so upload the file as-is.
-- `build/build.sh` — rebuilds `entry.js` from scratch (~1 min on 10 cores).
+- `build/build.sh` — rebuilds `entry.js` from scratch (under a minute on one core).
 - `build/enc.cpp` — beam-search encoder; `build/mk.js` — wraps the data in the decoder and runs the verifier.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js sigbovik.txt entry.js`
 
@@ -25,6 +25,7 @@ The data string isn't computed, it's searched for. `enc` runs a level-ordered be
 - Candidate chars are the 126 one-byte ones (ASCII minus `` ` `` `\` CR, plus U+FFFD), 1920 two-byte and 61439 three-byte chars. `${` is avoided.
 - At each line start it branches over every unfinished line whose first digit matches.
 - `e.toString(16)[k]` is emulated with bit operations. For radix 16, V8 prints the exact binary expansion, so the digit is a mantissa bit field. `enc --selftest` checks this against node on 4M values.
+- Candidates are first screened on their first digit with a branch-free scan (`digit_fast`: one multiply by a power of 16 per exponent), and `expand` rejects on the same fast digit before the exact one. Results are bit-identical to the unfiltered search, about 3.5× faster.
 - Unreferenced ancestors are dropped every 8 steps, so memory stays at roughly the beam size.
 
 The frame (hash, digit index, loop alignment, output direction) is selectable. Measured data bytes (`out/sweep*.txt`, `out/deep4m.txt`):
@@ -36,7 +37,7 @@ The frame (hash, digit index, loop alignment, output direction) is selectable. M
 | `e=e/X+i`, `[9]` | 83 | 470 | — | 553 |
 | `e=e/X-i`, `e=e/X+K` (K=6..9) | 83–84 | 469–475 | — | — |
 
-- The result saturates at about 256K states: 4M gives the same 468.
+- The result saturates at about 256K states: 1M gives 469, 4M and even 64M (56 min on a Ryzen 7 9700X, 12 threads) give the same 468. Seeds don't help either (twelve 256K runs: 468–469). The beam front advances at the same integer cost as 256K's, staying at most 1 byte ahead (`t=… min=…` lines), although the first-moment bound is about 462 (~464 with the BRW log correction). Presumably the integer byte costs lock the front velocity, so a larger beam is a dead end.
 - 4-byte chars (surrogate pairs, `--maxlen 4`) are supported but never chosen, because two 2-byte chars always beat them.
 
 ## Prior art (strategy only)

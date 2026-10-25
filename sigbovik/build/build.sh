@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuilds ../entry.js from scratch (~1 min on 10 cores; --beam 4194304 gives the same 468).
+# Rebuilds ../entry.js from scratch (under a minute per core; --beam 1048576/4194304 give 469/468).
 set -e
 cd "$(dirname "$0")"
 c++ -O3 -march=native -std=c++17 -o enc enc.cpp

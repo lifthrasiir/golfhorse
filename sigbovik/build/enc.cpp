@@ -13,6 +13,7 @@
 #include <random>
 #include <string>
 #include <thread>
+#include <tuple>
 #include <vector>
 
 static const char *HEX[13] = {
@@ -71,6 +72,25 @@ static inline int digit_at(double e, int k) {
   return (int)(M << -q & 15);
 }
 
+// Fast filter for digit_at(e, k): equal to it whenever digit_at(e, k) >= 0
+// (otherwise anything).  SCALE[sign|exponent] = 16^s such that the digit is
+// floor(|e| * 16^s) & 15, which is exact since scaling by 2^n is exact.
+static double SCALE[4096];
+static void build_scale(int k) {
+  for (int b = 0; b < 4096; b++) {
+    int be = b & 0x7ff, kk = b >> 11 ? k - 1 : k;
+    int top = be - 1023, n = top >= 0 ? top / 4 + 1 : 1;
+    int s = kk - n + (kk < n);
+    SCALE[b] = be == 0 || be == 0x7ff || kk < 0 || kk == n ? 0 : std::ldexp(1.0, 4 * s);
+  }
+}
+static inline int digit_fast(double e) {
+  uint64_t b;
+  memcpy(&b, &e, 8);
+  double x = std::fabs(e) * SCALE[b >> 52];
+  return x < 9e18 ? (int)((int64_t)x & 15) : 0;
+}
+
 static inline int32_t toint32(double x) {
   if (!(x == x) || std::isinf(x)) return 0;
   double t = std::trunc(x);
@@ -109,6 +129,21 @@ static inline double hashf(double e, double c, double i) {
   }
   return 0;
 }
+// First-digit filter over class entries [z0, z1) (as doubles in cd): writes
+// the indices whose digit_fast (or exact &15 digit) is in `allow` to buf.  Exact
+// hashing keeps the result identical to running expand on every entry.
+template <int H>
+static size_t scan(const double *cd, size_t z0, size_t z1, double e, double i, uint32_t allow, uint32_t *buf) {
+  size_t k = 0;
+  for (size_t z = z0; z < z1; z++) {
+    double c = cd[z], x = H == 13 ? i - e / c : hashf(e, c, i);
+    int d = DIGK < 0 ? toint32(x) & 15 : digit_fast(x);
+    buf[k] = (uint32_t)z;
+    k += allow >> d & 1;
+  }
+  return k;
+}
+
 static inline int digitf(double e) {
   if (DIGK < 0) return toint32(e) & 15;
   return digit_at(e, DIGK);
@@ -151,6 +186,7 @@ static void build_schedule() {
 // CLS[1..3]: BMP chars by UTF-8 byte cost; CLS[4]: high surrogates (the
 // whole 4-byte pair is charged here); CLS[0]: the free low surrogate after it.
 static std::vector<uint32_t> CLS[5];
+static std::vector<double> CLSD[5];  // CLS as doubles
 static const uint16_t PEND = 1 << 15;  // mask bit: a low surrogate must follow
 static void build_classes() {
   for (uint32_t c = 0; c < 128; c++)
@@ -161,6 +197,8 @@ static void build_classes() {
     if ((c < 0xD800 || c > 0xDFFF) && c != 0xFFFD) CLS[3].push_back(c);
   for (uint32_t c = 0xD800; c < 0xDC00; c++) CLS[4].push_back(c);
   for (uint32_t c = 0xDC00; c < 0xE000; c++) CLS[0].push_back(c);
+  for (int k = 0; k < 5; k++)
+    for (uint32_t c : CLS[k]) CLSD[k].push_back(c);
 }
 
 // ---- beam ----------------------------------------------------------------
@@ -198,6 +236,8 @@ static inline void expand(const St &p, uint32_t c, const Step &s, uint32_t pidx,
       f.e = hashf(f.e, cd, a.i);
       if (!(f.e == f.e)) { ok = false; break; }
       if (a.type == A_PRINT) { f.cur = -1; continue; }
+      // digit_fast agrees with digit_at whenever the latter is a digit
+      if (DIGK >= 0 && a.pos && digit_fast(f.e) != SEQ[f.cur][a.pos]) { ok = false; break; }
       int d = digitf(f.e);
       if (d < 0) { ok = false; break; }
       if (a.pos == 0) {
@@ -237,10 +277,23 @@ int main(int argc, char **argv) {
       for (int j = 0; j < 40; j++) P16[j] = std::ldexp(1.0, 4 * j);
       // read "value k digit" lines from stdin and compare
       double v; int kk, dd; long bad = 0, tot = 0;
+      std::vector<std::tuple<double, int, int>> rec;
       while (scanf("%lf %d %d", &v, &kk, &dd) == 3) {
         tot++;
+        rec.push_back({v, kk, dd});
         if (digit_at(v, kk) != dd) { if (bad++ < 10) fprintf(stderr, "mismatch %.17g [%d] js=%d c=%d\n", v, kk, dd, digit_at(v, kk)); }
       }
+      // digit_fast must agree wherever digit_at yields a digit
+      std::vector<std::vector<double>> sc(20);
+      for (int j = 0; j < 20; j++) { build_scale(j); sc[j].assign(SCALE, SCALE + 4096); }
+      long fbad = 0;
+      for (auto &r : rec) {
+        std::tie(v, kk, dd) = r;
+        if (dd < 0) continue;
+        std::copy(sc[kk].begin(), sc[kk].end(), SCALE);
+        if (digit_fast(v) != dd && fbad++ < 10) fprintf(stderr, "fast mismatch %.17g [%d] js=%d c=%d\n", v, kk, dd, digit_fast(v));
+      }
+      bad += fbad;
       printf("selftest %ld/%ld mismatches\n", bad, tot);
       return bad != 0;
     } else { fprintf(stderr, "unknown arg %s\n", k.c_str()); return 1; }
@@ -248,6 +301,7 @@ int main(int argc, char **argv) {
   for (int j = 0; j < 40; j++) P16[j] = std::ldexp(1.0, 4 * j);
   build_schedule();
   build_classes();
+  if (DIGK >= 0) build_scale(DIGK);
   const int T = (int)STEPS.size();
   fprintf(stderr, "steps %d beam %zu\n", T, BEAM);
 
@@ -300,6 +354,7 @@ int main(int argc, char **argv) {
           for (int tt = 0; tt < NTHREADS; tt++)
             th.emplace_back([&, tt]() {
               auto &o = outs[tt];
+              std::vector<uint32_t> buf(65536);
               while (true) {
                 size_t b = wi.fetch_add(256);
                 if (b >= work.size()) break;
@@ -313,11 +368,26 @@ int main(int argc, char **argv) {
                   size_t off = mix64(seed * 0x9E3779B97F4A7C15ULL ^ ((uint64_t)t << 40) ^ ((uint64_t)pidx << 2) ^ sr.cls) % n;
                   size_t a0 = (size_t)(lo * n), a1 = hi >= 1 ? n : (size_t)(hi * n);
                   bool prevDollar = t > 0 && p.ch == '$';
-                  size_t ci = (off + a0) % n;
-                  for (size_t z = a0; z < a1; z++, ci = ci + 1 == n ? 0 : ci + 1) {
-                    uint32_t c = cls[ci];
-                    if (prevDollar && c == '{') continue;
-                    expand(p, c, s, pidx, (uint16_t)L, o);
+                  // digits the first action may produce (all, if it is not a digit)
+                  uint32_t allow = 0xffff;
+                  if (s.acts[0].type == A_DIG) {
+                    if (s.acts[0].pos) allow = 1u << SEQ[p.cur][s.acts[0].pos];
+                    else {
+                      allow = 0;
+                      for (int l = 0; l < 13; l++) if (!(p.mask >> l & 1)) allow |= 1u << SEQ[l][0];
+                    }
+                  }
+                  const double ai = s.acts[0].i;
+                  // the window is [off+a0, off+a1) mod n: at most two runs
+                  size_t r0 = (off + a0) % n, len = a1 - a0;
+                  size_t runs[2][2] = {{r0, std::min(n, r0 + len)}, {0, r0 + len > n ? r0 + len - n : 0}};
+                  for (auto &rr : runs) {
+                    size_t k = (HASH == 13 ? scan<13> : scan<-1>)(CLSD[sr.cls].data(), rr[0], rr[1], p.e, ai, allow, buf.data());
+                    for (size_t j = 0; j < k; j++) {
+                      uint32_t c = cls[buf[j]];
+                      if (prevDollar && c == '{') continue;
+                      expand(p, c, s, pidx, (uint16_t)L, o);
+                    }
                   }
                 }
               }
