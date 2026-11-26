@@ -1,8 +1,9 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **4,038 bytes** (542 decoder incl. the `g=_=>/*`…`*/0;` wrapper, RegPacked + 3,496 payload). The payload is a comment holding raw 7-bit bytes (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (= `build/v28.tmpl.js`).
+- `entry.js` — the submission, **3,690 bytes** (560 decoder, RegPacked, + 11 wrapper + 3,119 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (= `b3/a6.tmpl.js`).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
+- `build/build3.js` — encoder + packer for the current (base-141) templates: `node build/build3.js entry.tmpl.js src/prog.js entry.js` (~1 s). `build/lib3.js` is its trace mode. `build/build2.js` is the older 7-bit pipeline (templates up to 4,038 B).
 - `build/build2.js` — encoder + packer: `node build/build2.js entry.tmpl.js src/prog.js entry.js`. It runs `build/build.js` (the encoder, unpacked output) and then RegPacks everything after the `g=_=>/*DATA*/0;` prefix with `build/pack.js`.
 - `build/pack.js` — RegPack 5.0.1 with variable renaming off (renaming breaks the `\w`/`\D` regex escapes), over a grid of crusher factors; it unpacks each candidate and keeps the shortest one that round-trips. It uses `../node_modules/regpack` by default (install with `npm i --no-save --no-package-lock --prefix .. regpack@5.0.1`), or set `REGPACK` to another checkout.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js oeis.txt entry.js` (about 3.5 s and 140 MB here).
@@ -30,7 +31,7 @@ The contexts are computed once per char:
 
 There are two weight sets, selected by the partial byte and by the previous char. Their weights are summed.
 
-A binary range coder decodes 128 digits per char.
+A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is the digit `c+13`, a 2-byte char (U+0080–U+07B8) is two digits, read lazily through `h` (`h=h||14+charCodeAt(…)`, `X=X*141+--h%141`, `h=h/141|0`; bijective numeration, cf. `../wordle`). That is 7.14 bits per byte instead of 7.
 
 `exp/fast.js` is a hashed typed-array clone of the older (v15) model; `exp/fast17.js` adds the word and class-8 contexts and sits about 15 chars above the real size. It runs at 20–70 ms per evaluation and sits about 17 chars above the real ideal size. It drives the order search (`exp/osearch.js`) and the context experiments.
 
@@ -43,6 +44,16 @@ A binary range coder decodes 128 digits per char.
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-11-26 round (4,038 → 3,690)
+
+- Base-141 payload in 1/2-byte UTF-8 chars (`build/build3.js`): −40. The base-144 variant with 3-byte chars codes 15 B less payload but costs ~25 B more decoder.
+- Counter update split into winner/loser decay (`6-~(n*.79)` / `*.9`), learning rate 1/86: −14, no code.
+- New formulas for former data lines (found by a subagent): A005588 (free binary trees admitting height n) by center/bicenter decomposition over rooted binary trees of bounded height with a full level k, A000602 (alkanes) by Newton-identity multisets of A000598 plus Otter's step through `E`, Kolakoski as `1+Z(o.map(x=>(n-=x)>-1))%2`, Hooley's Δ by brute force (`d*2.72` for e): together about −75.
+- Formula golf over the whole program by two subagents (parameter renames to a common `n,k,f,d` style, `X`/`E` reshaped like `S`, A025487 as a first-occurrence-of-signature filter, Stirling/Eulerian recurrences shifted to plain `T(k,s)`, extra-argument folds, line moves): about −210.
+- **Delta-coded term counts** (suggested by the author): the independent block after `I=` is sorted by term count and each call is written `S(A+=d,…)` / `S(A-=d,…)` with `A=0` before the block. Sorting alone costs +27 (similar lines drift apart), sorting + deltas is −9, five more standalone lines absorbed into the block −5, and an order search in the delta representation (`b3/osd.js`, signed deltas so any order is legal) another −4 (six seeds × ~2,500 moves; converged). Moving `A+=` into the helpers so that every call carries a bare delta is worse (+14): outside the block the counts follow dependency order.
+- Measured and dropped: per-context priors (−6 payload) and per-context decays (−19 payload, more code than that), extra contexts (line head −16 payload for +16 code, sparse orders, match models), contexts written as regex literals (+21 code), other weight-set selectors, a learning-rate schedule over the payload position, dual-rate counters, `T(47,s=(n,k)=>…)` folds (+0.6 together, +4 each alone).
+- Tools: `b3/tp.js` (program variants: correctness + exact model cost), `b3/tv.js` (template variants, built), `b3/tune.js` (coordinate descent on template constants), `b3/osd.js` (order search with delta-coded counts), `b3/absorb.py`, `b3/ideal.js`, `b3/kcost.js`.
 
 ## Compatibility
 
