@@ -1,10 +1,9 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **10,301 bytes** (587 code + 9,714 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. (`build/mk.js` still emits the older v7 layout; the current template was golfed from that output by hand, and its T string is in the new flag-first digit order.)
-- `build/mk.js` — generates a decoder template from a feature list: `node build/mk.js <feats> out.tmpl.js '<json opts>'`.
+- `entry.js` — the submission, **10,119 bytes** (660 code + 9,459 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/c/mkt.js` from the search state `exp/c/final.st.json`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
-- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~6 s, ~300 MB).
+- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
 The list is 12,947 five-letter words and may be printed in any order, so it is a set.
 
@@ -14,7 +13,9 @@ The word set is coded as a DFS over the prefix trie. Every node asks one binary 
 
 ## Model
 
-Each bit is predicted by logistic mixing of N count-based inputs, in product form p = 1/(1+Π r_j^w_j) with r = (n0+a0)/(n1+a1). Counts are stored as `inc·n` (inc 6), with the asymmetric prior written in directly (`-~g[e+0]/(~~g[e+1]+.2)`). The asymmetric prior matters: the zero side of a bitmap is far more common, and a symmetric or offset prior costs 80–850 B.
+Each bit is predicted by logistic mixing of N count-based inputs, in product form p = 1/(1+Π r_j^w_j) with r = (I·n0+a0)/(n1+a1), where n0 and n1 are plain occurrence counts. The asymmetric prior matters: the zero side of a bitmap is far more common, and a symmetric or offset prior costs 80–850 B.
+
+**Per-context count parameters** (2026-11-26, second round). Until then every context shared one prior and one increment. Giving each context its own zero-count weight `I` and one-side prior `a1` was worth about 130 B of data. They come from one 1-byte char `z` per context in the string `P`: `I = 2**(2-z%11)` (4 down to 1/256) and `a1 = 3**(5-z/11)` (243 down to about 1/1000; the division is not truncated, so `z%11` also nudges `a1`, which the search simply takes into account). `a0` stays a constant (.2). The optimal values spread over 3 to 5 decades, and some contexts end up as something other than a probability estimate: with a huge `a1` the input is close to the log of how often the context was seen. Measured with continuous parameters (`exp/c/pf2.js`): `I`+`a1` −135 B, `a0`+`a1` −115 B, `a0`+`I` −97 B, all three −151 B; a 3-parameter byte (5 levels each) was only 3 B better than this 2-parameter byte and costs 7 B more code. A per-context input exponent (−29 B continuous) or initial weight and rate (−40 B) would need a second byte per context and were left out.
 
 The contexts all come from one family, and each is packed into a single char of the `T` string: `(c+243).toString(3)` is a letter digit + a flag digit + 4 position digits. (The flag is the most significant of the five because that puts more of the chars below 128, so they take 1 byte in UTF-8.)
 
@@ -22,7 +23,9 @@ The contexts all come from one family, and each is packed into a single char of 
 - The flag adds the previous child letter (1) or the number of children so far (2), which is no longer capped.
 - The leading digit is `1` for chars below 243, which key on the candidate letter `c` as usual, and `2` for chars 243–485, which leave `c` out (`[,c][d[0]]`, `undefined` takes its place). A context without `c` counts how many of the letters tried so far at this pattern were children: it measures how productive the node is, which no letter-keyed context sees. The exact-prefix one (`02222`) alone was worth 32 B of data for 2 B of `T` and 9 B of code. Three are used (`02222`, `02210`, `21022`).
 
-The original 24 features came from greedy add/remove/swap search over the whole 243-member family, using an exact fast replica of the decoder model. The first selection was greedy forward selection (`exp/greedy.js`, logs `exp/g2.log`, `exp/g3.log`). Mixer weights are selected by depth × (first child or not), `[s.length,!k]`; this beat depth × min(k,2) by about 1 B of data and saves 4 B of code. Counter and mixer constants were tuned by coordinate descent (`exp/tune.js`) and rechecked after each model change. The sibling order `uoaieynsbdrltcfmphxwgkzjvq` came from a fresh swap/move local search under the current model. It keeps the six vowel-class letters first and was worth about 30 B over the old order. In the 2026-11-26 round, greedy add/remove over both the letter-keyed and the letter-free families (`exp/b/greedy2.js`, objective data + `T` bytes) added the three letter-free contexts and dropped two old ones (25 in all). One parallel steepest-descent step on the sibling order (`exp/b/ys3.js`) then gave `uoaieysbdrnltcfmphxwgkzjvq` (−3.6 B), and the mixer rate went from 800 to 900 (−1.3 B).
+The original 24 features came from greedy add/remove/swap search over the whole 243-member family, using an exact fast replica of the decoder model. The first selection was greedy forward selection (`exp/greedy.js`, logs `exp/g2.log`, `exp/g3.log`). Mixer weights are selected by depth × (first child or not), `[s.length,!k]`; this beat depth × min(k,2) by about 1 B of data and saves 4 B of code. Counter and mixer constants were tuned by coordinate descent (`exp/tune.js`) and rechecked after each model change. The sibling order `uoaieynsbdrltcfmphxwgkzjvq` came from a fresh swap/move local search under the current model. It keeps the six vowel-class letters first and was worth about 30 B over the old order. In the first 2026-11-26 round, greedy add/remove over both the letter-keyed and the letter-free families (`exp/b/greedy2.js`, objective data + `T` bytes) added the three letter-free contexts and dropped two old ones (25 in all). One parallel steepest-descent step on the sibling order (`exp/b/ys3.js`) then gave `uoaieysbdrnltcfmphxwgkzjvq` (−3.6 B), and the mixer rate went from 800 to 900 (−1.3 B).
+
+In the second 2026-11-26 round the contexts, their parameter bytes and the sibling order were searched jointly (`exp/c/jo.js`, `exp/c/ys.js`, objective data + `T` + `P` bytes): add a context with the best of all 124 parameter bytes, drop one, retune the bytes, redo the order, repeat. The result has 30 contexts (it dropped the three exact-prefix letter contexts, which never repeat and were only constant inputs), the order `uioeaywsfhdrnbltcmpgkzjvxq`, a0 .2 and mixer rate 800.
 
 Things that were measured and did not pay for their bytes:
 
@@ -44,27 +47,35 @@ Things that were measured and did not pay for their bytes:
 - level-order (BFS) traversal: same cost as DFS with the same contexts, and it makes the complete lower levels available, but contexts on them (is `s` minus one letter plus `c` a prefix, sibling count, substitution neighbours, ...) gained ≤ 50 B of data for ~30 B of loop code plus their own code (`exp/b/bfs.js`). The DFS-visible parts of the same contexts were worth ≤ 6 B;
 - coding the child count first and then the children given it: naively (+365 B), and with exact conditioning by elementary symmetric polynomials of the letter odds (`exp/b/esp.js`, about the current cost before tuning, but ~+200 B of decoder);
 - learning rate proportional to depth+1: −11 B of data for +10 B of code;
-- per-depth priors and increments, rate annealing, a bias input, other weight-set selectors: ≤ 2 B, or negative.
+- per-depth priors and increments, rate annealing, a bias input, other weight-set selectors: ≤ 2 B, or negative;
+- other position orders with the features re-selected (`exp/c/perm.js`): the reversed trie stays near +250 B, the best other order starts at +95 B;
+- mixer update rules (Adagrad, normalized LMS, decaying rate) and finer weight sets (depth × min(k,2), × class of the letter, ...): +10 to +200 B (`exp/c/x.js`);
+- new context kinds, measured with per-context parameters in place: the class of the candidate letter instead of the letter, the parent's previous child letter, "this position equals the candidate" (`exp/c/m2.js`). With shared constants single additions looked like −10 to −20 B each, but with tuned parameters the best was −6 B and the next −1 B, for about 23 B of decoder and `T` bytes. First child letter, last printed word, sibling-subtree sizes and repeated-letter counts were in the same range before tuning and need more code;
+- per-weight-set learning rate and initial weight: −11 B of data;
+- the vowel class decoupled from the sibling order (class fixed to `aeiouy`, +4 B of code): no single swap or move improves the order.
 
 Unless a figure is given, each of these was worth ≤ 15 B, or negative.
 
-## Coding: base 141 in UTF-8
+## Coding: base 144 in UTF-8
 
-A 1-byte char holds 128 values, but a 2-byte char (U+0080–U+07FF) holds 1920. The payload is read as base-141 digits:
+A 1-byte char holds 128 values, a 2-byte char (U+0080–U+07FF) 1920, and a 3-byte char 61440 (surrogates excluded). The best radix x for a mix of them solves 128/x + 1920/x² + 61440/x³ = 1, x ≈ 144.3. The payload is read as base-144 digits, exactly one digit per byte: 7.17 bits per byte, versus 7.14 for base 141 with 1- and 2-byte chars only (the previous version, 41 B more) and 7 for plain 7-bit packing.
 
-- a char `c < 128` is the digit `c`;
-- a 2-byte char is the digit pair `c + 17920 = d1·141 + d2` with `d1 ∈ [128,141)`.
+Each char stands for a number `v` in bijective base 144, and its digits are read least significant first:
 
-Every digit sequence packs this way, at exactly log2(141) = 7.14 bits per byte, versus 7 for plain 7-bit packing. That is worth about 200 B here.
+- a 1-byte or 2-byte char `c` is `v = c+17`: one digit 16–143, or two digits whose top digit is 0–12, or 13 with a low digit below 48;
+- a 3-byte char is `v = c%57344 + 297361`: three digits with top digit 14 or 15, or 13 with a middle digit of 48 or more. The chars used are U+0800–U+D7FF and U+E000–U+E7FF; the `%57344` folds the second range onto the 2048 values the surrogate gap leaves out, so that exactly 55296 = 384·144 values are covered.
 
-The payload is expanded to a digit array once (`U=[...g+0].flatMap(...)`), and the decoder is then an ordinary base-141 range decoder. This matters. A first version read both digits of a 2-byte char in one renormalization (`R*=141²`). That put each 2-byte region on a finer scale than the neighbouring 1-byte regions, so the decision thresholds were quantized differently on either side of every unit boundary. The set of code values decoding to the target could then be empty, and the search encoder dead-ended after ~1800 decisions.
+In bijective numeration every number has exactly one digit string and no leading-zero problem, so "extract digits until the number is zero" gives each char the right digit count with one shared offset for 1- and 2-byte chars. Because the digits come out low end first, the code is a complete suffix code rather than a prefix code: the encoder (`build/build.js`) parses its digit list from the end, where the top digit of each char tells its length. Every digit sequence packs, except that the parse can run out one or two digits short at the very start, in which case the encoder tries another threshold.
+
+The decoder never builds a digit array. The renormalization step keeps a pending number `h` and pulls the next char only when it is zero: `h=h||(...charCodeAt(i++)...),X=X*144+--h%144,h=h/144|0`. That is 2 B shorter than the old `flatMap` expansion into base-141 digit pairs. Exact integer digits matter: the standard range encoder is only valid when the decoder's `R` does not depend on the digits. A first version of the old coder read both digits of a 2-byte char in one renormalization (`R*=141²`), which quantized the thresholds differently on either side of every unit boundary and left the search encoder with dead ends.
 
 Further details:
 
-- `R=i=5` initializes the range to 5. The first unit is wasted (2.3 bits), but it saves 4 code bytes. The decoder starts with X=0, so the code value must lie in the bottom 1/5 of that range. Some model variants cannot be encoded for that reason. Example: w0 .03 instead of .04 would save about 1.2 B, but it has no valid encoding. `build.js` now checks this (`V < B^D`) before its self-check.
-- `X` is initialized in the top-level call `F(X='')`, because `''*141` is 0.
+- `R=1;i=5` initializes the range and skips the `_=>/*` of `g+0`. The earlier `R=i=5` is 2 B shorter but needs the code value in the bottom 1/5 of the range (the decoder starts with X=0), which the current model's first decisions rule out. `build.js` tries `R=i=5` first and falls back.
+- `X` and `h` are initialized in the top-level call `F(X=h='')`, because `''*144` is 0 and `''` is falsy.
 - Renormalization is a single step inside the per-input map, so it runs N times per decision and acts as a loop.
 - The trailing `*/00` of `g+0` doubles as the last digits. The encoder tries thresholds until the payload contains no `*/`.
+- `C="charCodeAt"` with `e[C]()` saves 9 B over three literal calls.
 
 ## Workflow
 
@@ -72,8 +83,9 @@ Further details:
 - `build/lib.js` runs a template in trace mode: true bits in, probabilities out. Encoder and decoder therefore share one model implementation.
 - `build/evs.js tmpl variants.js` scores template variants by exact size.
 - `exp/w/`: the exact fast replica of the current decoder model (`fast.js`, about 0.2 s per evaluation; `fast2.js` adds decay and increment options), the feature greedy search (`fg.js`), the sibling-order search (`ys.js`), and the intermediate templates and logs of the 2026-10-25 round. Final micro-golf: `p=1/(1+t)` → `p=1/++t` (−2).
-- `exp/b/`: the 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+- `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
+- `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
 
 ## Prior art (strategy only)
 
-The leaderboard entries were consulted only for their general approach. luke_g's zymic write-ups describe a prefix trie with a 26-bit child bitmap, count contexts (position, letter, children so far, last 1–3 letters, vowel/consonant patterns) with fixed tuned weights, and a base-138 digit packing into JS strings. The fable (dwrensha) source was not read. In the 2026-11-26 round, the RegPacked adieu_v5 source (Josep del Rio, the only one of his wordle entries published) was unpacked as data and read for its strategy: it codes each node's child count first and then the children given the count via elementary symmetric polynomials of per-letter odds, with fixed weights. That idea was tried (see above) and is not used. This entry has its own context family, adaptive mixer, base-141 digit expansion and encoder. No code was taken from any of them.
+The leaderboard entries were consulted only for their general approach. luke_g's zymic write-ups describe a prefix trie with a 26-bit child bitmap, count contexts (position, letter, children so far, last 1–3 letters, vowel/consonant patterns) with fixed tuned weights, and a base-138 digit packing into JS strings. The fable (dwrensha) source was not read. In the 2026-11-26 round, the RegPacked adieu_v5 source (Josep del Rio, the only one of his wordle entries published) was unpacked as data and read for its strategy: it codes each node's child count first and then the children given the count via elementary symmetric polynomials of per-letter odds, with fixed weights. That idea was tried (see above) and is not used. This entry has its own context family, adaptive mixer with per-context count parameters, base-144 digit coding and encoder. No code was taken from any of them.
