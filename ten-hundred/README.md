@@ -1,8 +1,9 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,942 bytes** (418 code + 1,524 data) (the payload lives in a comment containing raw 7-bit bytes, NUL/CR included, so upload it as a file).
+- `entry.js` — the submission, **1,917 bytes** (402 code + 1,515 data) (the payload lives in a comment containing raw 7-bit bytes, NUL/CR included, so upload it as a file).
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
-- `build/build3.js` — encoder: `node build/build3.js entry.tmpl.js entry.js` (traces via `build/lib2.js` + `exp/bits2.js`; `build/build.js`/`lib.js` are the old pipeline for the pre-2026-10-25 templates and cannot read the current one)
+- `build/build4.js` — encoder for the current (semi-static weights) template: `node build/build4.js entry.tmpl.js entry.js`; `build/sb.js` is its library (dump, offline weight fit, quantisation), `build/evs4.js base.tmpl.js variants.js` scores replacement variants and `build/ordsearch4.js tmpl seed seconds` searches the alphabet.
+- `build/build3.js` — encoder for the templates up to 1,934 B (online-learned weights): `node build/build3.js tmpl.js out.js` (traces via `build/lib2.js` + `exp/bits2.js`; `build/build.js`/`lib.js` are the old pipeline for the pre-2026-10-25 templates and cannot read the current one)
 - `build/ev2.js`, `build/evs2.js`, `build/ordsearch2.js` — exact-size scoring of a template / of string-replacement variants, and alphabet local search, on the new pipeline. `b2/` holds the templates and variant files of the second round.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js ten-hundred.txt entry.js`
 
@@ -14,10 +15,10 @@
    - `L`: unary over the alphabet order from the previous child + 1 onward: "is it this letter?" (sibling-order exclusion comes for free)
    - E is asked at every node; M is skipped only for the first child of a non-word (`l<0>e`, see below); M's key is `l>>4` (first child / child 0–15 / later); the last letter of L is asked too (the model learns it for free and it saves `++l<25&&`).
 2. **Model**: logistic mixing (a single-layer mixer) of 8 inputs per decision.
-   - Inputs: the path's last 1–4 letters, and the last 1–4 entries of the path's vowel/consonant pattern `u`, each combined with the decision key.
-   - Each input is ln((n1+¼)/(n0+¼)) of stationary counts (stored as 4n+1 in properties of `F`).
-   - Each input has its own scalar weight (init .2, rate 1/99), keyed by (decision type, order, letter/vowel via `v<s`, whether the path is longer than order+1).
-   - Product form (ported from `../pokemon`): p = 1/(1+Π r_j^w_j), r = (n0+¼)/(n1+¼), so no `Math.exp`; `Math.log` only in the gradient.
+   - Inputs: the path's last 1, 2, 3 and 5 letters, and the last 1, 2, 3 and 5 entries of the path's vowel/consonant pattern `u`, each combined with the decision key.
+   - Each input is ln((6·n1+1)/(6·n0+3)) of stationary counts (a `[3,1]` array per context in properties of `F`, bumped by 6).
+   - Each input has its own fixed scalar weight (8 levels, m/7−.4, sent in the payload; see "Semi-static weights" below), keyed by (decision type, order, letter/vowel via `v<s`, whether the path is longer than the order, `!s[j]`).
+   - Product form (ported from `../pokemon`): p = 1/(1+Π r_j^w_j), r = n0/n1 of the cell, so no `Math.exp` and, with fixed weights, no `Math.log` either.
 3. **Coding**: a binary range coder with 7 bits/char. The payload is a comment at the very start of `F`'s parameter list and is read back through `F+0` (so no separate `g=_=>0` holder; `F` also stores counts and weights). The code text after the payload doubles as the last digits of the code value.
 4. **Alphabet order**: vowels first (`l<6` is the vowel flag), and the order itself was tuned by local search.
 
@@ -35,3 +36,21 @@
 - Alphabet local search (3×400 s + 600 s, plus all adjacent swaps) found nothing better than the old order.
 
 The `exp/model.js` reference implementation (old pipeline) generates the true bit sequence, and the decoder template is run in trace mode to obtain the probabilities. This guarantees that the encoder and decoder match exactly.
+
+## Golf notes (2026-11-26 round, 1,942 → 1,934)
+
+- Count cells as arrays, `c=F[c=key]=F[c]||[3,2]`, `q=c[0]/c[1]`, `c[+b]+=9`: same code size as the `-~F[c+!1]` form (−10 with `||=`, but the scoring server is too old for it), and it makes an asymmetric prior free: `[3,2]`/9 instead of `[1,1]`/4 is −0.9, and −3 more after re-running the alphabet search.
+- Orders `1,2,3,5` instead of `1,2,3,4`: −1.2. `!s[j]` instead of `!s[j+1]`: −2 code, +0.7 data. Alphabet re-searched twice (12×420 s, 4×400 s).
+- The model is saturated; all of these were measured and lose: suffix trie (2,264 nodes instead of 2,486, but 1,562 after its own alphabet search), count-splitting instead of M (+10), bitmap without M (+55), BFS / children-first order (+0…+4), context-dependent alphabet rotation (+8), extra contexts (depth, sibling, subtree size, skip, word-boundary restart: −3 at best, never paying for their code), 3–5 letter classes (+10…), weight sets by count / determinism / depth (worse), additive second weight set (−3.6), APM (−2), hierarchical prior inheritance (+20), other stretch functions and count updates (worse), per-context weights (385 B code, 1,580 data), fixed weights (346 B code, 1,613 data).
+- Weights fixed at their final learned values give 1,585, against 1,522 learned from .2: the mixer's value is its drift, not its end point. A shared adaptive bias input is −6 in simulation but costs about 23 B.
+
+## Semi-static weights (2026-11-26, 1,934 → 1,917)
+
+- The mixer no longer learns. Each weight set (still keyed `[K[0],j,v<s,!s[j]]`, 48 sets in use) has one fixed weight, read from the payload the first time it is needed: `F[m=key]=F[m]||(R>>=3,m=X/R|0,X%=R,m/7-.4)` takes a uniform 3-bit symbol straight out of the range decoder. The renormalisation moved in front of it so `R>>3` cannot reach 0. The level formula must never give 0, or the weight would be re-read on every use (`sb.js` rejects such formulas).
+- Why it wins: weights fitted offline (gradient descent on the dumped stretches, then coordinate descent over the quantised levels) code the decisions in 1,494.6 B, against about 1,517 for online learning. The 48 weights cost 20.6 B, and dropping the update pass (`Math.log`, the `[c,m,q]` records) saves 14 B of code.
+- With static weights a stronger count prior pays: `[3,1]`, +6. The alphabet was searched again for this model (12×500 s).
+- Measured and not worth it here: 2- or 4-bit weights, more orders (each adds 12 sets), finer weight keys (K-specific M sets, depth, last vowel flag: the data gain never covers 3 bits per set), type- or order-dependent count priors.
+- The scoring backend is [gh-verifier](https://github.com/ixchow/gh-verifier): a bare V8 shell (built from branch-heads/7.0 in 2018; whether it was rebuilt since is unknown), the entry runs as a top-level script with only `console.log`; no `Buffer`, `require` or `process`. V8 7.0 has `flatMap`, `**` and BigInt but not `||=`/`??`/`?.`.
+- Pretraining the counts on words harvested from builtin identifiers (484 names → 351 word pieces, 78 of them list words; measured on the local Node set as an approximation of V8 7.0) would take the decisions from 1,489 to about 1,441, but the harvest, the camelCase split and a training mode for the walker need roughly 250 B of code. Not viable, whatever the exact version.
+- Cold start costs about 55 B in total (first 20 % of the decisions against the later average), which bounds what any small prior sent as side information could save.
+- A string-concatenated weight key (`K[0]+j+…`) breaks: `undefined+j` is NaN for the M decisions, so their sets collapse.
