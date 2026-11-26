@@ -1,0 +1,9 @@
+start 9761.8
+round 0 add 10010/del 9741.5 | add 10010/sh1d 9741.5 | add 00001/del 9741.9 | add 00001/sh1d 9741.9 | add 10000/del 9742.3
+round 1 add 00001/del0 9730.7 | add 00001/sh1 9730.9 | add 00002/del0 9731.1 | add 00002/sh1 9731.3 | add 20001/del0 9731.9
+round 2 add 20000/sibn4 9723.2 | add 20000/nb 9723.2 | add 20001/nb 9724.1 | add 21000/nb 9724.6 | add 20001/dsum 9724.6
+round 3 add 20001/dsum 9718.7 | add 20000/nb 9720.3 | add 20001/nb 9720.4 | add 20001/repi 9720.6 | add 21000/nb 9720.6
+round 4 rm 82/ 9716.4 | add 21000/nb 9716.6 | add 20000/nb 9716.6 | add 10010/repi 9716.9 | add 10100/repi 9717.1
+round 5 add 10010/repi 9713.8 | add 10100/repi 9713.9 | add 20000/nb 9713.9 | add 21000/nb 9714.0 | add 10100/rep 9714.0
+round 6 add 20000/nb 9711.6 | add 21000/nb 9711.8 | add 20001/nb 9711.9 | add 02000/sh1 9712.4 | add 02000/del0 9712.4
+round 7 add 01000/sib 9709.6 | rm 181/ 9710.1 | add 02000/sh1 9710.2 | add 02000/del0 9710.2 | add 00002/del0 9710.3
