@@ -1,0 +1,11 @@
+const V={};const W="F[m]=F[m]||.2";
+V.wj0=[[W,"F[m]=F[m]||j?.2:.1"]];
+V.wj0b=[[W,"F[m]=F[m]||(j?.2:.1)"]];
+V.wj0c=[[W,"F[m]=F[m]||(j?.2:.3)"]];
+V.wneg=[[W,"F[m]=F[m]||(j<0?.3:.2)"]];
+V.wneg2=[[W,"F[m]=F[m]||(j<0?.1:.2)"]];
+V.wpos=[[W,"F[m]=F[m]||(j>2?.3:.2)"]];
+V.wj=[[W,"F[m]=F[m]||j/9+.2"]];
+V.wj2=[[W,"F[m]=F[m]||.2+j/20"]];
+V.bias=[["map(j=>","map(j=>"],["[0,t=1,","[0,t=1,'',"]];
+module.exports=V;

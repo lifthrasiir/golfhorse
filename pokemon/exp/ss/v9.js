@@ -1,0 +1,10 @@
+const W='**(F[m=[K[0],L>2,L>5,j]]=F[m]||(R>>=3,m=X/R|0,X%=R,m/7-.4))';
+const f=x=>[[W,'**((F[m=[K[0],L>2,L>5,j]]=F[m]||(R>>=3,m=X/R|0,X%=R,m/7-.4))*'+x+')']];
+const V={};
+for(const A of ['.3','.5','.7','1.5','2'])V['c1_'+A]=f('(c[1]>1||'+A+')');
+for(const A of ['.5','.7','1.5','2'])V['c0_'+A]=f('(c[0]>3||'+A+')');
+for(const A of ['.5','.7'])V['c1c0_'+A]=f('(c[1]>1||'+A+')*(c[0]>3||'+A+')');
+for(const A of ['9','20','40'])V['sat'+A]=f('(1-'+A+'/(c[0]+c[1]+'+A+'))');
+for(const A of ['5','10'])V['log'+A]=f('Math.log(c[0]+c[1]+'+A+')');
+V.sqrt=f('(c[0]+c[1])**.2');V.sqrt3=f('(c[0]+c[1])**.3');V.min=f('Math.min(c[0],c[1])**.2');
+module.exports=V;

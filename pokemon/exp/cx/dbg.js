@@ -1,0 +1,10 @@
+const {H}=require('./hk.js');
+const O="aieouyrhlndtwcgbsfmkpqvzxj. é'-♀2♂";
+const pu=s=>{let u;for(const ch of s)u=u<<1&2|O.indexOf(ch)<6|20;return u};
+const vc=s=>[...s].map(ch=>O.indexOf(ch)<6?'V':'C').join('');
+const base={P:()=>[.4,.2],I:()=>1};
+console.log('sim-real-key',H({...base,O:L=>['X',1,2,3,-L,~L],C:(j,s,L,K)=>j=='X'?-pu(s)+s.slice(L+pu(s))+K:j+s.slice(L-j)+K}).toFixed(1));
+console.log('sim-P2',H({...base,O:L=>['X',1,2,3,-L,~L],C:(j,s,L,K)=>j=='X'?'p'+vc(s).slice(-2)+'|'+K:j+s.slice(L-j)+K}).toFixed(1));
+console.log('sim-u20',H({...base,O:(L,s)=>[-pu(s),1,2,3,-L,~L]}).toFixed(1));
+console.log('sim-u20m',H({...base,O:(L,s)=>[-pu(s),1,2,3,-L,~L],M:(K,L,j)=>[K[0],L>5||L,j>-9&&j]}).toFixed(1));
+console.log('sim-u20m2',H({...base,O:(L,s)=>[-pu(s),1,2,3,-L,~L],M:(K,L,j)=>[K[0],L>5||L,j<-9?'X':j]}).toFixed(1));

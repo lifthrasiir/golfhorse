@@ -1,0 +1,39 @@
+# semi-static weights for pokemon (exp/ss)
+Tools: sb.js (dump/fit, ported from ten-hundred), build.js (encoder), evs.js (variant scorer), an*.js (grouping analysis on rich dumps; total = data+side, no code).
+Baseline online entry: 2753 (400+2353).
+- s1 (direct port, key [K[0],L>5||L,j], 5 inputs 0-3,-L, cell [3,1] +6, 3-bit m/7-.4): quant 2325.5 + side 51.0 (119 sets) + code 383 = 2759.5 est; REAL 2760 verified.
+- key variants on s1 (est TOTAL): Lb2 [K[0],L>2,j] 2759.7 (59 sets); L4 2761.0; L2 2761.2; L6 2761.7; L3 2762.7; L7 2764.3; Lb1 2762.7; Lb3 2767.2; L1 2768.6; noL [K[0],j] 2782.5; [L>5||L,j] 2813.7; [j] 2826.5.
+- levels on s1: 2-bit m/4-.1 2762.2; m/6-.3 +0.4; m/8-.3 +3.6; m/9-.2 +5.6; 4-bit m/8-.6 data 2318.0 side 68 (+9.5); wider 3-bit ranges (m/5-.3, m/4-.3) worse: resolution matters more than range.
+- inputs on s1: +~L 2762.8 (data -8.7, +21 sets); +order4 2768.9; +order5 2764.8; drop order0 2771.7; no depth 2789.0; +order1&depth (1-L/9) 2769.8.
+- prior/incr grid ([2..6,.5..2] x 3..8): [3,1]+6 optimal; next best +0.9.
+- grouping analysis (data+side only; cur=2376.5): depth input merged over L>5: 2373.8; +root merge 2370.8; depth-input weight not depth keyed 2370.1; [k,L>2,L>5,j] 2370.9 (code +1); L/3 buckets 2373.1.
+- confidence flag in key (c[1]>1 = cell has seen a 1): data -22.5 but sets 119->218: 2786 est; restricted to some kinds/orders never beats cur (best: only for kind '' 2377.8). c[0]>3, count-sum flags also lose.
+- s2 = s1 with key [K[0],L>2,L>5,j]: quant 2340.4 + side 30.4 (71 sets) + code 384 = 2754.9 est. Others: [K[0],L>2,L>6,j] 2755.9; +depth-input merged (j<0||j) 2757.7; L>1,L>4 2760.5; L>3,L>6 2765.4.
+- level count (non-power-of-2 via analysis): 8 levels best; 5/6/7 levels with best formulas 2376-2371 vs 2370.9 (data+side).
+- M key on s2: l>>4 2754.4 (-0.5, noise); l>>2 +2.3; [e,l] +8.2; [e,l>>3,L>2] +5.9; l>N booleans/[e] collide with L counts (+350).
+- on s2: +~L 2755.3; +order4 2756.7; depth-input merged 2757.7; L>1,L>3,L>6 2759.7; L>2,L>4,L>6 2762.9; L>3,L>5 2764.6; +L>8 2761.1.
+- order/depth-dependent priors: not expressible cheaply (j not in update map; L/j NaN at root -> NaN cells). Skipped.
+- an7 (coordinate descent over per-(kind,order) depth bucketing x c[1]>1 flag; data+side only): ideal irregular structure 2347.0 (52 sets) vs 2370.9 for [K[0],L>2,L>5,j]. Lower bound for any key of this family ~ -24 B, but needs a per-block key expression (far more than 24 B of code).
+- free 8-level values (coordinate descent on values, L25 key): -.65,-.36,-.16,.08,.15,.26,.46,.75 -> 2364.4 vs 2370.9 (m/7-.4); a formula would need to capture it.
+- confidence as a global exponent factor (coordinator idea 1) on s2, est TOTAL: *(c[0]>3||1.5) 2769.1; *(c[1]>1||.7) 2777.3; both 2801; saturating 1-A/(n+A) 2791+; log/pow forms 2817+. All lose: the c[1]>1 key gain is not a global scale.
+- additive low-rank weights (coordinator idea 2; data+side, no code): A[k,j]+B[L>2,L>5,j] 2380.2 (39 sets); A[k,j]+B[L>5||L,j] 2378.5; A[k,j]+B[k,depth] 2383.5; A[k,j]+B[L] 2391.9; vs 2370.9 base. Loses even before its ~+18 B code.
+- asymmetric increment on s2: +=5+b 2753.9; +=6+b 2755.0; +=7-b 2760; kind-specific priors ([K>0?..], order-0-only [j||K>0?3:x,1]) 2760-2779: lose (static per-set order-0 weight already acts as bias).
+- prior x incr grid: [2,1] +=4+b 2751.5 (best); [2,1]+2+b 2752.2; [2,1]+3+b 2752.8; [3,1]+4+b 2753.3.
+- s3 = s2 + [2,1], c[+b]+=4+b: REAL 2752 verified (see below line).
+- on s3: +~L 2749.5 (-2.0); M l>>4 +0.1; L>1,L>5 +1.4; L>2,L>6 +1.4; +order4 +1.7; levels m/7-.3 +1.9, m/6-.3 +2.2.
+- s4 = s3 + ~L input: key variants: [K[0],L>1,j] 2743.4; [K[0],L>2,j] 2744.6; L>3 2748.4; L>4 2748.8; [K[0],j] 2750.4; L>2||L 2749.8; extra dup inputs (.5/1.5/2.5 = order dup with new key) +7..+15; order4 +2.6.
+- s5 = s4 with key [K[0],L>1,j] (65 sets): levels m/7-.5 -0.6 (noise), others worse; dropping ~L with wider levels (m/4-.3) 2749.4.
+- s5 REAL 2744 verified (385 code + 2359 payload; 65 sets), -8.9 vs baseline 2752.9.
+- hybrid (coordinator idea 3): online entry + per-(K[0],j) transmitted init weights (50 sets incl. per-depth depth inputs), levels coordinate-descended on the real trace: data 2352.9 -> 2339.5, side 21.4 => +8 B before ~+45 B code. Loser.
+- depth-input set merging (data+side analysis -3.9 at L>5) as code j>-6&&j etc: 2744.7..2749.5, all lose vs s5 2743.4.
+- weight-kind variants on s5: [K[0],K>9,..] 2752.3, K>0 2755.0, [K[1],..] 2778.9, [K,..] (per-symbol sets) data 2268.6 (-62!) but 772 sets -> 2981.
+- count incr re-grid on s5: [2,1] c[+b]+=1+b 2737.9; written c[+b]-=~b (1 B shorter) 2736.9; [2.5,1]-=~b 2737.6; [3,1]2+2b 2739.3; [2,1]2+b 2739.8; [1,.5]-=~b 2740.8; +=1+b/2 forms lose.
+- s6 = s5 with c[+b]-=~b: REAL 2737 verified (384 + 2353). On s6: levels m/6-.4 2735.5 (-1.4); M l>>4 -0.4; ~L still needed (+28 without); L>2 +3.3; order4 +3.0; no order0 +2.3.
+- s7 = s6 + levels m/6-.4 + M key l>>4: REAL 2736 verified (384+2352). (m/6-.4 alone also 2736 real.)
+- s7 on s7-tuned grid: prior/incr re-grid converged ([2,1] -=~b still best). 2-bit weights now win: R>>=2, m/3-.4.
+- quantizer is the noisy part (2-bit: same template gave 2329.7..2341.4 data depending on Adam iteration count used for rounding). Added multi-start (round+descend from Adam snapshots at several iterations, SBC / ckpt) - annealing (SBA) tried too, no better than multi-start and slow. build.js now uses 29 snapshots (~12 s), evs.js 5.
+- s8 = s7 with 2-bit weights (R>>=2, m/3-.4): REAL 2732 verified (384 + 2348; 65 sets x 2 bits = 18.6 B side). s7 with new optimizer: 2735 real.
+- on s8 (2-bit), est: M l>>3 +0.1; m/3-.35 +1.2; m/4-.2 +1.6; m/3-.45 +5.2; m/3-.3 +10.6; no order0 +2.1; [K[0],L>1||L,j] +5.1; L>2 +6.1; L>1,L>4 +6.7; K>9 +7.0; order5 +7.1; order4 +8.3; 3rd depth copy +8.9; [K[0],j] +9.8; c[1]>1 flag +16.2; no ~L +29.
+- 1-bit weights (R>>=1): best m*.6-.1 2746.8 (+14.5). Prior/incr re-grid on s8: [2,1] -=~b still best (next +4.7).
+- free 4-level values (analysis): -.55,-.067,.267,.6 vs m/3-.4: -0.3 B only; nonlinear 2-bit formulas (m*m/9-.3 etc.) +7..+75.
+- FINAL: best.tmpl.js = s8.tmpl.js, entry s8.js REAL 2732 verified = 384 code + 2348 payload (data 2329.6 + side 18.6 est), -20.9 vs baseline 2752.9.
