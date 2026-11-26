@@ -10,7 +10,7 @@ function bits(ORD,o={}){
     const e=SET.has(s);out.push(+e);
     for(;;nc++){
       if(e||nc||o.forceM){let m=0;for(let c=last+1;c<A;c++)if(has(c))m=1;out.push(m);if(!m)break}
-      let c=last+1;for(;o.lastAsk||c<A-1;c++){out.push(+has(c));if(has(c))break}
+      let c=last+1;for(;o.lastAsk||c<A-1;c++){out.push(+(has(c)!=!!o.invL));if(has(c))break}
       G(s+ORD[c]);last=c;
     }
   })('');

@@ -1,8 +1,9 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,917 bytes** (402 code + 1,515 data) (the payload lives in a comment containing raw 7-bit bytes, NUL/CR included, so upload it as a file).
+- `entry.js` — the submission, **1,897 bytes** (418 code + 1,479 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
-- `build/build4.js` — encoder for the current (semi-static weights) template: `node build/build4.js entry.tmpl.js entry.js`; `build/sb.js` is its library (dump, offline weight fit, quantisation), `build/evs4.js base.tmpl.js variants.js` scores replacement variants and `build/ordsearch4.js tmpl seed seconds` searches the alphabet.
+- `build/build5.js` — encoder for the current template (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. `exp/b5/` holds this round's variants (`v*.js`, scored with `build/evs4.js`).
+- `build/build4.js` — encoder for the 1,917 B template: `node build/build4.js entry.tmpl.js entry.js`; `build/sb.js` is its library (dump, offline weight fit, quantisation), `build/evs4.js base.tmpl.js variants.js` scores replacement variants and `build/ordsearch4.js tmpl seed seconds` searches the alphabet.
 - `build/build3.js` — encoder for the templates up to 1,934 B (online-learned weights): `node build/build3.js tmpl.js out.js` (traces via `build/lib2.js` + `exp/bits2.js`; `build/build.js`/`lib.js` are the old pipeline for the pre-2026-10-25 templates and cannot read the current one)
 - `build/ev2.js`, `build/evs2.js`, `build/ordsearch2.js` — exact-size scoring of a template / of string-replacement variants, and alphabet local search, on the new pipeline. `b2/` holds the templates and variant files of the second round.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js ten-hundred.txt entry.js`
@@ -54,3 +55,11 @@ The `exp/model.js` reference implementation (old pipeline) generates the true bi
 - Pretraining the counts on words harvested from builtin identifiers (484 names → 351 word pieces, 78 of them list words; measured on the local Node set as an approximation of V8 7.0) would take the decisions from 1,489 to about 1,441, but the harvest, the camelCase split and a training mode for the walker need roughly 250 B of code. Not viable, whatever the exact version.
 - Cold start costs about 55 B in total (first 20 % of the decisions against the later average), which bounds what any small prior sent as side information could save.
 - A string-concatenated weight key (`K[0]+j+…`) breaks: `undefined+j` is NaN for the M decisions, so their sets collapse.
+
+## Golf notes (2026-11-27 round, 1,917 → 1,897)
+
+- Weight read emitted as `F[m]||(X-(X%=R>>=3))/R/7-.5` (from `../pokemon`): −6. `R=i=3` now works, because the first decoded symbol is a weight; with `m/7-.5` its level index lands in the lower third: −2.
+- Base-141 reader (as in `../pokemon`): +28 code, −30 data, net −2 once the level formula keeps the leading digit ≥ 13 (`pack141` cannot start with a lone low digit).
+- L key `++l+.5` and weight-type key `K%1` (NaN for E, 0 for M, .5 for L) instead of `'L'+ ++l` and `K[0]`: −3.
+- M key `l/8|0` instead of `l>>4`: −5. It merges the "word node has a child" question with "after an early letter"; `l>15` −4, `l/4|0` −4. Pairwise moves in the level fit: −1.
+- Measured and not worth it: online drift on top of the static weights (−0.5 data), indirect (count-state) inputs (+25 and worse), weight sets keyed by cell confidence (−11 data, +20 side), by the asked letter's class or by depth (the gain is ≤ 3 B against 7 B of side data), first-child flag in the L key (+20 data), type-dependent priors via `K%1`, inverted L polarity (+17…+60), a global bias via `t`'s initial value, a full-path context, the count key without `j`, longer orders for `u`, `u+l%2` as the class (+20 even after an order search), nonnegative or nonlinear weight levels, E sharing counts or weights with M. Alphabet searches (6×600 s, 4×900 s) found nothing that survives an exact build.
