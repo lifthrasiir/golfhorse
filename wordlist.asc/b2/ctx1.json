@@ -1,0 +1,3 @@
+{"o8":["ctx","s.slice(-8)"],"o8l":["ctxl","s.slice(-8)"],"s4k":["ctxl","s.slice(-4)+k"],"t3s3":["ctx","t.slice(h,h+3)+s.slice(-3)"],
+"z2f":["ctx","z.slice(-2).map(x=>x.slice(h))"],"w2":["ctxl","s.slice(w[2])"],"pw2":["ctxl","s.slice(w[0]-2)"],"fam5":["ctxl","z.slice(-5).slice(r-z.length||9).map(x=>x.slice(h))"],
+"tl":["ctx","t.slice(h)+l"],"o6l":["ctx","s.slice(-6)+l"],"s4t":["ctx","s.slice(-4)+t[h]"],"hw":["ctxl","h-w[0]+s.slice(-2)"],"pk2":["ctx","p+k"],"z1":["ctxl","z.slice(-1).map(x=>x.slice(h,h+3))"]}

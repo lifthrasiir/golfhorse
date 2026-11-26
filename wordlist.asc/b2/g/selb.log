@@ -1,0 +1,9 @@
+start 81597
+t2s:-100 s5:-88 p3:-61 hs1:-46 k:-9 s1l:-8 sp:-4 z2:8 s3l:12
+ADD t2s 81497 -> b2/g/selb_r1.tmpl.js
+s5:-80 p3:-45 hs1:-22 sp:7 k:29 s1l:52
+ADD s5 81417 -> b2/g/selb_r2.tmpl.js
+p3:-32 hs1:-16
+ADD p3 81385 -> b2/g/selb_r3.tmpl.js
+hs1:-1
+stop

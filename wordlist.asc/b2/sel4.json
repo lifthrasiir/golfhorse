@@ -1,0 +1,2 @@
+{"s6":["sel","g+s.slice(-6)"],"p4":["sel","g+p.slice(-4)"],"t3":["sel","g+t.slice(h,h+3)"],"s4l":["sel","g+s.slice(-4)+l"],"ts2":["sel","g+t[h]+s.slice(-2)"],
+"t2s2":["sel","g+t.slice(h,h+2)+s.slice(-2)"],"hs1":["sel","g+h+s.slice(-1)"],"pp2":["sel","g+p.length+s.slice(-2)"],"z3":["sel","g+z.slice(-3).map(x=>x.slice(h,h+2))"]}

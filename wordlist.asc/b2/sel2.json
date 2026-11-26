@@ -1,0 +1,4 @@
+{"s4":["sel","g+s.slice(-4)"],"sp":["sel","g+p"],"s1l":["sel","g+s.slice(-1)+l"],"t2":["sel","g+t.slice(h,h+2)"],"s3l":["sel","g+s.slice(-3)+l"],
+"pl":["sel","g+p+l"],"hs1":["sel","g+h+s.slice(-1)"],"t2s":["sel","g+t.slice(h,h+2)+s.slice(-1)"],"z2":["sel","g+z.slice(-2).map(x=>x.slice(h,h+2))"],
+"s5":["sel","g+s.slice(-5)"],"tl":["sel","g+t[h]+l"],"p3":["sel","g+p.slice(-3)"],"fam":["sel","g+z.slice(-3).slice(r-z.length||9).map(x=>x[h])"],
+"w1":["sel","g+w[1]+s.slice(-1)"],"k":["sel","g+k+s.slice(-1)"]}

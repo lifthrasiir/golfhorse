@@ -1,10 +1,20 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **85,683 bytes** (15 prefix + 84,597 data + 1,071 packed code). The payload is a comment holding raw 7-bit bytes (NUL/CR included, plus 9 U+00AF escapes); the packed code is a template literal with raw control chars. Upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder (= `build/v9o.tmpl.js`, 1,589 B of code; v8 plus the v9 changes below). `build/v8u.tmpl.js` is the same before variable renaming (readable names, identical trace).
-- `build/packentry.sh entry.tmpl.js entry.js` — full build (~1 min): `build.js` encodes the payload with the unpacked template, `pack.js` packs the code, `mkpacked.js` checks that the packed code expands to exactly the template's code and swaps it in. The model code that encodes is therefore byte-identical to what the packed decoder evals.
-- `build/build.js` — encoder alone: `node --max-old-space-size=4000 build/build.js tmpl.js out.js` (unpacked entry).
-- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js` (v8: ~1.09 GB peak RSS, 106.6 G instructions retired vs 82.1 G for v6, i.e. ~7 s here unloaded; v6 ran ~5.5 s and passed on the server; v5 took ~23 s and timed out).
+- `entry.js` — the submission, **82,538 bytes** (v10, 2026-11-26). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is.
+- `entry-slow.js` — the same model with the recursive hash `A`: 82,535 B, but 170.6 G instructions retired against 147.7 G for `entry.js`. The previous entry (v9, 85,683 B) ran 129.0 G instructions and passed on the server. v10 also peaks at ~2.4 GB RSS (v9: ~1.1 GB), because many more sparse mixer weight sets are created.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js` (`b2/slow.tmpl.js` for `entry-slow.js`). `b2/model.tmpl.js` is the same model before the semantics-preserving rewrites of `b2/golf.js`.
+- `b2/final.sh model.tmpl.js out.js` — full build (~5 min): `b2/golf.js` (micro-golf; `FAST=1` for the loop hash), `b2/build.js` (trace + base-144 range encoder + threshold search), `build/pack.js` (4M iterations), `build/mkpacked.js`, then `verifier.js`. `b2/packentry.sh` is the build without the rewrites.
+- `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
+- `build/` holds the v9 pipeline (7-bit coder), which no longer matches the template.
+
+## v10 (2026-11-26): 85,683 -> 82,538
+
+- **Base-144 payload** (ported from `../wordle`): −1,964 B (85,683 → 83,719). A char stands for a number in bijective base 144 (`c+17`, or `c%57344+297361` for a 3-byte char), and its digits are read lowest first: `d*=144,h=h||((y=a.charCodeAt(i++))>>11?y%57344+297361:y+17),f=f*144+--h%144,h=h/144|0`. That gives 7.17 bits per byte instead of 7. `*/` cannot be escaped any more, and a payload has 2–6 of them for any given model. `b2/build.js` therefore tries renormalization thresholds until one gives a clean payload. Besides `1e6`…`1e7`, `M/k` (k = 9…99, `M=2^27`) gives about 90 more choices for at most +1 B. The entry uses `d<M/20`.
+- **Hash check**: a 5-bit tag per slot (`Uint8Array`, the low bits that `>>>5` drops). A mismatch resets the counter (`n=.5`, `o=0`): −196 B data, ~+45 B packed. For comparison, a 2^28 table was −167 B and 2^29 was −237 B, so most of the collision loss is recovered without more memory.
+- **Per-weight-set adaptive mixer rate**: each weight set keeps its update count in `v[32]`, and its rate is `1/55e2 + 1/(25n+400)`, written `1/(v[32]=v[32]+25||425)`: −1,080 B data, together with the selectors below. Sparse weight sets used to learn far too slowly. This also made high-order selectors pay off (greedy, `b2/greedy.js`, `b2/g/*.log`): `g+s.slice(-4)` −227, `g+t.slice(h,h+2)+s.slice(-1)` −100, `g+s.slice(-5)` −80, `g+p.slice(-3)` −32. Retuned with `b2/tune.js` (`tune*.log`).
+- `A` as a loop again (+3 B, −13% instructions). Globals `Y`/`Z` renamed to `c`/`r` (both F-local names, free at the top level), plus the count trick above: −5 B packed.
+- Tried and dropped (`b2/var.log`): a 2-layer mixer (independent weight sets + final mixer, +2.3 KB), SSE on the mixer output (+150 to +400), bit-history indirect inputs (+200), counter caps 40/80/160 (+4 to +285), resetting only the count on a tag mismatch (NaN), 14 new contexts (the best was −17, not worth its code or time), 9 more selectors (best −15), and alphabet order (−1 per step).
+- Current cost split (bytes): E 9.3 K, M 21.5 K, L 51.5 K (before the adaptive rate).
 
 ## Packing (v8)
 

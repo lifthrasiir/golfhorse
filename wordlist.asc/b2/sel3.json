@@ -1,0 +1,1 @@
+{"s5":["sel","g+s.slice(-5)"],"t2s":["sel","g+t.slice(h,h+2)+s.slice(-1)"],"p3":["sel","g+p.slice(-3)"],"hs1":["sel","g+h+s.slice(-1)"],"s3l":["sel","g+s.slice(-3)+l"],"sp":["sel","g+p"],"k":["sel","g+k+s.slice(-1)"],"s1l":["sel","g+s.slice(-1)+l"],"z2":["sel","g+z.slice(-2).map(x=>x.slice(h,h+2))"]}
