@@ -7,7 +7,7 @@
 | Wordlist | Bytes | Place |
 |----------|------:|------:|
 | **[ten-hundred](http://golf.horse/ten-hundred/)** | 1,942 | 1st |
-| **[sigbovik](http://golf.horse/sigbovik/)** | 551 | 3rd |
+| **[sigbovik](http://golf.horse/sigbovik/)** | 550 | 3rd |
 | **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 85,683 | 1st |
 | **[pokemon](http://golf.horse/pokemon/)** | 2,753 | 1st |
 | **[wordle](http://golf.horse/wordle/)** | 10,301 | 3rd |

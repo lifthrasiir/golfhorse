@@ -103,6 +103,7 @@ static inline int32_t toint32(double x) {
 // ---- frame ---------------------------------------------------------------
 
 static int HASH = 0, DIGK = 12, FORM = 0, INITV = 1, FWD = 0, PERIOD = 65;
+static int RO = -1, HO = -1, TO = -1;  // read/hash/test offsets of i (override FORM)
 static double HK = 9.1;
 
 static inline double hashf(double e, double c, double i) {
@@ -126,6 +127,31 @@ static inline double hashf(double e, double c, double i) {
     case 16: return e = e / c + HK;     // e=e/X+K
     case 17: return e = i - c / e;      // e=i-X/e
     case 18: return e = c / e - i;      // e=X/e-i
+    case 30: return e = i + e / c;      // e=i+e/X
+    case 31: return e = i + c / e;      // e=i+X/e
+    case 32: return e = c - e / i;      // e=X-e/i
+    case 33: return e = c + e / i;      // e=X+e/i
+    case 34: return e = HK - e / c;     // e=K-e/X
+    case 36: return e = HK / e + c;     // e=K/e+X
+    case 37: return e = c / e + HK;     // e=X/e+K
+    case 38: return e = c / e - HK;     // e=X/e-K
+    case 39: return e = HK - c / e;     // e=K-X/e
+    case 40: return e = c - e / HK;     // e=X-e/K
+    case 44: return e = e / c - HK;     // e=e/X-K
+    case 45: return e = i / e - c;      // e=i/e-X
+    case 46: return e = c - i / e;      // e=X-i/e
+    case 47: return e = HK / e - c;     // e=K/e-X
+    case 48: return e = c - HK / e;     // e=X-K/e
+    case 49: return e -= c / e;         // e-=X/e
+    case 22: return e += i / c;         // e+=i/X
+    case 23: return e -= i / c;         // e-=i/X
+    case 24: return e *= i / c;         // e*=i/X
+    case 25: return e /= c / i;         // e/=X/i
+    case 26: return e /= i / c;         // e/=i/X
+    case 27: return e *= c / i;         // e*=X/i
+    case 28: return e += c / i;         // e+=X/i
+    case 29: return e -= c / i;         // e-=X/i
+    case 51: return e -= e / c;         // e-=e/X
   }
   return 0;
 }
@@ -161,11 +187,16 @@ static void build_schedule() {
   if (pos != 1) { fprintf(stderr, "init must be one digit\n"); exit(1); }
   while (prints < 13) {
     int n, test;
-    if (FORM == 0) { n = i; i = n + 1; test = i; }
-    else if (FORM == 1) { i = i + 1; n = i; test = n; }
-    else { n = i; test = n; i = n + 1; }
+    int ro = 0, ho = 0, to = 0;
+    if (FORM == 0) to = 1;
+    else if (FORM == 1) ro = ho = to = 1;
+    if (RO >= 0) ro = RO;
+    if (HO >= 0) ho = HO;
+    if (TO >= 0) to = TO;
+    n = i + ro; test = i + to;
     Act a;
-    a.i = n;
+    a.i = i + ho;
+    i++;
     if (test % PERIOD) { a.type = A_DIG; a.pos = pos++; if (pos > 64) { fprintf(stderr, "line too long\n"); exit(1); } }
     else { if (pos != 64) { fprintf(stderr, "bad line length %d\n", pos); exit(1); } a.type = A_PRINT; a.pos = 0; pos = 0; prints++; }
     its.push_back({n / 2, a});
@@ -211,6 +242,8 @@ struct St {
 };
 
 static int NTHREADS = 8;
+static int KEEPMIN = 0;
+static double MU = 0, OG = 2;
 static size_t BEAM = 1 << 18;
 
 static inline uint64_t mix64(uint64_t x) {
@@ -266,6 +299,12 @@ int main(int argc, char **argv) {
     else if (k == "--k") HK = atof(nx());
     else if (k == "--dig") DIGK = atoi(nx());
     else if (k == "--form") FORM = atoi(nx());
+    else if (k == "--keepmin") KEEPMIN = 1;
+    else if (k == "--mu") MU = atof(nx());
+    else if (k == "--og") OG = atof(nx());
+    else if (k == "--r") RO = atoi(nx());
+    else if (k == "--h") HO = atoi(nx());
+    else if (k == "--t") TO = atoi(nx());
     else if (k == "--init") INITV = atoi(nx());
     else if (k == "--fwd") FWD = 1;
     else if (k == "--beam") BEAM = (size_t)atof(nx());
@@ -327,8 +366,9 @@ int main(int argc, char **argv) {
       int ndig = 0, npos0 = 0;
       for (auto &a : s.acts) if (a.type == A_DIG) { ndig++; if (a.pos == 0) npos0++; }
       double pest = std::pow(1.0 / 16, ndig - npos0) * std::pow(0.4, npos0);
-      for (int L = minc; L <= maxc + maxlen && next.size() < BEAM; L++) {
-        size_t need = BEAM - next.size();
+      const size_t CAP = MU > 0 ? (size_t)(BEAM * OG) : BEAM;
+      for (int L = minc; L <= maxc + maxlen && next.size() < CAP; L++) {
+        size_t need = CAP - next.size();
         struct Src { const std::vector<uint32_t> *ps; int cls; };
         std::vector<Src> srcs;
         double est = 0;
@@ -399,11 +439,21 @@ int main(int argc, char **argv) {
           hi = std::min(1.0, hi * 2);
         }
         if (lev.size() > need) {
-          for (size_t j = 0; j < need; j++) std::swap(lev[j], lev[j + rng() % (lev.size() - j)]);
+          if (KEEPMIN) {  // keep the smallest |e| (slows a growing state at no byte cost)
+            std::nth_element(lev.begin(), lev.begin() + need, lev.end(),
+                             [](const St &a, const St &b) { return std::fabs(a.e) < std::fabs(b.e); });
+          } else
+            for (size_t j = 0; j < need; j++) std::swap(lev[j], lev[j + rng() % (lev.size() - j)]);
           lev.resize(need);
         }
         next.insert(next.end(), lev.begin(), lev.end());
       }
+    }
+    if (MU > 0 && next.size() > BEAM) {  // Lagrangian selection: cost + MU * ln|e|
+      std::nth_element(next.begin(), next.begin() + BEAM, next.end(), [](const St &a, const St &b) {
+        return a.cost + MU * std::log(std::fabs(a.e)) < b.cost + MU * std::log(std::fabs(b.e));
+      });
+      next.resize(BEAM);
     }
     if (next.empty()) { fprintf(stderr, "dead end at step %d\n", t); return 1; }
     auto &h = hist[t];

@@ -1,0 +1,103 @@
+467 1048576 | --keepmin --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1 | out/m1_1.bin
+468 1048576 | --keepmin --hash 0 --k 0 --dig 11 --r 0 --h 0 --t 1 --init 1 | out/m1_2.bin
+469 1048576 | --keepmin --hash 0 --k 0 --dig 12 --r 0 --h 0 --t 1 --init 1 | out/m1_3.bin
+467 1048576 | --keepmin --hash 0 --k 0 --dig 11 --r 0 --h 0 --t 0 --init 2 --fwd | out/m1_4.bin
+467 1048576 | --keepmin --hash 0 --k 0 --dig 12 --r 1 --h 1 --t 1 --init 1 | out/m1_5.bin
+467 1048576 | --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1 | out/m1_6.bin
+467 4194304 | --keepmin --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1 | out/m4_1.bin
+468 1048576 | --mu 0.3 --hash 0 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/n9_1.bin
+469 1048576 | --mu 0.3 --hash 0 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/n9_2.bin
+469 1048576 | --mu 0.3 --hash 0 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/n9_3.bin
+469 1048576 | --hash 2 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1 | out/l1_1.bin
+468 1048576 | --hash 13 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l1_2.bin
+470 1048576 | --hash 16 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l1_3.bin
+470 1048576 | --hash 16 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l1_4.bin
+470 1048576 | --hash 30 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l1_5.bin
+468 1048576 | --hash 34 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l1_6.bin
+470 1048576 | --hash 16 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l1_7.bin
+471 262144 | --hash 0 --k 0 --dig 13 --r 1 --h 1 --t 1 --init 1 | out/l2_1.bin
+475 262144 | --hash 2 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_2.bin
+471 262144 | --hash 2 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l2_3.bin
+473 262144 | --hash 2 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1 | out/l2_4.bin
+474 262144 | --hash 13 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1 | out/l2_5.bin
+472 262144 | --hash 13 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l2_6.bin
+474 262144 | --hash 13 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1 | out/l2_7.bin
+474 262144 | --hash 14 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l2_8.bin
+474 262144 | --hash 16 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l2_9.bin
+473 262144 | --hash 16 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_10.bin
+474 262144 | --hash 16 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_11.bin
+474 262144 | --hash 16 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l2_12.bin
+474 262144 | --hash 16 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_13.bin
+473 262144 | --hash 16 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l2_14.bin
+473 262144 | --hash 34 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l2_15.bin
+473 262144 | --hash 34 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_16.bin
+473 262144 | --hash 34 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l2_17.bin
+474 262144 | --hash 34 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l2_18.bin
+471 262144 | --hash 34 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l2_19.bin
+474 262144 | --hash 34 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_20.bin
+473 262144 | --hash 44 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l2_21.bin
+474 262144 | --hash 44 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l2_22.bin
+472 262144 | --hash 44 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_23.bin
+474 262144 | --hash 44 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l2_24.bin
+474 262144 | --hash 44 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_25.bin
+474 262144 | --hash 44 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l2_26.bin
+474 262144 | --hash 44 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l2_27.bin
+472 262144 | --hash 44 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l2_28.bin
+470 1048576 | --keepmin --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 0 --init 2 --fwd | out/h0_1.bin
+469 1048576 | --keepmin --hash 0 --k 0 --dig 10 --r 1 --h 1 --t 1 --init 1 | out/h0_2.bin
+468 1048576 | --keepmin --hash 0 --k 0 --dig 11 --r 1 --h 1 --t 1 --init 1 | out/h0_3.bin
+468 1048576 | --keepmin --hash 0 --k 0 --dig 12 --r 0 --h 0 --t 0 --init 2 --fwd | out/h0_4.bin
+470 1048576 | --keepmin --hash 0 --k 0 --dig 13 --r 0 --h 0 --t 1 --init 1 | out/h0_5.bin
+469 1048576 | --keepmin --hash 0 --k 0 --dig 13 --r 0 --h 0 --t 0 --init 2 --fwd | out/h0_6.bin
+471 1048576 | --keepmin --hash 0 --k 0 --dig 13 --r 1 --h 1 --t 1 --init 1 | out/h0_7.bin
+467 1048576 | --seed 2 --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1 | out/h0_8.bin
+467 1048576 | --seed 3 --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1 | out/h0_9.bin
+468 4194304 | --mu 0.3 --hash 0 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/n9m4_1.bin
+469 4194304 | --mu 0.2 --hash 0 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/n9m4_2.bin
+470 262144 | --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_1.bin
+474 262144 | --hash 2 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_2.bin
+476 262144 | --hash 14 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1 | out/l3_3.bin
+475 262144 | --hash 14 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_4.bin
+472 262144 | --hash 14 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l3_5.bin
+475 262144 | --hash 16 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_6.bin
+474 262144 | --hash 16 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_7.bin
+475 262144 | --hash 16 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_8.bin
+473 262144 | --hash 16 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l3_9.bin
+475 262144 | --hash 16 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_10.bin
+473 262144 | --hash 16 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_11.bin
+474 262144 | --hash 16 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_12.bin
+475 262144 | --hash 16 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_13.bin
+475 262144 | --hash 16 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1 | out/l3_14.bin
+475 262144 | --hash 16 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1 | out/l3_15.bin
+474 262144 | --hash 16 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_16.bin
+472 262144 | --hash 16 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_17.bin
+476 262144 | --hash 30 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_18.bin
+475 262144 | --hash 30 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_19.bin
+474 262144 | --hash 34 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_20.bin
+477 262144 | --hash 34 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_21.bin
+476 262144 | --hash 34 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1 | out/l3_22.bin
+475 262144 | --hash 34 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_23.bin
+474 262144 | --hash 34 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_24.bin
+475 262144 | --hash 34 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_25.bin
+474 262144 | --hash 34 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l3_26.bin
+474 262144 | --hash 34 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_27.bin
+475 262144 | --hash 34 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_28.bin
+475 262144 | --hash 34 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_29.bin
+473 262144 | --hash 34 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_30.bin
+475 262144 | --hash 34 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_31.bin
+476 262144 | --hash 34 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_32.bin
+474 262144 | --hash 34 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1 | out/l3_33.bin
+474 262144 | --hash 34 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1 | out/l3_34.bin
+474 262144 | --hash 34 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_35.bin
+476 262144 | --hash 34 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_36.bin
+476 262144 | --hash 44 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_37.bin
+474 262144 | --hash 44 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l3_38.bin
+476 262144 | --hash 44 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l3_39.bin
+475 262144 | --hash 44 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_40.bin
+475 262144 | --hash 44 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_41.bin
+474 262144 | --hash 44 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1 | out/l3_42.bin
+475 262144 | --hash 44 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1 | out/l3_43.bin
+475 262144 | --hash 44 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd | out/l3_44.bin
+476 262144 | --hash 44 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1 | out/l3_45.bin
+476 262144 | --hash 44 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_46.bin
+475 262144 | --hash 44 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1 | out/l3_47.bin

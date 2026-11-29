@@ -1,0 +1,1301 @@
+9999 82 10081 | --hash 0 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 0 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 0 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 0 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 0 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 0 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 0 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 0 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 0 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 0 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 0 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 0 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+499 82 581 | --hash 0 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+482 82 564 | --hash 0 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+509 82 591 | --hash 0 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+476 83 559 | --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 0 --init 2 --fwd
+471 83 554 | --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1
+493 83 576 | --hash 0 --k 0 --dig 10 --r 1 --h 1 --t 1 --init 1
+469 83 552 | --hash 0 --k 0 --dig 11 --r 0 --h 0 --t 0 --init 2 --fwd
+470 83 553 | --hash 0 --k 0 --dig 11 --r 0 --h 0 --t 1 --init 1
+470 83 553 | --hash 0 --k 0 --dig 11 --r 1 --h 1 --t 1 --init 1
+470 83 553 | --hash 0 --k 0 --dig 12 --r 0 --h 0 --t 0 --init 2 --fwd
+470 83 553 | --hash 0 --k 0 --dig 12 --r 0 --h 0 --t 1 --init 1
+470 83 553 | --hash 0 --k 0 --dig 12 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 0 --k 0 --dig 13 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 0 --k 0 --dig 13 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 0 --k 0 --dig 13 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 1 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 1 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 1 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 1 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 1 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 1 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 10 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 1 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 10 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 11 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 1 --k 0 --dig 11 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 11 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 12 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 1 --k 0 --dig 12 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 12 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 13 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 1 --k 0 --dig 13 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 1 --k 0 --dig 13 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 2 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 2 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 2 --k 0 --dig 5 --r 0 --h 1 --t 1 --init 1
+533 83 616 | --hash 2 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+485 83 568 | --hash 2 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+488 83 571 | --hash 2 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+488 83 571 | --hash 2 --k 0 --dig 6 --r 0 --h 1 --t 1 --init 1
+486 83 569 | --hash 2 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 2 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+479 83 562 | --hash 2 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+477 83 560 | --hash 2 --k 0 --dig 7 --r 0 --h 1 --t 1 --init 1
+477 83 560 | --hash 2 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 2 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 2 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 2 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1
+475 83 558 | --hash 2 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 2 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+470 83 553 | --hash 2 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+470 83 553 | --hash 2 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+472 83 555 | --hash 2 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 3 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 5 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 3 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 6 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 3 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 7 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 3 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 3 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 3 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 6 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 6 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 13 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 13 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 13 --k 0 --dig 5 --r 1 --h 0 --t 1 --init 1
+489 83 572 | --hash 13 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+486 83 569 | --hash 13 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+487 83 570 | --hash 13 --k 0 --dig 6 --r 1 --h 0 --t 1 --init 1
+477 83 560 | --hash 13 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+478 83 561 | --hash 13 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+481 83 564 | --hash 13 --k 0 --dig 7 --r 1 --h 0 --t 1 --init 1
+473 83 556 | --hash 13 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 13 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 13 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1
+471 83 554 | --hash 13 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 13 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 13 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 14 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 14 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 14 --k 0 --dig 5 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 14 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 14 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 14 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 14 --k 0 --dig 6 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 14 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+485 83 568 | --hash 14 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+488 83 571 | --hash 14 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+487 83 570 | --hash 14 --k 0 --dig 7 --r 0 --h 1 --t 1 --init 1
+487 83 570 | --hash 14 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 14 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+479 83 562 | --hash 14 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 14 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1
+477 83 560 | --hash 14 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+476 83 559 | --hash 14 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 14 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+473 83 556 | --hash 14 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+474 83 557 | --hash 14 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 15 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 5 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 15 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 6 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 15 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 7 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 15 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 15 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 15 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 16 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 16 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 16 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+493 83 576 | --hash 16 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+491 83 574 | --hash 16 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+496 83 579 | --hash 16 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+482 83 565 | --hash 16 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+479 83 562 | --hash 16 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+480 83 563 | --hash 16 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+476 83 559 | --hash 16 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 16 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 16 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 16 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 16 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 16 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+537 83 620 | --hash 16 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+533 83 616 | --hash 16 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 16 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+489 83 572 | --hash 16 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+490 83 573 | --hash 16 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+492 83 575 | --hash 16 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+481 83 564 | --hash 16 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+480 83 563 | --hash 16 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+480 83 563 | --hash 16 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 16 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 16 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 16 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 16 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+472 83 555 | --hash 16 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 83 555 | --hash 16 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+519 83 602 | --hash 16 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+529 83 612 | --hash 16 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+521 83 604 | --hash 16 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+489 83 572 | --hash 16 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+489 83 572 | --hash 16 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+488 83 571 | --hash 16 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+482 83 565 | --hash 16 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+477 83 560 | --hash 16 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+477 83 560 | --hash 16 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+475 83 558 | --hash 16 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 16 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 16 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+473 83 556 | --hash 16 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+472 83 555 | --hash 16 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+473 83 556 | --hash 16 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+522 83 605 | --hash 16 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+511 83 594 | --hash 16 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+511 83 594 | --hash 16 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+484 83 567 | --hash 16 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+485 83 568 | --hash 16 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+485 83 568 | --hash 16 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+479 83 562 | --hash 16 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+477 83 560 | --hash 16 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+477 83 560 | --hash 16 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 16 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 16 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 16 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+473 83 556 | --hash 16 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+472 83 555 | --hash 16 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 83 554 | --hash 16 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+512 83 595 | --hash 16 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+507 83 590 | --hash 16 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 16 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+487 83 570 | --hash 16 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+484 83 567 | --hash 16 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+486 83 569 | --hash 16 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 16 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+477 83 560 | --hash 16 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+477 83 560 | --hash 16 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 16 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+472 83 555 | --hash 16 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+471 83 554 | --hash 16 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 16 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 83 554 | --hash 16 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 83 555 | --hash 16 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+513 83 596 | --hash 16 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+503 83 586 | --hash 16 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+506 83 589 | --hash 16 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+484 83 567 | --hash 16 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+482 83 565 | --hash 16 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+486 83 569 | --hash 16 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+479 83 562 | --hash 16 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 16 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 16 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+475 83 558 | --hash 16 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 16 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 16 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+473 83 556 | --hash 16 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 83 554 | --hash 16 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+473 83 556 | --hash 16 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 17 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 5 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 17 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 6 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 17 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 7 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 17 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 17 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 17 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 18 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 5 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 18 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 6 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 18 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 7 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 18 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 18 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 18 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 30 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 30 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 30 --k 0 --dig 5 --r 1 --h 0 --t 1 --init 1
+485 83 568 | --hash 30 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+487 83 570 | --hash 30 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+488 83 571 | --hash 30 --k 0 --dig 6 --r 1 --h 0 --t 1 --init 1
+476 83 559 | --hash 30 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+480 83 563 | --hash 30 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+478 83 561 | --hash 30 --k 0 --dig 7 --r 1 --h 0 --t 1 --init 1
+475 83 558 | --hash 30 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+472 83 555 | --hash 30 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+473 83 556 | --hash 30 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1
+471 83 554 | --hash 30 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 83 554 | --hash 30 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 83 555 | --hash 30 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 31 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 5 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 31 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 6 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 31 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 7 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 31 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 31 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 31 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 32 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 5 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 32 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 6 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 32 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 7 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 32 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 32 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 32 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 33 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 5 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 33 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 6 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 33 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 7 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 33 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 33 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 33 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 34 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+491 83 574 | --hash 34 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+491 83 574 | --hash 34 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+491 83 574 | --hash 34 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+478 83 561 | --hash 34 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+478 83 561 | --hash 34 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+480 83 563 | --hash 34 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+475 83 558 | --hash 34 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+476 83 559 | --hash 34 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+477 83 560 | --hash 34 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 34 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 34 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 34 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 34 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+487 83 570 | --hash 34 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+488 83 571 | --hash 34 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 34 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+476 83 559 | --hash 34 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+480 83 563 | --hash 34 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+476 83 559 | --hash 34 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 34 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 34 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 34 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 34 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 34 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+516 83 599 | --hash 34 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+515 83 598 | --hash 34 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+515 83 598 | --hash 34 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+484 83 567 | --hash 34 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+484 83 567 | --hash 34 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+484 83 567 | --hash 34 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 34 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+480 83 563 | --hash 34 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+480 83 563 | --hash 34 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 34 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 34 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 34 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+471 83 554 | --hash 34 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+472 83 555 | --hash 34 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 83 555 | --hash 34 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+516 83 599 | --hash 34 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+483 83 566 | --hash 34 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+485 83 568 | --hash 34 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+479 83 562 | --hash 34 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+479 83 562 | --hash 34 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+479 83 562 | --hash 34 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+473 83 556 | --hash 34 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 34 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 34 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 34 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 83 554 | --hash 34 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+473 83 556 | --hash 34 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+511 83 594 | --hash 34 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+505 83 588 | --hash 34 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 34 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+485 83 568 | --hash 34 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+486 83 569 | --hash 34 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+488 83 571 | --hash 34 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+475 83 558 | --hash 34 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+480 83 563 | --hash 34 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+479 83 562 | --hash 34 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+475 83 558 | --hash 34 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+476 83 559 | --hash 34 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 34 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+472 83 555 | --hash 34 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 34 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+473 83 556 | --hash 34 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+509 83 592 | --hash 34 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+507 83 590 | --hash 34 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+509 83 592 | --hash 34 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+483 83 566 | --hash 34 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+487 83 570 | --hash 34 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+488 83 571 | --hash 34 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 34 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 34 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 34 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 34 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 34 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 34 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+471 83 554 | --hash 34 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 83 554 | --hash 34 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+473 83 556 | --hash 34 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 36 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 36 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 37 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 37 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 38 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 38 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 39 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 39 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 40 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 40 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 44 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 44 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+496 83 579 | --hash 44 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+490 83 573 | --hash 44 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+494 83 577 | --hash 44 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+482 83 565 | --hash 44 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+479 83 562 | --hash 44 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+478 83 561 | --hash 44 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+476 83 559 | --hash 44 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 44 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 44 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 44 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+538 83 621 | --hash 44 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+533 83 616 | --hash 44 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+535 83 618 | --hash 44 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+489 83 572 | --hash 44 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+491 83 574 | --hash 44 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+493 83 576 | --hash 44 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+481 83 564 | --hash 44 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+480 83 563 | --hash 44 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+480 83 563 | --hash 44 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+476 83 559 | --hash 44 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 44 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 44 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 44 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+521 83 604 | --hash 44 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+526 83 609 | --hash 44 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+522 83 605 | --hash 44 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+491 83 574 | --hash 44 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+488 83 571 | --hash 44 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+488 83 571 | --hash 44 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+480 83 563 | --hash 44 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 44 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+477 83 560 | --hash 44 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 44 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+475 83 558 | --hash 44 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+475 83 558 | --hash 44 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 44 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+516 83 599 | --hash 44 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+511 83 594 | --hash 44 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+513 83 596 | --hash 44 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+485 83 568 | --hash 44 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+485 83 568 | --hash 44 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+485 83 568 | --hash 44 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+478 83 561 | --hash 44 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+478 83 561 | --hash 44 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+478 83 561 | --hash 44 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+476 83 559 | --hash 44 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 44 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 44 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 44 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+516 83 599 | --hash 44 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+505 83 588 | --hash 44 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+505 83 588 | --hash 44 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+487 83 570 | --hash 44 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+488 83 571 | --hash 44 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+488 83 571 | --hash 44 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+477 83 560 | --hash 44 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+476 83 559 | --hash 44 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 44 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 44 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+472 83 555 | --hash 44 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 83 555 | --hash 44 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 44 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 44 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+508 83 591 | --hash 44 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+504 83 587 | --hash 44 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+506 83 589 | --hash 44 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+484 83 567 | --hash 44 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+485 83 568 | --hash 44 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+485 83 568 | --hash 44 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+478 83 561 | --hash 44 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+474 83 557 | --hash 44 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+476 83 559 | --hash 44 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+474 83 557 | --hash 44 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+473 83 556 | --hash 44 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+474 83 557 | --hash 44 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 45 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 5 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 45 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 6 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 45 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 7 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 45 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 45 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 45 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 46 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 5 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 46 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 6 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 46 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 7 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 46 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 8 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 46 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 46 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 47 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 47 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 2 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 2 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 2 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 2 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 2 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 3 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 3 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 3 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 3 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 5 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 5 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 5 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 5 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 6 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 6 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 6 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 7 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 7 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 7 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 9 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 9 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 9 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 9 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 48 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 48 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 5 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 49 --k 0 --dig 5 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 5 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 6 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 49 --k 0 --dig 6 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 6 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 7 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 49 --k 0 --dig 7 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 7 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 49 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 8 --r 1 --h 1 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 82 10081 | --hash 49 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+9999 82 10081 | --hash 49 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 10 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 49 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 10 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 11 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 49 --k 0 --dig 11 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 11 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 12 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 49 --k 0 --dig 12 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 12 --r 1 --h 1 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 13 --r 0 --h 0 --t 0 --init 2 --fwd
+9999 83 10082 | --hash 49 --k 0 --dig 13 --r 0 --h 0 --t 1 --init 1
+9999 83 10082 | --hash 49 --k 0 --dig 13 --r 1 --h 1 --t 1 --init 1

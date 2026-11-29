@@ -1,0 +1,68 @@
+468 | --hash 0 --k 0 --dig 11 --r 0 --h 0 --t 0 --init 2 --fwd
+469 | --hash 0 --k 0 --dig 11 --r 0 --h 0 --t 1 --init 1
+470 | --hash 0 --k 0 --dig 11 --r 1 --h 1 --t 1 --init 1
+469 | --hash 0 --k 0 --dig 12 --r 0 --h 0 --t 0 --init 2 --fwd
+468 | --hash 0 --k 0 --dig 12 --r 0 --h 0 --t 1 --init 1
+468 | --hash 0 --k 0 --dig 12 --r 1 --h 1 --t 1 --init 1
+470 | --hash 2 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+469 | --hash 2 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+467 | --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1
+468 | --hash 13 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+470 | --hash 16 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+471 | --hash 16 --k 7 --dig 8 --r 1 --h 1 --t 1 --init 1
+470 | --hash 16 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 | --hash 16 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 | --hash 30 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+470 | --hash 30 --k 0 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 | --hash 34 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+469 | --hash 34 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 | --hash 34 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 34 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 | --hash 0 --k 0 --dig 13 --r 0 --h 0 --t 0 --init 2 --fwd
+472 | --hash 16 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+470 | --hash 16 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 | --hash 16 --k 3 --dig 9 --r 1 --h 1 --t 1 --init 1
+472 | --hash 16 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 | --hash 16 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 | --hash 16 --k 7 --dig 8 --r 0 --h 0 --t 1 --init 1
+471 | --hash 16 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 16 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+471 | --hash 2 --k 0 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+472 | --hash 2 --k 0 --dig 9 --r 1 --h 1 --t 1 --init 1
+471 | --hash 30 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+472 | --hash 30 --k 0 --dig 9 --r 1 --h 0 --t 1 --init 1
+471 | --hash 34 --k 2 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 34 --k 3 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 34 --k 5 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 | --hash 34 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+471 | --hash 34 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 34 --k 7 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 44 --k 7 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 | --hash 44 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+470 | --hash 0 --k 0 --dig 13 --r 0 --h 0 --t 1 --init 1
+474 | --hash 13 --k 0 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+473 | --hash 13 --k 0 --dig 8 --r 0 --h 0 --t 1 --init 1
+473 | --hash 14 --k 0 --dig 9 --r 0 --h 1 --t 1 --init 1
+473 | --hash 16 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+471 | --hash 16 --k 5 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+472 | --hash 16 --k 5 --dig 9 --r 1 --h 1 --t 1 --init 1
+472 | --hash 16 --k 6 --dig 8 --r 0 --h 0 --t 1 --init 1
+472 | --hash 16 --k 6 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 16 --k 9 --dig 9 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 16 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+472 | --hash 30 --k 0 --dig 8 --r 1 --h 0 --t 1 --init 1
+473 | --hash 34 --k 2 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 | --hash 34 --k 3 --dig 9 --r 0 --h 0 --t 1 --init 1
+473 | --hash 34 --k 6 --dig 8 --r 0 --h 0 --t 0 --init 2 --fwd
+471 | --hash 34 --k 6 --dig 9 --r 1 --h 1 --t 1 --init 1
+472 | --hash 34 --k 7 --dig 9 --r 1 --h 1 --t 1 --init 1
+472 | --hash 34 --k 9 --dig 9 --r 1 --h 1 --t 1 --init 1
+472 | --hash 44 --k 6 --dig 9 --r 0 --h 0 --t 1 --init 1
+472 | --hash 44 --k 9 --dig 9 --r 0 --h 0 --t 1 --init 1
+dead end at step 318 | --hash 51 --k 0 --dig 10 --r 0 --h 0 --t 0 --init 2 --fwd
+dead end at step 303 | --hash 51 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1
+dead end at step 354 | --hash 51 --k 0 --dig 10 --r 1 --h 1 --t 1 --init 1
+dead end at step 342 | --hash 51 --k 0 --dig 11 --r 0 --h 0 --t 0 --init 2 --fwd
+467 km256 | --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 1 --init 1
+469 km256 | --hash 0 --k 0 --dig 10 --r 0 --h 0 --t 0 --init 2 --fwd
+469 km256 | --hash 0 --k 0 --dig 10 --r 1 --h 1 --t 1 --init 1
