@@ -1,11 +1,20 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **81,772 bytes** (v11, 2026-11-29; 80,467 B payload + 1,294 B packed code). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes ~20 s here and peaks at **~3.4 GB RSS** (v10: ~2.4 GB), mostly the 2^28-slot tables (1 GB `Float32Array` + three 256 MB byte arrays). v11 has not been run on the server yet.
+- `entry.js` — the submission, **81,765 bytes** (v11b, 2026-11-29; 80,467 B payload + 1,287 B packed code). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes ~20 s here and peaks at **~3.4 GB RSS** (v10: ~2.4 GB), mostly the 2^28-slot tables (1 GB `Float32Array` + three 256 MB byte arrays). v11 has not been run on the server yet.
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
 - `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold. v11 was written directly in the golfed form (`b2/cand/*.tmpl.js`), so `b2/model.tmpl.js`, `b2/golf.js` and `b2/final.sh` only apply to v10.
 - `b2/packentry.sh tmpl.js out.js 4 3` (with `THS=...`, see `b2/final.sh`) — full build: `b2/build.js` (trace + base-144 range encoder + threshold search), `build/pack.js` (4M iterations), `build/mkpacked.js`; then run `verifier.js`.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), which no longer matches the template.
+
+## v11b (2026-11-29): 81,772 -> 81,765
+
+Code only; the decision sequence and the data are unchanged (`b2/lp/`).
+
+- The child call and its bookkeeping moved into the update of the `M` loop: `for(r=…;M;F(s+b[c],w),l=c,u=0,k++)for(c=l;++c<25&&!q('L'+b[c]););`. The inner scan starts at `c=l` with a pre-increment: −6 packed (1,288).
+- `[...'1234567'].map(j=>s.slice(-j))` written out as `s.slice(-1),…,s.slice(-7)`: −1 packed (1,287), within the packer's seed noise (seeds 1/2/3/5: 1,287/1,289/1,287/1,288 against 1,289/1,288/1,288/1,289).
+- Not better: `s.slice(y=-1),s.slice(--y)×6` (the global `y` is dead in `F`), 1,288–1,289; a local `y=0` reset with `u=y=0` and `s.slice(--y)×7`, 1,289–1,290.
+- The ten-hundred/pokemon "word end as symbol 0" walker does not carry over directly: here the first `M` is asked at word nodes and at the root, and the last letter is implied.
 
 ## v11 (2026-11-29): 82,538 -> 81,772
 
