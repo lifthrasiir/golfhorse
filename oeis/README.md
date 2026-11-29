@@ -1,7 +1,7 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,690 bytes** (560 decoder, RegPacked, + 11 wrapper + 3,119 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (= `b3/a6.tmpl.js`).
+- `entry.js` — the submission, **3,536 bytes** (560 decoder, RegPacked, + 11 wrapper + 2,965 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (= `b3/a7.tmpl.js`).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - `build/build3.js` — encoder + packer for the current (base-141) templates: `node build/build3.js entry.tmpl.js src/prog.js entry.js` (~1 s). `build/lib3.js` is its trace mode. `build/build2.js` is the older 7-bit pipeline (templates up to 4,038 B).
 - `build/build2.js` — encoder + packer: `node build/build2.js entry.tmpl.js src/prog.js entry.js`. It runs `build/build.js` (the encoder, unpacked output) and then RegPacks everything after the `g=_=>/*DATA*/0;` prefix with `build/pack.js`.
@@ -18,7 +18,7 @@ The independent sequence lines are sorted by their body text, so that similar co
 
 ## Model
 
-The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1/9)/(n1+1/9)) (counts in units of 9, truncated). Both counts decay by 0.9 on each update. Product-form logistic mixing combines them: p = 1/(1+Π r^w). The learning rate is 1/99, and the weights start at .12.
+The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `7-~(n*.8)` (about 8+0.8n) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w). The learning rate is 1/95, and the weights start at .13.
 
 The contexts are computed once per char:
 
@@ -44,6 +44,17 @@ A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is 
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-11-29 round (3,690 → 3,536)
+
+- Formula golf in two halves by subagents. Helpers and block: −50.6 payload. The helper order was found by greedy move search (`b3/hs.js`, −13.6). Other changes: A000161 as `n?h(n)+1>>1:1` (−10.7), Carmichael as an lcm over all prime-power divisors (−7.4), and many small rewrites. The standalone lines: −96.4 then −4.0. Most of it came from renaming locals to the letters used elsewhere (automated per-line sweeps), line moves, and Kendall–Mann, Landau, A005036 (`u` returns `0n` for non-integer n), A002572 and Bernoulli (as an array) rewrites.
+- Re-tuned model constants for the new program (`.13`, `/95`, `7-~(n*.8)`, `*.92`): −3.
+- A rename sweep over the helpers and block under the new constants (`b3/rsweep.js prog tmpl out lo hi`): −4.2.
+- The program must not start with `z` (or another char that starts with several 1 bits). Otherwise the leading base-141 digit is < 13, which no char can encode first, and `build3.js` reports `no encoding`. That is why `R=` stays first, at a cost of about 1 B.
+- Measured and dropped:
+  - Data digits cost 3.43 bits against log2 10 = 3.32, so better digit coding is worth only ≈15 B. Number lengths cost ≈85 B, but a length-extrapolation context (two previous lengths) saves only 13 B of payload for 57 B of code.
+  - Slow or non-decaying counters, SSE/APM (both keyed by o and by o+d), mixer weights selected by how many contexts have been seen, `g[d+o]` weight sets, separate learning rates for the two weight sets, and context length/depth variants: all ≥ 0 net.
+  - Lucas–Lehmer for the small Mersenne exponents (+15), and A003094 by inverse Euler transform of the A005470 data (+2).
 
 ## 2026-11-26 round (4,038 → 3,690)
 
