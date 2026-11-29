@@ -4,7 +4,7 @@
 //   last digit d>=16: 1-byte char d-16;  d<=12, or d=13 after a digit <48: 2-byte char;  otherwise 3-byte char.
 // The tail `*/00` of `g+0` doubles as the last digits.
 const fs = require('fs'); const { trace } = require('./lib.js');
-const { tmpl, bits, Q, T: T0, B, R0, ideal, code } = trace(fs.readFileSync(process.argv[2], 'utf8'));
+const { tmpl, bits, Q, div, T: T0, B, R0, ideal, code } = trace(fs.readFileSync(process.argv[2], 'utf8'));
 const val = c => c >> 11 ? c % 57344 + 297361 : c + 17;   // the decoder's char -> bijective base-144 number
 const digits = c => { const o = []; for (let h = val(c); h; h = h / 144 | 0) o.push(--h % 144); return o; };
 const TAIL = [...'*/00'].flatMap(c => digits(c.charCodeAt()));
@@ -14,7 +14,7 @@ function encode(T, R00) {
   let R = R00, L = 0n, D = 0;
   for (let j = 0; j < Q.length; j++) {
     while (R < T) { R *= B; L *= BB; D++; }
-    const y = R * Q[j] | 0;
+    const y = (div ? R / Q[j] : R * Q[j]) | 0;
     if (y < 1 || y >= R) return null;
     if (bits[j]) R = y; else { L += BigInt(y); R -= y; }
   }
@@ -52,7 +52,7 @@ fs.writeFileSync(process.argv[3], prog);
   let i = 5, R = r0, X = 0, h = 0;
   for (let j = 0; j < Q.length; j++) {
     while (R < th) { R *= B; h = h || val(S.charCodeAt(i++)); X = X * B + --h % B; h = h / B | 0; }
-    const y = R * Q[j] | 0, b = X < y;
+    const y = (div ? R / Q[j] : R * Q[j]) | 0, b = X < y;
     if (b != bits[j]) throw 'selfcheck failed at ' + j;
     R = b ? y : (X -= y, R - y);
   }

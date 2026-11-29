@@ -3,23 +3,25 @@
 // `R<T&&(R*=144,h=h||(...charCodeAt(i++)...),X=X*144+--h%144,h=h/144|0),` and decides with
 // `R=(b=X<(y=R*p|0))?y:(X-=y,R-y)`.
 const { bits: mk, W } = require('../exp/bits.js');
-const DEC = /R=\(b=X<\(y=R\*p\|0\)\)\?y:\(X-=y,R-y\)/;
+// The decision is either `y=R*p|0` (p = P(1)) or `y=R/++t|0` (P(1) = 1/t after the increment); Q holds p or the divisor.
+const DEC = /R=\(b=X<\(y=R\*p\|0\)\)\?y:\(X-=y,R-y\)/, DECD = /R=\(b=X<\(y=R\/\+\+t\|0\)\)\?y:\(X-=y,R-y\)/;
 const RN = /R<(\d+e\d+|\d+)&&\(R\*=144,h=h\|\|\(\(y=\(g\+0\)(?:\.charCodeAt|\[C\])\(i\+\+\)\)>>11\?y%57344\+297361:y\+17\),X=X\*144\+--h%144,h=h\/144\|0\),/;
 function trace(tmpl) {
   tmpl = tmpl.replace(/\n$/, '');
   const Y = tmpl.match(/Y="([a-z]{26})"/)[1];
   const bits = mk(Y);
   const rn = tmpl.match(RN);
-  if (!DEC.test(tmpl) || !rn) throw 'pattern not found';
+  const div = DECD.test(tmpl);
+  if (!(div || DEC.test(tmpl)) || !rn) throw 'pattern not found';
   const T = +rn[1], B = 144;
   if (T * B >= 2 ** 31) throw 'bad radix constants';
-  const traced = tmpl.replace(DEC, '(b=!!__T[__I++],__Q.push(p))').replace(RN, '');
+  const traced = div ? tmpl.replace(DECD, '(b=!!__T[__I++],__Q.push(++t))') : tmpl.replace(DEC, '(b=!!__T[__I++],__Q.push(p))').replace(RN, '');
   const out = [], Q = [];
   new Function('__T', '__Q', 'console', 'var __I=0;' + traced)(bits, Q, { log: s => out.push(s) });
   if (out.length !== W.length || new Set(out).size !== W.length || !out.every(w => W.includes(w)) || Q.length !== bits.length)
     throw 'trace output mismatch ' + out.length + ' ' + Q.length + '/' + bits.length;
-  let ideal = 0; Q.forEach((p, j) => ideal -= Math.log2(bits[j] ? p : 1 - p));
+  let ideal = 0; Q.forEach((p, j) => { if (div) p = 1 / p; ideal -= Math.log2(bits[j] ? p : 1 - p); });
   const R0 = +(tmpl.match(/R=i=(\d+)/) || [0, 1])[1];
-  return { tmpl, bits, Q, T, B, R0, ideal, code: Buffer.byteLength(tmpl) - 4 };
+  return { tmpl, bits, Q, div, T, B, R0, ideal, code: Buffer.byteLength(tmpl) - 4 };
 }
 module.exports = { trace, W };
