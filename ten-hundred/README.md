@@ -1,8 +1,8 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,897 bytes** (418 code + 1,479 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
+- `entry.js` — the submission, **1,875 bytes** (399 code + 1,476 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
-- `build/build5.js` — encoder for the current template (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. `exp/b5/` holds this round's variants (`v*.js`, scored with `build/evs4.js`).
+- `build/build5.js` — encoder for the current template (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
 - `build/build4.js` — encoder for the 1,917 B template: `node build/build4.js entry.tmpl.js entry.js`; `build/sb.js` is its library (dump, offline weight fit, quantisation), `build/evs4.js base.tmpl.js variants.js` scores replacement variants and `build/ordsearch4.js tmpl seed seconds` searches the alphabet.
 - `build/build3.js` — encoder for the templates up to 1,934 B (online-learned weights): `node build/build3.js tmpl.js out.js` (traces via `build/lib2.js` + `exp/bits2.js`; `build/build.js`/`lib.js` are the old pipeline for the pre-2026-10-25 templates and cannot read the current one)
 - `build/ev2.js`, `build/evs2.js`, `build/ordsearch2.js` — exact-size scoring of a template / of string-replacement variants, and alphabet local search, on the new pipeline. `b2/` holds the templates and variant files of the second round.
@@ -63,3 +63,18 @@ The `exp/model.js` reference implementation (old pipeline) generates the true bi
 - L key `++l+.5` and weight-type key `K%1` (NaN for E, 0 for M, .5 for L) instead of `'L'+ ++l` and `K[0]`: −3.
 - M key `l/8|0` instead of `l>>4`: −5. It merges the "word node has a child" question with "after an early letter"; `l>15` −4, `l/4|0` −4. Pairwise moves in the level fit: −1.
 - Measured and not worth it: online drift on top of the static weights (−0.5 data), indirect (count-state) inputs (+25 and worse), weight sets keyed by cell confidence (−11 data, +20 side), by the asked letter's class or by depth (the gain is ≤ 3 B against 7 B of side data), first-child flag in the L key (+20 data), type-dependent priors via `K%1`, inverted L polarity (+17…+60), a global bias via `t`'s initial value, a full-path context, the count key without `j`, longer orders for `u`, `u+l%2` as the class (+20 even after an order search), nonnegative or nonlinear weight levels, E sharing counts or weights with M. Alphabet searches (6×600 s, 4×900 s) found nothing that survives an exact build.
+
+## Golf notes (2026-11-29 round, 1,897 → 1,875)
+
+The current walker, `l` starting at −1:
+
+```
+for(;D(++l)?D(~l>>3,l?F(s+'_oeiauy…'[l],u+ +(l<7)):console.log(s)):1;);
+```
+
+- **Word end as letter 0** (−2): the E decision is the first L candidate (key `0`), and the pad `_` sits at index 0 of the alphabet string. A "yes" at index 0 prints `s` instead of recursing. The decision sequence is the same as before: the first M of a node is still skipped, and M after the word-end is the old "word node has a child" question. `K/0` gives the weight type for free: NaN for E (0/0), −Inf for M (negative keys), +Inf for L.
+- **One loop** (−9): `D(++l)?D(~l>>3,CHILD):1`. When the letter is found, the child call (or the print) is passed as an ignored second argument of the M decision, so it runs before the M decision, as it should. `~l>>3` is evaluated before the child, but `l` is local, so that is harmless. (An intermediate `do{…}while(D(~l>>3))` was −1.)
+- Before those, from a golf subagent: 1-based `l` with `K/0` types (`l=0`, ``D`` `` for E, `~l>>3` for M, `!l>b` skip test, `l<7` class), the weight key `!v[j]` instead of `!s[j]` (45 sets, −2 data), and `|b` instead of `&&b` (the array of counts becomes NaN), net −4. `e=` dropped by reading the global `b` (`-l>b`, then `!l>b`): −2.
+- Count key `K+v.slice(-j)+j` instead of `j+v.slice(-j)+K`: −2 data. With integer L keys, the u-type keys of short paths collided (`3`+`31`+`12` = `3`+`311`+`2`).
+- Alphabet re-searched for the new structure (4×900 s, then 6×900 s): `oeiauyrlhntspgwcmdkfbvzxjq`, −3 real.
+- Measured and not worth it: M asked at every entry (+15 or worse), E after the children (+32), an order-0 input via `j=-9` (`slice(9)` is empty; −6 data, +5 code and side), orders 1,2,3,6, a third mixed context `u+s.slice(-1)` (−14 data, +26 code and side), a second class string (`l%2`, `l>12`, …), confidence- or time-scaled inputs, asymmetric stretch (`c[0]/c[1]**1.1`), type-dependent priors and increments, `!s[j]` variants, the parent's E in the E key, `m/7-.4` and `+=5` (same real size).

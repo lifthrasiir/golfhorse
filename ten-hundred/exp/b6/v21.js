@@ -1,0 +1,1 @@
+module.exports={'sep':[['j+v.slice(-j)+K','j+v.slice(-j)+"|"+K']],'kfirst':[['j+v.slice(-j)+K','K+v.slice(-j)+j']],'kmid':[['j+v.slice(-j)+K','v.slice(-j)+K+j']],'kmid2':[['j+v.slice(-j)+K','j+K+v.slice(-j)']]};

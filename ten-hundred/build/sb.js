@@ -5,17 +5,28 @@ const WR=/\(R>>=(\d),m=X\/R\|0,X%=R,([^()]*)\)/;           // weight read; group
 const KEY=/F\[m=(.*?)\]=F\[m\]\|\|/;
 const DEC=/R=\(b=X<\(y=R\/\+\+t\|0\)\)\?y:\(X-=y,R-y\)/;
 const bcache={};
+const {SET,PRE}=require('../exp/bits2.js');
+// default oracle for the current template: L key ++l starting at -1 (K=0 is the word-end/E decision, K>0 the letter ORD[K-1]), M key negative.
+// Older templates: E as a tagged template and 1-based L: ORC="K.raw?SET.has(s):K>0?PRE.has(s+ORD[K-1]):[...ORD].slice(l).some(c=>PRE.has(s+c))";
+// 0-based L with key ++l+.5: ORC="K.raw?SET.has(s):K%1?PRE.has(s+ORD[K-.5]):[...ORD].slice(l+1).some(c=>PRE.has(s+c))"
+const ORC=process.env.ORC||"K>0?PRE.has(s+ORD[K-1]):K?[...ORD].slice(l).some(c=>PRE.has(s+c)):SET.has(s)";
+function orc(tmpl,ORD){const t=tmpl.replace(RN,'0').replace(WR,'(1)').replace(DEC,'(b=REC('+ORC+'))');const bits=[],out=[];
+  new Function('REC','SET','PRE','ORD','console',t)(b=>(bits.push(+!!b),!!b),SET,PRE,ORD,{log:s=>{out.push(s)}});
+  if(out.length!==W.length||new Set(out).size!==W.length||!out.every(w=>SET.has(w)))throw 'oracle output mismatch '+out.length;return bits}
 function parse(tmpl){tmpl=tmpl.replace(/\n$/,'');
-  const ORD=tmpl.match(/(["'])([a-z]{26})\1/)[2];
-  const o={forceM:!/l<0>e/.test(tmpl),lastAsk:true,rev:false,invL:/for\(;D\(/.test(tmpl)};const bk=ORD+JSON.stringify(o);const bits=bcache[bk]||(bcache[bk]=mk(ORD,o));
+  const ORD=tmpl.match(/(["'])[_a-z]?([a-z]{26})\1/)[2];
+  const o={forceM:!/l<0>[eb]|-l>b|!l>b|!~l/.test(tmpl),lastAsk:true,rev:false,invL:/for\(;D\(/.test(tmpl)};const bits=process.env.NOORC?(bcache[ORD+JSON.stringify(o)]||(bcache[ORD+JSON.stringify(o)]=mk(ORD,o))):(bcache[tmpl]||(bcache[tmpl]=orc(tmpl,ORD)));
   const wb=+tmpl.match(WR)[1],lev=new Function('m','return '+tmpl.match(WR)[2]);
   for(let i=0;i<1<<wb;i++)if(!lev(i))throw 'zero level';const t0=+(tmpl.match(/[\[,]t=([\d.]+)[,\]]/)||[0,1])[1];return {tmpl,bits,wb,lev,nl:1<<wb,bias:-Math.log(t0)};}
 // dump: per decision rows of (key, st)
+function bal(s,i){let d=0;for(let j=i;j<s.length;j++){if(s[j]=='(')d++;else if(s[j]==')'&&--d==0)return j}throw 'unbal'}
 function dump(P){
   const keyExpr=P.tmpl.match(KEY)[1];
-  let t=P.tmpl.replace(RN,'0').replace(KEY,m=>'LOG(c,'+keyExpr+'),'+m).replace(WR,'(1e-9)').replace(DEC,'(b=!!T[I++],END())');
+  let t=P.tmpl;{const a=t.indexOf('t*=')+3;if(t[a]!='(')throw 'A must be parenthesised';const ae=bal(t,a)+1;if(t.slice(ae,ae+2)!='**')throw 'no **';const be=bal(t,ae+2)+1;
+    t=t.slice(0,a)+'LOG('+t.slice(a,ae)+','+keyExpr+',I)'+t.slice(be)}
+  t=t.replace(RN,'0').replace(DEC,'(b=!!T[I++],END())');
   const rows=[],kid=new Map(),keys=[];let cur=[];
-  const LOG=(c,m)=>{m=m+'';let id=kid.get(m);if(id===undefined){kid.set(m,id=keys.length);keys.push(m)}cur.push(id,Math.log(c[1]/c[0]))};
+  const SCF=process.env.SC?new Function('I','c','return '+process.env.SC):null;const LOG=(A,m,I)=>{m=m+'';let id=kid.get(m);if(id===undefined){kid.set(m,id=keys.length);keys.push(m)}cur.push(id,-Math.log(A)*(SCF?SCF(I,A):1));return 1};
   const out=[];new Function('T','LOG','END','console','var I=0;'+t)(P.bits,LOG,()=>{rows.push(cur);cur=[]},{log:s=>{out.push(s)}});
   if(out.length!==W.length||new Set(out).size!==W.length||!out.every(w=>W.includes(w)))throw 'dump output mismatch';
   return {rows,keys};}
