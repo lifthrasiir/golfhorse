@@ -1,0 +1,9 @@
+module.exports=[
+ ['noP',[["d='P'+s.slice(-1)","d=s.slice(-1)"]]],
+ ['negO',[["d='P'+s.slice(-1)","d=s.slice(-1)"],["w=g[o]=g[o]||","w=g[-o]=g[-o]||"]]],
+ ['Dor',[["D+=(o==168)-(o==169)","D+=o==168||-(o==169)"]]],
+ ['tmap',[["t=1;q=x.map((c,j)=>Math.log(c=-~g[c+!1]/-~g[c+!0],t*=c**(w[j]+v[j])))","q=x.map((c,j)=>Math.log(c=-~g[c+!1]/-~g[c+!0],t*=c**(w[j]+v[j])),t=1)"]]],
+ ['a3',[["a[3]+D","A.slice(-1)+D"]]],
+ ['Dfirst',[["z=['',","z=[D+'',"],[",a[3]+D,",",a[3],"]]],
+ ['xfrom',[["String.fromCharCode(o-128)","String.fromCharCode(o^128)"]]],
+];

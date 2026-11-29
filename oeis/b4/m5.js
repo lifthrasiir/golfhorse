@@ -1,0 +1,11 @@
+module.exports=[
+ ['no_o0',[["z=['',d,","z=[d,"]]],
+ ['no_o2',[["d,s.slice(-2),","d,"]]],
+ ['no_o3',[["s.slice(-3),",""]]],
+ ['no_A4',[["a=A.slice(-4),a[3]+D","a=A.slice(-4),D+a[3]"]]],
+ ['no_word',[["s.match(/\w*$/),",""]]],
+ ['no_A8',[[",A.slice(-8)]","]"]]],
+ ['no_num',[[".match(/0*\D?0*$/),",","]]],
+ ['dep_only',[["a[3]+D","D"]]],
+ ['a_D',[["a=A.slice(-4),a[3]+D","a=A.slice(-4)+D"]]],
+];

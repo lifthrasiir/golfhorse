@@ -1,7 +1,7 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,536 bytes** (560 decoder, RegPacked, + 11 wrapper + 2,965 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (= `b3/a7.tmpl.js`).
+- `entry.js` — the submission, **3,475 bytes** (557 decoder, RegPacked, + 11 wrapper + 2,907 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (= `b4/c7.tmpl.js`).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - `build/build3.js` — encoder + packer for the current (base-141) templates: `node build/build3.js entry.tmpl.js src/prog.js entry.js` (~1 s). `build/lib3.js` is its trace mode. `build/build2.js` is the older 7-bit pipeline (templates up to 4,038 B).
 - `build/build2.js` — encoder + packer: `node build/build2.js entry.tmpl.js src/prog.js entry.js`. It runs `build/build.js` (the encoder, unpacked output) and then RegPacks everything after the `g=_=>/*DATA*/0;` prefix with `build/pack.js`.
@@ -18,18 +18,18 @@ The independent sequence lines are sorted by their body text, so that similar co
 
 ## Model
 
-The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `7-~(n*.8)` (about 8+0.8n) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w). The learning rate is 1/95, and the weights start at .13.
+The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `7-~(n*.76)` (about 8+0.76n) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w). The learning rate is 1/95, and the weights start at .11.
 
 The contexts are computed once per char:
 
-- orders 0, 2, 3 and 5. Orders 1 and 4 did not pay for themselves.
+- orders 0, 1, 2, 3 and 5 (order 1 reuses `d`, the last char). Order 4 does not pay for itself.
 - the current word: `s.match(/\w*$/)`, i.e. the identifier or number typed so far (−32 payload for +12 code).
 - the class string of the last 8 chars (with the word context, −50 payload for +15 code, after the weight init went to .12).
-- number shape: over the last 99 chars, letters become `a` and digits `0`; the context is the match of `/0*\D?0*$/`, i.e. the previous number's length, the separator, and the current number's length so far. In the data, this predicts where each number ends.
+- number shape: over the whole text, letters become `a` and digits `0`; the context is the match of `/.?0*.?0*$/`, i.e. the char before the previous number, its length, the separator, and the current number's length so far. In the data, this predicts where each number ends.
 - the class string of the last 4 chars, from the same replace.
 - the class of the last char, plus the paren depth. The depth is tracked incrementally from the decoded chars.
 
-There are two weight sets, selected by the partial byte and by the previous char. Their weights are summed.
+There are two weight sets, selected by the partial byte (key `-o`) and by the previous char (key `d`). Their weights are summed.
 
 A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is the digit `c+13`, a 2-byte char (U+0080–U+07B8) is two digits, read lazily through `h` (`h=h||14+charCodeAt(…)`, `X=X*141+--h%141`, `h=h/141|0`; bijective numeration, cf. `../wordle`). That is 7.14 bits per byte instead of 7.
 
@@ -44,6 +44,23 @@ A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is 
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-11-29 second round (3,536 → 3,475)
+
+Decoder (`b4/c1`–`c7.tmpl.js`, scored with `b4/tvp.js` / `b4/tvi.js` for the ideal size and `b3/tv.js` for built totals):
+
+- Weight sets keyed `g[-o]` and `g[d]`, `d=s.slice(-1)` without the `'P'+` prefix: −2.
+- `R=i=5` instead of `i=5,R=1`, with `z=` moved to the first line (the first char must now start with two 1 bits; `build3.js` reads the initial `R` from `R=i=N`): −1.
+- Order-1 context as `d` in the context list: −3 (−4.2 payload; order 1 did not pay before the weight-key change).
+- `D=''` in the init chain and `D-=(o==169)-(o==168)` (`''-x` is a number): −2.
+- The class replace runs over the whole of `s` instead of `s.slice(-99)`: −2, same payload. The verifier takes about 1.2 s longer (3.4 s here, limit 100 s).
+- Number-shape regex `/.?0*.?0*$/` instead of `/0*\D?0*$/`: −7. Constants retuned to `.11`, `.76`: −1.
+- Measured and dropped: a terminator char instead of `!s[LEN]` (the char costs as much as the code saved), affine char remaps `o*K+C&127` (ASCII is best), priming the model on the unpacked decoder text (−10 payload, more code than that), RegPack variable reassignment (no gain), third weight sets and other weight keys, more contexts (orders 4/6/7/9, class orders 2/3/6/12, digit-explicit number shapes, word variants), other number-shape regexes (`/(.?0*){2}$/` ties, `.?0*.?0*.?0*` +12).
+
+Program, by two subagents (helpers + block, standalone lines), together −45 payload:
+
+- `P` and the divisor count share `Z(D(n).map(d=>1))` (−6), `V` removed in favour of `B(n^n+1)` (−6.6), `H` via `O`, A000262 `N(n-2)*N(n-1)`, `d**2`/`n**2`, A008279 as a recursion, `(-1n)**N(n)`.
+- e and π digit loops as `R(400).map(…)` of the same shape (−10), necklaces inline with the previous output via an extra argument `t=o` (−3.6), A002658 shaped like A001699 (−3.1), Bernoulli odd case folded into `N(n%2?0:n)` (−2.1), Kendall–Mann index `n*n+n>>2`, secants `k%2-1`, and a few line moves.
 
 ## 2026-11-29 round (3,690 → 3,536)
 
