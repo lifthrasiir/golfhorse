@@ -3,7 +3,9 @@ const fs=require('fs');const B5=require(__dirname+'/../../build/build5.js');cons
 const R141="R<9e6&&(R*=141,h=(h/141|0)||(F+0).charCodeAt(i++)+14,X=X*141+--h%141)";
 function bal(s,i){let d=0;for(let j=i;j<s.length;j++){if(s[j]=='(')d++;else if(s[j]==')'&&--d==0)return j}throw 'unbal'}
 const {SET,PRE}=require(__dirname+'/../../exp/cm.js');
-const ORC=process.env.ORC||"K.raw?SET.has(s):K.map?[...ORD].slice(l+1).some(c=>PRE.has(s+c)):PRE.has(s+[...ORD][K])";
+// default oracle for the current template (word end = symbol 0, M key negative); for the 2026-11-29 morning templates (E as D`E`, M key an array) use
+// ORC="K.raw?SET.has(s):K.map?[...ORD].slice(l+1).some(c=>PRE.has(s+c)):PRE.has(s+[...ORD][K])"
+const ORC=process.env.ORC||"K<0?[...ORD].slice(l+1).some(c=>PRE.has(s+c)):K?PRE.has(s+[...ORD][K]):SET.has(s)";
 function getBits(src){const ORD=src.match(/"([^"]{30,})"\[/)[1];let t=src.replace(B5.RN141,'0').replace(B5.RN7,'0').replace(B5.WR,'1').replace(B5.DEC,'(b=REC('+ORC+'))');
   const bits=[],out=[];new Function('REC','SET','PRE','ORD','console',t)(b=>(bits.push(+!!b),!!b),SET,PRE,ORD,{log:s=>{out.push(s)}});
   if(out.length!==W.length||new Set(out).size!==W.length||!out.every(w=>SET.has(w)))throw 'oracle output mismatch '+out.length;return bits}

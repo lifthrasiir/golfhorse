@@ -1,8 +1,9 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,695 bytes** (399 code + 2,296 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
+- `entry.js` — the submission, **2,680 bytes** (388 code + 2,292 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload, in the canonical form the tools match (see "Build" below).
-- `build/build6.js` — encoder: `node build/build6.js entry.tmpl.js entry.js` (~25 s, nearly all of it the weight fit). It uses `build/fit.js` (weight levels) and `build/build5.js` (trace and range encoder for both digit readers; on its own it builds the online-learning templates).
+- Since the 2026-11-29 evening round the entry is built with `node exp/or/xp.js entry.tmpl.js entry.js 20000` (oracle decisions; `build6.js` cannot read the current walker). The fit is time-bounded, so a rebuild may differ by a byte. `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
+- `build/build6.js` — encoder (up to the 2,695 B template): `node build/build6.js entry.tmpl.js entry.js` (~25 s, nearly all of it the weight fit). It uses `build/fit.js` (weight levels) and `build/build5.js` (trace and range encoder for both digit readers; on its own it builds the online-learning templates).
 - `build/ordsearch6.js` — alphabet search for the semi-static templates. `build/build3.js`, `lib2.js`, `evs2.js`, `ordsearch2.js` are the 2026-10-25 pipeline (7-bit reader, online weights); `b2/` holds its templates.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js pokemon.txt entry.js`.
 
@@ -126,3 +127,11 @@ The leaderboard entries were consulted only for their general approach:
 
 This entry uses a different representation (trie DFS with explicit E/M/L decisions) and its own model and coder. No code was taken from them.
 
+## Golf notes (2026-11-29 evening, 2,695 → 2,680)
+
+Ported from `../ten-hundred` (same day):
+
+- Word end as symbol 0 (pad `_` at the front of the alphabet) and one loop, `for(;D(++l)?D(~l>>4,l?F(…):console.log(s)):1;);`. The child call is the ignored 2nd argument of the M decision. The first M of a node is no longer asked (a node always has a symbol, the word end included). The weight type is `K/0` (NaN for E = key 0, −Inf for M, +Inf for L), so `[b,l>>4]` and its 13 extra sets are gone. Real 2,684 (−11: code −10).
+- `|b` instead of `&&b`: −1. Count key `s.slice(L-j)+K+j`: −1.9 data. Real 2,681.
+- Alphabet re-search (4 × 900 s, `exp/lp/ord7.js`): `_iaoeurylhntdpskgfbmcwzvxqjé .-2'♀♂`, real 2,680.
+- Not better: M keys `~l>>2`, `~l>>5`, a separate set for the first M after the word end (`l?~l>>4:-.5`), weight keys `L>2`, `L>j`, `L>j|L>1`.
