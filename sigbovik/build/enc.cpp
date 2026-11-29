@@ -434,6 +434,10 @@ int main(int argc, char **argv) {
             });
           for (auto &x : th) x.join();
           for (auto &o : outs) lev.insert(lev.end(), o.begin(), o.end());
+          // threads finish in any order: canonicalise so that a seed reproduces its result
+          std::sort(lev.begin(), lev.end(), [](const St &a, const St &b) {
+            return a.parent != b.parent ? a.parent < b.parent : a.ch != b.ch ? a.ch < b.ch : a.cur < b.cur;
+          });
           if (lev.size() >= need || hi >= 1) break;
           lo = hi;
           hi = std::min(1.0, hi * 2);
