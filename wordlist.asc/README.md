@@ -1,11 +1,24 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **82,538 bytes** (v10, 2026-11-26). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is.
-- `entry-slow.js` — the same model with the recursive hash `A`: 82,535 B, but 170.6 G instructions retired against 147.7 G for `entry.js`. The previous entry (v9, 85,683 B) ran 129.0 G instructions and passed on the server. v10 also peaks at ~2.4 GB RSS (v9: ~1.1 GB), because many more sparse mixer weight sets are created.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js` (`b2/slow.tmpl.js` for `entry-slow.js`). `b2/model.tmpl.js` is the same model before the semantics-preserving rewrites of `b2/golf.js`.
-- `b2/final.sh model.tmpl.js out.js` — full build (~5 min): `b2/golf.js` (micro-golf; `FAST=1` for the loop hash), `b2/build.js` (trace + base-144 range encoder + threshold search), `build/pack.js` (4M iterations), `build/mkpacked.js`, then `verifier.js`. `b2/packentry.sh` is the build without the rewrites.
+- `entry.js` — the submission, **81,772 bytes** (v11, 2026-11-29; 80,467 B payload + 1,294 B packed code). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes ~20 s here and peaks at **~3.4 GB RSS** (v10: ~2.4 GB), mostly the 2^28-slot tables (1 GB `Float32Array` + three 256 MB byte arrays). v11 has not been run on the server yet.
+- `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold. v11 was written directly in the golfed form (`b2/cand/*.tmpl.js`), so `b2/model.tmpl.js`, `b2/golf.js` and `b2/final.sh` only apply to v10.
+- `b2/packentry.sh tmpl.js out.js 4 3` (with `THS=...`, see `b2/final.sh`) — full build: `b2/build.js` (trace + base-144 range encoder + threshold search), `build/pack.js` (4M iterations), `build/mkpacked.js`; then run `verifier.js`.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), which no longer matches the template.
+
+## v11 (2026-11-29): 82,538 -> 81,772
+
+Data 81,312 -> 80,467 (ideal), code ~1,226 -> 1,294 packed.
+
+- **Seen-order selector**: a new mixer weight set chosen by `U[1]+x.slice(0,14).map(j=>!o[j])`, i.e. depth (`g[0]+Math.min(h,9)`) times which of the order-1..7 suffix slots have been seen before (plus their history slots, below, which are nearly always seen). This tells the mixer how far the known contexts reach, which none of the selectors could see. First as a key-free count (`"E"+count`, −258), then crossed with depth (−155 more), then the pattern instead of the count (−3 and 8 chars shorter). Keying it with the decision key (`g` or `g[0]`) was worse.
+- **Coarser keys on three selectors**: `g+t[h]`, `g+s.slice(-2)+l` and `g+s.slice(-5)` now use `g[0]` (the decision type without the letter): −84 together. Tried for the others too, and each was +5 to +40.
+- **Bit-history slots**: every context slot keeps an 8-bit history `H` (`H[j]-=~H[j]-b`, i.e. 2H+1+b mod 256; cleared on a tag mismatch). For each context k a second counter is looked up at `A(g[0],k+H[r]*99)>>>4` and fed to the mixer at half scale (`*(k%2||.5)`; at full scale it was +560). Both slots come out of one `flatMap`, interleaved, and share the counter update. −236 data on the v10 model (−182 on top of the selectors). Keying the history slot by the full decision key was worse than by `g[0]`, without any key it was useless, and the last 2–3 bits carry most of it (`H%16`: −215).
+- **2^28-slot table** with 4-bit tags: −43, no code (but +0.75 GB memory).
+- Retuned (`b2/tune.js`, `b2/tune3-5.log`): weight init −.007 → −.004, weight-set rate `1/(25n+400)` → `1/(28n+622)` with floor 1/7000, counter offset .25 → .15: −110.
+- The context `z.slice(-2).map(x=>x.slice(h,h+2))` became useless and was removed (−2 data, −24 chars).
+- `b2/build.js` now takes `M` for the `M/k` thresholds from the template (it was fixed at 2^27, so the 2^28 decoder got a different threshold than the encoder and desynced). It also reads the initial range `d=` from the template, but `d>1` is not a valid fix for a payload that cannot be packed: the top of the first interval is then unreachable and the self-check fails. When a model's first digits cannot form a char (all thresholds fail), nudge a constant instead (the counter offset .14 failed, .15 worked).
+- Tried and dropped, on the current adaptive-rate mixer (`b2/var.log`): dual-rate counters (+570 at full scale, −78 at scale .3, worse together with the history slots); count-bucketed duplicate inputs (+180); a per-input confidence factor `1-1/(o+K)` (+90 to +400); scaling all inputs (+200); SSE on the output, re-measured with the adaptive mixer rate kept (+160 to +870); history folded into the existing input instead of a separate input (+10 to +3,900); shrinking the count after a surprising bit (+50 to +270); independent weight sets plus a final mixer (+5 KB); per-context counter caps (−11 at best); per-context input scales (−15 per coordinate at best, not finished); further selectors (bit history, a prediction, other count thresholds or subsets as selectors: +0 to +100); and removing any single context or selector from the final model (+2 to +60 data, never paying for its code).
 
 ## v10 (2026-11-26): 85,683 -> 82,538
 

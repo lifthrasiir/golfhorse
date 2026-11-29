@@ -1,0 +1,32 @@
+th 9e6 has */ x2
+th 8e6 has */ x8
+th 7e6 has */ x3
+th 6e6 has */ x5
+th 5e6 has */ x3
+th 4e6 total 82390
+payload 80467 chars 63180/6692/1301 th 4000000 total 82390
+gap 99 [^ -~] tokens 32 cost 1255 +cls 1261
+gap 3 [^ -HLMU[-~] tokens 47 cost 1218 +cls 1230
+gap 2 [^ !$-HLMU[-~] tokens 49 cost 1214 +cls 1228
+cand 2957 iters 4000000 dict 49 cost 1214 packed 1294
+code 1912 -> packed 1294 total 81772
+Verified.
+       19.60 real        20.06 user         0.28 sys
+          3427958784  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              212103  page reclaims
+                  75  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                5099  involuntary context switches
+        224536045115  instructions retired
+         81772670577  cycles elapsed
+          3494151320  peak memory footprint
+   81772 b2/cand/F1.js
