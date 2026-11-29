@@ -1,0 +1,2 @@
+# Byte-exact checkout: the index is all LF, and payloads contain raw CR/NUL that must not be converted.
+* -text
