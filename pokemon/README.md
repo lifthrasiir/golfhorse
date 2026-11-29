@@ -1,6 +1,6 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,696 bytes** (402 code + 2,294 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
+- `entry.js` — the submission, **2,695 bytes** (399 code + 2,296 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload, in the canonical form the tools match (see "Build" below).
 - `build/build6.js` — encoder: `node build/build6.js entry.tmpl.js entry.js` (~25 s, nearly all of it the weight fit). It uses `build/fit.js` (weight levels) and `build/build5.js` (trace and range encoder for both digit readers; on its own it builds the online-learning templates).
 - `build/ordsearch6.js` — alphabet search for the semi-static templates. `build/build3.js`, `lib2.js`, `evs2.js`, `ordsearch2.js` are the 2026-10-25 pipeline (7-bit reader, online weights); `b2/` holds its templates.
@@ -11,10 +11,12 @@
 The word set as a DFS over a prefix trie (same skeleton as `../ten-hundred` and `../wordlist.asc`), over a 34-symbol alphabet. The alphabet is the 26 letters plus `. é'-2♀♂`. Each node is coded in three kinds of binary decisions:
 
 - `E`: is this prefix a word? This is asked at every node, the root included.
-- `M`: is there another child? The key is `[e,l>>4]` (word or not × group of the previous child's index). It is always asked, even when a child is implied. The model learns those cases almost for free, and skipping the condition saves code.
+- `M`: is there another child? The key is `[b,l>>4]` (the previous decision's bit × group of the previous child's index; see below). It is always asked, even when a child is implied. The model learns those cases almost for free, and skipping the condition saves code.
 - `L`: unary over the alphabet, starting after the previous child: "is it this symbol?" The last symbol is asked too, for the same reason.
 
-The L key is the bare index `++l`, a number, so its weight-set selector `K[0]` is undefined. That is shared with M at word nodes, and its counter keys overlap with M's. Separating them costs more than it gains.
+The L key is the bare index `++l`, a number, so its weight-set selector `K[0]` is undefined.
+
+The M key reads the global `b`, the last decoded bit, instead of a stored word flag. Before the first M of a node, `b` is the node's E. Before every later M it is `false`, because the child that just returned ended with its own final M, which is always 0. So `[b,l>>4]` splits first M at word nodes (`true,-1`), first M at non-word nodes (`false,-1`, always 1) and later Ms (`false,l>>4`). The old `[e,l>>4]` needed `e=D`E`&&console.log(s)` as a default parameter; now E runs in the `for` init without a name (−3 code). Word nodes' first M now has its own weight sets (`K[0]` is `true`) rather than sharing L's: +13 sets (+3.6 B) for −2.6 B of data, net −1 (2,696 → 2,695).
 
 The alphabet order `iaoeurylhtngdbkcpsfmwzvxqjé .-'2♀♂` was found by local search against the real decoder (`build/ordsearch6.js`).
 
@@ -24,7 +26,7 @@ Every decision mixes 6 count-based inputs in product form, p = 1/(1+Π r_j^w_j) 
 
 - order 0–3 path suffixes, written `j+s.slice(L-j)`;
 - the depth, as index `-L`, where `s.slice(2L)` is always empty;
-- the depth **again** as `~L`. Same statistics, different key, so the depth gets two weights.
+- the depth **again** as `~L`. Its key `-(L+1)` is the `-L` key of the next depth, so it reads (and bumps) the cells of depth L+1: a smoothed depth estimate with a second weight. The weight sets are shared the same way (`~L` at depth d uses the `-L` set of depth d+1).
 
 **Semi-static weights** (2026-11-26, ported from `../ten-hundred`). The mixer does not learn. Each weight set, keyed `[K[0],L>1,j]` (decision kind × "past the first letter" × input; the depth inputs get one set per depth because `j` is in the key; 65 sets in use), has one fixed weight of 4 levels, `.6-m/3`, read from the payload the first time it is needed. A weight read takes a uniform 2-bit symbol straight out of the range decoder, `F[m=key]=F[m]||.6-(X-(X%=R>>=2))/R/3`. The level must never be 0, or it would be read again.
 
@@ -62,6 +64,35 @@ The 9 names with special characters cost about 62 B (49 data + 13 for the alphab
 
 `build5.js` then tries several renormalization thresholds and keeps the shortest payload without `*/`, and runs the result as a self-check. Always run `verifier.js` as well.
 
+## Golf notes (2026-11-29 round, 2,696 → 2,695)
+
+Tools: `exp/or/xp.js` is a generic harness. It derives the true decisions by running the template with an oracle in place of the decoder (`ORC` env overrides it for new decision structures), fits the levels per weight set (the `fit.js` algorithm, with duplicate keys inside a decision merged; `fit.js` itself cycles forever on those) and builds a real entry. Levels may depend on `j` and `K`. `exp/or/sub.js` applies string substitutions to a template. Totals are est (data + side + code) against 2,696.6 for the old entry.
+
+- M key `[b,l>>4]` with E in the `for` init: real 2,695 (above). Other `b` keys: `[b,l>>3]` +1.6, `[b,l<0]` +8.6, `[b,l]` +9, `[l>>4,b]` +6.5 (sets 112); `b=D`E`&&…` (restores the old split, +2 code) +1.6. Using `b` as the first-candidate flag in L (`b+[++l]`) +9, as an input index (`[b,t=1,…]`) +4.6, in the weight key +18.
+- L keys offset by `.5` so that M can be a number (`b-l`, `b-(l>>4)`): +30 or more, because M then shares all weight sets with L.
+- E after the children (leaf ⇒ word) under static weights: +22 at best (`[l<0,l>>4]`); with the last child in the E key (`'E'+l`, `'E'+(l>>3)`) worse still.
+- Extra inputs (data + side, no code, against 2,293.6): child count −4, previous sibling −0.4, order 4 +2.4, first letter + depth +4.7, last letter + depth +4, skip context +3.4, last 3 vowel classes +2.2. Depth inputs `1-L` +4.8, `2-L` +21, a third depth copy `-2-L` +4.7.
+- Vowel class of the parent passed down as `u` (`u<<1&2|l<6|20`, input `-u`): data −12.6, side +5, code +19. A class bit in the depth (`-~L+(l<6)/2`): +18.
+- Count cells: one number per context (`F[c]*=1.5-b`, `F[c]/=b+.7`) overflows to Infinity; `F[c]-=b?F[c]*.6:-1` and similar +66 at best. New cells inheriting the lower order's counts (`[...c]`, `c.map(x=>x/2+1)`, …): +67 or more.
+- Fixed weights instead of transmitted ones (−45 B code): best constant `.3` real 2,736, `j`-dependent constants 2,750 and up. Continuous optimum by (kind, j), no side: 2,302 data vs 2,293.6 data + side now. Fixed `.5` for all depth inputs: +16 before its code. Level formulas with `j` or other offsets: all worse. 3 levels: +3.5, 5 levels: +2.8.
+- Per-symbol L weight sets: −80 B of data at the continuous in-sample optimum (644 sets), but a simulation of online per-symbol corrections on top of the static weights only loses (+2 at lr .002, worse above). Most of that gain is overfitting. Two-way splits (`K>8` … `K>25`) +5 to +8 with 2-bit levels.
+- Alphabet: 4 × 15 min `ordsearch6.js` on the new template converged to `…ndgbkcsp…`, est −0.02 and the same 2,695 real.
+- Code ideas that do not shorten: recursive helpers instead of the two `for` loops (+12), a cached `G=F+0` (+2), deferring the count update into the next decision's map (+1 before initialising the queue), `R=i=3` moved into the top call (same length, and it shifts `L`), `[K[0],L>1,j]` as `K[0]+[L>1,j]` (same length), lazy-init helper for cells and weights (+14), base 143 with 3-byte chars (+19 code for −6.5 data), `l.toString(36)` for the letters (sorted order costs +56 B of data).
+
+## Golf notes (2026-11-27 attempt, no change)
+
+Measured on a standalone replica of the static model (same rows and level fit as `build/fit.js`; it reproduces the 2,293.5 B estimate). Totals are payload estimates (data + weights) against 2,293.5 (2,292.1 with a 20 s fit), before any code change:
+
+- Data cost by kind: L 1,632 B (598 of it on the first four candidates), E 201 B, M 200 B.
+- No M decision, with a terminator symbol after the alphabet (`for(;!D(++l)||l<34&&!F(…););`, −9 B code): +500 to +630. Every leaf has to reject all 34 symbols.
+- Weight-key variants: `L>j` +2.9, `L>j+1` +1.2, `L>j+2` +8.5, `L>j+3` +11.4; `L>j|L>1` −1.9, but for 4 B of code. An L candidate-group flag in the key (`K<1` … `K<8`): +3 to +5.
+- Inputs: a child-count input −4.2 and a first-child flag on the L order-0 cell −3.2, both for well over 4 B of code. A previous-sibling input −1; a split of the L sets by first child −1.5 (18 more sets); order 4 +1; depth plus the last letter +20. Other second depth inputs (`-L/2`, `~L/3`, `-L-2`, `L-9`, …): all worse than `~L`.
+- Per-input count priors (coordinate search over the orders and the depth inputs): −1.9. Equal increments are at least +20 for every prior tried, and 1:3 or 1:1.5 increments are worse than 1:2.
+- Moving `R=i=3` into the top call `F(X=h='',R=i=3)` saves nothing (same length). With `L` shifted to make it pay, `slice(-j)` is not equivalent to `slice(L-j)`: at depths below `j`, `slice(L-j)` gives a shorter suffix under the order-`j` key, which is worth about 4 B.
+- Alphabet: the fixed-weight search (`ordsearch6.js`, 4 seeds × 15 min) and a joint search that refits the weights per step found nothing. Their apparent −1.3 B gains were noise in the 3 s fit, and the real builds were all 2,696.
+- Non-uniform weight coding: the level counts are [37,12,7,9], so ideal coding saves only 2.8 B, less than the extra reader code.
+- `||=` would save 12 B but the scoring V8 (7.0) lacks it.
+
 ## Golf notes (2026-11-26 round, 2,753 → 2,696)
 
 - Base-141 reader: −18. Semi-static weights with the `[2,1]` / `-=~b` cell, key `[K[0],L>1,j]`, 2-bit levels, M key `l>>4`: −21. Shorter weight read: −5, and −1 more from the tail. `R=i=3`: −2. Alphabet re-searched for the static model: −7. Exact weight fit: −1. Redundant parentheses in the reader: −2.
@@ -94,3 +125,4 @@ The leaderboard entries were consulted only for their general approach:
 - Hasegawa Sayuri's notes: prefix-delta, Huffman, an implicit pointer for the special characters.
 
 This entry uses a different representation (trie DFS with explicit E/M/L decisions) and its own model and coder. No code was taken from them.
+
