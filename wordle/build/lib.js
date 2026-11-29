@@ -5,7 +5,7 @@
 const { bits: mk, W } = require('../exp/bits.js');
 // The decision is either `y=R*p|0` (p = P(1)) or `y=R/++t|0` (P(1) = 1/t after the increment); Q holds p or the divisor.
 const DEC = /R=\(b=X<\(y=R\*p\|0\)\)\?y:\(X-=y,R-y\)/, DECD = /R=\(b=X<\(y=R\/\+\+t\|0\)\)\?y:\(X-=y,R-y\)/;
-const RN = /R<(\d+e\d+|\d+)&&\(R\*=144,h=h\|\|\(\(y=\(g\+0\)(?:\.charCodeAt|\[C\])\(i\+\+\)\)>>11\?y%57344\+297361:y\+17\),X=X\*144\+--h%144,h=h\/144\|0\),/;
+const RN = /R<(\d+e\d+|\d+)&&\(R\*=144,h=h\|\|\(\(y=\([gF]\+0\)(?:\.charCodeAt|\[C\])\(i\+\+\)\)>>11\?y%57344\+297361:y\+17\),X=X\*144\+--h%144,h=h\/144\|0\),/;
 function trace(tmpl) {
   tmpl = tmpl.replace(/\n$/, '');
   const Y = tmpl.match(/Y="([a-z]{26})"/)[1];

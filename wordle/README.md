@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **10,056 bytes** (623 code + 9,433 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/e/mk.js` from the search state `exp/e/final.st.json`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **10,023 bytes** (599 code + 9,424 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/f/mkf.js` from the search state `exp/f/final.st.json` (`exp/e/mk.js` writes the older `g`-hosted form). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -77,11 +77,11 @@ The decoder never builds a digit array. The renormalization step keeps a pending
 
 Further details:
 
-- `R=1;i=5` initializes the range and skips the `_=>/*` of `g+0`. The earlier `R=i=5` is 2 B shorter but needs the code value in the bottom 1/5 of the range (the decoder starts with X=0), which the current model's first decisions rule out. `build.js` tries `R=i=5` first and falls back.
+- Since 2026-11-29 (evening) the payload comment sits in `F`'s parameter list, `F=(/*DATA*/s,k=0,q)=>…`, and is read from `F+0`; `R=1;i=3` skips its `(/*`. (Before that it was `g=_=>/*DATA*/0` with `R=1;i=5`.) `R=1;i=5` initializes the range and skips the `_=>/*` of `g+0`. The earlier `R=i=5` is 2 B shorter but needs the code value in the bottom 1/5 of the range (the decoder starts with X=0), which the current model's first decisions rule out. `build.js` tries `R=i=5` first and falls back.
 - `X` and `h` are initialized in the top-level call `F(X=h='')`, because `''*144` is 0 and `''` is falsy.
 - Renormalization is a single step inside the per-input map, so it runs N times per decision and acts as a loop.
-- The trailing `*/00` of `g+0` doubles as the last digits. The encoder tries thresholds until the payload contains no `*/`.
-- `C="charCodeAt"` with `e[C]()` saves 9 B over three literal calls.
+- The code after the comment (the trailing `*/00` of `g+0`, now the rest of `F`'s source) doubles as the last digits. The encoder tries thresholds until the payload contains no `*/`.
+- `C="charCodeAt"` with `e[C]()` saves 9 B over three literal calls. Since 2026-11-29 (evening) it is assigned at its first use, `e[C="charCodeAt"]()`.
 
 ## Workflow
 
@@ -89,10 +89,38 @@ Further details:
 - `build/lib.js` runs a template in trace mode: true bits in, probabilities out. Encoder and decoder therefore share one model implementation.
 - `build/evs.js tmpl variants.js` scores template variants by exact size.
 - `exp/w/`: the exact fast replica of the current decoder model (`fast.js`, about 0.2 s per evaluation; `fast2.js` adds decay and increment options), the feature greedy search (`fg.js`), the sibling-order search (`ys.js`), and the intermediate templates and logs of the 2026-10-25 round. Final micro-golf: `p=1/(1+t)` → `p=1/++t` (−2).
+- `exp/f/`: the 2026-11-29 evening round (below). `r.js` is the replica worker with many options (shared counts, update rules, count exponent, tied prior, selectors, `j`/`z`-dependent init weight, prior and rate, weight-set inheritance, previous-bit keys, seen-pattern selectors, bit-history inputs); `pool.js` is its worker pool, `sw.js state v*.js` runs job lists (`v*.js`, logs `v4.out`), `one.js` one evaluation, `zt.js` a Z/lr coordinate retune, `ps.js` the context-order search for the `j`-dependent init, `s2.js` the `exp/e/s.js` joint search on `r.js`. `mkf.js` writes the current template from a state (`final.st.json`). `bs.js`/`mkb.js` are the binary-family search and template (`bin.json`, `bs.log`), `oracle.js` fits static per-set mixer weights, `brk.js` breaks the cost down by depth and bit kind, `dbg.js` finds the first decision where a replica and a template diverge. `f1`–`f4`, `p1`–`p3` `.tmpl.js` are the steps in order.
 - `exp/e/`: the 2026-11-29 round. `w.js` is the jo3 replica with per-job `lr`/`a0`/`w0` and `CLS`/`SEL` options; `s.js` is a finer joint search (threshold 0.02, mixer rate included, swaps with the top addition candidates) that went from 9520.7 to 9514.0 (objective) and ended with 29 contexts and rate 578; `mk.js` writes the template, `watch.sh` builds and verifies, `tl.js` computes `T` sizes for the LSB-first layouts. The order search found nothing; the vowel-class size (4–8 letters), `a0`, `w0` and weight sets keyed by the previous child letter or its class were all worse. Micro-golf: `p=1/++t,…y=R*p|0` → `y=R/++t|0` with `(b-1/t)` in the update (−4), `[...Y].map(c=>(…))` → `{for(c of Y)…}` without the outer parens (−4), `b&&(…,k++,q=c)` → `b&&k++|(…)(s+(q=c))` (−2), the LSB-first digit map (−12).
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-11-29 evening round (10,056 → 10,023)
+
+```
+R=1;i=3;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[s.length,t=1],x=[..."T"].map((e,j)=>(e+=[q,k,c,...s].map((x,i)=>[x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<9e6&&(…),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(2-z%11)+.2)/(~~F[e+1]+3**(5-z/11)))**(F[E+j]=F[E+j]||j/300),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*Math.log(F[j])/607,e+=+b]=-~F[e]),b&&k++|(s[3]?console.log:F)(s+(q=c))};F(X=h='')
+```
+
+- **Payload in `F`'s parameter list** (−7): `F=(/*DATA*/s,…)` read as `F+0`, and `F` itself is the storage object (its own `length`/`name` never collide with the comma-containing keys). This drops `g=_=>…0;`. `build/build.js` handles both hosts; the tail digits come from the code after the comment.
+- **Single-use tables inlined** (−8): the `P` string at its use (`z="…"[C](j)`), `C` at its first use, `Y` assigned in the `for` header.
+- **Lazy weights** (−3): `**(w[j]=w[j]||.04)` with an empty array per set, so `T` is used once and is inlined as `x=[..."…"].map(…)`.
+- **Context-index initial weight** (−10 with the retune): `w[j]||j/300`. The context order is otherwise free, so a swap search over it (`ps.js`) makes this a per-context initial weight for 2 B of code: −7.2 data at `j/400`, −1.8 more at `j/300`. Coupling it to `z` instead (`z/1500`, `z/2e3`) was −3 to −4 data for +2–3 code.
+- **Weights in `F` at `E+j`** (−6): `E=!k+[s.length]` is a string ending in a digit, so `E+j` cannot collide with another set; the per-set arrays and `w=F[e]=F[e]||[]` are gone.
+- **`t=1` folded into the set key** (−1): `E=!k+[s.length,t=1]` (the key just gets a constant `,1`).
+- Z/lr retune for the new init: −0.4 data (lr 578 → 607).
+
+Measured and not worth it (data unless noted):
+
+- the binary family (no vowel class: digits exact/ignored, `e[C]()>>i&1?'':x`, 1-byte `T` chars): −42 B of code, but the re-searched model (`bs.js`) ended about 180 B worse;
+- duplicate contexts sharing counts (same `T` char, other `z`): ≤ −1.7, for 2–3 B each;
+- the prior tied to I (`-~F[e+0]*…`, −3 code): +44 after a Z retune;
+- count exponents `n**α` (+1 to +73), a separate 1-bit increment (+18 to +107 untuned), nonlinear error terms, rate × (k+1) or × depth;
+- numeric mixer keys (`k&&s.length` +32, `s.length*!k` +90, `!k+s.length` +39);
+- per-context prior or rate through `j` (`(j+1)/99` and the like): ≥ 0;
+- a new weight set copying the last-used one (`[...w||[]]`, +7 code): −0.7;
+- from the other entries: the previous decision's bit `b` in the weight key (pokemon; +12 to +166), bit-history inputs (wordlist.asc; +71 or worse, also at small initial weights), a seen-pattern weight selector (wordlist.asc; ≥ +1 for every single context);
+- a static oracle mixer (best per-set weights with bias, fitted to all data, `oracle.js`): about 24 B worse than the adaptive one, so semi-static transmitted weights cannot pay here;
+- `R=i=3`: the code value must lie in the bottom third, and the first decisions (`u` = 1, then zeros) put it above. `F(h='',X=1)` would fix it but costs the same 2 B.
 
 ## Prior art (strategy only)
 

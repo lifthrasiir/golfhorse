@@ -2,12 +2,16 @@
 // Range-encodes the trace's (bit, p) sequence with the decoder's exact arithmetic in base 144, then packs the
 // digits into chars. A char's digits come out least significant first, so the digit list is parsed from its end:
 //   last digit d>=16: 1-byte char d-16;  d<=12, or d=13 after a digit <48: 2-byte char;  otherwise 3-byte char.
-// The tail `*/00` of `g+0` doubles as the last digits.
+// The code right after the payload comment (`*/00` of `g+0`, or the rest of F's source when the comment sits in F's parameter list) doubles as the last digits.
 const fs = require('fs'); const { trace } = require('./lib.js');
 const { tmpl, bits, Q, div, T: T0, B, R0, ideal, code } = trace(fs.readFileSync(process.argv[2], 'utf8'));
 const val = c => c >> 11 ? c % 57344 + 297361 : c + 17;   // the decoder's char -> bijective base-144 number
 const digits = c => { const o = []; for (let h = val(c); h; h = h / 144 | 0) o.push(--h % 144); return o; };
-const TAIL = [...'*/00'].flatMap(c => digits(c.charCodeAt()));
+// the payload comment lives either in g=_=>/*DATA*/0 (read as g+0) or in F=(/*DATA*/... (read as F+0)
+const FM = /F=\(\/\*DATA/.test(tmpl);
+const PRE = FM ? '(/*' : '_=>/*';
+const AFTER = FM ? tmpl.slice(tmpl.indexOf('DATA*/') + 4, tmpl.lastIndexOf('};F(') + 1) : '*/00';
+const TAIL = [...AFTER.slice(0, 12)].flatMap(c => digits(c.charCodeAt()));
 const BB = BigInt(B);
 
 function encode(T, R00) {
@@ -42,14 +46,14 @@ function pack(pd) {
 let payload, th, r0, tm = tmpl;
 search: for (r0 of [R0, 1]) for (th of [T0, 8e6, 7e6, 6e6, 5e6, 4e6, 3e6]) { payload = encode(th, r0); if (payload != null) break search; }
 if (payload == null) throw 'no encoding';
-if (r0 != R0) { tm = tm.replace('R=i=5', 'R=1;i=5'); console.error('using R=1;i=5'); }
+if (r0 != R0) { tm = tm.replace('R=i='+PRE.length, 'R=1;i='+PRE.length); console.error('using R=1'); }
 const prog = tm.replace(/R<(\d+e\d+|\d+)&&/, 'R<' + th.toExponential().replace('+', '') + '&&').replace('DATA', () => payload);
 if (Buffer.from(prog).toString() !== prog) throw 'not valid UTF-8';
 fs.writeFileSync(process.argv[3], prog);
 // self-check: read and decode the payload exactly like the template does
 {
-  const S = '_=>/*' + payload + '*/00';
-  let i = 5, R = r0, X = 0, h = 0;
+  const S = PRE + payload + AFTER;
+  let i = PRE.length, R = r0, X = 0, h = 0;
   for (let j = 0; j < Q.length; j++) {
     while (R < th) { R *= B; h = h || val(S.charCodeAt(i++)); X = X * B + --h % B; h = h / B | 0; }
     const y = (div ? R / Q[j] : R * Q[j]) | 0, b = X < y;
