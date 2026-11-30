@@ -5,7 +5,7 @@
 const { bits: mk, W } = require('../exp/bits.js');
 // The decision is either `y=R*p|0` (p = P(1)) or `y=R/++t|0` (P(1) = 1/t after the increment); Q holds p or the divisor.
 const DEC = /R=\(b=X<\(y=R\*p\|0\)\)\?y:\(X-=y,R-y\)/, DECD = /R=\(b=X<\(y=R\/\+\+t\|0\)\)\?y:\(X-=y,R-y\)/;
-const RN = /R<(\d+e\d+|\d+)&&\(R\*=144,h=h\|\|\(\(y=\([gF]\+0\)(?:\.charCodeAt|\[C\])\(i\+\+\)\)>>11\?y%57344\+297361:y\+17\),X=X\*144\+--h%144,h=h\/144\|0\),/;
+const RN = /R<(\d+e\d+|\d+)&&\(R\*=144,h=h\|\|(?:\(\(y=\([gF]\+0\)(?:\.charCodeAt|\[C\])\(i\+\+\)\)>>11\?(y%57344\+297361|y\+(\d+e\d+|\d+)):y\+17\)|\(y=\(F\+0\)\[C\]\(i\+\+\)\)\+\(y>>11\?(\d+e\d+|\d+):17\)),X=X\*144\+--h%144,h=h\/144\|0\),/;
 function trace(tmpl) {
   tmpl = tmpl.replace(/\n$/, '');
   const Y = tmpl.match(/Y="([a-z]{26})"/)[1];
@@ -22,6 +22,9 @@ function trace(tmpl) {
     throw 'trace output mismatch ' + out.length + ' ' + Q.length + '/' + bits.length;
   let ideal = 0; Q.forEach((p, j) => { if (div) p = 1 / p; ideal -= Math.log2(bits[j] ? p : 1 - p); });
   const R0 = +(tmpl.match(/R=i=(\d+)/) || [0, 1])[1];
-  return { tmpl, bits, Q, div, T, B, R0, ideal, code: Buffer.byteLength(tmpl) - 4 };
+  // 3-byte chars: `y%57344+297361` folds U+E000-U+E7FF into the surrogate gap (complete code);
+  // `y+O` uses U+0800-U+D7FF only, so 2048 of the 3-digit values are a hole the encoder must avoid
+  const O = rn[3] ? +rn[3] : rn[4] ? +rn[4] - 0 : null;
+  return { tmpl, bits, Q, div, T, B, R0, O, ideal, code: Buffer.byteLength(tmpl) - 4 };
 }
 module.exports = { trace, W };

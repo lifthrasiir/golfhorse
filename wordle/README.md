@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **10,023 bytes** (599 code + 9,424 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/f/mkf.js` from the search state `exp/f/final.st.json` (`exp/e/mk.js` writes the older `g`-hosted form). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **10,008 bytes** (586 code + 9,422 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/g/mkg.js` from the search state `exp/g/best.st.json` and then `exp/g/hole.js` (the near-free constants that make the holed payload encodable are copied back by hand; earlier `exp/f/mkf.js`) (`exp/e/mk.js` writes the older `g`-hosted form). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -94,6 +94,28 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-11-30 round (10,023 → 10,008)
+
+```
+R=2;i=3;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[s.length,t=1],x=[..."T"].map((e,j)=>(e+=[q,k,c,...s].map((x,i)=>[x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<5e6&&(R*=144,h=h||(y=(F+0)[C](i++))+(y>>11?296e3:17),X=X*144+--h%144,h=h/144|0),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(2-z%11)+.2)/(~~F[e+1]+.9**z*250))**(F[E+j]=F[E+j]||j/293),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(1-F[j]**-.1)/57,e+=+b]=-~F[e]),b&&k++|(s[3]?console.log:F)(s+(q=c))};F(X=h='')
+```
+
+- **Holed 3-byte map** (−7): `y%57344+297361` → `y+296e3`. Only U+0800–U+D7FF are used as 3-byte chars, so 2048 of the 55296 3-digit values have no char (Kraft sum 0.99933, about 1 B of capacity). The arithmetic coder cannot steer around them, so a payload hits one about 5.7 times on average (P(no hit) ≈ 0.3 %). `build.js` tries 8 thresholds × `R=1`/`R=2` (`R=2` works whenever the code value lies in the bottom half: it is at 0.44), and `exp/g/hole.js` perturbs the mixer rate and the init divisor (`/57`, `j/293`, …) in parallel until one encodes (about 1 min on 10 cores, ≤ 0.5 B of data). Any `O` in [295313, 297361] works; `296e3` is the shortest.
+- **`(y=(F+0)[C](i++))+(y>>11?296e3:17)`** (−2, suggested by the author): it ends in `+`, which binds tighter than `||`, so the outer parentheses go.
+- **Update `(1-F[j]**-.1)`** instead of `Math.log(F[j])` (−1 code, −0.5 data): a Box–Cox-like gradient. `1-r**-ε` for ε = .03–.1 beats `ln r` by up to 0.9 B; `r**ε-1` is worse (+2 to +370).
+- **Prior `.9**z*250`** instead of `3**(5-z/11)` (−2 code, +0.9 data after a remap and retune, `remap.js`, `lzt.js`): one 11-step of `z` is still a factor of about 3 in a1, and `z%11` still picks I. `.9**z*99` (−1) caps a1 too low: +1.1.
+- Context order (steepest swap descent, `ord.js`): −1.3 data; sibling order `uioeaywsfhdrnbltcmpgkjvzxq` (`ys.js`): −0.2; z/lr retune: −0.1.
+- `exp/g/fr.js` is a fast replica of exactly this model (identical to `exp/f/r.js` for these options, plus `a1e`, `ie`, `a0e`, `t0`, `w0f`, `sel`, `lazy`). `s2.js` (joint search, WK=fr.js) found no addition, removal, mutation or z change from this state: the add scan's best candidate is +1.8.
+
+Measured and not worth it:
+
+- `R=i=3` (−2 code) needs p(1) < 1/3 at the first decision, i.e. t0 = Π(.2/a1)^(j/293) ≥ 2; the cheapest context order with that (`ordc.js`) costs +2.9 data. With `X=1` the code value would sit in the middle third, but every way to set it (`F(h='',X=1)` with `(s,q,k=0)`, …) is as long as what it saves;
+- a lazy update inside the next decision's map (no second `x.map`): −2 B only if the gradient goes to the next decision's weight set, which diverges; the exact version (`G=E`) is +2;
+- `I=1/2**(z%11)` with a0 .05 (−1 code): it is the old ratio / 4, a fixed bias, +120; a fixed odds bias `t=2…`: +12 or worse; a0 other than .2, `z/300` (+3 code): −0.6 untuned;
+- an init weight that depends on the weight set (depth, first child): ≤ −0.02; weight-set selectors depth only, `!k` only, depth × (k<2), single set: +117 to +336;
+- `T` in the payload as uniform symbols: +41; T and P in one pair string read with `.match(/../g)`: +7; digit extraction by repeated division of the char code: +2;
+- storing `F[j]=(1/r)**.1` so the update is `(1-F[j])`: ±0 to +2.
 
 ## 2026-11-29 evening round (10,056 → 10,023)
 

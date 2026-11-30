@@ -1,0 +1,1 @@
+module.exports = st => [['depth only', { opt: { sel: 'd.s.length*2' } }], ['single', { opt: { sel: '0' } }], ['!k only', { opt: { sel: '+!d.k' } }], ['depth x (k<2)', { opt: { sel: 'd.s.length*2+(d.k<2)' } }]];
