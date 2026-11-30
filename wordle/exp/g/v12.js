@@ -1,0 +1,2 @@
+module.exports = st => { const L = []; st.feats.forEach((f, j) => { if (f[2] == '1') return; const n = f.slice(0, 2) + '1' + f.slice(3); if (st.feats.includes(n)) return;
+  for (const dz of [0, 11, -11]) { const z = st.Z[j] + dz; if (z < 0 || z > 126 || [34, 92, 10, 13].includes(z)) continue; const feats = [...st.feats]; feats[j] = n; const Z = [...st.Z]; Z[j] = z; L.push([`mut ${j} ${f}->${n} z${z}`, { feats, Z }]); } }); return L; };

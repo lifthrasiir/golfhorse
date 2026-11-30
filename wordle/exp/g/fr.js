@@ -7,7 +7,7 @@ const pre = [1, 2, 3, 4, 5].map(n => new Set(W.map(w => w.slice(0, n))));
 let Y, D, N, Bt, SK, cache = new Map();
 const setY = y => { Y = y; D = []; (function rec(s) { let k = 0, q; for (const c of Y) { const b = pre[s.length].has(s + c) ? 1 : 0; D.push({ s, c, k, q, b }); if (b) { if (s.length < 4) rec(s + c); k++; q = c; } } })('');
   N = D.length; Bt = Int8Array.from(D, d => d.b); SK = Int32Array.from(D, d => d.s.length * 2 + !d.k); cache = new Map(); };
-const V = x => Y.search(x) < 6;
+let V = x => Y.search(x) < 6, CLS = '';
 const col = sp => { let o = cache.get(sp); if (o) return o;
   const m = new Map(); o = new Int32Array(N);
   for (let i = 0; i < N; i++) { const d = D[i], el = [d.c, d.q, d.k, ...d.s]; let key = '';
@@ -29,4 +29,4 @@ const cost = (feats, Z, LR, opt) => {
     if (LAZY) per = er; for (let j = 0; j < n; j++) { if (!LAZY) w[j] -= er * lg[j]; cnt[j][ix[j] + b]++; } }
   return bits / Math.log2(144);
 };
-parentPort.on('message', j => { if (j.Y !== Y) setY(j.Y); parentPort.postMessage(cost(j.feats, j.Z, j.lr, j.opt || {})); });
+parentPort.on('message', j => { if (j.Y !== Y) setY(j.Y); const cl = (j.opt && j.opt.cls) || ''; if (cl !== CLS) { CLS = cl; V = cl ? new Function('x', 'Y', 'return ' + cl).bind(null) : (x => Y.search(x) < 6); if (cl) { const f = V; V = x => f(x, Y); } cache = new Map(); } parentPort.postMessage(cost(j.feats, j.Z, j.lr, j.opt || {})); });

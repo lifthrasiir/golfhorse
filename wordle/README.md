@@ -1,6 +1,6 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **10,008 bytes** (586 code + 9,422 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.js` — the submission, **10,006 bytes** (586 code + 9,420 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/g/mkg.js` from the search state `exp/g/best.st.json` and then `exp/g/hole.js` (the near-free constants that make the holed payload encodable are copied back by hand; earlier `exp/f/mkf.js`) (`exp/e/mk.js` writes the older `g`-hosted form). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
@@ -95,7 +95,7 @@ Further details:
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
 
-## 2026-11-30 round (10,023 → 10,008)
+## 2026-11-30 round (10,023 → 10,006)
 
 ```
 R=2;i=3;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[s.length,t=1],x=[..."T"].map((e,j)=>(e+=[q,k,c,...s].map((x,i)=>[x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<5e6&&(R*=144,h=h||(y=(F+0)[C](i++))+(y>>11?296e3:17),X=X*144+--h%144,h=h/144|0),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(2-z%11)+.2)/(~~F[e+1]+.9**z*250))**(F[E+j]=F[E+j]||j/293),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(1-F[j]**-.1)/57,e+=+b]=-~F[e]),b&&k++|(s[3]?console.log:F)(s+(q=c))};F(X=h='')
@@ -106,6 +106,7 @@ R=2;i=3;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[s.length,t=1],x=[..."T"].ma
 - **Update `(1-F[j]**-.1)`** instead of `Math.log(F[j])` (−1 code, −0.5 data): a Box–Cox-like gradient. `1-r**-ε` for ε = .03–.1 beats `ln r` by up to 0.9 B; `r**ε-1` is worse (+2 to +370).
 - **Prior `.9**z*250`** instead of `3**(5-z/11)` (−2 code, +0.9 data after a remap and retune, `remap.js`, `lzt.js`): one 11-step of `z` is still a factor of about 3 in a1, and `z%11` still picks I. `.9**z*99` (−1) caps a1 too low: +1.1.
 - Context order (steepest swap descent, `ord.js`): −1.3 data; sibling order `uioeaywsfhdrnbltcmpgkjvzxq` (`ys.js`): −0.2; z/lr retune: −0.1.
+- Annealed random search (`exp/g/sa.js`: batches of 10 candidates with 1–3 moves each among digit mutation, context replace/add/remove, z step, order swap, mixer rate, init divisor; objective data + T + P bytes): −1.9 data over two runs (4 h at temperature .3, then 2 h at .08 from the best), mostly init divisor (`j/255`), order and a few digit/z changes; real 10,008 → 10,006. Both runs stalled after the first hour. `hole.js` now collects `MINOK` successful variants and keeps the smallest (the first one can cost up to 3 B of data).
 - `exp/g/fr.js` is a fast replica of exactly this model (identical to `exp/f/r.js` for these options, plus `a1e`, `ie`, `a0e`, `t0`, `w0f`, `sel`, `lazy`). `s2.js` (joint search, WK=fr.js) found no addition, removal, mutation or z change from this state: the add scan's best candidate is +1.8.
 
 Measured and not worth it:
