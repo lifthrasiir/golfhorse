@@ -116,6 +116,7 @@ Measured and not worth it:
 - an init weight that depends on the weight set (depth, first child): ≤ −0.02; weight-set selectors depth only, `!k` only, depth × (k<2), single set: +117 to +336;
 - `T` in the payload as uniform symbols: +41; T and P in one pair string read with `.match(/../g)`: +7; digit extraction by repeated division of the char code: +2;
 - storing `F[j]=(1/r)**.1` so the update is `(1-F[j])`: ±0 to +2.
+- level order again, on this model (`exp/g/bf.js`, `axs.js`): with the same contexts it costs exactly what DFS does (every key has one field per element, so contexts are depth-specific, and both walks visit a depth in the same order). Single lower-level additions, untuned: deletion count `dsum` −27, deletion pattern `del` −26, `s[1:]+c` is a prefix −22, sibling's child count −10, others ≤ −5.5; they overlap. Against about +37 B of loop, +10 of prefix marking and +25 for a key that the positional digit layout has no slot for, it does not pay. The swapped-last-two and sibling-children keys looked like −157 and −17 but read the next level; restricted to what DFS has decoded (an earlier sibling's subtree) they are −2.9 and −3.2.
 
 ## 2026-11-29 evening round (10,056 → 10,023)
 
