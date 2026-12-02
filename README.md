@@ -1,17 +1,17 @@
 # golf.horse submissions
 
-[golf.horse](http://golf.horse/) is a website that hosts scoreboards for the shortest known programs that print particular wordlists. This repository contains my ([Kang Seonghoon](https://mearie.org/), formerly known as [Hasegawa Sayuri](http://sayuri.tx0.org/golfhorse/)[^1]) submissions to golf.horse, all but one of which placed first as of 2026-10-24:
+[golf.horse](http://golf.horse/) is a website that hosts scoreboards for the shortest known programs that print particular wordlists. This repository contains my ([Kang Seonghoon](https://mearie.org/), formerly known as [Hasegawa Sayuri](http://sayuri.tx0.org/golfhorse/)[^1]) submissions to golf.horse, all of which placed second as of 2026-12-03:
 
 [^1]: Yup, I have too many pseudonyms to count.
 
 | Wordlist | Bytes | Place |
 |----------|------:|------:|
-| **[ten-hundred](http://golf.horse/ten-hundred/)** | 1,942 | 1st |
-| **[sigbovik](http://golf.horse/sigbovik/)** | 550 | 3rd |
-| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 85,683 | 1st |
-| **[pokemon](http://golf.horse/pokemon/)** | 2,753 | 1st |
-| **[wordle](http://golf.horse/wordle/)** | 10,301 | 3rd |
-| **[oeis](http://golf.horse/oeis/)** | 4,038 | 1st |
+| **[ten-hundred](http://golf.horse/ten-hundred/)** | 1,875 | 2nd |
+| **[sigbovik](http://golf.horse/sigbovik/)** | 549 | 2nd |
+| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 81,765 | 2nd |
+| **[pokemon](http://golf.horse/pokemon/)** | 2,680 | 2nd |
+| **[wordle](http://golf.horse/wordle/)** | 9,998 | 2nd |
+| **[oeis](http://golf.horse/oeis/)** | 3,475 | 2nd |
 
 Submissions before 2026 were all done by hand (they can be found in the git history), while 2026 submissions and onwards use Claude Code... mainly because [winning submissions](https://github.com/joseprio/golfhorse) as of 2026-09 are clearly AI-assisted too. Yes, I know the tide has changed.
 
