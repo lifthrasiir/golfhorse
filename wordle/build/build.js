@@ -16,6 +16,10 @@ function build(src, opts = {}) {
   const PRE = FM ? '(/*' : '_=>/*';
   const AFTER = FM ? tmpl.slice(tmpl.indexOf('DATA*/') + 4, tmpl.lastIndexOf('};F(') + 1) : '*/00';
   const TAIL = [...AFTER.slice(0, 12)].flatMap(c => digits(c.charCodeAt()));
+  // `i` may start inside PRE (e.g. `R=i=1` reads the `/*` of `(/*`): those chars are fixed leading digits of the code value
+  const I0 = +(tmpl.match(/i=(\d+);F=/) || [0, PRE.length])[1];
+  const HEAD = [...PRE.slice(I0)].flatMap(c => digits(c.charCodeAt())), HK = HEAD.length;
+  let HV = 0n; for (const d of HEAD) HV = HV * BigInt(B) + BigInt(d);
   const BB = BigInt(B);
   const char3 = O == null ? v => { const t = v - 297361; return t < 2048 ? t + 57344 : t; }
     : v => { const t = v - O; return t >= 2048 && t < 55296 ? t : null; };
@@ -30,10 +34,10 @@ function build(src, opts = {}) {
     }
     for (let tl = Math.min(TAIL.length, D); tl >= 0; tl--) {
       let tv = 0n; for (const d of TAIL.slice(0, tl)) tv = tv * BB + BigInt(d);
-      const M = BB ** BigInt(tl), V = L + ((tv - L) % M + M) % M;
-      if (V >= L + BigInt(R) || V >= BB ** BigInt(D)) continue; // the decoder starts with X=0: no digit above the D read ones
+      const M = BB ** BigInt(tl), HB = HV * BB ** BigInt(D - HK), lo = L > HB ? L : HB, V = lo + ((tv - lo) % M + M) % M;
+      if (V >= L + BigInt(R) || V >= BB ** BigInt(D) || V >= HB + BB ** BigInt(D - HK)) continue; // the decoder starts with X=0: no digit above the D read ones
       const dg = []; let v = V; for (let j = 0; j < D; j++) { dg.push(Number(v % BB)); v /= BB; } dg.reverse();
-      const s = pack(dg.slice(0, D - tl)); if (s == null || s.includes('*/')) continue;
+      const s = pack(dg.slice(HK, D - tl)); if (s == null || s.includes('*/')) continue;
       return s;
     }
     return null;
@@ -50,7 +54,7 @@ function build(src, opts = {}) {
   }
   // `R=i=5` needs the code value in the bottom 1/5 of the range; when the first decisions rule that out, fall back to `R=1;i=5`.
   // `R=2` (any code value in the bottom half) is the same size as `R=1` and gives another digit stream.
-  const R0s = opts.R0s || [...new Set([R0, 1, 2])], Ts = opts.Ts || [T0, 8e6, 7e6, 6e6, 5e6, 4e6, 3e6, 1e7];
+  const R0s = opts.R0s || (HK ? [R0] : [...new Set([R0, 1, 2])]), Ts = opts.Ts || [T0, 8e6, 7e6, 6e6, 5e6, 4e6, 3e6, 1e7];
   let payload, th, r0;
   search: for (r0 of R0s) for (th of Ts) { payload = encode(th, r0); if (payload != null) break search; }
   if (payload == null) return null;
@@ -61,7 +65,7 @@ function build(src, opts = {}) {
   // self-check: read and decode the payload exactly like the template does
   {
     const S = PRE + payload + AFTER;
-    let i = PRE.length, R = r0, X = 0, h = 0;
+    let i = I0, R = r0, X = 0, h = 0;
     for (let j = 0; j < Q.length; j++) {
       while (R < th) { R *= B; h = h || val(S.charCodeAt(i++)); X = X * B + --h % B; h = h / B | 0; }
       const y = (div ? R / Q[j] : R * Q[j]) | 0, b = X < y;

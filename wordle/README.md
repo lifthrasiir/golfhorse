@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **10,006 bytes** (586 code + 9,420 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/g/mkg.js` from the search state `exp/g/best.st.json` and then `exp/g/hole.js` (the near-free constants that make the holed payload encodable are copied back by hand; earlier `exp/f/mkf.js`) (`exp/e/mk.js` writes the older `g`-hosted form). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **9,999 bytes** (580 code + 9,419 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/g/mkg.js` from the search state `exp/g/ri1.st.json` (before 2026-12-02: `exp/g/best.st.json` and then `exp/g/hole.js`) (the near-free constants that make the holed payload encodable are copied back by hand; earlier `exp/f/mkf.js`) (`exp/e/mk.js` writes the older `g`-hosted form). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -94,6 +94,20 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-02 round (10,006 → 9,999)
+
+```
+R=i=1;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[s.length,t=1],x=[..."T"].map((e,j)=>(e+=[q,k,c,...s].map((x,i)=>[x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<5e6&&(R*=B=144,h=h||(y=(F+0)[C](i++))+(y>>11?297e3:17),X=X*B+--h%B,h=h/B|0),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(2-z%11)+.2)/(~~F[e+1]+.9**z*251))**(F[E+j]=F[E+j]||j/278),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(1-F[j]**-.1)/59,e+=+b]=-~F[e]),b&&k++|(s[3]?console.log:F)(s+(q=c))};F(X=h='')
+```
+
+- **`R=i=1`: the `/*` of `F+0` as the leading digits** (−2 code, −1 data net). Starting at index 1 makes the decoder read `/` and `*` (digits 63 and 58) before the payload, so with `R=1` the code value must lie in [63/144+58/144², +1/144²), a window 1/20736 wide around 0.44030 (it was at 0.43405). The value depends only on the first few hundred decisions, so it is steered with near-free constants: `exp/h/s1.js` scans init divisor × mixer rate for 23 a1 constants (`.9**z*K`) and every single z step, with a truncated trace (`exp/h/tv.js`, 300 decisions, ~20 ms) as the window test, and costs the hits with `exp/g/fr.js`. About 1,900 hits; the cheapest cost nothing (9419.98 against 9420.07). `build.js` now takes the start index from the template and treats the skipped chars as fixed leading digits (`HEAD`). The holed 3-byte map and the char boundary at the start of the payload (now fixed by the head) still have to work out: of 120 exact builds (60 hits × `O` 296e3/297e3, 9 thresholds, `exp/h/b1.js`) 2 encoded, both at 10,003. The one used costs 9420.3 data (+0.2).
+- **Radix in a variable** (−4, spotted by the author): `144` occurs four times; `R*=B=144` at the first use and `B` at the other three.
+
+Measured and not worth it:
+
+- a prepacker (part of the code entropy-coded into the payload and `eval`ed): the 503 code chars outside `T`/`P` cost about 379 B as bits under an adaptive order-0 binary model (order-1 is worse, 391 B), i.e. ~423 payload bytes against 503 raw: −80 B at most, against ~110–130 B for a shared bit-decoder function, the char model, the loop, `String.fromCharCode` and `eval`;
+- other char maps (`exp/h/cap.js`, capacity as a suffix code): `y+17` alone (−20 code) has 7.1457 bits/B against 7.1690 (+27 data); `y+(y>>11&&O)` ≤ 7.04; radix 145/146 with `3e5` (−2 code) has the same char-count capacity, but leaves 2.5× to 25× more 3-digit values without a char, so the arithmetic coder cannot avoid them; `y*K+17` cannot keep 1-byte chars at one digit.
 
 ## 2026-11-30 round (10,023 → 10,006)
 
