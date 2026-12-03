@@ -1,0 +1,19 @@
+w6_base            ideal144=78944.73 (diff=  +0.00) sec=27.04
+hist_o7            ideal144=78960.62 (diff= +15.89) sec=21.40
+hist_o7_31         ideal144=78961.96 (diff= +17.23) sec=20.42
+hist_10bit         ideal144=78961.88 (diff= +17.15) sec=19.17
+ocap_1024          ideal144=78949.09 (diff=  +4.35) sec=19.08
+ocap_h64           ideal144=78938.74 (diff=  -6.00) sec=25.32
+ocap_m1024_h128    ideal144=78935.25 (diff=  -9.48) sec=23.58
+apm_65bin          ideal144=78950.89 (diff=  +6.15) sec=20.88
+apm_logit_mix      ideal144=79012.87 (diff= +68.13) sec=20.12
+apm_casc2          ideal144=78961.59 (diff= +16.86) sec=14.35
+apm_prob6          ideal144=78939.84 (diff=  -4.89) sec=13.92
+suf_cnt            ideal144=78949.76 (diff=  +5.02) sec=14.32
+morph_match        ideal144=78939.41 (diff=  -5.32) sec=14.78
+lcp2               ideal144=78846.27 (diff= -98.47) sec=14.52
+lr_pow08           ideal144=78951.86 (diff=  +7.12) sec=14.21
+bias_fast          ideal144=78960.00 (diff= +15.27) sec=13.84
+l2_decay           ideal144=79048.59 (diff=+103.85) sec=13.89
+clamp_q            ideal144=79007.18 (diff= +62.44) sec=17.06
+M27_mem            ideal144=79003.86 (diff= +59.12) sec=13.85

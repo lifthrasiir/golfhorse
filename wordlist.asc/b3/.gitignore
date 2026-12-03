@@ -1,0 +1,13 @@
+sim
+wave6
+prune
+search
+*.bin
+*.q
+tmp.*
+prune2
+prune3
+opt1
+pack_cpp
+micro
+*.q.key

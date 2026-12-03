@@ -1,0 +1,6 @@
+check done in 33.2 s
+  full57_s26_18k     ideal144=78408.72 (nctx=57 nsel=26)
+  full57_s26_21k     ideal144=78426.47 (nctx=57 nsel=26)
+  full57_s26_24k     ideal144=78491.78 (nctx=57 nsel=26)
+  rep_s15_s16        ideal144=78402.09 (nctx=56 nsel=24)
+  lean46_s22         ideal144=78606.92 (nctx=46 nsel=22)

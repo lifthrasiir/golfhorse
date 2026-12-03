@@ -1,0 +1,9 @@
+START b0=atcsflgwhjebkpmdyvirzoqnux b=seiralndyutogmcpbhwvfkjxzq -> 78171.28
+  b r0: seirylndauotgmcphbwfvqjxzk -> 78008.87 (-162.41) [10 improving]
+  b r1: seyrilnduaotgmcphbwfvqjxzk -> 77859.78 (-149.09) [8 improving]
+  b r2: seyirlnouadtgmcphbwfvqjxzk -> 77767.48 (-92.30) [5 improving]
+  b r3: seyirlnouagtdmcphbwfvqjxzk -> 77765.01 (-2.47) [2 improving]
+BEST b=seyirlnouagtdmcphbwfvqjxzk -> 77765.01
+  b0 r0: actlfsgwhjkbepmdyvirzoqnux -> 77751.66 (-13.35) [3 improving]
+  b0 r1: actlfsgwhbkjvpmdyeirzoqnux -> 77737.87 (-13.78) [4 improving]
+FINAL b0=actlfsgwhbkjvpmdyeirzoqnux b=seyirlnouagtdmcphbwfvqjxzk -> 77737.87

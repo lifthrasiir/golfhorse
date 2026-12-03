@@ -1,11 +1,27 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **81,765 bytes** (v11b, 2026-11-29; 80,467 B payload + 1,287 B packed code). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes ~20 s here and peaks at **~3.4 GB RSS** (v10: ~2.4 GB), mostly the 2^28-slot tables (1 GB `Float32Array` + three 256 MB byte arrays). v11 has not been run on the server yet.
+- `entry.js` — the submission, **79,683 bytes** (v12, 2026-12-03; 77,724 B payload + 1,948 B packed code + 11 B wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~31.0 s** here and peaks at **~3.18 GiB (3.42 GB) RSS** (less than v11's ~3.4 GiB because mixer weight vectors use `Float32Array(98)` instead of plain JS arrays). v12 has not been run on the server yet.
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold. v11 was written directly in the golfed form (`b2/cand/*.tmpl.js`), so `b2/model.tmpl.js`, `b2/golf.js` and `b2/final.sh` only apply to v10.
-- `b2/packentry.sh tmpl.js out.js 4 3` (with `THS=...`, see `b2/final.sh`) — full build: `b2/build.js` (trace + base-144 range encoder + threshold search), `build/pack.js` (4M iterations), `build/mkpacked.js`; then run `verifier.js`.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold (`4e6`).
+- `b3/packentry.sh tmpl.js out.js 20 8` (with `ALL=1`) — full v12 build: `b3/build.js` (trace + base-144 range encoder + threshold search across `1e6..9e6`, `11e5..99e5`, `M/9..M/250`), `b3/pack_cpp` (multi-threaded C++ simulated-annealing RegPacker, 20M iterations × 8 threads), and unpack roundtrip check; then run `verifier.js`.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
-- `build/` holds the v9 pipeline (7-bit coder), which no longer matches the template.
+- `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, and `b3/` holds v12 scripts, C++ search/packing tools, and logs.
+
+## v12 (2026-12-03): 81,765 -> 79,683
+
+Data 80,467 -> 77,724 (**−2,743 B**; ideal 77,723.30 B), packed code 1,287 -> 1,948 (+661 B): **−2,082 B net** (1,538 B under the previous #1 of 81,221 B). All experiments, C++ simulators (`sim.cpp`, `wave6.cpp`, `prune*.cpp`, `opt1.cpp`, `micro.cpp`), C++ packer (`pack.cpp`), and logs are stored in `b3/`.
+
+- **Root-anchored prefix-strip & general suffix trie-node match model**: two `Map`s (`l` for every visited prefix `s`, `m` for suffixes `s.slice(-o)` of length `3..9`) store each completed node's 27-bit mask (bit 0 = `E`, bits 1..26 = children in alphabet `b` order). At each node, the longest suffix of `s` found in `l` (`f`, stripped prefix `M`) and in `m` (`d`, length `a`) predict the current `e`/`m`/`l` bit, the remaining children count (`min(popcnt(mask >>> U+2), 4)`), and low-order bitmask (`f&63`). Added 5 contexts and 3 selectors (`S28_mpref`, `S36_MR`, `S37_SR`).
+- **Separate root visit order `b0` without root decisions**: the 26 root letters are visited in `b0 = actlfsgwhbkjvpmdyeirzoqnux` (stem-rich letters before prefix-heavy letters like `u, r, d, i, n, o, p, m`, priming `l`, `m`, and CM counters early) with no `M`/`L` decisions emitted at the root.
+- **LCP divergent-suffix family**: contexts and selector (`S18_D1f`) built from the longest common prefix (`C(s, t)`) between the current path `s` and the last 3 emitted words (`z.slice(-3)`), capturing parallel morphological branches across nearby words.
+- **Node / parent / grandparent / previous-sibling bitmasks**: passing the live 27-bit masks `(n, p, g, e)` down `F` adds exact sibling/parent structure contexts and bitmask selectors (`n&127`, `p&63`, `n&63`, including bit 0 = `E`).
+- **6-class phonetic pattern**: incremental phonetic string `x` (`aeiou→0, y→1, sxzc→2, tdnlr→3, pbmfvw→4, gkhjq→5`, indexed via a `b`-ordered 26-char table) gives contexts (`x.slice(-8)`, `x.slice(-5)+b`, `[...x.slice(-10)].map(x=>+!+x)` for vowel/consonant pattern) and selectors (`x.slice(-3)`, `x.slice(-2)`).
+- **LOO pruning, order search & retuning**: pruned to 48 contexts / 22 selectors (`b3/loo1.log`, `b3/loo2.log`); two rounds of parallel local search over `b` and `b0` (`b3/orders1.log`, `b3/orders2.log`) moved `y` into the top 3 of `b = seyirlnouagtdmcphbwfvqjxzk`, aligning key suffix letters into the low bitmask selectors (−630 B across order search). Retuned (`b3/tune1-3.log`): `lr = 1/18e3 + 1/(28n+1400)`, `w_init = −.0016`, `cnt_off = .18`, `hist_scale = .5`, `bias = −5`.
+- **Speed, memory & packing**:
+  - `Float32Array(98).fill(-.0016,0,97)` for mixer weight vectors cuts JS runtime by ~36% and keeps peak RSS at 3.18 GiB (below v11's 3.4 GiB) with 0.00 B data loss (`b3/bench_js.js`).
+  - Lowercase decision keys `'e'`, `'m'`, `'l'` preserve the exact XOR distances (`1, 8, 9`) of `'E'`, `'M'`, `'L'` (retaining the `-18 B` cross-history regularization) while freeing capitals `E` and `L`; `k[j]+=k[j]+1+b` frees `~` (126); `b.search(x)` avoids capital `O`; `[...x.slice(-10)].map(x=>+!+x)` replaces `.replace(/[^0]/g,1)` (−10 B packed).
+  - Multi-threaded C++ RegPacker (`b3/pack.cpp`) with smart 1-char gap pruning (`[^ !%-?ACFMU[-}]`, 58 1-byte tokens, `$` reclaimed with `${` swap avoidance, `~` reclaimed at zero regex cost) packs 2,854 B → 1,948 B.
+- **Tried and dropped**: 4-byte UTF-8 rANS (+33 B net vs Base-144 after decoder overhead), APM/SSE after mixer (−15 to −20 B data vs ~150 B code), cumulative skipped-letter probability (+3.3 B), `sufOr` / `ancMask` / `U0_g` / `V3_psm` (pruned by LOO), non-wrapping bit history (+15 to +140 B), `M=2^27` (+59 B), and hashed `Int32Array` maps (+20 B and slightly higher RSS than `Map`).
 
 ## v11b (2026-11-29): 81,772 -> 81,765
 

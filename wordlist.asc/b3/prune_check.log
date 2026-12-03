@@ -1,0 +1,11 @@
+prune_check (10 jobs) done in 34.3 s
+  p50_s23                ideal144=78406.29 (vs p50=  +0.00) nctx=50 nsel=23
+  drop_z3h21             ideal144=78414.60 (vs p50=  +8.32) nctx=49 nsel=23
+  drop_lcp3              ideal144=78477.71 (vs p50= +71.42) nctx=49 nsel=23
+  drop_ancM              ideal144=78423.21 (vs p50= +16.92) nctx=50 nsel=22
+  drop_gpM               ideal144=78420.88 (vs p50= +14.59) nctx=49 nsel=23
+  lean48_s22_noAncLcp3   ideal144=78525.73 (vs p50=+119.44) nctx=48 nsel=22
+  drop_V3psm             ideal144=78412.63 (vs p50=  +6.34) nctx=49 nsel=23
+  drop_M1c               ideal144=78422.20 (vs p50= +15.92) nctx=49 nsel=23
+  drop_M1d               ideal144=78429.02 (vs p50= +22.73) nctx=49 nsel=23
+  drop_S28mpref          ideal144=78420.46 (vs p50= +14.18) nctx=50 nsel=22
