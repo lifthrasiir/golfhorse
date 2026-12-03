@@ -1,8 +1,9 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,680 bytes** (388 code + 2,292 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
+- `entry.js` — the submission, **2,661 bytes** (369 code + 2,292 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload, in the canonical form the tools match (see "Build" below).
-- Since the 2026-11-29 evening round the entry is built with `node exp/or/xp.js entry.tmpl.js entry.js 20000` (oracle decisions; `build6.js` cannot read the current walker). The fit is time-bounded, so a rebuild may differ by a byte. `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
+- The current entry (2026-12-03 round, fixed overlapping weights) is built deterministically with `node exp/fw/build_fw.js entry.tmpl.js entry.js` (~0.5 s). `exp/fw/` holds the fixed-weight builder (`build_fw.js`), Hessian-weighted permutation search (`search_perm.js`), C++17 SA alphabet/digit optimizer source (`opt_ord2.cpp`), and the tied 2,661 B 6-digit bit-shift variant (`alt_rshift_2661.tmpl.js` / `alt_rshift_2661.js`).
+- The previous 2026-11-29 evening semi-static entry (2,680 B) was built with `node exp/or/xp.js` (oracle decisions; `build6.js` cannot read the current walker). `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
 - `build/build6.js` — encoder (up to the 2,695 B template): `node build/build6.js entry.tmpl.js entry.js` (~25 s, nearly all of it the weight fit). It uses `build/fit.js` (weight levels) and `build/build5.js` (trace and range encoder for both digit readers; on its own it builds the online-learning templates).
 - `build/ordsearch6.js` — alphabet search for the semi-static templates. `build/build3.js`, `lib2.js`, `evs2.js`, `ordsearch2.js` are the 2026-10-25 pipeline (7-bit reader, online weights); `b2/` holds its templates.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js pokemon.txt entry.js`.
@@ -135,3 +136,17 @@ Ported from `../ten-hundred` (same day):
 - `|b` instead of `&&b`: −1. Count key `s.slice(L-j)+K+j`: −1.9 data. Real 2,681.
 - Alphabet re-search (4 × 900 s, `exp/lp/ord7.js`): `_iaoeurylhntdpskgfbmcwzvxqjé .-2'♀♂`, real 2,680.
 - Not better: M keys `~l>>2`, `~l>>5`, a separate set for the first M after the word end (`l?~l>>4:-.5`), weight keys `L>2`, `L>j`, `L>j|L>1`.
+
+## Golf notes (2026-12-03 round, 2,680 → 2,661)
+
+Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 template across all 3-byte renormalization thresholds (`1e3`…`1e7`). `exp/fw/search_perm.js` ranks all 720 permutations of the 6 contexts by diagonal-Hessian-weighted merge penalty for compact digit-table indexings. `exp/fw/opt_ord2.cpp` is a fast C++17 (`-O3`) replica for simulated annealing + all-pairs swap search over the alphabet and weight digits.
+
+- **Base-141 constant binding** (`R*=B=141,h=h/B|0||…,X=X*B+--h%B`): −4 B code with zero data change (2,680 → 2,676), and expanding the 3-byte renormalization threshold search down to `8e5` gained a 4-byte tail overlap (`tl=4`): 2,675 B.
+- **Fixed overlapping digit-table weights replacing `F[m]`** (2,675 → 2,661): the 65 semi-static 2-bit weights cost 44 B of code plus 18.2 B of side data (62.2 B total). Because `E` (`K=0`) and `L` (`K>0`) share nearly identical optimal weights, collapsing the weight selector to `K<0` (`M` vs `E/L`) and embedding a literal digit string eliminates `F[m]` and all side data:
+  - 12-digit table (`k+6*(K<0)` with `R=1;i=3;`): 376 code + 2,296 data = 2,672 B.
+  - Putting `a` first in the alphabet keeps the root cumulative range `L < 1/3`, restoring `R=i=3;` (−2 B code): 2,670 B.
+  - Reordering the 6 contexts to `[-L,0,t=1,~L,2,3]` overlaps 4 weights between `K>=0` (`k`) and `K<0` (`k+2`), shrinking the table to 8 digits (`k+2*(K<0)`, −4 B code): 2,666 B.
+  - Switching the M-key from `~l>>4` to `~l>>3` (worth −2.8 B of data under fixed weights) + C++ SA alphabet/digit co-optimization (`opt_ord2.cpp`): 2,663 B.
+  - 4-byte linear weight formula `/5-1` (range `[-1.0, +0.8]`, step `0.2`) instead of 5-byte `/7-.6` (−1 B code, −0.9 B data) with `"92867756"[k+2*(K<0)]/5-1` and alphabet `_aioruylehtngdskfbmpczwvxqjé .-♂'2♀` at `R<8e5`: **2,661 B** (369 code + 2,292 payload).
+  - Tied 2,661 B alternative (`exp/fw/alt_rshift_2661.js`): 6-digit bit-shift indexing `"675918"[k>>(K<0)]/6-.7` on `[2,3,~L,-L,0,t=1]` (367 code + 2,294 payload at `R<8e6`, `tl=5`).
+- Measured and did not beat 2,661 B: `k+(K<0)` 7-digit shift-1 (2,663 B), `k^(K<0)` 6-digit XOR (2,669 B), `k|(K<0)` (2,676 B), `~l` / `~l>>1` / `~l>>2` M-keys, `/4-1` and `/5-.8` formulas, `|1` range rounding, `ten-hundred`-style `flatMap` over `[s,u]`, half-integer `j=.5,1.5` vowel-class contexts, online adaptive-rate mixers (10–27 contexts), unified 44-symbol prefix-delta bitwise CM, categorical softmax/multinomial trie-DFS, and BFS traversal.
