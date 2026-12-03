@@ -1,0 +1,18 @@
+START n=30 imod=8 ib=1 a1c=225 data=9297.320 tp=85 obj=9382.320 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9297.320 tp=85 obj=9382.320 lr=54.000 w0d=230.000
+
+========== ROUND 1 (obj=9382.320 data=9297.320 tp=85 n=30) ==========
+  [MUT] j=20 2779 -> 9340 z=49 obj 9382.320 -> 9378.565
+  [MUT] j=8 889 -> 7450 z=66 obj 9378.565 -> 9378.115
+  [ADD] none (best 121 obj=9378.115)
+  [Z/HP] data=9291.912 tp=86 obj=9377.912 lr=54.000 w0d=230.000
+  [ORD] data=9291.543 obj=9377.543
+
+========== ROUND 2 (obj=9377.543 data=9291.543 tp=86 n=30) ==========
+  [MUT] j=7 130 -> 112 z=68 obj 9377.543 -> 9377.494
+  [ADD] none (best 121 obj=9377.494)
+  [Z/HP] data=9292.488 tp=85 obj=9377.488 lr=54.000 w0d=230.000
+  [ORD] data=9292.488 obj=9377.488
+Joint search converged at round 2!
+
+FINAL obj=9377.488 data=9292.488 tp=85 n=30 lr=54.000 w0d=230.000

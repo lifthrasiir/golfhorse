@@ -1,0 +1,14 @@
+== c=9 p=2
+START n=30 imod=8 ib=1 a1c=9 data=9491.032 tp=85 obj=9576.032 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9388.528 tp=85 obj=9473.528 lr=74.000 w0d=252.000
+== c=99 p=2
+START n=30 imod=8 ib=1 a1c=99 data=9385.691 tp=85 obj=9470.691 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9345.211 tp=85 obj=9430.211 lr=62.000 w0d=252.000
+== c=1 p=3
+START n=30 imod=8 ib=1 a1c=1 data=9458.230 tp=85 obj=9543.230 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9411.077 tp=85 obj=9496.077 lr=74.000 w0d=350.000
+== c=1000 p=3
+START n=30 imod=8 ib=1 a1c=1000 data=9338.134 tp=85 obj=9423.134 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9330.742 tp=85 obj=9415.742 lr=62.000 w0d=252.000
+== c=10000 p=3
+START n=30 imod=8 ib=1 a1c=10000 data=9340.581 tp=85 obj=9425.581 Y=uioeaywsfhdrntbclmpgkjzvxq

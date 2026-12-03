@@ -1,0 +1,66 @@
+/Users/senokay/.gemini/antigravity-cli/brain/a67f8ef7-da2e-4918-8a24-2463530768bf/scratch/probe_deep2.cpp:424:33: warning: 
+      unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  424 |         xcands.push_back({name, move(v)});
+      |                                 ^
+      |                                 std::
+1 warning generated.
+Baseline: 9325.638 B
+
+=== 1. PER-J LEARNING RATE (/(K+j*m)) ===
+  /(40.000+1.000*j): init=9323.565 (-2.073 B)
+  /(45.000+1.000*j): init=9322.330 (-3.309 B)
+  /(50.000+1.000*j): init=9322.110 (-3.528 B)
+  /(30.000+2.000*j): init=9322.792 (-2.847 B)
+  /(35.000+2.000*j): init=9321.034 (-4.604 B)
+  /(40.000+2.000*j): init=9320.512 (-5.126 B)
+  /(25.000+3.000*j): init=9322.502 (-3.136 B)
+  /(30.000+3.000*j): init=9320.850 (-4.788 B)
+  /(20.000+4.000*j): init=9324.361 (-1.277 B)
+  BEST /(40.000+2.000*j) after 1-pass ord: 9318.541 (-7.097 B)
+
+=== 2. COUNT UPDATE & UNSEEN-GATING VARIANTS ===
+  surprise 1+1*|b-p|                 -> 9333.714 (+8.076 B)
+  surprise 1+2*|b-p|                 -> 9362.459 (+36.821 B)
+  surprise 1-0.5*|b-p|               -> 9366.201 (+40.563 B)
+  pure_surprise |b-p|^0.5            -> 9351.829 (+26.190 B)
+  depth4_weight 0.5                  -> 9346.474 (+20.836 B)
+  depth4_weight 2.0                  -> 9329.826 (+4.188 B)
+  k0_weight 0.5                      -> 9344.978 (+19.339 B)
+  k0_weight 2.0                      -> 9338.382 (+12.744 B)
+  unseen r=1                         -> 9356.772 (+31.134 B)
+  conf_grad n/(n+1)                  -> 9344.158 (+18.520 B)
+  conf_grad n/(n+5)                  -> 9357.914 (+32.276 B)
+  no_w_upd_if_unseen                 -> 9341.968 (+16.329 B)
+
+=== 3. FULL 9TH-ELEMENT CANDIDATE SWEEP (best single ADD + best single MUT over 44 combos!) ===
+  S.lastIndexOf(c) [-1..3]     | best_ADD=-3.66  (tpl=892 ,z=90) | best_MUT=-9.11  (j=19)
+  s.includes(c) [0,1]          | best_ADD=-2.29  (tpl=1540,z=90) | best_MUT=-6.58  (j=20)
+  c==s[-1] double [0,1]        | best_ADD=-0.96  (tpl=810 ,z=20) | best_MUT=-7.34  (j=20)
+  cnt(c in s) [0,1,2+]         | best_ADD=-1.82  (tpl=1540,z=65) | best_MUT=-7.30  (j=20)
+  has_double(s) [0,1]          | best_ADD=-3.60  (tpl=811 ,z=90) | best_MUT=-7.27  (j=12)
+  end_double(s) p2==p3         | best_ADD=-3.32  (tpl=811 ,z=65) | best_MUT=-7.41  (j=12)
+  vc(s) vowel_cnt [0..4]       | best_ADD=-0.62  (tpl=1540,z=65) | best_MUT=-1.97  (j=15)
+  sibOr_bit (sibOr>>ci)&1      | best_ADD=-4.66  (tpl=1540,z=65) | best_MUT=-5.29  (j=12)
+  sib_c_cnt [0..3]             | best_ADD=-4.73  (tpl=1540,z=65) | best_MUT=-2.60  (j=12)
+  prevSib_bit                  | best_ADD=-0.64  (tpl=1540,z=65) | best_MUT=-1.01  (j=12)
+  prevSib_k [0..5]             | best_ADD=-0.20  (tpl=731 ,z=45) | best_MUT=+0.00  (j=24)
+  prevSib_has_s                | best_ADD=-0.69  (tpl=731 ,z=20) | best_MUT=+0.00  (j=24)
+  q0 first_child [0..26]       | best_ADD=-0.45  (tpl=729 ,z=20) | best_MUT=-0.20  (j=26)
+  V(q0) has_vowel_child        | best_ADD=-0.58  (tpl=731 ,z=20) | best_MUT=-0.12  (j=9 )
+  kv vowel_child_cnt [0..6]    | best_ADD=-0.75  (tpl=1   ,z=20) | best_MUT=-0.46  (j=26)
+  suf4_flag F[s]/F[s+c]        | best_ADD=-2.85  (tpl=1540,z=65) | best_MUT=-2.71  (j=21)
+  pre4_s1c_k [0..4]            | best_ADD=-0.26  (tpl=729 ,z=45) | best_MUT=-0.00  (j=25)
+  last_word_eq W[d]==c         | best_ADD=-1.58  (tpl=731 ,z=45) | best_MUT=-0.56  (j=28)
+  last_word_ch W[d]            | best_ADD=-0.21  (tpl=729 ,z=20) | best_MUT=-0.18  (j=21)
+  anagram_flag                 | best_ADD=-1.17  (tpl=731 ,z=20) | best_MUT=-1.00  (j=22)
+  par_q [0..26]                | best_ADD=-0.81  (tpl=0   ,z=20) | best_MUT=+0.00  (j=24)
+  par_k [0..5]                 | best_ADD=-2.08  (tpl=1540,z=65) | best_MUT=-1.72  (j=26)
+  c_phon4 [0..3]               | best_ADD=-1.43  (tpl=892 ,z=20) | best_MUT=+0.00  (j=0 )
+  p3_phon4 [0..3]              | best_ADD=-1.86  (tpl=1   ,z=20) | best_MUT=-2.02  (j=19)
+  sib_has_es [0..3]            | best_ADD=-1.28  (tpl=1540,z=65) | best_MUT=-0.59  (j=9 )
+  run0 [0..4]                  | best_ADD=-1.43  (tpl=810 ,z=45) | best_MUT=-0.12  (j=29)
+  par_sib_c (s[:-1]+c)         | best_ADD=-0.63  (tpl=731 ,z=45) | best_MUT=-1.99  (j=21)
+  prev_b_in_node               | best_ADD=-0.82  (tpl=729 ,z=45) | best_MUT=-0.62  (j=25)
+  k<2 (via Y[k+4])             | best_ADD=-0.37  (tpl=729 ,z=45) | best_MUT=-0.65  (j=26)
+  k<3 (via Y[k+3])             | best_ADD=-0.42  (tpl=1540,z=65) | best_MUT=-0.59  (j=9 )
+  k<6 (via Y[k])               | best_ADD=-0.82  (tpl=1   ,z=20) | best_MUT=-0.71  (j=29)

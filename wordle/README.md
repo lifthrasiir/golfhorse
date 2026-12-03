@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,927 bytes** (604 code + 9,323 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/i/mk2.js` from the search state `exp/i/best.st.json` (before 2026-12-03: `exp/g/ri2.st.json`, `exp/g/best.st.json` and `exp/g/hole.js`; earlier `exp/f/mkf.js`, `exp/e/mk.js`). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **9,911 bytes** (624 code + 9,287 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/j/mk9.js` (on top of `exp/i/mk2.js`) from the search state `exp/j/best_f6s2.st.json` (2026-12-03: `exp/i/mk2.js`, `exp/i/best.st.json`; before 2026-12-03: `exp/g/ri2.st.json`, `exp/g/best.st.json` and `exp/g/hole.js`; earlier `exp/f/mkf.js`, `exp/e/mk.js`). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -94,6 +94,21 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-04 round (9,927 → 9,911)
+
+```
+R=i=1;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[d=s.length-4,t=1],x=[..."T"].map((e,j)=>(e+=[c,...s.padStart(4),q,d||c,k,/(.)\1/.test(s+c)].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<3e6&&(R*=B=144,h=h||(y=(F+0)[C](i++))+(y>>11?297e3:17),X=X*B+--h%B,h=h/B|0),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(1-z%8)+.2)/(~~F[e+1]+.9**z*225))**(F[E+j]=F[E+j]||j/240),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(1-F[j]**-.03)/(7+j),e+=+b]=-~F[e]),b&&k++|(d?F:console.log)(s+(q=c))};F(X=h='')
+```
+
+All figures are objective bytes (data + `T` + `P`) from the C++ replica (`exp/j/deep.cpp`, `deep9.cpp`, both exact against `build/lib.js`), after a joint search (`deep*` with 3 rounds of drop/mutate/add/swap/Z/order).
+
+- **`d||'q'` → `d||c`** (−2 code, −1.2 objective after re-search, `DMODE=1`): at depth 4 the depth element is the candidate letter itself, and its class digit is the vowel class of `c` (depths 0–3 stay `true`). Verified alone at 9,924. Plain `d` (−5 code, class digit constant) ended 4.6 B worse than `d||'q'` once the code is counted; `d||q` started +126.
+- **9th element `/(.)\1/.test(s+c)`** (+18 code, −28 objective): whether `s+c` has an adjacent doubled letter. The new digit is binary (its class state is a constant), and contexts that use it get a 3-byte `T` char. Idea from a parallel probing agent (`IDEAS.md`). Measured alternatives, as the 9th element: `c==s[d+3]` (+10 code, −11.0 objective, net −1), `s.match(c)` (+11, −9.6), `s.search(c)` (+12, −5.8), right-aligned `S.search(c)` (+14, −7.2), `(s+c).search(/(.)\1/)` (+22, single-context screen ≤ −9). As a weight-set selector, `c==s[d+3]` is +10 worse.
+- **Per-context learning rate `/(7+j)` with `**-.03`** (+4 code): the rate grows with the context index, like the initial weight `j/240`, so the order search can use it. `(1-F[j]**-.1)/(9+j)/3` is the same model up to scale, and the exponent .03 absorbs the `/3` for 1 B less (9,301.36 against 9,301.46). Gain on the `c==s[d+3]` model: −4.5 untuned, about −10 after the re-ordering. The slope (`(5+j)/4`, `(6+j)/4`, `(j+40)`, `(z+20)`) changes it by ≤ 0.2 after re-ordering; `.02`, `.04` are worse; `a0` .2 stays optimal.
+- Annealing (`deep9.cpp` SA phase, 3000 batches, ~25 min): −3.9 objective. The `R=i=1` steering (`exp/j/steer9.cpp`, from `exp/i/final_steer.cpp` with the new element and rate) and exact builds (`exp/j/bw9.js`) gave 9,915 for the state before the annealing and 9,911 after (`th=3e6`, `O=297e3`).
+
+Measured and not worth it: a cheaper class test `x>'h'`/`x<'z'` (−9 code, +230 data untuned); power-law priors `1e3/z**3` (−1 code, +5 data) and `99/z/z` (−4 code, +20 data).
 
 ## 2026-12-03 round (9,998 → 9,927)
 

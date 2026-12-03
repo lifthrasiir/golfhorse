@@ -1,0 +1,11 @@
+Base: 9327.333 B
+
+  k||c (+3B)               init=+0.00 best1mut=-0.69 B (j=14,d7=2)
+  k||d (+3B)               init=+4.38 best1mut=+4.38 B (j=-1,d7=0)
+  q||d (+3B)               init=+2.02 best1mut=+2.02 B (j=-1,d7=0)
+  q||c (+3B)               init=+9.23 best1mut=+9.23 B (j=-1,d7=0)
+  k||s[d+3] (+8B)          init=+4.40 best1mut=+4.40 B (j=-1,d7=0)
+  padStart(4,c) (+2B)      init=+47.35 best1mut=+47.35 B (j=-1,d7=0)
+  padStart(4,q) (+2B)      init=+58.91 best1mut=+58.91 B (j=-1,d7=0)
+  padStart(4,k) (+2B)      init=+31.95 best1mut=+31.95 B (j=-1,d7=0)
+  k||(c==s[d+3]) (+11B)    init=-0.43 best1mut=-1.55 B (j=25,d7=1)

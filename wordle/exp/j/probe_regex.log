@@ -1,0 +1,17 @@
+DMODE=1 (st_d1.json) Baseline: 9327.3335 B
+
+=== REPEAT / REGEX / SHORT-JS 9TH ELEMENTS ON st_d1.json ===
+  (s+c).search(/(.)\1/)        | data=-22.15 | T+=4  code+=22 | naive_NET=+3.85  B (4 muts)
+  /(.)\1/.test(s+c)            | data=-19.90 | T+=4  code+=18 | naive_NET=+2.10  B (4 muts)
+  /(.)\1/.exec(s+c)            | data=-14.65 | T+=3  code+=18 | naive_NET=+6.35  B (3 muts)
+  s.search(/(.)\1/)            | data=-12.41 | T+=3  code+=18 | naive_NET=+8.59  B (3 muts)
+  /(.)\1/.test(s)              | data=-11.67 | T+=2  code+=16 | naive_NET=+6.33  B (3 muts)
+  c==s[d+3]                    | data=-13.45 | T+=4  code+=10 | naive_NET=+0.55  B (3 muts)
+  s[d+2]==s[d+3]               | data=-9.59  | T+=2  code+=14 | naive_NET=+6.41  B (2 muts)
+  (s+c).search(/(.).?\1/)      | data=-15.08 | T+=3  code+=24 | naive_NET=+11.92 B (3 muts)
+  (s+c).search(/(.).*\1/)      | data=-13.10 | T+=4  code+=24 | naive_NET=+14.90 B (4 muts)
+  /(.).?\1/.test(s+c)          | data=-16.04 | T+=6  code+=20 | naive_NET=+9.96  B (4 muts)
+  /(.).*\1/.test(s+c)          | data=-9.90  | T+=2  code+=20 | naive_NET=+12.10 B (2 muts)
+  (s+c).match(/(.)\1/g)        | data=-14.34 | T+=3  code+=22 | naive_NET=+10.66 B (3 muts)
+  c==s[d+2]                    | data=-4.80  | T+=2  code+=10 | naive_NET=+7.20  B (1 muts)
+  c==s[0]                      | data=+0.00  | T+=0  code+=8  | naive_NET=+8.00  B (0 muts)

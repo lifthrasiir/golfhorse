@@ -1,0 +1,16 @@
+st_d1.json Base: 9327.333 B
+
+  /y/.test(s)                    | data=-3.22  | T+=2  code+=12 | naive_NET=+10.78 B (2m)
+  /y/.test(s+c)                  | data=-2.56  | T+=2  code+=14 | naive_NET=+13.44 B (2m)
+  s.match(/[aeiouy]/g) [vskel]   | data=-1.95  | T+=2  code+=22 | naive_NET=+22.05 B (1m)
+  (s+c).match(/[aeiouy]/g)       | data=-1.95  | T+=2  code+=26 | naive_NET=+26.05 B (1m)
+  s.match(/[aeiouy]/) [v1]       | data=-1.21  | T+=2  code+=20 | naive_NET=+20.79 B (1m)
+  last_vowel(s)                  | data=+0.00  | T+=0  code+=24 | naive_NET=+24.00 B (0m)
+  trail_C_len(s)                 | data=+0.00  | T+=0  code+=24 | naive_NET=+24.00 B (0m)
+  VC_transitions(s+c)            | data=+0.00  | T+=0  code+=26 | naive_NET=+26.00 B (0m)
+  last_consonant(s)              | data=+0.00  | T+=0  code+=24 | naive_NET=+24.00 B (0m)
+  first_consonant(s)             | data=+0.00  | T+=0  code+=22 | naive_NET=+22.00 B (0m)
+  /e/.test(s)                    | data=+0.00  | T+=0  code+=12 | naive_NET=+12.00 B (0m)
+  /s/.test(s)                    | data=-1.35  | T+=1  code+=12 | naive_NET=+11.65 B (1m)
+  /[qxzj]/.test(s)               | data=+0.00  | T+=0  code+=17 | naive_NET=+17.00 B (0m)
+  s.search(/[aeiouy]/) [v1pos]   | data=+0.00  | T+=0  code+=21 | naive_NET=+21.00 B (0m)

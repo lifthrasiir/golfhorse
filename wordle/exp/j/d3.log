@@ -1,0 +1,22 @@
+START n=30 imod=8 ib=1 a1c=225 data=9340.633 tp=85 obj=9425.633 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9338.322 tp=85 obj=9423.322 lr=59.000 w0d=252.000
+
+========== ROUND 1 (obj=9423.322 data=9338.322 tp=85 n=30) ==========
+  [MUT] j=7 136 -> 139 z=72 obj 9423.322 -> 9421.838
+  [MUT] j=15 568 -> 82 z=109 obj 9421.838 -> 9420.055
+  [MUT] j=7 139 -> 85 z=56 obj 9420.055 -> 9419.087
+  [ADD] code=139 (L2) z=68 pos=15 obj 9419.087 -> 9417.762
+  [ADD] none (best 121 obj=9417.762)
+  [SWAP] j=18 859 -> 112 z=68 obj 9417.762 -> 9417.714
+  [Z/HP] data=9330.577 tp=85 obj=9415.577 lr=58.000 w0d=260.000
+  [ORD] data=9328.975 obj=9413.975
+
+========== ROUND 2 (obj=9413.975 data=9328.975 tp=85 n=31) ==========
+  [DROP] j=9 code=139 obj 9413.975 -> 9413.887
+  [MUT] j=18 943 -> 937 z=75 obj 9413.887 -> 9413.850
+  [ADD] none (best 121 obj=9413.850)
+  [Z/HP] data=9331.146 tp=82 obj=9413.146 lr=57.000 w0d=230.000
+  [ORD] data=9330.815 obj=9412.815
+
+========== ROUND 3 (obj=9412.815 data=9330.815 tp=82 n=30) ==========
+  [ADD] none (best 121 obj=9412.815)

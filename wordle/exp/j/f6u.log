@@ -1,0 +1,92 @@
+START n=30 imod=8 ib=1 a1c=225 data=9288.562 tp=85 obj=9373.562 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9288.562 tp=85 obj=9373.562 lr=77.000 w0d=240.000
+
+========== SA PHASE (4000 batches x 10 = 40000 evals) ==========
+  [SA progress 50/4000] cur=9373.562 best=9373.562
+  [SA progress 100/4000] cur=9374.566 best=9373.562
+  [SA progress 150/4000] cur=9374.436 best=9373.562
+  [SA progress 200/4000] cur=9374.585 best=9373.562
+  [SA progress 250/4000] cur=9374.874 best=9373.562
+  [SA progress 300/4000] cur=9374.459 best=9373.562
+  [SA progress 350/4000] cur=9374.115 best=9373.562
+  [SA progress 400/4000] cur=9373.932 best=9373.562
+  [SA progress 450/4000] cur=9373.857 best=9373.562
+  [SA progress 500/4000] cur=9373.788 best=9373.562
+  [SA progress 550/4000] cur=9373.731 best=9373.562
+  [SA progress 600/4000] cur=9373.600 best=9373.562
+  [SA progress 650/4000] cur=9373.607 best=9373.562
+  [SA progress 700/4000] cur=9373.638 best=9373.562
+  [SA progress 750/4000] cur=9373.560 best=9373.562
+  [SA progress 800/4000] cur=9373.625 best=9373.562
+  [SA 822 T=0.357] NEW BEST obj=9373.552 data=9288.552 tp=85 n=30 lr=89.000 w0d=240.000
+  [SA progress 850/4000] cur=9373.976 best=9373.552
+  [SA progress 900/4000] cur=9374.036 best=9373.552
+  [SA progress 950/4000] cur=9374.084 best=9373.552
+  [SA progress 1000/4000] cur=9374.056 best=9373.552
+  [SA progress 1050/4000] cur=9374.255 best=9373.552
+  [SA progress 1100/4000] cur=9374.277 best=9373.552
+  [SA progress 1150/4000] cur=9374.192 best=9373.552
+  [SA progress 1200/4000] cur=9374.214 best=9373.552
+  [SA progress 1250/4000] cur=9374.572 best=9373.552
+  [SA progress 1300/4000] cur=9375.267 best=9373.552
+  [SA progress 1350/4000] cur=9375.267 best=9373.552
+  [SA progress 1400/4000] cur=9374.839 best=9373.552
+  [SA progress 1450/4000] cur=9374.661 best=9373.552
+  [SA progress 1500/4000] cur=9374.468 best=9373.552
+  [SA progress 1550/4000] cur=9374.442 best=9373.552
+  [SA progress 1600/4000] cur=9375.309 best=9373.552
+  [SA progress 1650/4000] cur=9374.544 best=9373.552
+  [SA progress 1700/4000] cur=9374.529 best=9373.552
+  [SA progress 1750/4000] cur=9374.296 best=9373.552
+  [SA progress 1800/4000] cur=9374.304 best=9373.552
+  [SA progress 1850/4000] cur=9374.271 best=9373.552
+  [SA progress 1900/4000] cur=9374.000 best=9373.552
+  [SA progress 1950/4000] cur=9373.765 best=9373.552
+  [SA progress 2000/4000] cur=9373.699 best=9373.552
+  [SA progress 2050/4000] cur=9373.618 best=9373.552
+  [SA progress 2100/4000] cur=9373.836 best=9373.552
+  [SA progress 2150/4000] cur=9373.959 best=9373.552
+  [SA progress 2200/4000] cur=9374.049 best=9373.552
+  [SA progress 2250/4000] cur=9373.775 best=9373.552
+  [SA 2267 T=0.143] NEW BEST obj=9373.546 data=9288.546 tp=85 n=30 lr=84.000 w0d=230.000
+  [SA progress 2300/4000] cur=9373.546 best=9373.546
+  [SA progress 2350/4000] cur=9373.595 best=9373.546
+  [SA progress 2400/4000] cur=9373.595 best=9373.546
+  [SA progress 2450/4000] cur=9373.608 best=9373.546
+  [SA progress 2500/4000] cur=9373.673 best=9373.546
+  [SA progress 2550/4000] cur=9373.682 best=9373.546
+  [SA progress 2600/4000] cur=9373.739 best=9373.546
+  [SA progress 2650/4000] cur=9373.635 best=9373.546
+  [SA 2688 T=0.110] NEW BEST obj=9373.538 data=9287.538 tp=86 n=30 lr=83.000 w0d=230.000
+  [SA 2690 T=0.110] NEW BEST obj=9373.483 data=9287.483 tp=86 n=30 lr=83.000 w0d=230.000
+  [SA progress 2700/4000] cur=9373.553 best=9373.483
+  [SA progress 2750/4000] cur=9373.556 best=9373.483
+  [SA progress 2800/4000] cur=9373.521 best=9373.483
+  [SA progress 2850/4000] cur=9373.632 best=9373.483
+  [SA progress 2900/4000] cur=9373.547 best=9373.483
+  [SA progress 2950/4000] cur=9373.489 best=9373.483
+  [SA 2961 T=0.092] NEW BEST obj=9373.473 data=9287.473 tp=86 n=30 lr=82.000 w0d=230.000
+  [SA progress 3000/4000] cur=9373.532 best=9373.473
+  [SA progress 3050/4000] cur=9373.512 best=9373.473
+  [SA 3074 T=0.086] NEW BEST obj=9373.452 data=9287.452 tp=86 n=30 lr=72.000 w0d=230.000
+  [SA progress 3100/4000] cur=9373.476 best=9373.452
+  [SA progress 3150/4000] cur=9373.561 best=9373.452
+  [SA progress 3200/4000] cur=9373.517 best=9373.452
+  [SA progress 3250/4000] cur=9373.516 best=9373.452
+  [SA progress 3300/4000] cur=9373.532 best=9373.452
+  [SA progress 3350/4000] cur=9373.447 best=9373.452
+  [SA progress 3400/4000] cur=9373.467 best=9373.452
+  [SA progress 3450/4000] cur=9373.507 best=9373.452
+  [SA progress 3500/4000] cur=9373.653 best=9373.452
+  [SA progress 3550/4000] cur=9373.751 best=9373.452
+  [SA progress 3600/4000] cur=9373.684 best=9373.452
+  [SA progress 3650/4000] cur=9373.599 best=9373.452
+  [SA progress 3700/4000] cur=9373.591 best=9373.452
+  [SA progress 3750/4000] cur=9373.659 best=9373.452
+  [SA progress 3800/4000] cur=9373.624 best=9373.452
+  [SA progress 3850/4000] cur=9373.588 best=9373.452
+  [SA progress 3900/4000] cur=9373.510 best=9373.452
+  [SA progress 3950/4000] cur=9373.475 best=9373.452
+  [SA progress 4000/4000] cur=9373.451 best=9373.452
+
+FINAL obj=9373.452 data=9287.452 tp=86 n=30 lr=72.000 w0d=230.000

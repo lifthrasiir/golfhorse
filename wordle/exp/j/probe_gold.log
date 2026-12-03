@@ -1,0 +1,32 @@
+Baseline: 9325.638 B
+
+=== GREEDY MULTI-MUTATION + Z-RETUNE FOR TOP 9TH-ELEMENT CANDIDATES ===
+  S.lastIndexOf(c)             | data=-12.95 | T+=2  code+=17 | NET=+6.05  B (2 muts: j19 j20)
+  S.search(c)                  | data=-9.90  | T+=2  code+=13 | NET=+5.10  B (2 muts: j19 j20)
+  s.search(c) [left]           | data=-9.90  | T+=2  code+=12 | NET=+4.10  B (2 muts: j19 j20)
+  (s+c).search(/(.)\1/)        | data=-23.98 | T+=5  code+=22 | NET=+3.02  B (4 muts: j19 j12 j24 j9)
+  dbl_Sc_pos [right]           | data=-24.29 | T+=5  code+=24 | NET=+4.71  B (4 muts: j19 j12 j24 j9)
+  rep_pair (c==p3,p2==p3)      | data=-18.85 | T+=3  code+=18 | NET=+2.15  B (4 muts: j20 j12 j26 j13)
+  rep_combo (lastIdx+dbl)      | data=-20.38 | T+=3  code+=26 | NET=+8.62  B (3 muts: j19 j12 j20)
+  new Set(s+c).size            | data=-10.20 | T+=2  code+=18 | NET=+9.80  B (2 muts: j26 j12)
+  sibOr_bit (h1_drop3)         | data=-5.44  | T+=1  code+=20 | NET=+15.56 B (1 muts: j12)
+  h1_drop2 (p0p1*p3c)          | data=-3.81  | T+=1  code+=20 | NET=+17.19 B (1 muts: j18)
+  h1_drop1 (p0*p2p3c)          | data=+0.00  | T+=0  code+=20 | NET=+20.00 B (0 muts:)
+  h1_drop0 (*p1p2p3c)          | data=-3.17  | T+=1  code+=14 | NET=+11.83 B (1 muts: j9)
+  h1_cnt (0..4)                | data=-2.07  | T+=1  code+=35 | NET=+33.93 B (1 muts: j26)
+  h1_mask (0..15)              | data=-4.66  | T+=1  code+=35 | NET=+31.34 B (1 muts: j26)
+  h1_32 (drop3,drop2)          | data=-7.96  | T+=4  code+=28 | NET=+24.04 B (3 muts: j26 j29 j24)
+  sib_c_cnt (0..3)             | data=-2.70  | T+=1  code+=22 | NET=+20.30 B (1 muts: j12)
+
+=== SHORT JS PER-J LEARNING RATE FORMULAS ===
+  /(50+j)        (code+4) init=-3.53  ord=-4.72  NET=-0.72  B
+  /(48+j)        (code+4) init=-3.54  ord=-4.75  NET=-0.75  B
+  /(9+j)/3       (code+5) init=-3.99  ord=-7.69  NET=-2.69  B
+  /(8+j)/3       (code+5) init=-2.59  ord=-6.99  NET=-1.99  B
+  /(9+j)/4       (code+5) init=-3.46  ord=-6.45  NET=-1.45  B
+  /(j+20)/2      (code+6) init=-5.13  ord=-7.10  NET=-1.10  B
+  /(j+18)/2      (code+6) init=-4.79  ord=-7.05  NET=-1.05  B
+  /(j+12)/3      (code+6) init=-5.10  ord=-7.76  NET=-1.76  B
+  /(j+8)/4       (code+5) init=-3.98  ord=-7.40  NET=-2.40  B
+  /(j+7)/4       (code+5) init=-3.96  ord=-7.96  NET=-2.96  B
+  /(j+5)/5       (code+5) init=-2.04  ord=-6.89  NET=-1.89  B

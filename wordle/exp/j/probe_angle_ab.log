@@ -1,0 +1,16 @@
+st_d1.json Base: 9327.333 B
+
+=== 1. SCALAR TEMPERATURE & BIAS CALIBRATION (ZERO WEIGHT LOOP!) ===
+  temp(c)         -> 9322.82 (-4.51 B, lr=800)
+  temp(d,c)       -> 9323.10 (-4.24 B, lr=800)
+  temp(E,c)       -> 9323.97 (-3.37 B, lr=400)
+  bias(c)         -> 9325.10 (-2.24 B, lr=400)
+  bias(d,c)       -> 9324.30 (-3.03 B, lr=200)
+  bias(E,c)       -> 9325.84 (-1.49 B, lr=200)
+  temp+bias(c)    -> 9322.55 (-4.78 B, lr=800)
+
+=== 2. 4-STATE & 3-STATE DOUBLE FEATURES + STACKING WITH /(6+j)/4 ===
+  [/(.)\1/.test(s),c==s[d+3]]    | data=-24.59 | T+=4  code+=28 | naive_NET=+7.41  B (4m) | +/(6+j)/4(init)=-29.72 B
+  /(.)\1/.test(s)+(c==s[d+3])    | data=-23.17 | T+=6  code+=27 | naive_NET=+9.83  B (5m)
+  /(.)\1/.test(s+c) [ref]        | data=-23.23 | T+=6  code+=18 | naive_NET=+0.77  B (5m) | +/(6+j)/4(init)=-27.67 B
+  c==s[d+3] [ref]                | data=-13.45 | T+=4  code+=10 | naive_NET=+0.55  B (3m) | +/(6+j)/4(init)=-17.78 B

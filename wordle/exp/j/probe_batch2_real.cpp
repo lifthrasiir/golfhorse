@@ -1,0 +1,212 @@
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+#include <vector>
+#include <string>
+#include <array>
+#include <unordered_map>
+#include <unordered_set>
+#include <functional>
+#include <cmath>
+#include <cstring>
+#include <cstdint>
+#include <algorithm>
+#include <thread>
+#include <atomic>
+using namespace std;
+
+static const string Y_STR = "uioeaywsfhdrntbclmpgkjzvxq";
+static const vector<int> BASE_CODES = {
+    1621,101,108,235,1540,36,628,109,1675,961,
+    889,4039,112,110,85,124,2779,82,937,1108,
+    1135,352,118,122,2377,1213,932,1347,877,22
+};
+static const vector<int> BASE_Z = {
+    20,11,2,29,106,2,44,77,124,74,
+    74,67,68,84,57,58,48,102,75,57,
+    75,40,71,49,41,59,67,67,63,76
+};
+static const double INV_LOG2_144 = 1.0 / log2(144.0);
+static const double INV_LN2 = 1.0 / log(2.0);
+
+struct Dec { uint8_t el_ex[8], el_vc[8], depth, k0, k, ci, b; string s; };
+static vector<string> words;
+static unordered_set<string> pre[6];
+static int yidx[128];
+static vector<Dec> D;
+static int N_DEC = 0;
+
+void build_decisions() {
+    memset(yidx, -1, sizeof(yidx));
+    for (int i = 0; i < 26; i++) yidx[(unsigned char)Y_STR[i]] = i;
+    D.clear(); D.reserve(310000);
+    function<void(string)> rec = [&](string s) {
+        int k = 0, q = -1, d = (int)s.size();
+        for (int ci = 0; ci < 26; ci++) {
+            char c = Y_STR[ci]; string sc = s + c;
+            int b = pre[d + 1].count(sc) ? 1 : 0;
+            Dec dec{}; dec.s = s; dec.depth = d; dec.k0 = (k == 0); dec.k = k; dec.ci = ci; dec.b = b;
+            dec.el_ex[0] = ci; dec.el_vc[0] = (ci < 6);
+            for (int p = 0; p < 4; p++) {
+                int sp_idx = p - (4 - d);
+                if (sp_idx < 0) { dec.el_ex[1+p] = 26; dec.el_vc[1+p] = 1; }
+                else { int ch = (unsigned char)s[sp_idx]; dec.el_ex[1+p] = yidx[ch]; dec.el_vc[1+p] = (yidx[ch] < 6); }
+            }
+            dec.el_ex[5] = (q < 0 ? 26 : yidx[q]);
+            dec.el_vc[5] = (q < 0 ? 1 : (yidx[q] < 6));
+            if (d < 4) { dec.el_ex[6] = d; dec.el_vc[6] = 1; }
+            else { dec.el_ex[6] = 4 + ci; dec.el_vc[6] = (ci < 6); }
+            dec.el_ex[7] = k; dec.el_vc[7] = 1;
+            D.push_back(dec);
+            if (b) { if (d < 4) rec(sc); k++; q = c; }
+        }
+    };
+    rec(""); N_DEC = (int)D.size();
+}
+
+struct Col { vector<int> id; int n = 0; };
+Col build_col(int code, const vector<uint64_t>* xvals = nullptr) {
+    int dig[8], tmp = code;
+    for (int i = 0; i < 8; i++) { dig[i] = tmp % 3; tmp /= 3; }
+    Col col; col.id.resize(N_DEC);
+    unordered_map<uint64_t, int> mp; mp.reserve(16384);
+    for (int i = 0; i < N_DEC; i++) {
+        uint64_t h = xvals ? ((*xvals)[i] + 1) : 0;
+        for (int e = 0; e < 8; e++) {
+            uint64_t v = (dig[e] == 0) ? 0 : (dig[e] == 1 ? (D[i].el_ex[e] + 1) : (D[i].el_vc[e] + 1));
+            h = h * 41 + v;
+        }
+        auto it = mp.find(h);
+        int id = (it == mp.end()) ? (mp[h] = (int)mp.size()) : it->second;
+        col.id[i] = id * 2;
+    }
+    col.n = (int)mp.size(); return col;
+}
+
+static const int MC = 1024;
+static double LN0[128][MC], PN0[128][MC], LN1[128][MC], PN1[128][MC], IV[128], A1V[128];
+void init_tbl() {
+    for (int z = 0; z < 128; z++) {
+        IV[z] = pow(2.0, 1.0 - (z % 8)); A1V[z] = pow(0.9, z) * 225.0;
+        for (int c = 0; c < MC; c++) {
+            double v0 = c * IV[z] + 0.2; LN0[z][c] = log(v0); PN0[z][c] = pow(v0, -0.1);
+            double v1 = c + A1V[z]; LN1[z][c] = log(v1); PN1[z][c] = pow(v1, 0.1);
+        }
+    }
+}
+
+double eval_fast(const vector<const Col*>& cols, const vector<int>& Z, const vector<double>& W0, double lr = 57.0) {
+    int n = (int)cols.size();
+    vector<vector<int>> cnt(n);
+    for (int j = 0; j < n; j++) cnt[j].assign(2 * cols[j]->n, 0);
+    double wts[10][64]; bool init[10] = {};
+    double lg[64]; int ix[64];
+    double inv_lr = 1.0 / lr, nats = 0.0;
+    for (int i = 0; i < N_DEC; i++) {
+        const auto& d = D[i]; int sk = d.depth * 2 + d.k0;
+        if (!init[sk]) { init[sk] = true; for (int j = 0; j < n; j++) wts[sk][j] = W0[j]; }
+        double* w = wts[sk]; double logt = 0.0;
+        for (int j = 0; j < n; j++) {
+            int k = cols[j]->id[i]; ix[j] = k;
+            int n0 = cnt[j][k], n1 = cnt[j][k + 1], zj = Z[j];
+            double ly, p0, p1;
+            if (n0 < MC) { ly = LN0[zj][n0]; p0 = PN0[zj][n0]; }
+            else { double v = n0 * IV[zj] + 0.2; ly = log(v); p0 = pow(v, -0.1); }
+            if (n1 < MC) { ly -= LN1[zj][n1]; p1 = PN1[zj][n1]; }
+            else { double v = n1 + A1V[zj]; ly -= log(v); p1 = pow(v, 0.1); }
+            lg[j] = 1.0 - p0 * p1;
+            logt += w[j] * ly;
+        }
+        double p = 1.0 / (1.0 + exp(logt));
+        int b = d.b; nats -= log(b ? p : 1.0 - p);
+        double er = (b - p) * inv_lr;
+        for (int j = 0; j < n; j++) { w[j] -= er * lg[j]; cnt[j][ix[j] + b]++; }
+    }
+    return nats * INV_LN2 * INV_LOG2_144;
+}
+
+int main() {
+    ifstream f("/Users/senokay/Works/git/golfhorse/wordle/wordle.txt");
+    string w; while (f >> w) { words.push_back(w); for (int l = 0; l <= 5; l++) pre[l].insert(w.substr(0, l)); }
+    build_decisions(); init_tbl();
+    vector<Col> base_cols; vector<const Col*> cptr; vector<double> W0(30);
+    for (int j = 0; j < 30; j++) { base_cols.push_back(build_col(BASE_CODES[j])); W0[j] = j / 230.0; }
+    for (auto& c : base_cols) cptr.push_back(&c);
+    double base = eval_fast(cptr, BASE_Z, W0);
+    cout << "st_d1.json Base: " << fixed << setprecision(3) << base << " B\n\n";
+
+    auto test_9th = [&](const string& name, int cd, function<uint64_t(const Dec&)> fn) {
+        vector<uint64_t> xv(N_DEC);
+        for (int i = 0; i < N_DEC; i++) xv[i] = fn(D[i]);
+        vector<Col> muts(30);
+        {
+            atomic<int> nxt(0); vector<thread> ts;
+            for (int t = 0; t < 8; t++) ts.emplace_back([&]{
+                while (true) { int j = nxt.fetch_add(1); if (j >= 30) break; muts[j] = build_col(BASE_CODES[j], &xv); }
+            });
+            for (auto& t : ts) t.join();
+        }
+        auto cp = cptr; vector<bool> used(30, false); double cur = base; int te = 0, nm = 0;
+        for (int step = 0; step < 4; step++) {
+            vector<double> sc(30, 1e9);
+            atomic<int> nxt(0); vector<thread> ts;
+            for (int t = 0; t < 8; t++) ts.emplace_back([&]{
+                while (true) {
+                    int j = nxt.fetch_add(1); if (j >= 30) break;
+                    if (used[j]) continue;
+                    auto cp2 = cp; cp2[j] = &muts[j];
+                    sc[j] = eval_fast(cp2, BASE_Z, W0);
+                }
+            });
+            for (auto& t : ts) t.join();
+            int bj = -1; double bv = cur - 1.0;
+            for (int j = 0; j < 30; j++) if (!used[j] && sc[j] < bv) { bv = sc[j]; bj = j; }
+            if (bj < 0) break;
+            used[bj] = true; cp[bj] = &muts[bj];
+            int ol = BASE_CODES[bj] < 128 ? 1 : (BASE_CODES[bj] < 2048 ? 2 : 3);
+            te += (3 - ol); nm++; cur = bv;
+        }
+        cout << "  " << setw(30) << left << name
+             << " | data=" << showpos << setw(6) << setprecision(2) << (cur - base) << noshowpos
+             << " | T+=" << setw(2) << te << " code+=" << setw(2) << cd
+             << " | naive_NET=" << showpos << setw(6) << (cur - base + te + cd) << noshowpos << " B (" << nm << "m)\n" << flush;
+    };
+
+    test_9th("/y/.test(s)", 12, [](const Dec& d){ return d.s.find('y') != string::npos; });
+    test_9th("/y/.test(s+c)", 14, [](const Dec& d){ return (d.s + Y_STR[d.ci]).find('y') != string::npos; });
+    test_9th("s.match(/[aeiouy]/g) [vskel]", 22, [](const Dec& d){
+        uint64_t h = 0; for (char ch : d.s) { int y = yidx[(unsigned char)ch]; if (y < 6) h = h * 7 + (y + 1); } return h;
+    });
+    test_9th("(s+c).match(/[aeiouy]/g)", 26, [](const Dec& d){
+        uint64_t h = 0; for (char ch : d.s + Y_STR[d.ci]) { int y = yidx[(unsigned char)ch]; if (y < 6) h = h * 7 + (y + 1); } return h;
+    });
+    test_9th("s.match(/[aeiouy]/) [v1]", 20, [](const Dec& d){
+        for (char ch : d.s) { int y = yidx[(unsigned char)ch]; if (y < 6) return (uint64_t)(y + 1); } return 0ULL;
+    });
+    test_9th("last_vowel(s)", 24, [](const Dec& d){
+        for (int i=(int)d.s.size()-1; i>=0; i--) { int y = yidx[(unsigned char)d.s[i]]; if (y < 6) return (uint64_t)(y + 1); } return 0ULL;
+    });
+    test_9th("trail_C_len(s)", 24, [](const Dec& d){
+        uint64_t tc = 0; for (int i=(int)d.s.size()-1; i>=0; i--) { if (yidx[(unsigned char)d.s[i]] >= 6) tc++; else break; } return tc;
+    });
+    test_9th("VC_transitions(s+c)", 26, [](const Dec& d){
+        uint64_t tr = 0; int pr = -1;
+        for (char ch : d.s + Y_STR[d.ci]) { int v = (yidx[(unsigned char)ch] < 6); if (pr >= 0 && v != pr) tr++; pr = v; }
+        return tr;
+    });
+    test_9th("last_consonant(s)", 24, [](const Dec& d){
+        for (int i=(int)d.s.size()-1; i>=0; i--) { int y = yidx[(unsigned char)d.s[i]]; if (y >= 6) return (uint64_t)(y + 1); } return 0ULL;
+    });
+    test_9th("first_consonant(s)", 22, [](const Dec& d){
+        for (char ch : d.s) { int y = yidx[(unsigned char)ch]; if (y >= 6) return (uint64_t)(y + 1); } return 0ULL;
+    });
+    test_9th("/e/.test(s)", 12, [](const Dec& d){ return d.s.find('e') != string::npos; });
+    test_9th("/s/.test(s)", 12, [](const Dec& d){ return d.s.find('s') != string::npos; });
+    test_9th("/[qxzj]/.test(s)", 17, [](const Dec& d){
+        for (char ch : d.s) if (ch=='q'||ch=='x'||ch=='z'||ch=='j') return 1ULL; return 0ULL;
+    });
+    test_9th("s.search(/[aeiouy]/) [v1pos]", 21, [](const Dec& d){
+        for (int i=0;i<(int)d.s.size();i++) if (yidx[(unsigned char)d.s[i]] < 6) return (uint64_t)(i + 1); return 0ULL;
+    });
+    return 0;
+}

@@ -1,0 +1,126 @@
+START n=30 imod=8 ib=1 a1c=225 data=9292.035 tp=85 obj=9377.035 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9292.035 tp=85 obj=9377.035 lr=54.000 w0d=230.000
+
+========== ROUND 1 (obj=9377.035 data=9292.035 tp=85 n=30) ==========
+  [ADD] none (best 121 obj=9377.035)
+  [Z/HP] data=9292.035 tp=85 obj=9377.035 lr=54.000 w0d=230.000
+  [ORD] data=9291.708 obj=9376.708
+
+========== SA PHASE (3000 batches x 10 = 30000 evals) ==========
+  [SA progress 50/3000] cur=9376.987 best=9376.708
+  [SA progress 100/3000] cur=9377.851 best=9376.708
+  [SA progress 150/3000] cur=9377.804 best=9376.708
+  [SA progress 200/3000] cur=9377.201 best=9376.708
+  [SA progress 250/3000] cur=9377.321 best=9376.708
+  [SA progress 300/3000] cur=9377.151 best=9376.708
+  [SA progress 350/3000] cur=9377.115 best=9376.708
+  [SA progress 400/3000] cur=9377.335 best=9376.708
+  [SA progress 450/3000] cur=9377.091 best=9376.708
+  [SA progress 500/3000] cur=9377.163 best=9376.708
+  [SA 527 T=0.160] NEW BEST obj=9376.696 data=9292.696 tp=84 n=30 lr=44.000 w0d=240.000
+  [SA 537 T=0.159] NEW BEST obj=9376.643 data=9292.643 tp=84 n=30 lr=44.000 w0d=240.000
+  [SA progress 550/3000] cur=9376.875 best=9376.643
+  [SA 551 T=0.157] NEW BEST obj=9376.436 data=9292.436 tp=84 n=30 lr=40.000 w0d=240.000
+  [SA 558 T=0.156] NEW BEST obj=9376.389 data=9292.389 tp=84 n=30 lr=40.000 w0d=240.000
+  [SA 561 T=0.156] NEW BEST obj=9376.376 data=9292.376 tp=84 n=30 lr=40.000 w0d=240.000
+  [SA 568 T=0.155] NEW BEST obj=9376.335 data=9292.335 tp=84 n=30 lr=39.000 w0d=250.000
+  [SA 573 T=0.154] NEW BEST obj=9376.328 data=9292.328 tp=84 n=30 lr=40.000 w0d=250.000
+  [SA 576 T=0.154] NEW BEST obj=9376.185 data=9292.185 tp=84 n=30 lr=41.000 w0d=270.000
+  [SA 577 T=0.154] NEW BEST obj=9376.163 data=9292.163 tp=84 n=30 lr=41.000 w0d=270.000
+  [SA 578 T=0.154] NEW BEST obj=9376.147 data=9292.147 tp=84 n=30 lr=41.000 w0d=270.000
+  [SA 579 T=0.154] NEW BEST obj=9375.949 data=9291.949 tp=84 n=30 lr=41.000 w0d=260.000
+  [SA 587 T=0.152] NEW BEST obj=9375.882 data=9291.882 tp=84 n=30 lr=39.000 w0d=240.000
+  [SA 592 T=0.152] NEW BEST obj=9375.875 data=9291.875 tp=84 n=30 lr=36.000 w0d=250.000
+  [SA progress 600/3000] cur=9375.875 best=9375.875
+  [SA 626 T=0.148] NEW BEST obj=9375.811 data=9291.811 tp=84 n=30 lr=41.000 w0d=240.000
+  [SA progress 650/3000] cur=9375.811 best=9375.811
+  [SA 673 T=0.142] NEW BEST obj=9375.578 data=9291.578 tp=84 n=30 lr=37.000 w0d=250.000
+  [SA progress 700/3000] cur=9375.636 best=9375.578
+  [SA 702 T=0.138] NEW BEST obj=9375.510 data=9291.510 tp=84 n=30 lr=35.000 w0d=250.000
+  [SA 705 T=0.138] NEW BEST obj=9375.502 data=9291.502 tp=84 n=30 lr=35.000 w0d=250.000
+  [SA 710 T=0.137] NEW BEST obj=9375.459 data=9291.459 tp=84 n=30 lr=35.000 w0d=250.000
+  [SA 745 T=0.133] NEW BEST obj=9375.452 data=9291.452 tp=84 n=30 lr=50.000 w0d=240.000
+  [SA progress 750/3000] cur=9375.452 best=9375.452
+  [SA 758 T=0.132] NEW BEST obj=9375.388 data=9291.388 tp=84 n=30 lr=48.000 w0d=240.000
+  [SA progress 800/3000] cur=9375.484 best=9375.388
+  [SA progress 850/3000] cur=9375.628 best=9375.388
+  [SA progress 900/3000] cur=9375.654 best=9375.388
+  [SA progress 950/3000] cur=9375.605 best=9375.388
+  [SA progress 1000/3000] cur=9375.699 best=9375.388
+  [SA progress 1050/3000] cur=9375.550 best=9375.388
+  [SA progress 1100/3000] cur=9375.467 best=9375.388
+  [SA 1131 T=0.096] NEW BEST obj=9375.372 data=9291.372 tp=84 n=30 lr=64.000 w0d=240.000
+  [SA 1139 T=0.096] NEW BEST obj=9375.196 data=9291.196 tp=84 n=30 lr=64.000 w0d=240.000
+  [SA 1142 T=0.096] NEW BEST obj=9375.041 data=9291.041 tp=84 n=30 lr=64.000 w0d=240.000
+  [SA 1144 T=0.095] NEW BEST obj=9375.002 data=9291.002 tp=84 n=30 lr=64.000 w0d=240.000
+  [SA 1146 T=0.095] NEW BEST obj=9374.997 data=9290.997 tp=84 n=30 lr=64.000 w0d=240.000
+  [SA progress 1150/3000] cur=9374.997 best=9374.997
+  [SA 1173 T=0.093] NEW BEST obj=9374.949 data=9290.949 tp=84 n=30 lr=60.000 w0d=240.000
+  [SA 1174 T=0.093] NEW BEST obj=9374.869 data=9290.869 tp=84 n=30 lr=60.000 w0d=240.000
+  [SA progress 1200/3000] cur=9374.869 best=9374.869
+  [SA 1222 T=0.089] NEW BEST obj=9374.860 data=9290.860 tp=84 n=30 lr=72.000 w0d=240.000
+  [SA progress 1250/3000] cur=9374.891 best=9374.860
+  [SA progress 1300/3000] cur=9375.025 best=9374.860
+  [SA 1348 T=0.080] NEW BEST obj=9374.795 data=9290.795 tp=84 n=30 lr=81.000 w0d=240.000
+  [SA progress 1350/3000] cur=9374.795 best=9374.795
+  [SA 1353 T=0.080] NEW BEST obj=9374.718 data=9290.718 tp=84 n=30 lr=83.000 w0d=240.000
+  [SA progress 1400/3000] cur=9374.752 best=9374.718
+  [SA progress 1450/3000] cur=9374.736 best=9374.718
+  [SA 1467 T=0.073] NEW BEST obj=9374.702 data=9290.702 tp=84 n=30 lr=78.000 w0d=250.000
+  [SA progress 1500/3000] cur=9374.863 best=9374.702
+  [SA 1519 T=0.070] NEW BEST obj=9374.696 data=9290.696 tp=84 n=30 lr=76.000 w0d=240.000
+  [SA progress 1550/3000] cur=9374.696 best=9374.696
+  [SA 1568 T=0.067] NEW BEST obj=9374.658 data=9290.658 tp=84 n=30 lr=75.000 w0d=240.000
+  [SA progress 1600/3000] cur=9374.729 best=9374.658
+  [SA progress 1650/3000] cur=9374.656 best=9374.658
+  [SA 1651 T=0.062] NEW BEST obj=9374.589 data=9290.589 tp=84 n=30 lr=63.000 w0d=240.000
+  [SA 1658 T=0.062] NEW BEST obj=9374.564 data=9290.564 tp=84 n=30 lr=69.000 w0d=240.000
+  [SA 1660 T=0.062] NEW BEST obj=9374.545 data=9290.545 tp=84 n=30 lr=69.000 w0d=250.000
+  [SA 1667 T=0.061] NEW BEST obj=9374.538 data=9290.538 tp=84 n=30 lr=68.000 w0d=250.000
+  [SA 1673 T=0.061] NEW BEST obj=9374.501 data=9290.501 tp=84 n=30 lr=68.000 w0d=250.000
+  [SA progress 1700/3000] cur=9374.501 best=9374.501
+  [SA progress 1750/3000] cur=9374.501 best=9374.501
+  [SA 1766 T=0.056] NEW BEST obj=9374.479 data=9290.479 tp=84 n=30 lr=69.000 w0d=250.000
+  [SA progress 1800/3000] cur=9374.544 best=9374.479
+  [SA progress 1850/3000] cur=9374.615 best=9374.479
+  [SA progress 1900/3000] cur=9374.607 best=9374.479
+  [SA 1937 T=0.049] NEW BEST obj=9374.456 data=9289.456 tp=85 n=30 lr=72.000 w0d=250.000
+  [SA 1941 T=0.049] NEW BEST obj=9374.356 data=9289.356 tp=85 n=30 lr=70.000 w0d=240.000
+  [SA progress 1950/3000] cur=9374.356 best=9374.356
+  [SA 1970 T=0.048] NEW BEST obj=9374.349 data=9289.349 tp=85 n=30 lr=74.000 w0d=240.000
+  [SA 1976 T=0.047] NEW BEST obj=9374.339 data=9289.339 tp=85 n=30 lr=69.000 w0d=240.000
+  [SA progress 2000/3000] cur=9374.339 best=9374.339
+  [SA 2007 T=0.046] NEW BEST obj=9374.029 data=9289.029 tp=85 n=30 lr=70.000 w0d=240.000
+  [SA 2009 T=0.046] NEW BEST obj=9373.966 data=9288.966 tp=85 n=30 lr=70.000 w0d=240.000
+  [SA progress 2050/3000] cur=9373.966 best=9373.966
+  [SA 2052 T=0.044] NEW BEST obj=9373.957 data=9288.957 tp=85 n=30 lr=70.000 w0d=240.000
+  [SA 2091 T=0.043] NEW BEST obj=9373.894 data=9288.894 tp=85 n=30 lr=65.000 w0d=240.000
+  [SA progress 2100/3000] cur=9373.942 best=9373.894
+  [SA progress 2150/3000] cur=9373.911 best=9373.894
+  [SA progress 2200/3000] cur=9373.957 best=9373.894
+  [SA 2225 T=0.038] NEW BEST obj=9373.886 data=9288.886 tp=85 n=30 lr=83.000 w0d=240.000
+  [SA progress 2250/3000] cur=9373.886 best=9373.886
+  [SA progress 2300/3000] cur=9373.919 best=9373.886
+  [SA 2348 T=0.035] NEW BEST obj=9373.874 data=9288.874 tp=85 n=30 lr=71.000 w0d=240.000
+  [SA progress 2350/3000] cur=9373.874 best=9373.874
+  [SA 2397 T=0.033] NEW BEST obj=9373.868 data=9288.868 tp=85 n=30 lr=66.000 w0d=240.000
+  [SA progress 2400/3000] cur=9373.868 best=9373.868
+  [SA 2401 T=0.033] NEW BEST obj=9373.847 data=9288.847 tp=85 n=30 lr=66.000 w0d=240.000
+  [SA progress 2450/3000] cur=9373.847 best=9373.847
+  [SA 2452 T=0.032] NEW BEST obj=9373.819 data=9288.819 tp=85 n=30 lr=68.000 w0d=240.000
+  [SA 2496 T=0.031] NEW BEST obj=9373.619 data=9288.619 tp=85 n=30 lr=75.000 w0d=240.000
+  [SA progress 2500/3000] cur=9373.619 best=9373.619
+  [SA progress 2550/3000] cur=9373.628 best=9373.619
+  [SA progress 2600/3000] cur=9373.705 best=9373.619
+  [SA progress 2650/3000] cur=9373.627 best=9373.619
+  [SA 2661 T=0.027] NEW BEST obj=9373.579 data=9288.579 tp=85 n=30 lr=78.000 w0d=240.000
+  [SA progress 2700/3000] cur=9373.579 best=9373.579
+  [SA 2704 T=0.026] NEW BEST obj=9373.562 data=9288.562 tp=85 n=30 lr=77.000 w0d=240.000
+  [SA progress 2750/3000] cur=9373.560 best=9373.562
+  [SA progress 2800/3000] cur=9373.606 best=9373.562
+  [SA progress 2850/3000] cur=9373.601 best=9373.562
+  [SA progress 2900/3000] cur=9373.600 best=9373.562
+  [SA progress 2950/3000] cur=9373.600 best=9373.562
+  [SA progress 3000/3000] cur=9373.613 best=9373.562
+
+FINAL obj=9373.562 data=9288.562 tp=85 n=30 lr=77.000 w0d=240.000

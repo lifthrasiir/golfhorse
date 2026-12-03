@@ -1,0 +1,52 @@
+START n=30 imod=8 ib=1 a1c=225 data=9362.473 tp=85 obj=9447.473 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9357.579 tp=85 obj=9442.579 lr=59.000 w0d=230.000
+
+========== ROUND 1 (obj=9442.579 data=9357.579 tp=85 n=30) ==========
+  [DROP] j=6 code=1348 obj 9442.579 -> 9441.765
+  [DROP] j=20 code=1864 obj 9441.765 -> 9441.487
+  [DROP] j=6 code=1594 obj 9441.487 -> 9441.468
+  [MUT] j=7 1837 -> 1108 z=56 obj 9441.468 -> 9434.752
+  [MUT] j=14 1341 -> 1347 z=68 obj 9434.752 -> 9430.819
+  [MUT] j=1 892 -> 1621 z=20 obj 9430.819 -> 9428.096
+  [ADD] code=116 (L1) z=68 pos=13 obj 9428.096 -> 9424.197
+  [ADD] code=1135 (L2) z=68 pos=28 obj 9424.197 -> 9422.191
+  [SWAP] j=16 859 -> 112 z=69 obj 9422.191 -> 9422.150
+  [Z/HP] data=9336.831 tp=80 obj=9416.831 lr=58.000 w0d=230.000
+  [ORD] data=9334.567 obj=9414.567
+
+========== ROUND 2 (obj=9414.567 data=9334.567 tp=80 n=29) ==========
+  [MUT] j=25 929 -> 932 z=67 obj 9414.567 -> 9413.914
+  [MUT] j=17 943 -> 937 z=76 obj 9413.914 -> 9413.428
+  [MUT] j=14 568 -> 82 z=93 obj 9413.428 -> 9413.281
+  [ADD] code=85 (L1) z=57 pos=14 obj 9413.281 -> 9412.250
+  [ADD] none (best 85 obj=9412.250)
+  [Z/HP] data=9328.813 tp=81 obj=9409.813 lr=58.000 w0d=230.000
+  [ORD] data=9328.141 obj=9409.141
+
+========== ROUND 3 (obj=9409.141 data=9328.141 tp=81 n=30) ==========
+  [MUT] j=13 116 -> 110 z=84 obj 9409.141 -> 9408.829
+  [MUT] j=11 2581 -> 4039 z=67 obj 9408.829 -> 9408.757
+  [MUT] j=8 946 -> 1675 z=124 obj 9408.757 -> 9408.713
+  [ADD] none (best 121 obj=9408.713)
+  [Z/HP] data=9327.362 tp=81 obj=9408.362 lr=57.000 w0d=230.000
+  [ORD] data=9327.333 obj=9408.333
+
+FINAL obj=9408.333 data=9327.333 tp=81 n=30 lr=57.000 w0d=230.000
+     1182.36 real      9070.82 user        16.29 sys
+           406437888  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               67005  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             3203820  involuntary context switches
+      36968836482374  instructions retired
+      23542783749296  cycles elapsed
+           231359088  peak memory footprint

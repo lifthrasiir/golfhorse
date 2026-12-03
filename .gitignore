@@ -9,3 +9,7 @@ node_modules/
 /wordlist.asc/exp/cost*.bin
 /wordlist.asc/exp/pk/var/*
 !/wordlist.asc/exp/pk/var/.gitkeep
+
+# wordle C++ search tools compiled in place (extensionless binaries)
+/wordle/exp/j/*
+!/wordle/exp/j/*.*

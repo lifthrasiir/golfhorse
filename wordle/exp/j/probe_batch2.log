@@ -1,0 +1,41 @@
+st_d1.json Baseline: 9327.333 B
+
+=== 1. ADDITIVE FINE MIXER WEIGHTS F[E+j] + F[fine+j] ===
+  fine=c        -> 9308.726 (-18.61 B, flr=200)
+  fine=d+c      -> 9310 (-16.88 B, flr=200)
+  fine=E+c      -> 9312 (-15.60 B, flr=200)
+  fine=!k+c     -> 9307 (-20.81 B, flr=200)
+  fine=d+V(c)   -> 9319 (-8.32 B, flr=450)
+  fine=p3       -> 9324 (-3.41 B, flr=450)
+  fine=d+p3     -> 9323 (-4.17 B, flr=450)
+
+=== 2. PER-J / PER-Z a0 FORMULAS (vs .2) ===
+  a0 = z/300             -> 9325.90 (-1.44 B)
+  a0 = z/250             -> 9326.67 (-0.67 B)
+  a0 = (j+5)/99          -> 9327.11 (-0.22 B)
+  a0 = (35-j)/99         -> 9336.92 (+9.58 B)
+  a0 = .9**z*2           -> 9618.04 (+290.71 B)
+  a0 = 1/z               -> 9445.02 (+117.69 B)
+  a0 = 2**(1-z%8)/9      -> 9426.50 (+99.17 B)
+
+=== 3. PER-J LR ON st_d1.json ===
+  /(9+j)/3     (code+5): init=-5.82 B
+  /(j+8)/4     (code+5): init=-3.98 B
+  /(j+7)/4     (code+5): init=-4.70 B
+  /(j+6)/4     (code+5): init=-4.86 B
+  /(j+5)/5     (code+5): init=-2.74 B
+  /(j+12)/3    (code+6): init=-5.19 B
+  /(j+15)/2    (code+6): init=-5.08 B
+  /(45+j)      (code+4): init=-3.94 B
+
+=== 4. BATCH 2 EXTRA 9TH-ELEMENT CANDIDATES (3-mut greedy on st_d1.json) ===
+  Y[(s+c).search(/(.)\1/)+6]     | data=-23.96 | T+=5  code+=26 | naive_NET=+7.04  B (4m)
+  c==s[d+3]&&c                   | data=-13.45 | T+=4  code+=13 | naive_NET=+3.55  B (3m)
+  c==s[3] (d=4 only)             | data=-4.34  | T+=2  code+=8  | naive_NET=+5.66  B (3m)
+  /[aeiou]/.test(s)              | data=-3.60  | T+=2  code+=18 | naive_NET=+16.40 B (2m)
+  /[aeiou]/.test(s+c)            | data=-2.47  | T+=2  code+=20 | naive_NET=+19.53 B (1m)
+  /[lrnm]/.test(s[d+3])          | data=-1.70  | T+=1  code+=22 | naive_NET=+21.30 B (1m)
+  /[sxzch]/.test(s[d+3])         | data=-1.90  | T+=1  code+=23 | naive_NET=+22.10 B (1m)
+  s[d+1]==s[d+3]                 | data=-1.90  | T+=1  code+=14 | naive_NET=+13.10 B (1m)
+  c==s[0]                        | data=+0.00  | T+=0  code+=8  | naive_NET=+8.00  B (0m)
+  dbl_cnt(s+c) [0,1,2]           | data=-22.19 | T+=4  code+=22 | naive_NET=+3.81  B (4m)

@@ -1,0 +1,29 @@
+st_d1.json Base: 9327.333 B
+
+=== 1. a0 = z/K WITH 1-PASS Z DESCENT ===
+  a0=z/3e2  (code+3) init=-1.44 ztuned=-1.56 NET=+1.44 B
+  a0=z/2e2  (code+3) init=+3.12 ztuned=+1.20 NET=+4.20 B
+  a0=z/4e2  (code+3) init=+1.13 ztuned=-0.02 NET=+2.98 B
+  a0=z/99   (code+2) init=+37.08 ztuned=+15.01 NET=+17.01 B
+
+=== 2. PER-J LR ON st_d1.json WITH 1-PASS ORD ===
+  /(9+j)/3     (code+5) init=-5.82 ord=-8.93 +w0(+230)=-8.93 NET=-3.93 B
+  /(8+j)/3     (code+5) init=-5.24 ord=-8.77 +w0(+230)=-8.77 NET=-3.77 B
+  /(7+j)/3     (code+5) init=-4.07 ord=-8.17 +w0(+230)=-8.17 NET=-3.17 B
+  /(6+j)/4     (code+5) init=-4.86 ord=-9.04 +w0(+230)=-9.04 NET=-4.04 B
+  /(7+j)/4     (code+5) init=-4.70 ord=-8.34 +w0(+230)=-8.34 NET=-3.34 B
+  /(j*j/9+25)  (code+8) init=+2.65 ord=-2.64 +w0(+230)=-2.64 NET=+5.36 B
+  /(45+j)      (code+4) init=-3.94 ord=-4.48 +w0(+230)=-4.48 NET=-0.48 B
+
+=== 3. NONLINEAR CALIBRATION ON t ===
+  asym_t(t<1: t**0.92) -> 9330.33 (+3.00 B)
+  asym_t(t<1: t**0.96) -> 9328.61 (+1.28 B)
+  asym_t(t<1: t**1.00) -> 9327.33 (+0.00 B)
+  asym_t(t<1: t**1.04) -> 9326.45 (-0.88 B)
+  asym_t(t<1: t**1.08) -> 9325.94 (-1.40 B)
+  asym_t(t<1: t**1.12) -> 9325.74 (-1.59 B)
+  t + -0.08*sqrt(t) -> 9325.96 (-1.38 B)
+  t + -0.04*sqrt(t) -> 9326.44 (-0.89 B)
+  t + 0.04*sqrt(t) -> 9328.53 (+1.20 B)
+  t + 0.08*sqrt(t) -> 9329.96 (+2.63 B)
+  t + 0.15*sqrt(t) -> 9332.89 (+5.56 B)

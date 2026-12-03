@@ -1,0 +1,8 @@
+st_d1.json Base: 9327.333 B
+
+=== 1. ULTRA-SHORT PER-J LR SWEEP (1-pass ord) ===
+  /++j/4        (code+3) init=+28.47 ord=+14.91 NET=+17.91 B
+  /++j/5        (code+3) init=+16.36 ord=+4.69  NET=+7.69  B
+  /++j/6        (code+3) init=+11.17 ord=+0.21  NET=+3.21  B
+  /++j/7        (code+3) init=+9.57  ord=-0.85  NET=+2.15  B
+  /++j/8        (code+3) init=+10.00 ord=-0.22  NET=+2.78  B

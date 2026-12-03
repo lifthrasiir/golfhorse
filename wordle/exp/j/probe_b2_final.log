@@ -1,0 +1,24 @@
+/Users/senokay/.gemini/antigravity-cli/brain/a67f8ef7-da2e-4918-8a24-2463530768bf/scratch/probe_b2_final.cpp:214:177: warning: 
+      captured structured bindings are a C++20 extension [-Wc++20-extensions]
+  214 |   ...cp2[b]); swap(Z2[a], Z2[b]); sc[b] = eval_lr(cp2, Z2, W0, fn); }
+      |                                                                ^
+/Users/senokay/.gemini/antigravity-cli/brain/a67f8ef7-da2e-4918-8a24-2463530768bf/scratch/probe_b2_final.cpp:202:26: note: 
+      'fn' declared here
+  202 |     for (auto [name, cd, fn] : vector<tuple<string,int,function<double(i...
+      |                          ^
+1 warning generated.
+Base: 9327.333 B
+
+After 5-mut /(.)\1/.test(s+c): 9304.104 (-23.230 B)
+
+=== 1. 10TH ELEMENT ON TOP OF /(.)\1/.test(s+c) (3-mut greedy!) ===
+  +s.search(c)            (code+12, T+1) extra=-2.01  total=-25.24 B (1m)
+  +c==s[d+3]              (code+10, T+0) extra=-2.63  total=-25.85 B (2m)
+  +c==s[d+2]              (code+10, T+2) extra=-4.73  total=-27.96 B (1m)
+  +sibOr_bit              (code+18, T+1) extra=-3.78  total=-27.00 B (1m)
+
+=== 2. /(6+j)/4 & /(6+j+d)/4 STACKED ON TOP OF /(.)\1/.test(s+c) (1-pass ord!) ===
+  /(6+j)/4     (code+5): extra_init=-4.44 extra_ord=-8.75 | TOTAL_DATA=-31.97 | STACK_NET(18+6++5)=-2.97 B
+  /(5+j)/4     (code+5): extra_init=-3.83 extra_ord=-8.72 | TOTAL_DATA=-31.95 | STACK_NET(18+6++5)=-2.95 B
+  /(9+j)/3     (code+5): extra_init=-5.54 extra_ord=-8.69 | TOTAL_DATA=-31.92 | STACK_NET(18+6++5)=-2.92 B
+  /(6+j+d)/4   (code+7): extra_init=-4.53 extra_ord=-9.39 | TOTAL_DATA=-32.62 | STACK_NET(18+6++7)=-1.62 B

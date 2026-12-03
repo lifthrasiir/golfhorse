@@ -1,0 +1,55 @@
+START n=30 imod=8 ib=1 a1c=225 data=9288.562 tp=85 obj=9373.562 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9288.562 tp=85 obj=9373.562 lr=77.000 w0d=240.000
+
+========== ROUND 1 (obj=9373.562 data=9288.562 tp=85 n=30) ==========
+  [ADD] none (best 121 obj=9373.562)
+  [Z/HP] data=9288.562 tp=85 obj=9373.562 lr=77.000 w0d=240.000
+  [ORD] data=9288.562 obj=9373.562
+Joint search converged at round 1!
+
+========== SA PHASE (4000 batches x 10 = 40000 evals) ==========
+  [SA progress 50/4000] cur=9373.853 best=9373.562
+  [SA progress 100/4000] cur=9374.481 best=9373.562
+  [SA progress 150/4000] cur=9374.212 best=9373.562
+  [SA progress 200/4000] cur=9373.881 best=9373.562
+  [SA progress 250/4000] cur=9374.132 best=9373.562
+  [SA progress 300/4000] cur=9374.413 best=9373.562
+  [SA progress 350/4000] cur=9374.278 best=9373.562
+  [SA progress 400/4000] cur=9374.160 best=9373.562
+  [SA progress 450/4000] cur=9373.952 best=9373.562
+  [SA progress 500/4000] cur=9374.082 best=9373.562
+  [SA progress 550/4000] cur=9374.704 best=9373.562
+  [SA progress 600/4000] cur=9374.733 best=9373.562
+  [SA progress 650/4000] cur=9374.763 best=9373.562
+  [SA progress 700/4000] cur=9375.071 best=9373.562
+  [SA progress 750/4000] cur=9374.678 best=9373.562
+  [SA progress 800/4000] cur=9374.538 best=9373.562
+  [SA progress 850/4000] cur=9374.421 best=9373.562
+  [SA progress 900/4000] cur=9374.427 best=9373.562
+  [SA progress 950/4000] cur=9374.188 best=9373.562
+  [SA progress 1000/4000] cur=9374.444 best=9373.562
+  [SA progress 1050/4000] cur=9374.222 best=9373.562
+  [SA progress 1100/4000] cur=9374.352 best=9373.562
+  [SA progress 1150/4000] cur=9373.977 best=9373.562
+  [SA progress 1200/4000] cur=9373.975 best=9373.562
+  [SA progress 1250/4000] cur=9373.793 best=9373.562
+  [SA progress 1300/4000] cur=9373.780 best=9373.562
+  [SA progress 1350/4000] cur=9373.577 best=9373.562
+  [SA progress 1400/4000] cur=9374.147 best=9373.562
+  [SA progress 1450/4000] cur=9374.091 best=9373.562
+  [SA progress 1500/4000] cur=9374.389 best=9373.562
+  [SA progress 1550/4000] cur=9373.960 best=9373.562
+  [SA progress 1600/4000] cur=9374.421 best=9373.562
+  [SA progress 1650/4000] cur=9374.338 best=9373.562
+  [SA progress 1700/4000] cur=9374.258 best=9373.562
+  [SA progress 1750/4000] cur=9374.065 best=9373.562
+  [SA progress 1800/4000] cur=9374.144 best=9373.562
+  [SA progress 1850/4000] cur=9374.162 best=9373.562
+  [SA progress 1900/4000] cur=9374.113 best=9373.562
+  [SA progress 1950/4000] cur=9374.074 best=9373.562
+  [SA progress 2000/4000] cur=9374.020 best=9373.562
+  [SA progress 2050/4000] cur=9374.020 best=9373.562
+  [SA progress 2100/4000] cur=9373.967 best=9373.562
+  [SA progress 2150/4000] cur=9373.956 best=9373.562
+  [SA progress 2200/4000] cur=9373.934 best=9373.562
+  [SA progress 2250/4000] cur=9373.900 best=9373.562

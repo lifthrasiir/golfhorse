@@ -1,0 +1,88 @@
+Loaded 12947 words, 306410 decisions.
+Breakdown (B @ base 144):
+  depth 0: 0.98 B (26 decs)
+  depth 1: 50.26 B (676 decs)
+  depth 2: 579.85 B (8112 decs)
+  depth 3: 3406.38 B (71396 decs)
+  depth 4: 5288.17 B (226200 decs)
+  k==0: 4429.70 B, k>0: 4895.94 B
+  b==0: 3479.60 B, b==1: 5846.04 B
+  by letter c:
+    u:293 i:537 o:546 e:983 a:710 y:639 w:108 s:1017 f:169 h:263 d:493 r:479 n:448 t:542 b:163 c:230 l:431 m:245 p:224 g:198 k:247 j:50 z:117 v:93 x:78 q:21
+Baseline exact ideal: 9325.6383 B
+
+Current 30 contexts:
+  j= 0 code= 235 z= 29 : c V(p1) V(p2) V(p3)
+  j= 1 code= 892 z= 21 : c V(p3) d
+  j= 2 code= 108 z=  3 : p2 p3
+  j= 3 code= 101 z= 11 : V(c) V(p1) p3
+  j= 4 code= 628 z= 43 : c V(p0) V(p2) p3 V(q)
+  j= 5 code=  36 z=  2 : p1 p2
+  j= 6 code=1348 z= 67 : c V(p0) V(p1) p2 p3 V(q) d
+  j= 7 code=1594 z= 84 : c V(p2) p3 V(d)
+  j= 8 code= 352 z= 40 : c p2 p3 q
+  j= 9 code=1837 z= 48 : c V(p2) p3 q V(d)
+  j=10 code=2779 z= 48 : c V(p0) V(p1) p3 V(q) k
+  j=11 code=1540 z= 98 : c p3 V(d)
+  j=12 code= 889 z= 66 : c V(p0) V(p1) V(p2) p3 d
+  j=13 code=2581 z= 67 : c V(p0) p1 V(p2) p3 q k
+  j=14 code= 109 z= 86 : c p2 p3
+  j=15 code= 568 z=101 : c p3 V(q)
+  j=16 code=1341 z= 68 : V(p1) p2 p3 V(q) d
+  j=17 code= 859 z= 69 : c p0 V(p1) p2 p3 d
+  j=18 code= 943 z= 75 : c V(p0) V(p1) p2 V(p3) d
+  j=19 code= 946 z=124 : c V(p2) V(p3) d
+  j=20 code= 961 z= 66 : c V(p0) p1 V(p2) V(p3) d
+  j=21 code=1864 z= 75 : c V(p3) q V(d)
+  j=22 code=2377 z= 41 : c p2 V(p3) k
+  j=23 code= 118 z= 71 : c p1 p2 p3
+  j=24 code= 122 z= 49 : V(c) p0 p1 p2 p3
+  j=25 code= 124 z= 51 : c V(p0) p1 p2 p3
+  j=26 code=1213 z= 59 : c V(p0) V(p1) V(p2) V(p3) q d
+  j=27 code= 929 z= 75 : V(c) p1 p2 V(p3) d
+  j=28 code=  22 z= 76 : c p0 V(p1)
+  j=29 code= 877 z= 63 : c p0 p1 V(p2) p3 d
+
+=== TESTING NEW OUT-OF-FAMILY CONTEXTS (single add, W0=0, sweep Z) ===
+  suf4_s_bool (d==4, c, F[s]>0)              -> 9324.59 (delta -1.05 B, z=10, n=156)
+  suf4_s_bool_noc (d==4, F[s]>0)             -> 9324.90 (delta -0.74 B, z=20, n=6)
+  suf4_s_cnt (d==4, c, min(F[s],3))          -> 9324.28 (delta -1.36 B, z=10, n=208)
+  suf4_sc_bool (d==3, F[s+c]>0)              -> 9325.29 (delta -0.35 B, z=20, n=6)
+  suf4_sc_c (d==3, c, F[s+c]>0)              -> 9324.68 (delta -0.96 B, z=10, n=155)
+  suf4_BOTH (d, c, F[s]>0|F[s+c]>0)          -> 9325.03 (delta -0.61 B, z=10, n=181)
+  suf4_BOTH_noc (d, F[s]>0|F[s+c]>0)         -> 9324.83 (delta -0.81 B, z=60, n=7)
+  suf3_s_c (d, c, suf3(s)>0)                 -> 9325.37 (delta -0.27 B, z=10, n=286)
+  suf3_sc_c (d, c, suf3(s+c)>0)              -> 9324.38 (delta -1.25 B, z=10, n=341)
+  mid3_sc (d==2, mid3(s+c)>0)                -> 9325.85 (delta +0.21 B, z=20, n=8)
+  pre4_s1c_k (d==4, clamp(k(s[1:]+c)))       -> 9325.48 (delta -0.16 B, z=20, n=7)
+  pre4_s1c_k_c (d==4, c, k(s[1:]+c))         -> 9325.85 (delta +0.21 B, z=60, n=196)
+  pre4_s1c_has_s (d==4, s[1:]+c+'s')         -> 9325.56 (delta -0.08 B, z=20, n=7)
+  pre3_s1_k (d, k(s[1:]))                    -> 9324.49 (delta -1.14 B, z=10, n=338)
+  pre4_del3_k (d==4, k(s[0..2]+c))           -> 9325.13 (delta -0.51 B, z=20, n=8)
+  transp_last2 (d==4, s012+c+s3 emitted)     -> 9325.34 (delta -0.30 B, z=20, n=6)
+  transp_last2_c (d==4, c, transp2)          -> 9324.98 (delta -0.66 B, z=10, n=147)
+  transp_any (d==4, any adj transp)          -> 9325.12 (delta -0.51 B, z=20, n=6)
+  anagram_bool (d==4, anag(s+c)>0)           -> 9324.65 (delta -0.99 B, z=60, n=6)
+  anagram_cnt (d==4, min(anag,3))            -> 9324.60 (delta -1.04 B, z=20, n=8)
+  anagram_c (d==4, c, anag>0)                -> 9325.88 (delta +0.24 B, z=10, n=156)
+  sibOr_bit (d, c, (sibOr>>ci)&1)            -> 9326.23 (delta +0.59 B, z=50, n=234)
+  sibOr_bit_noc (d, (sibOr>>ci)&1)           -> 9323.25 (delta -2.39 B, z=60, n=9)
+  prevSib_bit (d, c, (prevSib>>ci)&1)        -> 9326.35 (delta +0.71 B, z=10, n=234)
+  prevSib_k (d, min(prevSibK, 5))            -> 9325.36 (delta -0.28 B, z=60, n=22)
+  prevSib_k_c (d, c, min(prevSibK, 4))       -> 9326.23 (delta +0.59 B, z=60, n=468)
+  kv_kc (d, c, kv, kc>0)                     -> 9325.24 (delta -0.40 B, z=60, n=968)
+  vmask6 (d, c, sib_mask&63)                 -> 9325.42 (delta -0.22 B, z=50, n=3300)
+  q0_first_child (d, c, q0)                  -> 9325.38 (delta -0.25 B, z=60, n=1105)
+  q_and_q2 (d, c, q, q2)                     -> 9325.95 (delta +0.31 B, z=60, n=6194)
+  par_k (d, c, min(pk,4))                    -> 9326.56 (delta +0.92 B, z=60, n=546)
+  par_q (d, c, pq)                           -> 9325.07 (delta -0.56 B, z=50, n=2704)
+  run0 (d, ci>5, min(run0,5))                -> 9325.16 (delta -0.48 B, z=20, n=50)
+  last_word_col (d, c, W[d])                 -> 9326.50 (delta +0.86 B, z=50, n=2010)
+  last_word_eq (d, W[d]==c)                  -> 9324.63 (delta -1.00 B, z=20, n=8)
+  double_noc (d, V(c), s[-1]==c)             -> 9325.00 (delta -0.64 B, z=60, n=18)
+  in_s_noc (d, V(c), s.has(c))               -> 9325.19 (delta -0.45 B, z=20, n=18)
+  s_indexOf_c (d, V(c), s.indexOf(c))        -> 9323.87 (delta -1.76 B, z=20, n=30)
+  c_cnt_in_s (d, V(c), count(c in s))        -> 9325.10 (delta -0.53 B, z=20, n=26)
+  s_has_double (d, c, has_double(s))         -> 9325.98 (delta +0.35 B, z=10, n=208)
+  s_end_double_c (d, c, s[-2]==s[-1])        -> 9326.14 (delta +0.50 B, z=10, n=208)
+  distinct_cnt (d, c, unique(s))             -> 9325.40 (delta -0.24 B, z=10, n=234)

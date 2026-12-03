@@ -1,0 +1,7 @@
+START n=30 imod=8 ib=1 a1c=225 data=9327.333 tp=81 obj=9408.333 Y=uioeaywsfhdrntbclmpgkjzvxq
+  [INIT Z/HP] data=9327.270 tp=81 obj=9408.270 lr=56.000 w0d=230.000
+
+========== ROUND 1 (obj=9408.270 data=9327.270 tp=81 n=30) ==========
+  [MUT] j=9 961 -> 7522 z=74 obj 9408.270 -> 9403.314
+  [MUT] j=8 1675 -> 8236 z=124 obj 9403.314 -> 9401.781
+  [MUT] j=8 8236 -> 7507 z=124 obj 9401.781 -> 9401.180
