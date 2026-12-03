@@ -1,11 +1,11 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,475 bytes** (557 decoder, RegPacked, + 11 wrapper + 2,907 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (= `b4/c7.tmpl.js`).
+- `entry.js` — the submission, **3,384 bytes** (542 decoder, packed, + 11 wrapper + 2,831 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (613 B unpacked → 542 B packed).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - `build/build3.js` — encoder + packer for the current (base-141) templates: `node build/build3.js entry.tmpl.js src/prog.js entry.js` (~1 s). `build/lib3.js` is its trace mode. `build/build2.js` is the older 7-bit pipeline (templates up to 4,038 B).
 - `build/build2.js` — encoder + packer: `node build/build2.js entry.tmpl.js src/prog.js entry.js`. It runs `build/build.js` (the encoder, unpacked output) and then RegPacks everything after the `g=_=>/*DATA*/0;` prefix with `build/pack.js`.
-- `build/pack.js` — RegPack 5.0.1 with variable renaming off (renaming breaks the `\w`/`\D` regex escapes), over a grid of crusher factors; it unpacks each candidate and keeps the shortest one that round-trips. It uses `../node_modules/regpack` by default (install with `npm i --no-save --no-package-lock --prefix .. regpack@5.0.1`), or set `REGPACK` to another checkout.
+- `build/pack.js` — self-contained RegPack-compatible beam-search crusher (no var renaming, supports nested token definitions via topological prepend/append ordering); verifies each candidate by exact round-trip unpacking.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js oeis.txt entry.js` (about 3.5 s and 140 MB here).
 
 ## Structure
@@ -44,6 +44,25 @@ A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is 
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-12-03 round (3,475 → 3,384)
+
+Program (`src/prog.js`, payload 2,907 → 2,831 B, −76 B):
+
+- **A005470 via forward Euler transform of A003094** (−12.7 B): A005470 (unlabeled planar graphs) is the Euler transform of A003094 (connected unlabeled planar graphs), so `L(99,X(13,n=>t[n]))` computes it directly from the decoded A003094 array `t` instead of storing it verbatim.
+- **3rd-order log-polynomial geometric predictor (`g3`) for 8 growing data sequences** (−43 B): A000105, A000109, A006966, A000112, A055512, A000609, A001035, and A003094 are stored as residuals from `o[n-1]**4n*o[n-3]**4n/o[n-2]**6n/o[n-4]` (for `n>3`), cutting 214 raw digits (1,258 → 1,044 chars) with one shared 105-char loop. Placing A003094 last leaves it in `t` for `X(13,n=>t[n])`; greedy swap search over the remaining 7 lines saved −2.4 B, using `\ns=` instead of `;` saved −1.3 B, and renaming `d`→`x` in the decoder line saved −0.8 B.
+- **First-difference coding of Mersenne prime exponents (A000043)** (−8.2 B): `L(99,I=[...].map(k=>t+=k,t=0))` saves 34 raw chars while letting the model exploit evenness of all differences after `3-2=1`.
+- **Uniform `L(99,...)` and `A+=` absorption** (−8.1 B): exact-length `L(k,...)` calls unified to `L(99,...)` (−4.6 B), and Kolakoski `S(108,...)` absorbed into the `A+=` delta block (−3.5 B).
+- Measured and dropped: `g4` hybrid for `n>=6..10` (+25..33 chars), Tutte asymptotic residuals for A000109 (+20.8 B vs `g3`), `L=(a,n)` arg swap (+10.0 B), Lucas–Lehmer up to `p<=4500` (+15.8 B), A000001 partial formula + 36 exceptions (+5.6 B), half-differences `2*k||1` on Mersenne exponents (+0.8 B), `g` exponent accumulation (+3.4 B).
+
+Decoder (`entry.tmpl.js` + `build/pack.js`, packed code 557 → 542 B, −15 B):
+
+- **Self-contained beam-search RegPack crusher** (`build/pack.js`): supports nested token definitions via prepend/append ordering, saving −4 B on the baseline template (557 → 553 B).
+- **Zero-brace inner loop** (−4 B packed): moved `x,w,v,t,q,p` into the renorm `for` init and `R=...,x.map(...),o+=o+b` into the `o`-loop post-expression, removing `{`, `}`, and `;`.
+- **Range-coder `h` update** (−4 B packed): `h=h/141|0||14+(g+0).charCodeAt(i++),X=X*141+--h%141` (cf. `../pokemon/entry.tmpl.js`), saving `,h=h/141|0`. `build/lib3.js` updated to match.
+- **Class symbol `'a'` → `1`** (−2 B packed, +1 B payload, −1 B net): `s.replace(/\w/g,c=>1/c?0:1)`.
+- **Hyperparameter retuning** (−1 B packed, −1.1 B payload): `.12`, `/95`, `6-~(g[c+b]*.8)`, `*=.92`.
+- Measured and dropped: `v=g[A.slice(-2)]` (−3..6 B payload, +6 B packed code), incremental number-length difference `u>l?9:l-u` (−16 B payload, +30 B packed code), match models, upper/lowercase class split, separate `v` learning rates, `d+D` / `A.slice(-2)+D`.
 
 ## 2026-11-29 second round (3,536 → 3,475)
 

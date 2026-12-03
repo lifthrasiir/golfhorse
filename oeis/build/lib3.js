@@ -2,7 +2,7 @@
 //   for(INIT;R<TH;R*=144)h=h||((y=(g+0).charCodeAt(i++))>>11?y%57344+297361:y+17),X=X*144+--h%144,h=h/144|0;
 // (or with a shorter alias of the charCodeAt call) and the decision R=(b=X<(y=R*p|1))?y:(X-=y,R-y).
 const DEC=/R=\(b=X<\(y=R\*p(\|0|\|1)\)\)\?y:\(X-=y,R-y\)/;
-const RN=/for\(([^;]*);R<(\d+e\d+);R\*=(14[14])\)(h=h\|\|.*?,X=X\*14[14]\+--h%14[14],h=h\/14[14]\|0);/;
+const RN=/for\(([^;]*);R<(\d+e\d+);R\*=(14[14])\)(h=(?:h\/14[14]\|0)?\|\|.*?,X=X\*14[14]\+--h%14[14](?:,h=h\/14[14]\|0)?);/;
 function bitsOf(P){const T=[];for(const ch of P){const v=ch.charCodeAt();if(v>127)throw 'non-ascii';for(let k=6;k>=0;k--)T.push(v>>k&1)}return T}
 function trace(tmpl,P){
   tmpl=tmpl.replace(/\n$/,'');
