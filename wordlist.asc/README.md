@@ -1,13 +1,21 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **79,683 bytes** (v12, 2026-12-03; 77,724 B payload + 1,948 B packed code + 11 B wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~31.0 s** here and peaks at **~3.18 GiB (3.42 GB) RSS** (less than v11's ~3.4 GiB because mixer weight vectors use `Float32Array(98)` instead of plain JS arrays). v12 has not been run on the server yet.
+- `entry.js` — the submission, **79,921 bytes** (v12h, 2026-12-03; 77,724 B payload + 2,186 B packed code + 11 B wrapper; **passed on golf.horse**). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~20.9 s** here (~85.5 G cycles) and peaks at **~2.57 GiB (2.76 GB) RSS** (~160 MB JS heap) by using a single pre-allocated `Float32Array(13e7)` weight pool with integer offsets in `z` and zero `flatMap`/`.map` allocations in the hot loop.
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold (`4e6`).
-- `b3/packentry.sh tmpl.js out.js 20 8` (with `ALL=1`) — full v12 build: `b3/build.js` (trace + base-144 range encoder + threshold search across `1e6..9e6`, `11e5..99e5`, `M/9..M/250`), `b3/pack_cpp` (multi-threaded C++ simulated-annealing RegPacker, 20M iterations × 8 threads), and unpack roundtrip check; then run `verifier.js`.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold (`35e5`).
+- `b3/packentry.sh tmpl.js out.js 12 8` (with `ALL=1`) — full v12 build: `b3/build.js` (trace + base-144 range encoder + threshold search across `1e6..9e6`, `11e5..99e5`, `M/9..M/250`), `b3/pack_cpp` (multi-threaded C++ simulated-annealing RegPacker, 12M iterations × 8 threads), and unpack roundtrip check; then run `verifier.js`.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, and `b3/` holds v12 scripts, C++ search/packing tools, and logs.
 
-## v12 (2026-12-03): 81,765 -> 79,683
+## v12h (2026-12-03): 79,683 (server timeout) -> 79,921 (passed on server)
+
+The initial v12 (`79,683 B`, 31.0 s / 455 G instructions here) timed out on the golf.horse 100 s V8 7.0 backend (confirmed via `probe.js`, `probe_mem.js`, and `probe_early.js`). Rewriting the hot path cut runtime from 31.0 s → **20.9 s**, instructions from 455 G → **289 G** (cycles 134 G → **85.5 G**), peak RSS from 3.42 GB → **2.76 GB**, and JS heap from 474 MB → **~160 MB** with **0 B data loss** (`77,724 B` payload), passing on golf.horse:
+
+- Single flat `Float32Array(13e7)` weight pool `p` with integer offsets `z[e] = r += 98` (eliminates 1.4M `Float32Array(98)` allocations).
+- Replaced `C.flatMap`, `x.map`, `x.slice(0,14).map`, `for..of`, and `A(g,...)` calls in `v` with plain `for` loops over reused `Uint32Array(96)`, `Float32Array(97)`, `Uint32Array(22)`, inline 2-char FNV hash (`'e0'`, `'m0'..'m3'`, `'la'..'lz'`), and 14-bit integer seen-order bitmask `b`.
+- Pure ES2015 (no `flatMap` dependency at all). Packed 3,232 B → 2,186 B with `pack_cpp` (`dict=65`, 58 1-byte + 7 2-byte UTF-8 tokens).
+
+## v12 (2026-12-03): 81,765 -> 79,683 (local-only, timed out on server)
 
 Data 80,467 -> 77,724 (**−2,743 B**; ideal 77,723.30 B), packed code 1,287 -> 1,948 (+661 B): **−2,082 B net** (1,538 B under the previous #1 of 81,221 B). All experiments, C++ simulators (`sim.cpp`, `wave6.cpp`, `prune*.cpp`, `opt1.cpp`, `micro.cpp`), C++ packer (`pack.cpp`), and logs are stored in `b3/`.
 
