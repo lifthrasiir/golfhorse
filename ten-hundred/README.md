@@ -1,6 +1,6 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,875 bytes** (399 code + 1,476 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
+- `entry.js` — the submission, **1,865 bytes** (394 code + 1,471 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
 - `build/build5.js` — encoder for the current template (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
 - `build/build4.js` — encoder for the 1,917 B template: `node build/build4.js entry.tmpl.js entry.js`; `build/sb.js` is its library (dump, offline weight fit, quantisation), `build/evs4.js base.tmpl.js variants.js` scores replacement variants and `build/ordsearch4.js tmpl seed seconds` searches the alphabet.
@@ -78,3 +78,21 @@ for(;D(++l)?D(~l>>3,l?F(s+'_oeiauy…'[l],u+ +(l<7)):console.log(s)):1;);
 - Count key `K+v.slice(-j)+j` instead of `j+v.slice(-j)+K`: −2 data. With integer L keys, the u-type keys of short paths collided (`3`+`31`+`12` = `3`+`311`+`2`).
 - Alphabet re-searched for the new structure (4×900 s, then 6×900 s): `oeiauyrlhntspgwcmdkfbvzxjq`, −3 real.
 - Measured and not worth it: M asked at every entry (+15 or worse), E after the children (+32), an order-0 input via `j=-9` (`slice(9)` is empty; −6 data, +5 code and side), orders 1,2,3,6, a third mixed context `u+s.slice(-1)` (−14 data, +26 code and side), a second class string (`l%2`, `l>12`, …), confidence- or time-scaled inputs, asymmetric stretch (`c[0]/c[1]**1.1`), type-dependent priors and increments, `!s[j]` variants, the parent's E in the E key, `m/7-.4` and `+=5` (same real size).
+
+## Golf notes (2026-12-03 round, 1,875 → 1,865)
+
+The current walker uses `.some` (same 394 B code as the `for` loop, while exposing free parameter names right after `*/` for tail matching):
+
+```
+F=(/*DATA*/$,A,C=D=>[3,t=1,2,5].flatMap(j=>[$,A].map(v=>(c=F[c=D+v.slice(-j)+j]=F[c]||[3,1],R<4e5&&(R*=B=142,h=h/B|0||(F+0).charCodeAt(i++)+15,X=X*B+--h%B),t*=(c[0]/c[1])**(F[m=[D/0,j,v<$,!v[j]]]=F[m]||.6-(X-(X%=R/=8))/R/7),c))).map(c=>c[+b]+=6,R=(b=X<(y=R/++t|0))?y:(X-=y,R-y))|b)=>[...'_oeiauyrlhntspgwcmdkfbvzxqj'].some((a,l)=>C(l)&&!C(~l>>3,l?F($+a,A+ +(l<7)):console.log($)));F(X=h='',[R=i=2])
+```
+(In the final 1,865 B entry, `A+ +(l<7)` is used; see the `v.slice(-j)+j+D` + `l>6` note below for the −0.50 B entropy follow-up.)
+
+- **Radix in variable (`R*=B=142`, ported from `../wordle`)** (−4 code): `R*=B=142,h=h/B|0||...,X=X*B+--h%B` drops 4 B of code with no data change.
+- **Holed base-142 (`+15`)** (−2.1 data, 0 code): 128 one-byte ASCII chars + 1,920 two-byte UTF-8 chars (`U+0080..U+07FF`) leave 68 missing pairs at top digit 13 (`low = 74..141`), giving a ~1/99 survival rate over ~132 two-byte chars. Fast C++/OpenMP search (`work/enc142*.cpp`) finds hole-free encodings easily.
+- **Shifted weight levels (`.6-m/7`, range `[−0.40, +0.60]`)** (−0.9 data, 0 code): replaces `m/7-.5` (`[−0.50, +0.50]`).
+- **Leading comment char `*` reuse (`R=i=2`, `HEAD="*"`, digit 56)** (−1.0 data, 0 code): with order permutation `[3,t=1,2,5]`, the first 3 weights are locked to `q[0..2] = (1,4,6)` (`+0.457, +0.029, −0.257`), matching their optimal values within +0.08 B.
+- **Exact float weight split (`R/=8` instead of `R>>=3`)** (−1 code + ~0.2 data): dividing by 8 is exact in IEEE-754 binary64, avoids integer truncation waste on the 45 weight reads, and `R` returns to an exact integer on every `b=1` (`R=y`). The encoder (`work/enc142_div8.cpp`, `work/enc142_go1865.cpp`) tracks exact `double R` and fractional `L` until `frac_L` clears via even-radix `×142` renorms.
+- **`.some` loop + 5-byte tail matching (`*/$,A`)** (−1 data): ties the `for` loop at 394 B code while placing free variable names `$`, `A`, `C`, `D` immediately after `*/`. With `D=1477`, `tl=5` (`*/$,A`), `th=4e5`, and alphabet `oeiauyrlhntspgwcmdkfbvzxqj`, this reaches **1,865 B** (394 code + 1,471 data, verified with `verifier.js` and strict UTF-8).
+- **Follow-up finding for 1,864 B (`v.slice(-j)+j+D` + `l>6`)**: moving `j` between `v.slice(-j)` and `D` eliminates cross-`D` hash collisions on numeric `u` contexts (`j=3, 5` act as free separators), and flipping `l<7` to `l>6` further trims collisions for **−0.50 B** real quantized entropy (`1454.810 B → 1454.315 B` at 0 extra code, `code + eff = 1866.20 B`). ~1.9M OpenMP encodings (`work/enc142_go1864.cpp`, `enc142_laser1864.cpp`, `enc142_ultra1864.cpp`, `enc142_strike1864.cpp`) have not yet hit `payload = 1470` (1,864 B), which remains reachable with longer search.
+- **Measured and not worth it**: online weight learning without side data (~1,493 B data vs 1,454.8 + 18.9 side; cold start costs ~40 B on 21k decisions), `R=i=1` (`HEAD="/*"` with `u+(l<7|2)` fixes the start-of-word collision but locks 6 weights for +2.5 B vs −1 B head), `u+(l>>3)`/`u+(l>>4)`/`u+l%2`/`u+l%3` (+35…+48 B), `[a,.b], ++` and alternative priors/increments/orders (`[3,1,2,4|6|7]`, `[4,1,2,5]`), `5/6/7/9`-level quantization via `R/=n`, offset `+9` (base-136 loses +12.9 B), base-143/144, `//DATA\n`, and `u[-3]+s[-1]` injection (`−6.1 B` quantized data vs `+11 B` code).
