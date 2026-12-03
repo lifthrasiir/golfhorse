@@ -1,0 +1,39 @@
+START b0=actlfsgwhbkjvpmdyeirzoqnux b=seyirlnouagtdmcphbwfvqjxzk -> 77586.11
+  b r0: seyirlnouatgmdcphbwfvqjxzk -> 77579.42 (-6.70) [6 improving]
+  b0 r0: vctlfsgwhbkjapmdyeirzoqnux -> 77571.73 (-7.69) [2 improving]
+  b0 r1: vctlgsfwhbkjmpadyeirzoqnux -> 77559.51 (-12.22) [4 improving]
+ORDERS FINAL b0=vctlgsfwhbkjmpadyeirzoqnux b=seyirlnouatgmdcphbwfvqjxzk -> 77559.51
+  lr_step=26 -> 77558.68 (-0.83)
+  lr_step=30 -> 77558.18 (-1.34)
+  lr_step=32 -> 77559.51 (+0.00)
+  lr_step=35 -> 77562.93 (+3.42)
+  lr_step=38 -> 77567.64 (+8.13)
+  lr_step=42 -> 77575.32 (+15.81)
+  ACCEPT lr_step=30 -> 77558.18
+  lr_base=1300 -> 77568.54 (+10.36)
+  lr_base=1450 -> 77559.49 (+1.31)
+  lr_base=1600 -> 77558.18 (+0.00)
+  lr_base=1750 -> 77561.97 (+3.79)
+  lr_base=1900 -> 77569.17 (+10.99)
+  lr_base=2100 -> 77582.20 (+24.03)
+  lr_inv=16000 -> 77577.94 (+19.76)
+  lr_inv=18000 -> 77561.75 (+3.58)
+  lr_inv=20000 -> 77557.36 (-0.81)
+  lr_inv=22000 -> 77560.47 (+2.30)
+  lr_inv=25000 -> 77573.68 (+15.50)
+  lr_inv=30000 -> 77607.21 (+49.03)
+  ACCEPT lr_inv=20000 -> 77557.36
+  w_init=-0.001100 -> 77561.25 (+3.88)
+  w_init=-0.001300 -> 77557.26 (-0.11)
+  w_init=-0.001500 -> 77558.89 (+1.53)
+  w_init=-0.001700 -> 77566.28 (+8.91)
+  cnt_off=0.160000 -> 77559.54 (+2.18)
+  cnt_off=0.180000 -> 77557.36 (+0.00)
+  cnt_off=0.200000 -> 77558.56 (+1.20)
+  cnt_off=0.220000 -> 77562.27 (+4.90)
+  hist_scale=0.460000 -> 77559.41 (+2.04)
+  hist_scale=0.480000 -> 77557.93 (+0.56)
+  hist_scale=0.500000 -> 77557.36 (+0.00)
+  hist_scale=0.520000 -> 77557.76 (+0.40)
+  hist_scale=0.540000 -> 77559.17 (+1.80)
+ALL FINAL: 77557.36 | b0=vctlgsfwhbkjmpadyeirzoqnux b=seyirlnouatgmdcphbwfvqjxzk | lr=1/20000 step=30 base=1600 w=-0.0014 hs=0.50 off=0.18

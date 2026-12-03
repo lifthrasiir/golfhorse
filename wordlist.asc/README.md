@@ -1,11 +1,21 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **79,921 bytes** (v12h, 2026-12-03; 77,724 B payload + 2,186 B packed code + 11 B wrapper; **passed on golf.horse**). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~20.9 s** here (~85.5 G cycles) and peaks at **~2.57 GiB (2.76 GB) RSS** (~160 MB JS heap) by using a single pre-allocated `Float32Array(13e7)` weight pool with integer offsets in `z` and zero `flatMap`/`.map` allocations in the hot loop.
+- `entry.js` — the submission, **79,660 bytes** (v12k, 2026-12-03; 77,563 B payload + 2,086 B packed code + 11 B wrapper; **passed on golf.horse**). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~24.0 s** here (~99.2 G cycles) and peaks at **~2.64 GiB (2.83 GB) RSS** using a single pre-allocated `Float32Array(14e7)` weight pool with integer offsets in `z` and pure ES2015 loops (no `flatMap`).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold (`35e5`).
-- `b3/packentry.sh tmpl.js out.js 12 8` (with `ALL=1`) — full v12 build: `b3/build.js` (trace + base-144 range encoder + threshold search across `1e6..9e6`, `11e5..99e5`, `M/9..M/250`), `b3/pack_cpp` (multi-threaded C++ simulated-annealing RegPacker, 12M iterations × 8 threads), and unpack roundtrip check; then run `verifier.js`.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold (`25e5`).
+- `b3/packentry.sh tmpl.js out.js 20 8` (with `ALL=1`) — full v12 build: `b3/build.js` (trace + base-144 range encoder + threshold search across `1e6..9e6`, `11e5..99e5`, `M/9..M/250`), `b3/pack_cpp` (multi-threaded C++ simulated-annealing RegPacker, 20M iterations × 8 threads), and unpack roundtrip check; then run `verifier.js`.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, and `b3/` holds v12 scripts, C++ search/packing tools, and logs.
+
+## v12k (2026-12-03): 79,921 -> 79,660 (passed on server)
+
+Data 77,724 -> 77,563 (**−161 B**; ideal 77,563.25 B), packed code 2,186 -> 2,086 (**−100 B**): **−261 B net** (2,105 B under v11b, 1,561 B under the previous #1 of 81,221 B). Runs in **24.0 s** / **2.64 GiB RSS** locally and passed on golf.horse.
+
+- **`sibOr` replaces `prevSibMask`** (`y |= F(...)`, +1 char): bitwise OR of all previous siblings' 27-bit masks under the same parent instead of only the immediately preceding sibling (−23.6 B alone, zero runtime overhead; `b3/wave8*.log`).
+- **3 new selectors (22 → 25)**: full-key `sibOr` match `y+[q(e),j(e>>>U+2)]` (−53.7 B), `LCP3` divergent prefix `y+u.b[1]` cached alongside `LCP1` in `u.b=[o,q].map(...)` (−42.8 B), and grandparent bitmask `F+[g&63,Math.min(h,6)]` (−19.7 B).
+- **7-bit primary `seen_prim7` & 6-bit history `k[l]&63`**: checking only the 7 primary order-1..7 slots in `U[24]=U[0]+b` and masking bit history to 6 bits saved −6.9 B data, trimmed code, and kept `z` key count at 1.33M (fits in `Float32Array(14e7)`).
+- **Round-3 order search & retune (`b3/orders3.log`)**: wider swaps (`b` dist 1..8, `b0` dist 1..12) gave `b0=vctlgsfwhbkjmpadyeirzoqnux`, `b=seyirlnouatgmdcphbwfvqjxzk`, `lr=1/2e4+1/(30n+1600)`, `w_init=-.0013`.
+- **Code golf**: restored `.map(x=>F+x)` / `.map(x=>y+x)` and `[...u,...]` in `q` while keeping the fast offset-pool `v`, changed `x=[]`/`w=[]`, cached `u.b=[o,q].map(...)`, and packed 3,105 B → 2,086 B (`20M×8` threads, 58 1-byte + 6 2-byte UTF-8 tokens).
 
 ## v12h (2026-12-03): 79,683 (server timeout) -> 79,921 (passed on server)
 
