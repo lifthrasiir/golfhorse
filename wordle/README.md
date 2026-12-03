@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,998 bytes** (580 code + 9,418 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/g/mkg.js` from the search state `exp/g/ri2.st.json` (before 2026-12-02: `exp/g/best.st.json` and then `exp/g/hole.js`) (the near-free constants that make the holed payload encodable are copied back by hand; earlier `exp/f/mkf.js`) (`exp/e/mk.js` writes the older `g`-hosted form). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **9,927 bytes** (604 code + 9,323 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/i/mk2.js` from the search state `exp/i/best.st.json` (before 2026-12-03: `exp/g/ri2.st.json`, `exp/g/best.st.json` and `exp/g/hole.js`; earlier `exp/f/mkf.js`, `exp/e/mk.js`). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -94,6 +94,27 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-03 round (9,998 → 9,927)
+
+```
+R=i=1;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[d=s.length-4,t=1],x=[..."T"].map((e,j)=>(e+=[c,...s.padStart(4),q,d||'q',k].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<4e6&&(R*=B=144,h=h||(y=(F+0)[C](i++))+(y>>11?296e3:17),X=X*B+--h%B,h=h/B|0),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(1-z%8)+.2)/(~~F[e+1]+.9**z*225))**(F[E+j]=F[E+j]||j/252),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(1-F[j]**-.1)/62,e+=+b]=-~F[e]),b&&k++|(d?F:console.log)(s+(q=c))};F(X=h='')
+```
+
+- **Right-aligned prefixes with 3-state depth mode** (−93 data, +25 code+T net −68): replacing `[q,k,c,...s]` with `[c,...s.padStart(4),q,d||'q',k]` where `d=s.length-4` aligns the suffix of `s` to the same slots across all depths and gives every context an 8th base-3 element `d||'q'` whose three states (`[,x,Y.search(x)<6]`) are: **ignored** (depth-independent n-gram sharing counts across all depths, including depth-3/depth-4 `s[1:]+c` overlap), **exact** (`-4,-3,-2,-1,'q'`, exact depth), and **vowel-class** (`true` for depths 0–3, `false` for depth 4 `'q'`, separating word-internal transitions from word-final endings). Using `d=s.length-4` also shortens `s[3]?console.log:F` to `d?F:console.log` (−3 code vs `d-4?d:'q'`).
+- **`[,x,V]` digit map and element order `[c,...s.padStart(4),q,d||'q',k]`** (−6 `T` bytes, +1 code): putting `ignored` at digit `0` and placing the rarely-used `k`, `d||'q'`, and `q` in the most significant digits keeps 27 of the 30 8-element context codes under 2048 (8 one-byte, 19 two-byte, only 3 three-byte; `T` = 55 B).
+- **Mod-8 zero-count scale `2**(1-z%8)`** (−1 code, −0.4 data): since nearly all contexts used `I` in `[1/64, 2]`, reducing `z%11` to `z%8` saves 1 B of code and raises `a1` resolution from 11 to 16 levels.
+- **Joint C++ search + 2-digit mutations + `Y` search (`exp/i/deep.cpp`, `push2.cpp`, `ysearch2.cpp`)**: searched all 4,371 8-element features, Z values, `lr`/`w0d`, context order, exhaustive 2-digit mutations (`110→101` alone −2.2 B), and sibling order (`uioeaywsfhdrntbclmpgkjzvxq`, −1.7 B), reaching 9,324.50 B unconstrained ideal data (30 contexts, `T+P` = 85 B).
+- **Constrained `R=i=1` steering + C++ range-encoder screener (`exp/i/final_steer.cpp`)**: penalized order swaps steered the code value from 0.626 to 0.4403 at +1.1 B, then screened 1,200 window hits × 15 thresholds × 2 offsets (`296e3`/`297e3`), yielding 58 exact holed 3-byte builds; the best (`K=225`, `w0=252`, `lr=62`, `th=4e6`, `O=296e3`, ideal 9,325.6 B) packs to **9,323 B payload + 604 B code = 9,927 B** (~15 s, ~270 MB).
+
+Measured and not worth it (on top of the right-aligned model):
+
+- additive fine mixer weights `F[E+j]+F[c+j]` (−21.3 B data for +34 B code) and `F[E+j]+F[!k+c+j]` (−22.9 B data for +41 B code);
+- per-depth learning rate `/K/~d` (−0.8 B for +3 B) and adaptive per-set rate `c0+c1·n**.5` (−4.3 B for +15 B);
+- `k||'q'` (`!k` as a context state, +5 B code): 0 B;
+- 5-class `Y.search(x)/6|0` as a base-4 digit (+25 B code+T): −0.1 B;
+- online sibling-bitmap linear predictor (−3.7 B), online character-embedding MLP + PAQ (−3.3 B), count-based blended APM (−6.8 B), STOP-bit trie coding (worse);
+- base-145 via invalid UTF-8 `0xFF→U+FFFD` (`y%65405`): −13.1 B data against +12–14 B code to remap `65533` and fill the 3-byte hole.
 
 ## 2026-12-02 round (10,006 → 9,998)
 
