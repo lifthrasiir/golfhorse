@@ -1,7 +1,7 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,384 bytes** (542 decoder, packed, + 11 wrapper + 2,831 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (613 B unpacked → 542 B packed).
+- `entry.js` — the submission, **3,316 bytes** (541 decoder, packed, + 11 wrapper + 2,764 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (619 B unpacked → 541 B packed).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - `build/build3.js` — encoder + packer for the current (base-141) templates: `node build/build3.js entry.tmpl.js src/prog.js entry.js` (~1 s). `build/lib3.js` is its trace mode. `build/build2.js` is the older 7-bit pipeline (templates up to 4,038 B).
 - `build/build2.js` — encoder + packer: `node build/build2.js entry.tmpl.js src/prog.js entry.js`. It runs `build/build.js` (the encoder, unpacked output) and then RegPacks everything after the `g=_=>/*DATA*/0;` prefix with `build/pack.js`.
@@ -44,6 +44,22 @@ A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is 
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-12-04 round (3,384 → 3,316)
+
+Model & decoder (`entry.tmpl.js` + `b6/build_new.js` + `b6/find_142.cpp`, 542 → 541 B packed code, −23+ B payload from model/coding):
+
+- **Drop `p=1/++t` and replace `Math.log(c)` with `1-c**-.1`** (−5 B net): `y=R/++t|1`, gradient `(b-1/t)*(1-c**-.1)/9` (cf. `../ten-hundred` and `../wordle`), saving both decoder bytes and ~1 B of payload.
+- **Negative-residual number-shape regex `/0*.?.?0*$/`** (−3.6 B payload, 0 B code): the old `/.?0*.?0*$/` broke across the two-char `,-` separator in the `g3` data block; `/0*.?.?0*$/` matches across both `,` and `,-` without crossing newlines.
+- **Third weight set `[,A.slice(-2),o]` via `w.map`** (−13 B payload, +8 B packed code): `w=[-o,d,[,A.slice(-2),o]].map((c,j)=>g[c]=g[c]||x.map((c,j)=>.08))` adds a collision-free (leading-comma) weight set keyed by the last two class symbols × bit-tree node, unifying prediction and updates in `w.map(q=>...)` (`q` reused as the arrow parameter so `q[j]` repeats 3 times, −2 B packed).
+- **Base-142 range coding (`+15`, `R*=142`)** (−4 B payload, 0 B code; cf. `../ten-hundred`): multi-threaded C++ encoder (`b6/find_142.cpp`, bit-exact with JS trace including the `NaN+bool` quirk on chars 1–3) searched small adjacent delta-block swaps and thresholds to find a valid 1/2-byte UTF-8 encoding (`th=9e6`, 2,764 B payload).
+- **Decoder variable swap `R↔e`** (−1 B packed, 542 → 541 B).
+
+Program (`src/prog.js`, payload 2,831 → 2,764 B):
+
+- **Rare-identifier elimination & live-range merges** (`_→x`, `Q→F` moved before use, `q→a`, `W→u`, `O→a`, `H→e`, `Z→a`, `u→a`, `y→h`): removes 9 rare ASCII symbols from the 7-bit character tree.
+- **Exhaustive C++ identifier bijection & swap search (`b6/opt_id_bijection.cpp`) + per-line local renames**: optimizes all 35 remaining single-letter identifiers (unused renames and pairwise swaps) against the exact 3-weight-set model, plus per-line `k→h` local renames.
+- **Exact-model block reordering (`b6/opt_order.cpp`, `b6/opt_order2.cpp`)**: reordered the helper definitions, the 117-line delta-count block, the 30 atomic standalone sequence groups, and the data blocks under the exact 3-weight-set model.
 
 ## 2026-12-03 round (3,475 → 3,384)
 
