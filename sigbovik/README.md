@@ -53,3 +53,7 @@ The frame is selectable: hash (`--hash`, `--k`), digit index, and the offsets of
 ## Prior art (strategy only)
 
 The hash-and-print idea and beam-search encoding follow luke_g's write-ups and joseprio's notes for auroch/bison (549–550 bytes, hash `e+=e/c` with `[12]`). The encoder was written from scratch.
+
+## 2026-12-04 cross-entry audit (549 B unchanged)
+
+- Because the 13 hashes are cryptographically random (3,328 incompressible bits), none of the context-mixing, range-coding, or RegPack techniques from the other entries apply. At 83 B code + 466 B data, the entry sits within ~1.5 B of the ~464.5 B branching-random-walk lower bound.

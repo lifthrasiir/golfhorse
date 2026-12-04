@@ -45,6 +45,15 @@ A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is 
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
 
+## 2026-12-04 cross-entry audit (3,316 B unchanged)
+
+Tested cross-entry transfers from sibling entries (`b6/cross/`):
+
+- **Exponent-absorbed learning rate (`1-c**-.01` dropping `/9`, from `../wordle`)**: −1 B raw (618 B), 0 B packed (541 B), +1.09 B ideal payload (`oeis_probe3.js`).
+- **Radix binding (`B=142`, from `../wordle`/`../pokemon`/`../ten-hundred`)**: −2 B raw (617 B), +1 B packed (542 B) because RegPack already tokens `142` (`oeis_beam.js`).
+- **C++ SA RegPacker (`../wordlist.asc/b3/pack.cpp` with `eval(J)`)**: 542 B vs `build/pack.js` 541 B (+1 B) due to escaping the two `\w` backslashes in template-literal format.
+- **Head-char reuse (`e=i=4`, `HEAD="*"`, from `../ten-hundred`)**: starting `prog.js` with `s` (`115`) lands `init_cv=0.098653` inside the exact `[0.098592, 0.100352)` window (−1 B payload), but both `z↔s` global swap (+3.95 B ideal) and moving `s=[0n]` to line 0 (+3.14 B ideal) cost more in identifier/header locality (`oeis_i4_all.js`, `oeis_e4.js`, `oeis_move_s2.js`).
+
 ## 2026-12-04 round (3,384 → 3,316)
 
 Model & decoder (`entry.tmpl.js` + `b6/build_new.js` + `b6/find_142.cpp`, 542 → 541 B packed code, −23+ B payload from model/coding):

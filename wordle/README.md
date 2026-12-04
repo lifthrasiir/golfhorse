@@ -1,6 +1,6 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,911 bytes** (624 code + 9,287 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.js` — the submission, **9,907 bytes** (620 code + 9,287 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/j/mk9.js` (on top of `exp/i/mk2.js`) from the search state `exp/j/best_f6s2.st.json` (2026-12-03: `exp/i/mk2.js`, `exp/i/best.st.json`; before 2026-12-03: `exp/g/ri2.st.json`, `exp/g/best.st.json` and `exp/g/hole.js`; earlier `exp/f/mkf.js`, `exp/e/mk.js`). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
@@ -94,6 +94,10 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-04 cross-entry round (9,911 → 9,907)
+
+- **Deferred `h` division (`h=h/B|0||...`, ported from `../pokemon`, `../oeis`, `../ten-hundred`)** (−4 code, 0 data): replaces `h=h||(y=(F+0)[C](i++))+(y>>11?297e3:17),X=X*B+--h%B,h=h/B|0` with `h=h/B|0||(y=(F+0)[C](i++))+(y>>11?297e3:17),X=X*B+--h%B`. Produces a bit-identical digit stream with the existing 9,287 B payload (`exp/cross/wordle_test.js`, verified with `verifier.js`).
 
 ## 2026-12-04 round (9,927 → 9,911)
 

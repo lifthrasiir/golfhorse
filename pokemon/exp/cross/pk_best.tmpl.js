@@ -1,0 +1,1 @@
+R=i=3;F=(/*DATA*/s,L,l=-1,D=K=>[-L,0,t=1,~L,2,3].map((j,k)=>(c=F[c=s.slice(L-j)+K+j]=F[c]||[2,1],R<9e4&&(R*=B=142,h=h/B|0||(F+0).charCodeAt(i++)+15,X=X*B+--h%B),t*=(c[0]/c[1])**("92867756"[k+2*(K<0)]/5-1),c)).map(c=>c[+b]-=~b,R=(b=X<(y=R/++t|0))?y:(X-=y,R-y))|b)=>{for(;D(++l)?D(~l>>3,l?F(s+"_aioruylehtngdskfbmpczwvxq é2.-♂'j♀"[l],-~L):console.log(s)):1;);};F(X=h='')

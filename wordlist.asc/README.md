@@ -1,11 +1,19 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **79,660 bytes** (v12k, 2026-12-03; 77,563 B payload + 2,086 B packed code + 11 B wrapper; **passed on golf.horse**). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~24.0 s** here (~99.2 G cycles) and peaks at **~2.64 GiB (2.83 GB) RSS** using a single pre-allocated `Float32Array(14e7)` weight pool with integer offsets in `z` and pure ES2015 loops (no `flatMap`).
+- `entry.js` — the submission, **79,655 bytes** (v12l, 2026-12-04; 77,563 B payload + 2,081 B packed code + 11 B wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~24.0 s** here (~99.2 G cycles) and peaks at **~2.64 GiB (2.83 GB) RSS** using a single pre-allocated `Float32Array(14e7)` weight pool with integer offsets in `z` and pure ES2015 loops (no `flatMap`).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
 - `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold (`25e5`).
 - `b3/packentry.sh tmpl.js out.js 20 8` (with `ALL=1`) — full v12 build: `b3/build.js` (trace + base-144 range encoder + threshold search across `1e6..9e6`, `11e5..99e5`, `M/9..M/250`), `b3/pack_cpp` (multi-threaded C++ simulated-annealing RegPacker, 20M iterations × 8 threads), and unpack roundtrip check; then run `verifier.js`.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, and `b3/` holds v12 scripts, C++ search/packing tools, and logs.
+
+## v12l (2026-12-04 cross-entry round): 79,660 -> 79,655
+
+Code-only cross-entry optimizations with an identical 77,563 B payload and zero runtime regression (raw code 3,105 → 3,100 B, packed 2,086 → 2,081 B via `b3/pack_cpp` 5M×2; scripts and intermediates in `b3/cross/`):
+
+- **Deferred `h` division (`h=h/144|0||...`, ported from `../pokemon`, `../oeis`, `../ten-hundred`)** (−4 B raw, −2 B packed): drops trailing `,h=h/144|0` while producing an identical 77,564-digit base-144 stream (`b3/cross/wl_verify_eq.js`).
+- **Additive bit shift (`if(u<7)b+=b+!o[l]`, ported from `../oeis`)** (−1 B raw, −3 B additional packed): replaces `if(u<7)b=b*2+!o[l]`; verified identical across all 128 7-bit states and exact RegPack unpack roundtrip (`b3/cross/wl_save.js`).
+- **Measured and dropped**: holed 3-byte map (`y+296e3` from `../wordle`; ~47 expected holes on 77.5 KB makes survival probability negligible), radix binding `B=144` (consumes a free uppercase RegPack token slot).
 
 ## v12k (2026-12-03): 79,921 -> 79,660 (passed on server)
 

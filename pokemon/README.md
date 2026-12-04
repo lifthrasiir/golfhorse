@@ -1,6 +1,6 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,661 bytes** (369 code + 2,292 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
+- `entry.js` — the submission, **2,659 bytes** (369 code + 2,290 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload, in the canonical form the tools match (see "Build" below).
 - The current entry (2026-12-03 round, fixed overlapping weights) is built deterministically with `node exp/fw/build_fw.js entry.tmpl.js entry.js` (~0.5 s). `exp/fw/` holds the fixed-weight builder (`build_fw.js`), Hessian-weighted permutation search (`search_perm.js`), C++17 SA alphabet/digit optimizer source (`opt_ord2.cpp`), and the tied 2,661 B 6-digit bit-shift variant (`alt_rshift_2661.tmpl.js` / `alt_rshift_2661.js`).
 - The previous 2026-11-29 evening semi-static entry (2,680 B) was built with `node exp/or/xp.js` (oracle decisions; `build6.js` cannot read the current walker). `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
@@ -150,3 +150,8 @@ Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 tem
   - 4-byte linear weight formula `/5-1` (range `[-1.0, +0.8]`, step `0.2`) instead of 5-byte `/7-.6` (−1 B code, −0.9 B data) with `"92867756"[k+2*(K<0)]/5-1` and alphabet `_aioruylehtngdskfbmpczwvxqjé .-♂'2♀` at `R<8e5`: **2,661 B** (369 code + 2,292 payload).
   - Tied 2,661 B alternative (`exp/fw/alt_rshift_2661.js`): 6-digit bit-shift indexing `"675918"[k>>(K<0)]/6-.7` on `[2,3,~L,-L,0,t=1]` (367 code + 2,294 payload at `R<8e6`, `tl=5`).
 - Measured and did not beat 2,661 B: `k+(K<0)` 7-digit shift-1 (2,663 B), `k^(K<0)` 6-digit XOR (2,669 B), `k|(K<0)` (2,676 B), `~l` / `~l>>1` / `~l>>2` M-keys, `/4-1` and `/5-.8` formulas, `|1` range rounding, `ten-hundred`-style `flatMap` over `[s,u]`, half-integer `j=.5,1.5` vowel-class contexts, online adaptive-rate mixers (10–27 contexts), unified 44-symbol prefix-delta bitwise CM, categorical softmax/multinomial trie-DFS, and BFS traversal.
+
+## Golf notes (2026-12-04 cross-entry round, 2,661 → 2,659)
+
+- **Holed base-142 (`R*=B=142`, `+15`, ported from `../ten-hundred` and `../oeis`) + `R/++t|1` rounding** (−2 data, 0 code): switching from base-141 (`+14`) to holed base-142 (`+15`) lowers ideal payload from 2,292.56 B to 2,289.29 B at zero code cost. Searching rare trailing-character swaps and thresholds (`exp/cross/pk_fast142.js`, `pk_search142.js`, `pk_find142.cpp`) found a hole-free encoding with alphabet `_aioruylehtngdskfbmpczwvxq'é j-♂.2♀`, `R<6e5`, `R/++t|1`, `tl=3`: **2,659 B** (369 code + 2,290 payload, verified with `verifier.js`).
+- **Remaining headroom**: since base `ideal142` is 2,289.29 B, longer parallel search over trailing special-character swaps (`pos 26..34`) with free parameter-name tail matching (`tl=4..5`) can reach 2,658–2,657 B. `R=i=2` (`HEAD="*"`) requires `init_cv` in `[0.1972, 0.2007)` vs current `0.3178`, which does not pay.
