@@ -23,7 +23,7 @@ function build(src, opts = {}) {
   let HV = 0n; for (const d of HEAD) HV = HV * BigInt(B) + BigInt(d);
   const BB = BigInt(B);
   const char3 = O == null ? v => { const t = v - 297361; return t < 2048 ? t + 57344 : t; }
-    : v => { const t = v - O; return t >= 2048 && t < 55296 ? t : null; };
+    : v => { const t = v - O; return t >= 2048 && t <= 65535 && (t < 55296 || t >= 57344) ? t : null; };
 
   function encode(T, R00) {
     let R = R00, L = 0n, D = 0;

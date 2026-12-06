@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,901 bytes** (618 code incl. the `T`/`P` tables + 9,283 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/m/mk.js` from the steering result `exp/m/wins_k3x.json` (`CNT=1 node exp/m/mk.js exp/m/wins_k3x.json exp/m/b_k3x`, which also builds and verifies; the steered state is `exp/m/k3.json`, a copy of `exp/l/k3.json`). Earlier generators: `exp/l/mk.js`, `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **9,896 bytes** (615 code incl. the `T`/`P` tables + 9,281 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/n/mk2.js` from the steering result `exp/n/wins_h3_laser.json` (`CNT=3 node exp/n/mk2.js exp/n/wins_h3_laser.json exp/n/b_h3_laser`, which also builds and verifies; the steered state is `exp/n/ppj_s1_14.json`). Earlier generators: `exp/m/mk.js`, `exp/l/mk.js`, `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~17 s) rebuilds `entry.js` byte for byte (it accepts the deferred `h=h/B|0||…` renormalization and `B` used outside the renormalization).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -94,6 +94,24 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-07 round (9,901 → 9,896)
+
+```
+R=1;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[d=s.length-4,t=1],x=[..."T"].map((e,j)=>(e+=[c,...s.padStart(4),q,d||c,k,/(.)\1/.test(s+c)].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<7e6&&(R*=B=144,h=h/B|0||(y=(F+0)[C](i++))+(y>>11?29e4:17),X=X*B+--h%B),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(1-z%8)+.2)/(~~F[e+1]+.9**z*B))**(F[E+j]=F[E+j]||j/252),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(F[j]**.015-1)/++j,e+=+b]=-~F[e]),b&&k++|(d?F:console.log)(s+(q=c))};F(X=h=i='')
+```
+
+- **3-byte UTF-8 offset `29e4`** (−1 code): allowing `U+E000–U+F4C0` (Private Use Area) alongside `U+1CC1–U+D7FF` in `build/build.js` lets `y+29e4` (4 B vs `296e3` 5 B) cover the exact same 53,248 of 55,296 3-digit values (identical 2,048-value surrogate hole).
+- **3 leading code digits `HEAD3`** (`R=1;…;F(X=h=i='')`, 0 code, −1 payload): reading `(/*` as 3 leading base-144 digits (`v0 ∈ [0.3919465, 0.3919468)`). Moving `v0` near `0.392` first with 1–2 cheap swaps/Z-steps (~0.01–0.04 B) keeps the crossing at optimal `w0d ≈ 240`, and precomputing `ln r` and `r**ε-1` for the first 150 decisions with binary search on `w0d` (`exp/n/steer_h3.cpp`) scans ~4M pair/triple/quadruple bases in ~50 s (~4,300 unique `HEAD3` hits). `build/lib.js` now parses `R=1;` for `R0`.
+- **Alphabet `Y` insertion-move search** (−0.8 data, `exp/n/y_opt.cpp`): moving `c` next to `s`/`w` (`uioeaywcsfhdrntblmpgkjzvxq`) improves over the swap-only local optimum.
+- **`/++j` with `**.015` + upgraded joint search** (−2 code: −1 formula + −1 `T`, `exp/n/js2.cpp`): 2-digit mutations (`9718→7774`), context-order insertion moves (`ORD_MV`), multi-regime `add_scan`, and SA brought `/++j` + `.015` down to `obj 9369.58` (`data 9284.58`, `tp 85`, `7450→889`, `code = 615 B`) with natural `v0 = 0.3956` right on `HEAD3`. Dense `HEAD3` steering on `ppj_s1_14.json` (`3.96M` bases, 24 thresholds `5e4..1e7`) produced 29 builds, led by **9,896 B** (`code 615 + payload 9281`, ideal `9285.15`, `th=7e6`, `w0d=252`, `eps=.015`).
+
+Measured and not worth it (`exp/n/`):
+
+- **Causal at-least-one-child Bayes conditioning (`Q`)**: precomputing node marginals `p_m` with `k=1` and multiplying `t` by `(1.01 - Q[ci+1])**0.7` when `k==0` saved −35.2 B raw data and −40.4 B objective after 2 rounds of joint search (`js_q.cpp`, `q1.json`), but the shortest 2-pass JS encoding (`for(k of[u=1,0])…!q&k?u*=F[c]=t/++t:…`) costs +57–63 B of code.
+- **10th element `parent_k`** (+8 code): −3.75 B single untuned context, −2.24 B objective after greedy add/flip (`test_pk.cpp`, `pk1.json`), net +5.8.
+- **Element 8 variants** (Z-retuned): `/(.)\1/.exec(s+c)` (+16.0), `/(.)\1/.test(s)` (−2 code, +11.9), `(s+c).search(/(.)\1/)` (+4 code, +0.46), `dbl_split` (+10 code, −1.69).
+- **Other screens**: global LR decay (−1.25), count/log-odds APM (−2.73), L2 weight decay (+8.8 or worse), 2-byte `Z` (0.00), 34 alternative 20-set `E` selectors (+3 or worse), and 25 other DFS-visible/string features (`screen_feats.cpp`, `screen_ideas.cpp`, `screen_esel.cpp`, `test_tweaks2.cpp`).
 
 ## 2026-12-06 evening round (9,902 → 9,901)
 

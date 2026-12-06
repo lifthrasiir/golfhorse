@@ -25,7 +25,7 @@ function trace(tmpl) {
   if (out.length !== W.length || new Set(out).size !== W.length || !out.every(w => W.includes(w)) || Q.length !== bits.length)
     throw 'trace output mismatch ' + out.length + ' ' + Q.length + '/' + bits.length;
   let ideal = 0; Q.forEach((p, j) => { if (div) p = 1 / p; ideal -= Math.log2(bits[j] ? p : 1 - p); });
-  const R0 = +(tmpl.match(/R=i=(\d+)/) || [0, 1])[1];
+  const R0 = +(tmpl.match(/R=(?:i=)?(\d+)/) || [0, 1])[1];
   // 3-byte chars: `y%57344+297361` folds U+E000-U+E7FF into the surrogate gap (complete code);
   // `y+O` uses U+0800-U+D7FF only, so 2048 of the 3-digit values are a hole the encoder must avoid
   const O = rn[3] ? +rn[3] : rn[4] ? +rn[4] - 0 : null;
