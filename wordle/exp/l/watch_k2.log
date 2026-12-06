@@ -1,0 +1,6 @@
+[k2] steering obj=9371.6102 18:52:33
+[k2] pred   total 9902 (code 617 pb 9285 ideal 9286.063) th 6000000 O 297000 K 144 w0d 264 lr 3
+[k2] built total=9903 (code 618 + payload 9285, ideal 9286.06) predicted 9902
+[k2] built total=9903 (code 618 + payload 9285, ideal 9286.61) predicted 9902
+[k2] VERIFY 9903 Verified.
+[k2] steering obj=9371.3241 18:58:03

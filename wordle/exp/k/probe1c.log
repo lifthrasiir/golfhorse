@@ -1,0 +1,38 @@
+BASE (9907 replica): 9288.6862 B (n=30)
+
+=== 3. 9TH-ELEMENT REPLACEMENTS (Z-RETUNE + 3-MUT) ===
+  (s+c).search(/(.)\1/)        (code +4) init=+0.3271 z+mut=+0.3271 T+0 NET=+4.3271 B
+  dbl_rpos (right-aligned)     (code +8) init=+0.3009 z+mut=+0.3009 T+0 NET=+8.3009 B
+  /(.)\1/.test(s+c)&&RegExp.$1 (code+11) init=+18.1118 z+mut=+17.3251 T+0 NET=+28.3251 B
+  /(.)\1/.test(s)+(c==p3)      (code+12) init=-0.1523 z+mut=-0.1523 T+0 NET=+11.8477 B
+  /(.)\1/.test(s)+2*(c==p3)    (code+13) init=-1.9297 z+mut=-1.9297 T+0 NET=+11.0703 B
+
+=== 4. 10TH-ELEMENT ADDITIONS ON TOP OF 9907 (3-MUT GREEDY) ===
+  c==s[d+2] (ABA)        (code+10, T+0) data=-2.9412 NET=+7.0588 B (2m: j16 j28)
+  c==s[d+3] (dbl_now)    (code+10, T+0) data=-1.9296 NET=+8.0704 B (2m: j16 j20)
+  c==s[d+1] (ABCA)       (code+10, T+0) data=-1.1413 NET=+8.8587 B (2m: j16 j29)
+  c==s[0]                (code+ 8, T+0) data=-0.4338 NET=+7.5662 B (1m: j10)
+  s.search(c)            (code+12, T+0) data=-1.5539 NET=+10.4461 B (1m: j10)
+  s.includes(c)          (code+14, T+0) data=-3.7052 NET=+10.2948 B (2m: j16 j29)
+  s[d+2]==s[d+3]         (code+14, T+0) data=-0.6750 NET=+13.3250 B (1m: j16)
+  /(.).\1/.test(s+c)     (code+19, T+0) data=-2.7682 NET=+16.2318 B (1m: j10)
+  q==s[d+3]              (code+10, T+0) data=-0.1143 NET=+9.8857 B (1m: j20)
+  my_has_es (0..3)       (code+16, T+1) data=-1.5595 NET=+15.4405 B (2m: j20 j14)
+  my_has_vowel (0..1)    (code+14, T+0) data=+0.0000 NET=+14.0000 B (0m:)
+  dfs_pre_s1c (all d)    (code+16, T+0) data=+0.0000 NET=+16.0000 B (0m:)
+  dfs_del1 (p0+p2p3+c)   (code+20, T+0) data=-0.7002 NET=+19.2998 B (1m: j20)
+  dfs_del2 (p0p1+p3+c)   (code+20, T+0) data=-0.8989 NET=+19.1011 B (1m: j20)
+  dfs_any_del            (code+25, T+0) data=-0.6584 NET=+24.3416 B (1m: j20)
+  sibOr_bit              (code+18, T+0) data=-2.0753 NET=+15.9247 B (1m: j10)
+  prev_sib_k             (code+14, T+0) data=+0.0000 NET=+14.0000 B (0m:)
+  last_word[d]==c        (code+14, T+0) data=+0.0000 NET=+14.0000 B (0m:)
+  no_vowel(s+c)          (code+16, T+0) data=-0.1799 NET=+15.8201 B (1m: j16)
+  q2_exact (prev2 ch)    (code+14, T+0) data=-0.1204 NET=+13.8796 B (1m: j20)
+  qall_exact (all ch)    (code+12, T+1) data=-1.3425 NET=+11.6575 B (1m: j14)
+
+=== 5. DUAL-PRIOR / DUPLICATE CONTEXT ADDITION TEST ===
+  dup j=28 code=7493 z= 36 obj_delta=+1.9183 B
+  dup j= 9 code= 122 z= 36 obj_delta=+2.4910 B
+  dup j= 5 code=  36 z= 36 obj_delta=+2.6483 B
+  dup j=27 code=  22 z= 76 obj_delta=+3.3424 B
+  dup j= 7 code=  85 z= 36 obj_delta=+3.3874 B

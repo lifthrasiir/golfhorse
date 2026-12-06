@@ -1,8 +1,8 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,907 bytes** (620 code + 9,287 data). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/j/mk9.js` (on top of `exp/i/mk2.js`) from the search state `exp/j/best_f6s2.st.json` (2026-12-03: `exp/i/mk2.js`, `exp/i/best.st.json`; before 2026-12-03: `exp/g/ri2.st.json`, `exp/g/best.st.json` and `exp/g/hole.js`; earlier `exp/f/mkf.js`, `exp/e/mk.js`). (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
-- `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~5 s).
+- `entry.js` — the submission, **9,902 bytes** (618 code incl. the `T`/`P` tables + 9,284 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/l/mk.js` from the steering result `exp/l/wins_k2b.json` (`node exp/l/mk.js exp/l/wins_k2b.json 1 exp/l/b_k2b`; the search state is `exp/l/k2.json`). Earlier generators: `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~17 s) rebuilds `entry.js` byte for byte (it accepts the deferred `h=h/B|0||…` renormalization and `B` used outside the renormalization).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
 The list is 12,947 five-letter words and may be printed in any order, so it is a set.
@@ -94,6 +94,38 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-06 round (9,907 → 9,902)
+
+```
+R=i=1;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[d=s.length-4,t=1],x=[..."T"].map((e,j)=>(e+=[c,...s.padStart(4),q,d||c,k,/(.)\1/.test(s+c)].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<6e6&&(R*=B=144,h=h/B|0||(y=(F+0)[C](i++))+(y>>11?297e3:17),X=X*B+--h%B),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(1-z%8)+.2)/(~~F[e+1]+.9**z*B))**(F[E+j]=F[E+j]||j/237),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(F[j]**.02-1)/(3+j),e+=+b]=-~F[e]),b&&k++|(d?F:console.log)(s+(q=c))};F(X=h='')
+```
+
+- **Gradient `(F[j]**.02-1)/(3+j)`** (−1 code, −1 data; `exp/k/`, morning): 9,905.
+- **`.9**z*B`** (−2 code): the a1 constant 225 becomes the radix variable `B=144`, which the first renormalization sets before any `z` is read. +1.2 data after a Z/order retune; `build/lib.js` defines `B` in the trace. 9,903.
+- **Annealing on the K=B model** (`exp/l/js.cpp`, 8000 batches, about 13 min on 2 threads): objective 9372.71 → 9371.23. A second 15000-batch run at T0=.3 (`k3.json`) reached 9370.89, but its best build is also 9,902.
+- **Wider `R=i=1` steering** (`exp/l/steer.cpp`): bases are the single order swaps and Z steps plus pairs of the 60–80 cheapest of them (cost estimated as the sum). Each base is scanned over `w0d ±150..250` and `lr ∈ {2,3,4}` with K fixed. This gives 780–1970 window hits and 15–31 encodable builds, against 18 hits and 0 builds with the old K/w0 scan. The entry is `w0d=237`, `th=6e6`, ideal 9285.30, payload 9,284.
+
+Tools (`exp/l/`):
+
+- `core.h` is a fast replica, about 20 ms per evaluation against 365 ms for `exp/j/deep9.cpp`. A context column's counts do not depend on the weights, so `ln r` per decision is precomputed as floats for each (code, z) and kept in an LRU cache. An evaluation is then a streaming dot product with the weight update; the gradient `r**ε-1` is a series in `ln r`. It matches the exact double model to 1e-4 B, and `eval_exact` follows the JS order of operations. It has options for the a0/lr/w0 forms, the class function, extra weight-set keys (`ESEL`), a second summed weight set (`MIX2`), count decay, rate decay, a bias input and a 10th element (`X9`).
+- `js.cpp` is the joint search: Z descent, K/w0d/lr, order, drop, one-digit mutation, add scan, swaps and annealing. Use `FIXK`/`FIXW`/`NOADD`/`NOMUT`/`REMAP` and the env model overrides.
+- `steer.cpp` does the steering and the exact holed-3-byte encode screen and writes a wins file; `CODE0` is the code size without `T`/`P`.
+- `mk.js` writes the template from a wins or state file, builds it and runs the verifier.
+- `watch.sh` steers, builds and verifies whenever a search's state improves by 0.25 B, and pauses the search meanwhile.
+- `ys.cpp` is a sibling-order swap search; `feat.cpp` tests a 10th element; `perm_el.js` computes `T` bytes for each element block order.
+
+Measured and not worth it (fast replica, with a Z/order/param retune where noted):
+
+- **A second, summed weight set** `w = W[(!k,d)][j] + W[c][j]`, the second set updated at 0.3× the rate: −16 data untuned, −18.6 after a retune; keyed by `c+!k` −17.6 untuned. At rate 1:1 it is only −5. The cheapest encodings cost 32–36 B of code: `[E,E,c].map(G=>…)` around both the read and the update loops (counts then rise by 3 per decision, which the Z retune absorbs), or `+(F[c+j]=F[c+j]||0)` in the read with `v=…,F[c+j]-=v*.3` in the update. Net about +14. A sum keyed by q, by depth, by k or globally is worse than none.
+- weight sets keyed by c (alone, × depth, × !k, at depth 4 only, or `(!k,d,c)`): +100 to +370, also with a retuned rate. `(d, min(k,2))`: +24; `(d, min(k,3))`: +42;
+- `a0=.2*I` (0 code): +18 after a retune. `a0` .1 / .3: +3.1 / +2.7. `w0=j/B`: +9. `w0=j/z`: far worse;
+- `z%7`, `z%9`, `2**(2-z%8)`, `2**(-z%8)`, `.8**z*B`, `3**(1-z%8)` (all after a remap and retune): +0.2 to +7;
+- `/++j` with ε .015 (−2 code): +0.4 net. Classes `<5`/`<7` without a digit re-search: +29/+31; `>>3`, `>>2`: +190/+275;
+- a learning rate that decays with weight-set visits, a power transform of `ln r`, a learned bias per weight set, count decay (hundreds of B worse), and the previous sibling's child count as a 10th element: no gain;
+- sibling order: no single swap of `Y` improves; the element block order already minimizes `T` bytes.
+
+Next: a shorter encoding of the summed weight set is the one lead (it would win outright at ≤ 15 B of code). Otherwise run more annealing seeds and steering; each byte of ideal is worth about a byte.
 
 ## 2026-12-04 cross-entry round (9,911 → 9,907)
 

@@ -9,6 +9,8 @@ const RN = /R<(\d+e\d+|\d+)&&\(R\*=144,h=h\|\|(?:\(\(y=\([gF]\+0\)(?:\.charCodeA
 function trace(tmpl) {
   tmpl = tmpl.replace(/\n$/, '');
   const orig = tmpl; // `R*=B=144,…X=X*B+--h%B,h=h/B|0` (the radix in a variable) traces like the literal form
+  // the deferred renorm `h=h/B|0||(…),X=X*B+--h%B` keeps h-1 and divides on the next read: the same digit stream
+  tmpl = tmpl.replace(/h=h\/B\|0\|\|(\(y=\(F\+0\)\[C\]\(i\+\+\)\)\+\(y>>11\?(?:\d+e\d+|\d+):17\)),X=X\*B\+--h%B\)/, 'h=h||$1,X=X*B+--h%B,h=h/B|0)');
   tmpl = tmpl.replace('R*=B=144,', 'R*=144,').replace('X=X*B+--h%B,h=h/B|0', 'X=X*144+--h%144,h=h/144|0');
   const Y = tmpl.match(/Y="([a-z]{26})"/)[1];
   const bits = mk(Y);
@@ -19,7 +21,7 @@ function trace(tmpl) {
   if (T * B >= 2 ** 31) throw 'bad radix constants';
   const traced = div ? tmpl.replace(DECD, '(b=!!__T[__I++],__Q.push(++t))') : tmpl.replace(DEC, '(b=!!__T[__I++],__Q.push(p))').replace(RN, '');
   const out = [], Q = [];
-  new Function('__T', '__Q', 'console', 'var __I=0;' + traced)(bits, Q, { log: s => out.push(s) });
+  new Function('__T', '__Q', 'console', 'var __I=0,B=144;' + traced)(bits, Q, { log: s => out.push(s) });
   if (out.length !== W.length || new Set(out).size !== W.length || !out.every(w => W.includes(w)) || Q.length !== bits.length)
     throw 'trace output mismatch ' + out.length + ' ' + Q.length + '/' + bits.length;
   let ideal = 0; Q.forEach((p, j) => { if (div) p = 1 / p; ideal -= Math.log2(bits[j] ? p : 1 - p); });

@@ -1,0 +1,8 @@
+K144 FINAL obj 9373.2651 data 9288.2651 tp 85 n 30 K=144 w0d=245 lr=3
+W144 FINAL obj 9381.4373 data 9302.4373 tp 79 n 28 K=231 w0d=144 lr=3
+cls5 FINAL obj 9403.6290 data 9318.6290 tp 85 n 30 K=231 w0d=243 lr=3
+cls7 FINAL obj 9401.4547 data 9316.4547 tp 85 n 30 K=237 w0d=243 lr=3
+cls3s FINAL obj 9558.3575 data 9479.3575 tp 79 n 28 K=243 w0d=253 lr=3
+cls2s FINAL obj 9646.7287 data 9584.7287 tp 62 n 23 K=234 w0d=253 lr=3
+eselc FINAL obj 9526.4424 data 9447.4424 tp 79 n 28 K=225 w0d=255 lr=3
+eselq   [P K=225 w0d=248 lr=4] obj 9540.6971 -> 9540.5681 (data 9455.5681 tp 85 n 30) 76s

@@ -1,0 +1,11 @@
+BASE (9907 replica): 9288.6862 B (n=30, setup+1eval=365ms)
+
+=== 1. GRADIENT + LR + ORDER + W0 SWEEP ===
+  (F[j]**.02-1)/(3+j)          (code -1) init=-0.9835 ord=-1.0420 NET=-2.0420 B
+  (F[j]**.02-1)/(4+j)          (code -1) init=-0.1030 ord=-0.2848 NET=-1.2848 B
+  (F[j]**.02-1)/(2+j)          (code -1) init=+0.1834 ord=-0.0208 NET=-1.0208 B
+  (F[j]**.02-1)/++j            (code -3) init=+6.8932 ord=+6.5036 NET=+3.5036 B
+  (F[j]**.01-1)/++j            (code -3) init=+10.7108 ord=+9.4947 NET=+6.4947 B
+  (F[j]**.015-1)/++j           (code -2) init=+3.3089 ord=+2.8237 NET=+0.8237 B
+  (F[j]**.025-1)/(4+j)         (code +0) init=-0.5842 ord=-0.7204 NET=-0.7204 B
+  (F[j]**.03-1)/(5+j)          (code -1) init=+1.1103 ord=+0.9282 NET=-0.0718 B
