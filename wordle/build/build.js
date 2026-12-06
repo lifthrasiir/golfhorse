@@ -17,7 +17,8 @@ function build(src, opts = {}) {
   const AFTER = FM ? tmpl.slice(tmpl.indexOf('DATA*/') + 4, tmpl.lastIndexOf('};F(') + 1) : '*/00';
   const TAIL = [...AFTER.slice(0, 12)].flatMap(c => digits(c.charCodeAt()));
   // `i` may start inside PRE (e.g. `R=i=1` reads the `/*` of `(/*`): those chars are fixed leading digits of the code value
-  const I0 = +(tmpl.match(/i=(\d+);F=/) || [0, PRE.length])[1];
+  // `F(X=h=i='')` starts reading at index 0 ('' indexes like 0 and `i++` makes it 1)
+  const I0 = /F\(X=h=i=''\)/.test(tmpl) ? 0 : +(tmpl.match(/i=(\d+);F=/) || [0, PRE.length])[1];
   const HEAD = [...PRE.slice(I0)].flatMap(c => digits(c.charCodeAt())), HK = HEAD.length;
   let HV = 0n; for (const d of HEAD) HV = HV * BigInt(B) + BigInt(d);
   const BB = BigInt(B);

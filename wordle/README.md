@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,902 bytes** (618 code incl. the `T`/`P` tables + 9,284 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/l/mk.js` from the steering result `exp/l/wins_k2b.json` (`node exp/l/mk.js exp/l/wins_k2b.json 1 exp/l/b_k2b`; the search state is `exp/l/k2.json`). Earlier generators: `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **9,901 bytes** (618 code incl. the `T`/`P` tables + 9,283 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/m/mk.js` from the steering result `exp/m/wins_k3x.json` (`CNT=1 node exp/m/mk.js exp/m/wins_k3x.json exp/m/b_k3x`, which also builds and verifies; the steered state is `exp/m/k3.json`, a copy of `exp/l/k3.json`). Earlier generators: `exp/l/mk.js`, `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~17 s) rebuilds `entry.js` byte for byte (it accepts the deferred `h=h/B|0||…` renormalization and `B` used outside the renormalization).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -94,6 +94,43 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-06 evening round (9,902 → 9,901)
+
+```
+R=i=1;F=(/*DATA*/s,k=0,q)=>{for(c of Y="…")E=!k+[d=s.length-4,t=1],x=[..."T"].map((e,j)=>(e+=[c,...s.padStart(4),q,d||c,k,/(.)\1/.test(s+c)].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<9e6&&(R*=B=144,h=h/B|0||(y=(F+0)[C](i++))+(y>>11?296e3:17),X=X*B+--h%B),z="P"[C](j),t*=(F[j]=(~~F[e+0]*2**(1-z%8)+.2)/(~~F[e+1]+.9**z*B))**(F[E+j]=F[E+j]||j/235),e)),R=(b=X<(y=R/++t|0))?y:(X-=y,R-y),x.map((e,j)=>F[F[E+j]-=(b-1/t)*(F[j]**.02-1)/(3+j),e+=+b]=-~F[e]),b&&k++|(d?F:console.log)(s+(q=c))};F(X=h='')
+```
+
+The decoder is unchanged; only the parameters picked by the steering differ (`j/235`, `R<9e6`, `296e3`). The model state is `exp/l/k3.json` (the 15,000-batch anneal of the round below, objective 9370.89).
+
+- **Denser steering** (−1): `exp/m/steer` on `k3.json` with `NP=150` (all pairs of the 150 cheapest single moves), `NB=6000`, `NH=600`, maxcost .8, `DW=200`, `LRS=2,3,4`, `FIXK` (about 10 min on 4 threads): 5,590 window hits, 30 encodable builds. The best is ideal 9285.09, payload 9,283 (2.09 below the ideal; the round below got 1.33 below at ideal 9285.30). With `NB=1500`, `NP=80` the same state gives only 9,902. A payload of 9,282 would need a state about 0.6 B better than `k3.json`, since the payload never came out more than 2.3 below the ideal. A further anneal from `k3.json` (6,000 batches, seed 7, T0 .25, `k4.log`) found nothing better.
+
+The main job of this round was the summed weight set from the round below. It does not pay: the shortest encoding found costs 29 B of code for about 17 B of data.
+
+Tools (`exp/m/`): `core.h` is `exp/l/core.h` with more options. `SETS=key:rate:init,...` evaluates any sum of weight sets (keys `E` = (!k,d), `c`, `d`, `k`, `q`, `g`, `Ec`, `n` = !k, `cn`, `v`, `cd`, `qc`, `pc` = (c, last letter), `p`, `ck`; `Ee1`/`e1` key on the first field of each context). `FEAT8` swaps element 8, `X9` adds a 10th element, `NODIG` forbids a digit, `POSL`/`POSORD` model a left-aligned `...s` element, and there are also `TEMP` (per-letter temperature), `CB`/`CBK` (learned per-letter bias), `GP` (error power), `WMUL`/`LMUL` (per-input init/rate multipliers) and a working `W0M=1` (`z/w0d`). `js.cpp` is the joint search on it. `fs.cpp` greedily sets one digit (`FD`) on every context with a Z rescan. `pm.cpp` screens per-input multipliers. `steer.cpp` adds `EPSS` (an eps list), `HEAD3` (also read the `(` as a leading digit) and `VDBG` (prints the range of code values). `mk.js` writes the template from a wins/state file (`ELS` for another element list). `ev.sh` runs one replica evaluation. `v1.js`–`v5.js` are `build/evs.js` variant lists (exact traces). `build/build.js` now accepts `F(X=h=i='')` (start reading at index 0).
+
+Measured and not worth it (data in base-144 bytes; code from exact builds):
+
+- **Summed c-keyed weight set, encodings.** Only the rate ratio matters, so I write each encoding as (E-set rate·read multiplicity : c-set), and the gain needs a ratio of about 1/4.
+  - `E=[G=!k+[…],G,c]` with `E.map(G=>t*=(F[j]=…)**(F[G+j]=F[G+j]||j/711))` in the read and `F[E.map(G=>F[G+j]-=…**.005…),e+=+b]` in the update: +29 code (647). The listed E-set is read and updated twice, so its rate is 4× (ratio 1/4), and the init is j/711 per copy. Data 9270.0 exact (−15.3, the replica agrees to 0.1). A joint search (`ggc1.log`, stopped in round 1) reached −17.3 objective. Net about +11.
+  - A two-element list `[X,c]` (ratio 1): +25 code, at best −6.3 data (eps .014).
+  - Lists with another key instead of the duplicate (`d`, `!k`, global, `k`, `q`): 4.7 B or more worse than `[G,G,c]`. An extra third key (`q+c`, `c+!k`, `c+d`, (c, last letter)) adds ≤ 2.5 B of gain for 4–9 B of code.
+  - Init-free storage with `-[F[c+j]]` (`[undefined]` coerces to 0) in the read and `F[c+j]=[F[c+j]]-v/-4` in the update: +33. `||0` init: +35.
+  - Deferred update (do decision i's update inside decision i+1's read loop and drop the second loop): `v2.js`. Without the sum it is +30 code at equal data. With the sum it is +37. Applying the deferred update to the new keys (no `O`) still costs +2 without the sum and puts the c-set update on the wrong letter.
+  - The c-set on a single input: at best −3.9. Restricting it to a few inputs (duplicated `T` entries keyed by `c`) cannot pay for the key switch.
+- Weights keyed by (E, first field of the context) without a sum: +168. A sum keyed by that field: −12 (c: −15).
+- Per-letter temperature on the mixer output: −3. A learned bias per (c, q): −4.6. Both need ≥ 15 B of code.
+- **Element 8** (joint searches, objective against 9371.23): dropped (−18 code): +21.3 after one round (`nd1.log`), net +3.3. `s[d+3]==c` (−8 code): +11.0 after two rounds (`f3.log`), net +3. Untuned: `s.includes(c)` +21, `s.search(c)` +24, count of c in s +24, previous decision's bit +33, `s<c` +45, `q<c` +42, `E` +46.
+- **10th element** `b` (previous decision's bit, +4 code with the init) or `E` (+2): `fs` finds no context that improves by more than its `T` byte.
+- Left-aligned positions `...s` at the end of the list (−12 code): the position digits move to 3^5–3^8 and `T` grows by 33 B before any search.
+- `/++j` with eps .015 (−1 code net): joint search 9372.07 against 9370.89 (`pj1.log`). Its code value v0 = 0.404 is far from the window at 0.440, so the best steered build is 9,907.
+- Storing `r**ε` in `F[j]` (ε .13, rate 1/(2+j)): +1 code (the ratio needs parentheses), +2 data.
+- Init 0 via a `**-[F[E+j]]` read (−5 code): +45 data. `w0=z/w0d`: +14. `t=2`: +16. Error power `er**1.1`/`.9`: +46/+52. A different ratio scale (`IB`): ≥ +1.3.
+- Per-input init or rate multipliers (½, 1, 2, 3): −1.0 B each before paying for any storage. The order already captures this.
+- **3 leading code digits** (`R=1;…F(X=h=i='')`, 0 code, −1 B of payload): the window moves to v = 0.3919. Over `w0d` 100–640 the code value v spans 0.327–0.465 at about 2.6e-4 per unit of `w0d`. So a 1/144³ window gets about 1e-3 hits per base curve, and the crossings sit near `w0d` ≈ 130, far from the optimum.
+- Micro-golf sweep (`v5.js`, exact on the 9,901 template): `/++j`+`.015` 9904.6, `j/B` 9923.8, a constant rate `/9` 9930.8, `(n0+.2)*I` 9948.2, against 9903.1 (estimated total). Nothing else shorter was found in the decoder.
+
+Next: the summed set would need an encoding of about 15 B, and none of the forms above comes close (each of read, update and key list costs 8–10 B). Short of a new model idea, the only lever left is the lottery: better anneals (a state about 0.6 B better than `k3.json` is needed for 9,900) followed by dense steering.
 
 ## 2026-12-06 round (9,907 → 9,902)
 
