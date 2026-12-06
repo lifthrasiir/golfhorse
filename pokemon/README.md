@@ -1,8 +1,9 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,659 bytes** (369 code + 2,290 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload, in the canonical form the tools match (see "Build" below).
-- The current entry (2026-12-03 round, fixed overlapping weights) is built deterministically with `node exp/fw/build_fw.js entry.tmpl.js entry.js` (~0.5 s). `exp/fw/` holds the fixed-weight builder (`build_fw.js`), Hessian-weighted permutation search (`search_perm.js`), C++17 SA alphabet/digit optimizer source (`opt_ord2.cpp`), and the tied 2,661 B 6-digit bit-shift variant (`alt_rshift_2661.tmpl.js` / `alt_rshift_2661.js`).
+- `entry.js` — the submission, **2,649 bytes** (394 code + 2,255 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload (canonical form matched by the builder's regexes).
+- Build (2026-12-06, `opt27`): `node exp/opt27/mk.js entry.tmpl.js - - entry.js` (~1 s; deterministic). `mk.js` wraps `exp/opt27/tail27.js`, which traces the template with an oracle, then tries every `R<XeY` threshold (1e3..9e7) × `|0..|9` rounding and matches the code after the payload (`*/s,L,u,l=-1,D=K…`) as the last digits, renaming the free identifiers there; it self-checks the result. Always run `node verifier.js pokemon.txt entry.js` as well. Details and the C++ search tools: `exp/opt27/` and the 2026-12-06 golf notes below.
+- The 2,650 B `opt26` entry and the 2,659 B one before it were built with `exp/opt26/build_u2.js` / `exp/cross/`; the 2,661 B fixed-weight entry with `node exp/fw/build_fw.js entry.tmpl.js entry.js`. `exp/fw/` holds the fixed-weight builder (`build_fw.js`), Hessian-weighted permutation search (`search_perm.js`), C++17 SA alphabet/digit optimizer source (`opt_ord2.cpp`), and the tied 2,661 B 6-digit bit-shift variant (`alt_rshift_2661.tmpl.js` / `alt_rshift_2661.js`).
 - The previous 2026-11-29 evening semi-static entry (2,680 B) was built with `node exp/or/xp.js` (oracle decisions; `build6.js` cannot read the current walker). `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
 - `build/build6.js` — encoder (up to the 2,695 B template): `node build/build6.js entry.tmpl.js entry.js` (~25 s, nearly all of it the weight fit). It uses `build/fit.js` (weight levels) and `build/build5.js` (trace and range encoder for both digit readers; on its own it builds the online-learning templates).
 - `build/ordsearch6.js` — alphabet search for the semi-static templates. `build/build3.js`, `lib2.js`, `evs2.js`, `ordsearch2.js` are the 2026-10-25 pipeline (7-bit reader, online weights); `b2/` holds its templates.
@@ -155,3 +156,59 @@ Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 tem
 
 - **Holed base-142 (`R*=B=142`, `+15`, ported from `../ten-hundred` and `../oeis`) + `R/++t|1` rounding** (−2 data, 0 code): switching from base-141 (`+14`) to holed base-142 (`+15`) lowers ideal payload from 2,292.56 B to 2,289.29 B at zero code cost. Searching rare trailing-character swaps and thresholds (`exp/cross/pk_fast142.js`, `pk_search142.js`, `pk_find142.cpp`) found a hole-free encoding with alphabet `_aioruylehtngdskfbmpczwvxq'é j-♂.2♀`, `R<6e5`, `R/++t|1`, `tl=3`: **2,659 B** (369 code + 2,290 payload, verified with `verifier.js`).
 - **Remaining headroom**: since base `ideal142` is 2,289.29 B, longer parallel search over trailing special-character swaps (`pos 26..34`) with free parameter-name tail matching (`tl=4..5`) can reach 2,658–2,657 B. `R=i=2` (`HEAD="*"`) requires `init_cv` in `[0.1972, 0.2007)` vs current `0.3178`, which does not pay.
+
+## Golf notes (2026-12-06 round, `opt27`: 2,650 → 2,649)
+
+### Current verified best
+- **2,649 B** (394 code + 2,255 payload). `entry.js` passes `node verifier.js pokemon.txt entry.js`, is strict UTF-8, and uses only ES2018 syntax.
+- Build: `node exp/opt27/mk.js entry.tmpl.js - - entry.js` (deterministic, about 1 s). A copy is kept as `exp/opt27/cand_2649.{js,tmpl.js}`.
+- Template: same decoder as `opt26`, with alphabet `_oyiaeulrhntdsbkpfgmcwzxvqj- .é♂'2♀`, digits `861757989`, `R<8e4`, `R/++t|3`, and tail `tl=3` (`*/s`).
+- The model is unchanged from opt26: contexts `[u-20,2,0,t=1,~L,-L,3]`, `/7-.6`, 3-group overlap `k+!K+(K<1)`.
+
+### Key facts learned this round
+1. **The payload is a lottery because of the base-142 "holes".** A 2-byte char whose high digit is 13 must have a low digit ≤ 73. About 10% of digits are high digits, so a ~2,258-digit encoding has about 7.7 expected holes, and P(hole-free) ≈ e^-7.7 ≈ 5e-4 per (model, threshold, rounding) config. This is why opt26 only reached tl=2. More hole-free configs are the only way to reach longer tails.
+2. **Free encoding variety:** `R/++t|d` works for any digit d = 0..9, not just 0/1. The rounding change costs nothing measurable at R ≥ 1e3, and it gives 10× more configs. Thresholds `XeY` (45 values) multiply that further.
+3. **Tail model:** bytes = D − tl, where R_final ≈ 3·142^(D−ideal). Each fixed tail char costs a factor of 142 in probability. Renaming free identifiers in the tail only helps once their digit falls inside R's span. Realistic targets per hole-free config: P(tl gives payload ≈ ideal−1.2) ≈ 7e-3, P(ideal−2.2) ≈ 5e-5.
+4. **Head trick (`R=i=2` saves ~1 B; `R=i=1` saves ~1.8 B) is effectively dead.** The initial fraction `lo` must fall in [0.19718, 0.20070) (for `R=i=2`) or a 1/20164 window at 0.43235 (for `R=i=1`). Over all 720 orders of the six vowel slots, `lo` is ≥ 0.24, and random perturbations (lot2/lot4, about 3,000 near-optimal models) never landed in a window. `lo` is pinned by the root E prior (p ≈ 0.16) plus the first letter's subtree.
+
+### Tools in `exp/opt27/`
+- `ev27.h`: exact C++ replica of the JS model with string keys. It reproduces the JS ideal (2255.6629) and every `1+t` value bit-for-bit, at 17 ms per evaluation. It has switches for contexts (`u`,`-`,`~`,orders, `uL`,`u~`,`T` = SSE-like, `b`, `bu`), u-transition type, priors, increments (per kind), decay, offsets, and formula.
+- `dopt` (digit descent, optionally with context-permutation search), `copt` (continuous untied 3×7 weights: the lower bound for a model variant), `topt` (continuous tied 9-weight table), `sa27b` (alphabet/digit simulated annealing; mode 2 with the window penalty is broken, because the penalty is far too strong), `vperm` (enumerates permutations of alphabet positions [a,b) and prints ideal and lo), `brk` (cost breakdown by kind, depth and symbol).
+- Binaries are not kept; build any tool with `clang++ -O3 -std=c++17 -o X X.cpp` in `exp/opt27/` (all include `ev27.h`; `sa27.cpp` is the opt26 SA with the new start alphabet).
+- `lottery.cpp` (deduplicates models; `list=FILE part=i parts=n` iterates a fixed list of alphabets such as `list1.txt` instead of random perturbation): random near-optimal model perturbations × 45 thresholds × `|0..|9` × head. It does exact JS-semantics encoding with early exit on a definite hole, plus a DFS over the free-name tail. It prints `HIT` lines, which you then rebuild with `mk.js` (scans every config itself).
+- `tail27.js` / `mk.js`: the exact JS builder (heads 1/2/3, tail renaming, `|d`). `mk.js <tmpl> <alpha|-> <digs|-> [out.js] [out.tmpl.js]`, with env `TL` = maximum tail length (default 6).
+
+### Measured and ruled out this round (exact evaluator; ideal in payload bytes; baseline 2255.23 quantized, 2251.80 continuous-untied, 2254.31 continuous-tied)
+- **Weight structure:** E sharing M's weights (`k+(K<1)`, 8 digits): +13 to +29 B. E sharing L's weights: +15 B. M sharing L's weights (`k+!K`): +13 B. Offsets (0,1,3) with 10 digits: worse. Formulas: `/7-.6` remains best (`/6-.7` +0.3, `/8-.5` +0.6, others +2 to +3).
+- **Quantization/overlap gap:** about 0.9 B (tied continuous vs digits) plus about 2.5 B (untied vs tied). No cheaper code recovers it.
+- **Contexts (continuous bound):**
+  - SSE-like expert keyed by quantized t: no gain.
+  - An extra context of the order-2 suffix × vowel class of K: −3.7 B, but the key needs its own form (≥ +12 B code). Order-2 replaced by that context: +3.4.
+  - Previous bit × u (`u-20-4*b`): −1.4 B, but needs ≥ +3 B code.
+  - Previous bit alone replacing order 0: +6.
+  - `u/4-L`, `u/4+~L` variants: +20 to +33.
+  - Replacing order 3 by 4 or 5, or order 2 by 4: much worse.
+  - Dropping `3`, `~L` or `0`: +7 to +40.
+- **Counts (continuous bound):**
+  - Decay of the opposite count (0.95, 0.85): +50 to +90.
+  - Equal increments: +70.
+  - M-only equal increments: −1.25 B, but about +9 B code.
+  - E increment 3: +0.7.
+- **u transitions:** 1-bit `l<7`: +19.
+- **Code:**
+  - `s.slice(-j)` with constant keys `u-B`, `~B`: needs B defined before the first D call (`B` is an undeclared global, so reading it throws). Any initialisation costs +2, net 0.
+  - `.some`/`.every` loop over `[..."alpha"]`: tie or +1.
+  - Recursive F instead of the `for`: +2.
+  - `F(X='',h=0)` with `L+1`: net 0.
+  - Polarity flips: no gain without mixed-sign weight tables.
+
+### Lottery calibration (late finding)
+- The early lottery runs (lot1–lot7, ~10M "configs") were mostly duplicates of the base model: a perturbation that leaves the model unchanged was re-scored each time. With dedupe (`lottery4`/`lottery5`), only about 135 distinct models per 40 core-minutes stay within +0.25 B of the best ideal under 1–3 random swaps.
+- Enumerating permutations of the rare tail symbols (positions 27–30 × 31–34) gives 480 near-optimal models (`list1.txt`, `lottery5 list=…`) and 216k configs, with no ≤ 2,254 hit.
+- About 1.4e-4 of configs are hole-free. Per hole-free config, P(payload 2,254) ≈ 3e-3. So 2,648 needs on the order of 2e6 distinct near-optimal configs, and the cheap near-optimal neighbourhood is far smaller than that.
+- Best ideal seen: 2255.211 with `_oyiaeulrhntdsbkpgfmcwzxvqjé- .♂'2♀`. It does not change the byte count by itself.
+
+### Next steps
+1. **The lottery is not a sure win.** A payload of 2,254 B (total 2,648) needs about 2e6 distinct near-optimal configs. Random swaps give only a few hundred distinct models within +0.25 B per core-hour (see the calibration above). Better generators of distinct near-optimal models are needed: digit-table variants, tail-symbol permutations combined with mid-alphabet adjacent swaps, or an SA that logs every accepted state. Feed them through `lottery list=…`, then rebuild any `HIT` with `node mk.js ../../entry.tmpl.js "<alpha>" "<digs>" out.js out.tmpl.js` and run `verifier.js`.
+
+2. A structural model change is needed to reach ≤ 2,644 (about 4 B of real model gain). Every cheap tweak is within ±1.5 B, and the per-kind continuous optimum is only 3.4 B below the current quantized model.
