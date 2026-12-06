@@ -1,12 +1,13 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,316 bytes** (541 decoder, packed, + 11 wrapper + 2,764 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (619 B unpacked → 541 B packed).
+- `entry.js` — the submission, **3,263 bytes** (536 decoder, packed, + 11 wrapper + 2,716 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (647 B unpacked → 536 B packed).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
-- `build/build3.js` — encoder + packer for the current (base-141) templates: `node build/build3.js entry.tmpl.js src/prog.js entry.js` (~1 s). `build/lib3.js` is its trace mode. `build/build2.js` is the older 7-bit pipeline (templates up to 4,038 B).
+- **Build**: `node b8/build.js entry.tmpl.js src/prog.js entry.js` (~6 s; reads base 141/142 and the threshold from the template, falls back to other thresholds if needed, self-checks the range code, RegPacks with beam 32). Then `node verifier.js oeis.txt entry.js`.
+- `build/build3.js` — older encoder for the pre-`w=[...x,...z]` templates (does not match the current template). `build/lib3.js` is its trace mode.
 - `build/build2.js` — encoder + packer: `node build/build2.js entry.tmpl.js src/prog.js entry.js`. It runs `build/build.js` (the encoder, unpacked output) and then RegPacks everything after the `g=_=>/*DATA*/0;` prefix with `build/pack.js`.
 - `build/pack.js` — self-contained RegPack-compatible beam-search crusher (no var renaming, supports nested token definitions via topological prepend/append ordering); verifies each candidate by exact round-trip unpacking.
-- `verifier.js` — copy of gh-verifier-lite: `node verifier.js oeis.txt entry.js` (about 3.5 s and 140 MB here).
+- `verifier.js` — copy of gh-verifier-lite: `node verifier.js oeis.txt entry.js` (about 11 s unloaded, 18–21 s under load; see Runtime below).
 
 ## Structure
 
@@ -18,20 +19,13 @@ The independent sequence lines are sorted by their body text, so that similar co
 
 ## Model
 
-The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `7-~(n*.76)` (about 8+0.76n) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w). The learning rate is 1/95, and the weights start at .11.
+The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `7-~(n*.8)` (8+⌊.8n⌋) and the other count is multiplied by .91. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `(b-p)*(1-r**-.1)/68`. (These constants are near a flat optimum and were picked by the base-142 lottery.)
 
-The contexts are computed once per char:
+The 13 contexts `z` are computed once per char (current order in the template is chosen for RegPack): orders 0 (`1`), 1, 2, 3, 5; the current word `s.match(/\w*$/)`; on the class string `A` (digits → 0, word chars → 1, other chars kept) the last 1, 4 and 8 classes, the number shape `/0*.?.?0*$/`, the current line `/.*$/`; the paren depth `D` alone and with the last class.
 
-- orders 0, 1, 2, 3 and 5 (order 1 reuses `d`, the last char). Order 4 does not pay for itself.
-- the current word: `s.match(/\w*$/)`, i.e. the identifier or number typed so far (−32 payload for +12 code).
-- the class string of the last 8 chars (with the word context, −50 payload for +15 code, after the weight init went to .12).
-- number shape: over the whole text, letters become `a` and digits `0`; the context is the match of `/.?0*.?0*$/`, i.e. the char before the previous number, its length, the separator, and the current number's length so far. In the data, this predicts where each number ends.
-- the class string of the last 4 chars, from the same replace.
-- the class of the last char, plus the paren depth. The depth is tracked incrementally from the decoded chars.
+Weight sets: `w=[...x,...z]`, i.e. one weight vector per context value both with (`x=[c,j,o]`) and without the bit-tree node, 26 sets in total, keyed `g[[c,j]]`, initialised to .01 and summed.
 
-There are two weight sets, selected by the partial byte (key `-o`) and by the previous char (key `d`). Their weights are summed.
-
-A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is the digit `c+13`, a 2-byte char (U+0080–U+07B8) is two digits, read lazily through `h` (`h=h||14+charCodeAt(…)`, `X=X*141+--h%141`, `h=h/141|0`; bijective numeration, cf. `../wordle`). That is 7.14 bits per byte instead of 7.
+A binary range coder reads the payload as base-142 digits: a 1-byte char `c` is the digit `c+14`, a 2-byte char is two digits (low digit first), read lazily through `h` (`h=h/142|0||15+(g+0).charCodeAt(i++)`, `X=X*142+--h%142`; bijective numeration, cf. `../wordle`). Not every code string maps to chars ≤ U+07FF in base 142, so the program/threshold pair is picked by a lottery (`b8/opt.cpp`); base 141 always works and costs ~4 B more.
 
 `exp/fast.js` is a hashed typed-array clone of the older (v15) model; `exp/fast17.js` adds the word and class-8 contexts and sits about 15 chars above the real size. It runs at 20–70 ms per evaluation and sits about 17 chars above the real ideal size. It drives the order search (`exp/osearch.js`) and the context experiments.
 
@@ -44,6 +38,51 @@ A binary range coder reads the payload as base-141 digits: a 1-byte char `c` is 
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-12-06 round (3,300 → 3,263)
+
+Progress: 3,300 → 3,299 (threshold) → 3,294 (z order) → 3,290/3,289 (program search) → 3,288/3,286 (template golf) → 3,282 (search + palindrome) → 3,278…3,273 (base-142 lottery hits) → 3,272/3,270 (base 141 after more search) → 3,267/3,265/3,263 (base-142 lottery over (lr, wa, lm)). Template constants: lr `/68`, count increment `7-~(…*.8)`, loser decay `*=.91`, alpha `.1`, init `.01`, threshold `5e6`. `b7/` holds the previous round's probes of the `w=[...x,...z]` model (`sweep_xz*.cpp`, `lock_best.js`).
+
+### Tools (`b8/`)
+
+- `cm.h` — C++ replica of the current decoder model (exact JS key semantics hashed; `fast` mode = exp(sum log) + log tables, ~80 ms per evaluation; `exact=1` = the sequential `t*=c**w` chain). Matches the JS trace ideal to 3 decimals. Supports extra contexts (`ctx=` names: e, sN, AN, BN (digit-collapsed s), A1D/A4D/s1D, D, num, word, Aline, sline, Bline, A1run, wordD), extra weight-only sets (`wx=`), `amode=1/2`, all hyperparameters, and snapshots (`Model::Snap`) for incremental evaluation.
+- `ev` (`ev.cpp`) — ideal size of a program: `b8/ev prog.js [lr=65 ctx=... ...]`. `lc` (`lc.cpp`) — per-line cost.
+- `opt3` (`opt.cpp`) — local search over `src/prog.js`. Moves: u (statement move), d (delta-block move with deltas recomputed), r (row swap in multi-line template literals), g (global single-letter bijection swap), l (swap an arrow parameter letter inside one statement). Evaluation resumes from the nearest snapshot of the current best (~2× faster). Every improvement is validated with `node exp/check.js`. The first program char is restricted to `p`…`z`: the range coder needs the first bits to be 1s, so e.g. a leading `b` has no valid encoding.
+  - Lottery mode (env `LOT=margin LOTMAX=bytes LOTCFG="ctx=<template order>"`): every candidate within `margin` of the best is traced (fast mode with random lr 58–72 / wa 6,7 / lm .91–.93; `LOTEXACT=1` for the sequential-pow model; fast-mode hits were always confirmed by the JS build so far) and range-coded in base 142 at all thresholds 1e5…1.5e7. Valid encodings (2-byte chars must stay ≤ U+07FF) are validated and written to `b8/lothits/`. Base 142 saves ~4 B over 141, but only ~1 in 1,500–2,500 (program, params, threshold) tickets is encodable; the search walk supplies plenty of tickets.
+  - Thresholds must stay ≤ 1.5e7: `e/++t|1` is ToInt32, so R·142 must stay below 2^31 (a C++ "hit" at 9e7 was bogus).
+- `opt4` (`opt.cpp` with `TEMP=0.05 RESET=1.5`) — simulated annealing (worse moves accepted only for the always/mostly valid move types g, d, r; validated whenever a new best is reached, reverting on failure), plus moves s (swap two statements) and b (move a block of 2–5 statements). Its built-in lottery draws random (lr, wa, lm) per trace and names hit files `hitN_<payload>_<th>_lr.._wa.._lm...js`.
+- `grid.sh prog.js maxpayload` — pauses a running `opt4`, runs the base-142 lottery over lr 55…75 × wa 6,7,8 × lm .91,.92,.93 in fast mode (~10 s), resumes. Build a hit with `b8/mk142.sh lr wa lm .1 th out.tmpl.js` + `b8/build.js`.
+- `bank.sh prog.js tmpl.js` — build with every threshold, verify, install only if strictly smaller. `lot` (`lot.cpp`) — lottery over lr values for a fixed program: `NT=1 b8/lot prog.js 142 60,61,... ctx=... lm=.. wa=..`.
+- `build.js` — generic builder (base 141/142 auto, threshold fallback list or explicit `th1,th2`, self-check). `pk.js` (packed size of a template), `var.js` (string-replacement template variants → packed size), `zperm.js` (random search over the `z` context order for RegPack), `gswap.js` (global identifier swaps), `rep.sh` (context replacement sweep).
+- The best search state is `b8/p14.js`: ideal 2,714.38 (base 142), ~1.7 B better than the installed program, but no encodable shorter parameter set was found for it.
+
+### What worked
+
+- Range-coder threshold `9e6 → 6e5`: −1 (thresholds are free tickets for the payload rounding).
+- Context order in `z` chosen for RegPack (random search; the order only changes float summation order): 545 → 540 packed.
+- `[c,j,o]` with `g[[c,j]]` (keys parse unambiguously from the right): −1 packed. The order-0 context `''` → `1`, and `t=1` moved into the thisArg slot of `x.map(…,t=1)`: −2 packed (537). `*=.91` happens to pack 1 B shorter (536).
+- Program search under the `w=[...x,...z]` model (moves above, then annealing once the greedy search stalled): about −24 B of ideal payload in total.
+- Palindromes as `(n+'')[0]==n%10` (n < 700): −0.25.
+- Base 142 (`R*=142`, `15+`) via the lottery inside the search, also varying the near-flat constants lr (55–75), count increment (6–8) and loser decay (.91–.93): −4.
+
+### Measured and dropped
+
+- Hyperparameters: near-flat optimum (alpha .1, lr 60–70, init .01, wa 6–7, wm .8, lm .91–.93), so they serve as free lottery parameters. Alpha .11 costs +1 packed; wm .7/.9 +3.8/+9; an order-0 context on the last bit `b` instead of `1`: +6.6.
+- Extra contexts (ideal gain / packed cost): s7 −1.85/+2, s6 −0.9/+2, digit-collapsed `s.replace(/\d/g,0).slice(-7)` −6.3/+10, s5 → digit-collapsed s5 −4.2/+9; A2/A3/A6/A4D/A2D/s1D/s2D/wordD/A1run/sline ≥ −1.6. Extra weight-only sets (`wx=`: s1+o, A2+o, word+o, D+o, B7, s7, Aline+o): ≤ −1.3 for ≥ +5 code.
+- Dropping contexts: D +2.35 (saves 2 packed), s1 +4.2, A1 +6.7, Aline +6.7 ideal.
+- `A=s.replace(/\d/g,0)` as the class string: +70. `A` restricted to the current line (`` s.split`\n`.pop() ``): +2.1 ideal and +13 packed (RegPack does not like the newline), although it would make the decoder ~2× faster.
+- Template micro-golf (packed deltas): `D-=o>>1==84&&o*2-337` +3, count update reorder `g[c+!b]*=.92,g[c+=b]=...` +3, `g[c=[j,c]]=g[c]||` +1, `[...[1,2,3,5].map(...)]` +4, `fill(.01)` +8, `c+[,j,o]` (precomputed string keys) +3 with no speedup.
+
+### Runtime
+
+The decoder spends ~5 s of ~11 s (unloaded) in the quadratic regexes `A.match(/.*$/)` and `A.match(/0*.?.?0*$/)` over the whole class string. The verifier takes 18–21 s here at load ~9.5 (the 3,316 B entry: 9 s at the same load). If runtime becomes a concern, `A.slice(-99)` before the two matches (+~10 B) or the per-line `A` (above) would roughly halve it.
+
+### Next steps
+
+1. Keep running `opt4` (annealing + lottery) from `b8/p14.js`: `TEMP=0.05 RESET=1.5 LOT=0.3 LOTMAX=<payload-1> LOTCFG="ctx=Aline,A8,s5,s2,word,A1,s3,s1,D,num,A4,A1D,e" ./b8/opt4 b8/p14.js out.js 400000 <seed> usbdrgl`, and run `b8/grid.sh` on each new best. Gains had slowed to ~0.5 B ideal per 15–30 min at the end.
+2. Smarter moves: move a whole helper and re-letter its parameters; swap equal-delta neighbours; per-line renames beyond arrow parameters.
+3. Formula golf of expensive lines (`b8/lc src/prog.js | sort -k2 -nr`): the data lines (A001034 tail, g3 residual rows, Mersenne differences) dominate.
+4. RegPack: `zperm.js` converged at 537 for the current template; try `beam=64/128` in `build.js` and variants of the `x.map((c,j)=>` repetitions.
 
 ## 2026-12-04 cross-entry audit (3,316 B unchanged)
 

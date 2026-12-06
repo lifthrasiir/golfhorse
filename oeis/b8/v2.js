@@ -1,0 +1,9 @@
+module.exports=[
+['-D',[[',D,s.match',',s.match']]],
+['-s1',[["'',s.slice(-1),","'',"]]],
+['-A1',[["A.slice(-8),A.slice(-1),","A.slice(-8),"]]],
+['-Aline',[[",A.match(/.*$/)]","]"]]],
+['+s7',[["s.slice(-5),","s.slice(-5),s.slice(-7),"]]],
+['+s6',[["s.slice(-5),","s.slice(-5),s.slice(-6),"]]],
+['s5->B7',[["s.slice(-5)","s.replace(/\\d/g,0).slice(-7)"]]],
+];
