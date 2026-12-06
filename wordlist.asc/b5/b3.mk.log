@@ -1,0 +1,9 @@
+pool used: 136676700 / 140000000 (97.6%)
+traced: ideal144 77091.72 code 3240 ms 64711
+th 64e5 total 80332
+K 1 payload 77091 chars 60982/6220/1223 th 64e5 total 80332
+code=3230 cands=3960 iters=2M threads=2 extra2=30 gap=1
+gap 1 [^ !%-?ACFMU[-}] n1=58 dict=63 (2b=5) body=2108 packed=2190
+code 3230 -> packed 2190 total 79292
+Verified.
+   79292 b5/b3.entry.js

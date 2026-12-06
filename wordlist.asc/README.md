@@ -1,11 +1,56 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **79,655 bytes** (v12l, 2026-12-04; 77,563 B payload + 2,081 B packed code + 11 B wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. It takes **~24.0 s** here (~99.2 G cycles) and peaks at **~2.64 GiB (2.83 GB) RSS** using a single pre-allocated `Float32Array(14e7)` weight pool with integer offsets in `z` and pure ES2015 loops (no `flatMap`).
+- `entry.js` — the submission, **79,250 bytes** (v14, 2026-12-06; 77,050 B payload + 2,189 B packed code + 11 B wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. Measured here: **383.8 G instructions** (v13: 388.6 G), **~127 G cycles** on a loaded machine where v13 measured 114.7 G at the same time (v13 measured 106.5 G idle, so v14 is roughly 119 G cycles / ~27 s idle), peak RSS **2.92 GB** (`Float32Array(14e7)` pool, 130.3M used).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js`, with its renormalization threshold (`25e5`).
-- `b3/packentry.sh tmpl.js out.js 20 8` (with `ALL=1`) — full v12 build: `b3/build.js` (trace + base-144 range encoder + threshold search across `1e6..9e6`, `11e5..99e5`, `M/9..M/250`), `b3/pack_cpp` (multi-threaded C++ simulated-annealing RegPacker, 20M iterations × 8 threads), and unpack roundtrip check; then run `verifier.js`.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v14.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
+- **Build (v14):** `b5/mk.sh b5/v14.tmpl.js out.js 2 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. Reproduces `entry.js` byte-for-byte.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
-- `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, and `b3/` holds v12 scripts, C++ search/packing tools, and logs.
+- `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
+
+## v14 (2026-12-06): 79,406 -> 79,250
+
+Payload 77,201 -> 77,050 (ideal 77,200.04 -> 77,049.10), packed code 2,194 -> 2,189. Every number below comes from the exact JS trace (`b4/build4.js`), not from a simulator.
+
+- **Harness (`b5/`)**: `gen.js` applies variant definitions (`[from,to]` string edits or functions) to a base template into `b5/v/`; `h.js` has helpers to add contexts/selectors and fix all the count-dependent constants (`for(u=50…)`, `Float32Array(101)`, `j=101`, `r+=102`, `p[s+101]`, `U[26]`); `ed.js` removes list items; `loo.js` writes drop-one variants (item replaced by `0`); `ord.js` writes adjacent-swap variants of `b`/`b0` (and permutes the phonetic table with `b`); `ev.sh` runs the traces 2 at a time and prints `name ideal144 rawcode poolused`, caching Q next to each variant so `mk.sh` can reuse it; `anal.js` breaks the cost down by decision type.
+- **Encoding knob `K`** (0 B): with the new model no threshold gave a payload free of `*/`. `build5.js` also tries `e=d*m|K` with `K=2..9`, which gives a different digit stream for each K at no code cost.
+- **New selectors** (each measured on the base before it):
+  - `F+[y&63,U]` (childSibOr low bits × last letter rank): −41 B.
+  - `F+[C,dd0,q(e),q(y)]` (agreement pattern of the prefix-strip, suffix-map, sibOr and childSibOr match bits): −23 B.
+  - `yy+[p&63,b]` (parent mask × last letter): −39 B.
+  - `yy+[y&63,b]` (childSibOr × last letter): −20 B.
+- **Skip near-zero mixer updates**: `for(u=(b-m)**2>1e-5&&31;u--;)` skips the weight update when |err| ≤ 0.0032. This is −9 B (it regularizes) and −35 G instructions, which paid for the two new `yy` selectors. `1e-4` gives +18 B, `1e-3` gives +300 B, and `2e-5` / `5e-6` are within ±2 B.
+- **Context pruning** (a drop-one test on the new base showed that several contexts had become harmful): removed `x.slice(-5)+b`, `y.map(x=>x.slice(h,h+2))^U`, `[M,t[o]]` and `[n,U]`, for −10 B ideal and −22 B packed; 46 contexts / 31 selectors remain.
+  - Also removing `[h-o,f.slice(0,3),M]` and `x.slice(-8)` (variant `c5`) gives the same total size with 2 fewer contexts, which is a fallback if speed matters (`b5/c5.tmpl.js`, 79,258 B).
+- **Vowel/consonant context** `xx.slice(-8)+b` -> `xx.slice(-9)+b`: −5 B, 0 code.
+- **Order search** (one pass of adjacent swaps, `b5/o.log`): `b` swaps `h`/`b` (positions 16/17), and `b0` swaps positions 5, 12 and 24: −6 B.
+- **Golf**: `l.m` is folded into `m` with key `c+1`; `s=A(g,C[u])` replaces the inline double `Math.imul`; `q=new Float32Array(101).fill(-5)`. Together −20 B packed.
+- **Ruled out**:
+  - Mixer hyperparameters (`b5/hp1.log`: lr base/step/floor, w_init, cnt_off, hist scale, bias, `.9999`) were already optimal; every change was worse.
+  - Heavy packing (20M iterations) gives the same size as 2M, the packer gives the same size for every seed, and the packer parameters (`extra2`, `gap`) gain 0.
+  - **Morph context** (masks of the sibling `y`/`e` nodes, i.e. `l.get(parent+'y'/'e')`, as `[Z,b,U]`): −28..−39 B ideal but +26..+29 B packed. That is net ≈0, even when the masks are passed from the parent (`b5/mz.js`).
+  - `[p&63,n&63,b]` context: −15 B ideal, ≈ +14 B packed.
+  - Counter-count caps 30/80/160: +11..+404 B.
+  - Hist-slot keyed by full `g`: +43 B.
+  - 3-state `e`/`y`: −2..+7 B.
+  - y-context variants: +3..+7 B.
+  - `yy+[e&63,b]`, `yy+[g&63,b]`, `yy+[n&63,b]`: −6..+5 B on top of `yy+[y&63,b]`.
+  - `F+[k,U]`, `yy+x.slice(-3)+b`, `[d&63,b]`, `[f&63,b]`: all worse.
+  - Using a `Map` for the selector keys: −3% instructions but +19 raw chars.
+  - `N=Math.min` and the `Q=x=>j(x>>>U+2)` helper: both pack worse.
+- **Next steps**:
+  - Each extra raw code char now costs about 0.7–0.8 packed bytes, so features must gain about 15–20 B or more to be worth adding.
+  - Cycles are about 12% above v13 while instructions are slightly lower. The extra time is probably memory traffic from 31 selector weight-sets. If server timing is a concern, use `c5` and/or drop the near-free contexts (`f&&[C,M,b]` costs +1.4 B, `e0`/`y0` contexts about +5 B each).
+  - Remaining small items: a second order-search pass with wider swaps, and finding a cheaper encoding of the morph context.
+
+## v13 (2026-12-06): 79,655 -> 79,406
+
+Payload 77,563 -> 77,201 (ideal 77,563.25 -> 77,200.04, −363 B), packed code 2,081 -> 2,194 (`b4/`: C++ simulators `sim4.cpp`, `sim4b.cpp`, `sim4c.cpp`, logs `wave1_math.log`, `wave2_feats.log`, `wave2b.log`; builder `build4.js`, which supports the deferred `h=h/144|0||(...)` form and checks for pool overflow).
+
+- **Suffix map `m`** (−183 B, no extra contexts/selectors): matches the full string first (`for(a=h+1;--a>1…)`), has minimum length 2, keeps a 3-state OR map (`never/earlier/recent` via `q(d)+q(dd)`), and adds the unmatched-prefix length `Math.min(h-a,3)` to the `d` context and selector.
+- **Prefix-strip `l` minimum length 1** (`++o<h`): −16 B.
+- **childSibOr `y`** (the OR of completed children's masks, already computed in `F`): context `y0=[q(y),j(y>>>U+2)]` −37 B, and selector `yy+y0` −75 B.
+- **Vowel/consonant × last letter**: context `xx.slice(-8)+b` −69 B, selector `yy+xx.slice(-4)+b` −89 B.
+- **Ruled out** (`b4/*.log`): SSE (+32..+70), non-colliding or count-bucketed bit history, `hist_key` for `m`/`e`, `seen_fd`, split learning rates, count-confidence scaling, several `d`/`f`/`y` keyed selectors, `m_w0_tag`/`m_w0_fallback`, `u8_cap`, bias −4/−6.
 
 ## v12l (2026-12-04 cross-entry round): 79,660 -> 79,655
 

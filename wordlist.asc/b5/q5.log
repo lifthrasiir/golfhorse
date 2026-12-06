@@ -1,0 +1,8 @@
+yp63b                        77092.64 3241 136670400
+yp127b                       77096.38 3242 137832400
+ypb                          ERR:pool used: 146666400 / 140000000 (104.8%) /Users/senokay/Works/git/golfhorse/wordlist.asc/b4/build4.js:76   if (stats.r + 200 >= stats.plen) throw new Error('POOL OVERFLOW: ' + stats.r + ' >= ' + stats.plen);                                    ^  Error: POOL OVERFLOW: 146666400 >= 140000000     at t 146666400 
+yp63l                        ERR:pool used: 145211000 / 140000000 (103.7%) /Users/senokay/Works/git/golfhorse/wordlist.asc/b4/build4.js:76   if (stats.r + 200 >= stats.plen) throw new Error('POOL OVERFLOW: ' + stats.r + ' >= ' + stats.plen);                                    ^  Error: POOL OVERFLOW: 145211000 >= 140000000     at t 145211000 
+yp31b                        77098.07 3241 135839600
+yp63bk                       ERR:pool used: 140676900 / 140000000 (100.5%) /Users/senokay/Works/git/golfhorse/wordlist.asc/b4/build4.js:76   if (stats.r + 200 >= stats.plen) throw new Error('POOL OVERFLOW: ' + stats.r + ' >= ' + stats.plen);                                    ^  Error: POOL OVERFLOW: 140676900 >= 140000000     at t 140676900 
+yg63b                        77109.21 3241 137191600
+Fp63b                        77118.98 3241 134789600

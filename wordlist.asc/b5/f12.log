@@ -1,0 +1,19 @@
+sel_vc5                      77203.54 3292 137546694
+sel_vc6                      77201.01 3292 138603516
+sel_vc3                      77213.41 3292 136441524
+ctx_vc9                      77194.76 3292 136855338
+ctx_vc7                      77198.75 3292 136855236
+sel_y63                      77164.08 3297 137014356
+sel_Fy63U                    77159.37 3301 137114316
+sel_yh6b                     77198.62 3308 137259972
+ctx_yU                       77205.88 3298 139538672
+ctx_yl                       77201.72 3298 139539088
+ctx_morph                    ERR:<anonymous_script>:3 var I=0;a=_=>/*DATA*/0;a+=0;i=5;d=1;n=new Float32Array(M=1<<28).fill(.5);o=new Uint8ClampedArray(M);c=new Uint8Array(M);k=new Uint8Array(M);p=new Float32Array(15e7).fill(-.0012);q=new Float32Array(103);q[102]=-5;x=[];w=[];z=[];l=new Map;m=new Map;l.m=new Map;A=(c,h,k=c.length)=>  
+ctx_morph2                   ERR:<anonymous_script>:3 var I=0;a=_=>/*DATA*/0;a+=0;i=5;d=1;n=new Float32Array(M=1<<28).fill(.5);o=new Uint8ClampedArray(M);c=new Uint8Array(M);k=new Uint8Array(M);p=new Float32Array(15e7).fill(-.0012);q=new Float32Array(103);q[102]=-5;x=[];w=[];z=[];l=new Map;m=new Map;l.m=new Map;A=(c,h,k=c.length)=>  
+sel_morph                    ERR:<anonymous_script>:3 var I=0;a=_=>/*DATA*/0;a+=0;i=5;d=1;n=new Float32Array(M=1<<28).fill(.5);o=new Uint8ClampedArray(M);c=new Uint8Array(M);k=new Uint8Array(M);p=new Float32Array(14e7).fill(-.0012);q=new Float32Array(101);q[100]=-5;x=[];w=[];z=[];l=new Map;m=new Map;l.m=new Map;A=(c,h,k=c.length)=>  
+ctx_pnb                      77183.75 3306 139538776
+y3                           77198.19 3304 136861662
+e3                           77206.92 3308 136871352
+e3root                       77206.52 3310 136864212
+sel_morph1                   77189.15 3372 136884612
+ctx_dbl                      77200.92 3332 139538672

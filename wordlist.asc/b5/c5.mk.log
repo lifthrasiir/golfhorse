@@ -1,0 +1,8 @@
+cached Q: ideal144 77074.35
+th 51e5 total 80265
+K 1 payload 77074 chars 60422/6421/1270 th 51e5 total 80265
+code=3180 cands=3741 iters=2M threads=2 extra2=30 gap=1
+gap 1 [^ !%-?ACFMU[-}] n1=58 dict=60 (2b=2) body=2091 packed=2173
+code 3180 -> packed 2173 total 79258
+Verified.
+   79258 b5/c5.entry.js
