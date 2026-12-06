@@ -1,8 +1,9 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,865 bytes** (394 code + 1,471 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
+- `entry.js` — the submission, **1,864 bytes** (394 code + 1,470 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
-- `build/build5.js` — encoder for the current template (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
+- `build/build6.js` — encoder for the current `.some`/base-142 template (2026-12-06): `node build/build6.js entry.tmpl.js out.js` gives a verified 1,869 B deterministically; `node build/search7.js entry.tmpl.js out.js 900 0.8` (encoding lottery) gives 1,866 B. The committed 1,864 B `entry.js` was found by the C++ lottery `work/opt29/lot/strike2.cpp` (exact command in the opt29 section; the entry renames the tail identifiers `$,A,C,D` of `entry.tmpl.js` to `M,$,A,C`). `build/ev6.js`/`evb6.js` score variants (code + quantised data + side).
+- `build/build5.js` — encoder for the older templates (no longer reads the current one) (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
 - `build/build4.js` — encoder for the 1,917 B template: `node build/build4.js entry.tmpl.js entry.js`; `build/sb.js` is its library (dump, offline weight fit, quantisation), `build/evs4.js base.tmpl.js variants.js` scores replacement variants and `build/ordsearch4.js tmpl seed seconds` searches the alphabet.
 - `build/build3.js` — encoder for the templates up to 1,934 B (online-learned weights): `node build/build3.js tmpl.js out.js` (traces via `build/lib2.js` + `exp/bits2.js`; `build/build.js`/`lib.js` are the old pipeline for the pre-2026-10-25 templates and cannot read the current one)
 - `build/ev2.js`, `build/evs2.js`, `build/ordsearch2.js` — exact-size scoring of a template / of string-replacement variants, and alphabet local search, on the new pipeline. `b2/` holds the templates and variant files of the second round.
@@ -100,3 +101,80 @@ F=(/*DATA*/$,A,C=D=>[3,t=1,2,5].flatMap(j=>[$,A].map(v=>(c=F[c=D+v.slice(-j)+j]=
 ## Golf notes (2026-12-04 cross-entry audit, 1,865 B unchanged)
 
 - **Fixed overlapping digit-table weights (from `../pokemon`)**: tested replacing the 45 semi-static 3-bit weight sets (~52 B code + 18.9 B side data) with fixed 16-set `[D<0,j,v<$]` or 8-set `[j,v<$]` digit tables (`work/cross/th_fw2.js`). Dropping `!v[j]` and `E/M/L` separation loses ~59 B of data entropy against ~49 B saved in code and side data, so semi-static weights remain better here.
+
+## 2026-12-06 round (opt27, 1,865 B unchanged)
+
+### Status
+- Verified `entry.js` is still **1,865 B** (394 code + 1,471 payload). Nothing in opt27 beat it.
+- `build/build5.js` (the build named in the README) **no longer works on the current template**. Its oracle predates the `.some` walker and it fails with `K is not defined`. The 1,865 B entry came from the ad-hoc C++ encoders in `work/` (`enc142_*`), whose drivers point at paths that don't exist here.
+- New reproducible pipeline (opt27):
+  - `build/build6.js tmpl out`: dump, fit, quantise, head lock, exact replay encode, tail match with renamed params, pack, self-check. Deterministic result on `entry.tmpl.js`: **1,869 B**, verified.
+  - `build/search6.js` / `build/search7.js tmpl out secs maxcost shard nshard`: the encoding lottery. It perturbs levels in order of increasing model cost and tries 19 thresholds for each. It reached **1,866 B** (verified) in 2×15 min.
+  - `build/ev6.js tmpl [repl..]`: quick estimate of code + quantised data + side info (≈ final size + 2.7).
+  - `build/evb6.js tmpl variants.txt shard n`: batch version of ev6. `build/lvsweep.js`: sweeps the level grid.
+  - Fast exact replay: cells and bases are precomputed from one template run, then the arithmetic is replayed in 7 ms instead of 200 ms. Exactness was checked against the instrumented template run.
+- C++ tools in `work/opt27/`: `common.h` (sim, Newton fit, CD quantiser), `m3.cpp` (N-stream exact-key model), `ords.cpp` (alphabet local search), `feat.cpp`, `upd.cpp`, `gate.cpp`, `base.cpp`.
+
+### Measured in opt27 (all neutral or worse; TOT = code + quantised data + side, baseline 1,867.62)
+- Alphabet search in C++, 25 min for each model: base reached `...vjxzq`, which is −0.01 real. The P-stream model gained only −0.2.
+- 3rd stream `P=A+a` (`F(...,A+a)`, root `,X`), weights shared with A: best level grid `.7-m/6` gives info −7.6 for +10 code, +2.4 net (about +1.7 counting the extra tail ident). Not worth it.
+- Level grids: 8 levels with `.6-m/7` is optimal. 4 levels +5, 16 levels +4.7. An ILS quantiser (100 s) found no improvement over CD+pairs.
+- Count updates (`*=k`, `x+=x+k`, sqrt, decay, `x+=y+k`, 1/n): all much worse. Priors and increments `[2..4, .5..1.5]+{4..9}`: all worse.
+- Count→stretch shared lookup table g(n0,n1), fitted jointly: worse than ln((3+6n0)/(1+6n1)).
+- Unseen/confidence features: per-type or per-(type,k/j) unseen indicators, x·(n≤1), x/(n+1), all at most −0.5. The cheap seen-cell flag `c=='3,1'` (array == string) in the weight key costs 0 update code. As a 5th key element: data −12.5, side +19, code +9. Restricted (`v<$||c=='3,1'`, `j>2&&…`, `D>0&&…`): +14..+16. Replacing `!v[j]`: +38.
+- Previous-bit `b` (first scan step after a child): weight key `,b`: data −7.5, side +14, +2 code (+8.7 net). In the count key or replacing `!v[j]`: much worse.
+- Weight type `D>>2/3/4`, `D/0+(D>9)`, `D>0`, `D<0`, `D>6`, `D>9`, extra `D>6/D>9/D%2/!v[6]/!v[9]`: all worse.
+- Count key orderings (`v.slice(-j)+j+D` is −0.19, the rest worse), orders `[3,1,2,{0,4,6,7}]`, `[…,0]` (full path): worse.
+- u-stream variants `A+-(l<7)` +3.3, `A+(l<7)` +73, prepend `+(l<7)+A` +25, interleaved `A+a+ +(l<7)` +50, inverted M polarity `&&C(` +15.
+- Gating on the partial log-odds (C++, iterative): q8 −4, side +16.
+- Per-key weight `[…,v[j]]` or `[…,v[1]]`: cont −34/−61 but 323/529 weights.
+
+## 2026-12-06 round (opt28, 1,865 B unchanged)
+
+Structural changes, all lose (`work/opt28/`).
+Units: base-142 digits ≈ payload bytes. Baseline sim: cont 1450.75, q8 1455.06, +side 1473.94. Build any sim with `clang++ -O3 -std=c++17 x.cpp`. `gsim.h` is a pluggable copy of the model, `fit2.h` is a Newton fit with line search (the opt27 `fit` diverges on collinear inputs).
+- Cost breakdown (`brk.js`, bytes of 8 bits): E 205, M 211, L 884 (L=1 554, L=0 331). By quintile: 296/262/253/248/241. No single decision class or depth stands out.
+- **Ceiling** (`ceil.cpp`): orders 0–6 × {$, A, A+a}, depth and bias inputs, 147 static weights: cont 1417.8, i.e. −33 before side cost (+62) and code. No count-context extension can pay for itself.
+- **Pretraining value** (`pre.cpp`): warming up on N random dictionary words gives −7 (N=100), −23 (300), −42 (1000) in q8. This is the only big lever, but no stable, cheap source exists in V8 7.0 *and* Node 25. Math, String.prototype and error messages all differ between versions, and Object.prototype names hold only about 10 words.
+- Child-order changes, all with D = letter key: static per-last-letter bigram order is −62, but that is an oracle (it cheats with full-list statistics). The adaptive versions lose: transition-count order +23, order by order-1/order-2 cell +55/+82, move the top-1/2/3 predicted letters to the front +12/+24/+23, greedy order by the model's own p +50 (`adord*.cpp`, `pord.cpp`). Per-CV-class frequency orders +17, global frequency order +27 (`ord2.cpp`). The fixed tuned order wins because the cells learn P(x | x is reached in the scan).
+- Decision structure: class-first scan (a "next child is a vowel?" decision, then a scan within the class) +18 (`vcls.cpp`). "Has children?" before E, so leaves skip E: +28 (`hcf.cpp`).
+- Renormalising L on "≥1 remaining child exists" (`renorm.cpp`): −0.6 as an input, and p/S directly is −5.5 cont but needs a predict-only pass. The same quantity as an M input: −0.9 (`mfeat.cpp`).
+- Phantom zero updates for unscanned letters after M=0: +30…+110 (`phantom.cpp`).
+- Fast/slow count pairs, 45 extra weights: cont −10, q8 worse (`twor.cpp`). Per-order/stream increments: −1 (`incj.cpp`).
+- Class-of-D cells as extra inputs: −4.4 net of side, before ~15 B code (`dcls.cpp`). Parent-is-word flag in A: +13…+16 (`pw.cpp`).
+- Template variants (ev6 TOT, baseline 1867.62): letter-dependent prior `[3+D/9,1]` etc. +6…+16. Asymmetric increments `6±b` +2…+26. Mixed A streams `A+(l<7?a:1)` +25, `A+(l<7?1:a)` +51, others +60…+90. Single stream (no A, 358 B code): ≈1,906. Weight keys without `!v[j]`, `!v[j±1]`, `!v[2/3]`, `+!v[3]`: +12…+30. M key `~l` +7, `~l>>2/4` +4/+3. `v.slice(-j)+j+D` with `l>6`: +0.1 on this estimator, so the README's −0.5 does not reproduce.
+- Coder: 1/2-byte UTF-8 capacity is exactly base 142.05, so base-142 with `+15` is optimal. Adding 3-byte chars raises capacity to base 144.7 (−0.38 %, about 5.5 B), but bijective digits then need high digits ≤13 with 2-byte chars, which creates holes at ~2.5 %/digit. Not usable.
+- Golf: no saving found in a full pass over the template. `|0`-free b, `c[b]` with numeric b, a hoisted `S=F+0`, stream index instead of `v<$`, `A+(l<7|0)` and output batching are all ≥0. `print` is not accepted by the local verifier.
+
+Conclusion: data is within ~5 B of what this model family can do at this size, the code shows no slack, and the coder is at capacity. 1,852 B needs outside knowledge (pretraining), which can't be harvested reliably, or a different paradigm.
+
+### Encoder notes (opt27/opt28)
+- Payload ≈ info − head (1) − tail (≈1.5 + log142 of the lottery size) + holes. Holes are pairs with q=13 and p≥74, which need a 3-byte char (+1 B each, Poisson(≈5)). The lottery mostly buys fewer holes and a longer tail.
+- The cheapest tickets are rarely used weight keys: `NaN,2,true,true` costs <0.1 B at any level. TH>1.5e7 breaks `|0`.
+
+### Next steps as of opt28
+1. 1,852 B does not look reachable by tuning this model. The structure needs a new piece of information that is worth more than its code. Untested: two-rate counts (fast/slow cells) under one weight; a shared confidence term on the n=0 prior per *stream* via the prior array (e.g. `[3,1]` vs `[v<$?…]`).
+2. The lottery could take 1,866 → 1,865/1,864 with more CPU (the previous round needed about 2M tickets in C++).
+3. Fix the README build line once an entry built by build6/search7 replaces `entry.js`.
+
+## 2026-12-06 round (opt29, 1,865 → 1,864)
+
+Brief: turn the exp29 probing leads (additive zero-side weight table, stream-index key, depth cell, RegPack/online models, low-rank priors) into real entries. None of them pays once code is counted; the gain of this round comes from the encoding lottery on the `v.slice(-j)+j+D`/`l>6` variant, rerun with a wider ticket pool: **1,865 → 1,864 B** (394 code + 1,470 payload). Tools in `work/opt29/` (`msim.h` generic sim, `evfix.js` exact ideal cost of any template with fixed weights, `part.cpp`/`tab.cpp` digit-table fits, `lot/strike2.cpp` lottery). Units: B142 ≈ payload bytes; TOT = code + quantised data + side (ev6), baseline 1,867.62.
+
+- **Zero-side digit weight tables (the exp29 "additive table" lead) lose on code.** The exp29 figure of "28 chars" counted only the table digits. A string table costs one byte per weight in code (the semi-static scheme costs 3 bits), plus an index expression that must recover the type from `D`. Exact fits of the digits (`part.cpp`, `tab.cpp`, weight = digit/S − off or (A−B)/S, CD over digits 0–9):
+  - Flat 48-digit table over (type, order, stream, `!v[j]`): data 1,453.43 (S=7, off=−.4), i.e. −20.2 against q8 + side (1,473.6). The cheapest index found is an input counter whose start depends on the type: `C=(D,n=D&&16)=>`, M call `C(~l>>3,8,…)`, weight `('<48 digits>'[n+++24*!v[j]]/7-.4)`. That is +33 B of code, so **net +13**.
+  - `A[ty,oi,st](24) − B[st,nv](4)`: cont 1,463.67, digits 1,476.7. Worse than flat, and still needs the typed counter.
+  - Type split via the M call's ignored 2nd argument (`F()` returns `true`, `console.log` returns `undefined`, so `C=(D,n=0)` with `n+=2` separates "M after a letter" from everything else): 32 digits, 1,466.2 data, +15 code, **net +7.6**.
+  - Fewer weights: (j,st,nv) 16 → cont 1,482.6, (ty,j,st) 24 → 1,489.7, (j,st) 8 → 1,513.6, (ty,st,nv) 12 → 1,509.7, (st,nv) 4 → 1,525.6, one global weight (best 0.146) → 1,633 (cont, before quantisation; full 48-key is 1,447.9). The (type, order, stream, length) key is the sweet spot.
+- **Stream-index weight key** (`[3,t=1,n=2,5]` with `[D/0,n++,!v[j]]`, 0 code): cont 1,448.57, q 1,453.87, but 48 keys instead of 45 (the root collision was saving 3 side reads). TOT +0.39.
+- **Depth.** Depth in the E key (`'x'+depth`, capped at 6, `depth>4`) or in the first M key: +7…+25 (the extra split dilutes the cells). A third stream for a (D, depth) cell would have to share weight keys with an existing stream (`v<$` and `!v[j]` have only four combinations). Global bias through `t`'s initial value (only `t=1` is free in `[3,t=1,2,5]`): t0=2 gives +8 cont and +27 q8.
+- **Other zero/low-code model changes, all worse.** Single interleaved stream `A+a+ +(l<7)` with 6–9 orders: −11…−15 code, +50…+80 TOT. u-stream replacements: `$` (skip-1 letters) +127, `$+ +(l<7)` +44, `a+A` +100, `A+ +(l<7)+a` +78. Stream of classes plus the last 1/2 letters (C++): +19/+55. Weight-key compressions `[D/0,j,v[j]<$]`, `[D/0,j,1/v[j]]`, `[D/0,j,-v[j]]`, `[D/0,j,v<$,-v[j]]`, `[D/0,j,v[j]<{}]`: +35…+103. Priors `[1,1]`, `[2,2]`, `[.5,.5]`, `[1,1]`+3/+9, `[3,j]`, `[j,1]`, `[5,j]`: +5.7…+30. New cells inheriting the previous cell's counts (the `[...c]` idea, any scaling or iteration order): +27…+170. Time-scaled inputs (1+α·n/N, (n/N)^p): +2.5…+19 cont. An "end of children" pseudo-letter at a fixed alphabet position instead of M after each child: +200…+290.
+- **Other paradigms (exp29 numbers, rechecked):** direct online logistic regression with no counts (one learned logit per context; ~60 B less code than counts + semi-static weights): pure SGD 1,621, count-decayed SGD 1,539, AdaGrad 1,548, i.e. +65…+150 data. Static per-D bias / depth bias / rank-1…4 bilinear (prev letter × D) priors: cont −8…−69, but ≥ 0 after 2-bit side cost and before code. DAWG: 698 states / 1,539 edges against 2,485 trie edges, but 842 of the edges become back-references that need a state pointer; not pursued. RegPack: the 394-B code has almost no repeats, and the unpacker alone is ~70 B.
+
+Conclusion: the leads do not reach 1,852. Data (~1,451 cont) is within a few bytes of this model family's ceiling, code has no slack, and every zero-side weight representation costs more code than the 18.9 B of side data it saves.
+
+- **The 1,864 B entry.** Template changes against 1,865: count key `v.slice(-j)+j+D` (j now separates D from numeric u contexts) and u-flag `l>6` (the README's earlier "follow-up for 1,864"), alphabet `oeiauyrlhntspwgcmdkbfvjxzq`, threshold `2e5`, tail `*/M,$,A` (tl=6, with the four renamable identifiers `M,$,A,C`). The ticket is a 0.64-B level perturbation of the fitted quantised weights. Found by `work/opt29/lot/strike2.cpp`, which is `work/enc142_strike1864.cpp` with env knobs added: `DCX` widens the perturbation pool, `ONLY` restricts it to one alphabet, `OUTP` sets the output prefix, and `TL`/`NP`/`OFF`/`GB`. The full pool (79 alphabets, DCX=0.3, 2.06M encodings, 400 s on 2 threads) hit 1,470 once. Reproduce (15 s, byte-identical):
+  ```
+  cd work/opt29/lot && clang++ -O3 -std=c++17 -Iinc -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp strike2.cpp -o strike2
+  ONLY=oeiauyrlhntspwgcmdkbfvjxzq GB=1471 DCX=0.3 TL=600 NP=1000000 OMP_NUM_THREADS=2 ./strike2   # writes fused_best_1864.js
+  ```
