@@ -1,8 +1,9 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,864 bytes** (394 code + 1,470 data) (the payload lives in a comment containing raw bytes, NUL/CR and 2-byte UTF-8 chars included, so upload it as a file).
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
-- `build/build6.js` — encoder for the current `.some`/base-142 template (2026-12-06): `node build/build6.js entry.tmpl.js out.js` gives a verified 1,869 B deterministically; `node build/search7.js entry.tmpl.js out.js 900 0.8` (encoding lottery) gives 1,866 B. The committed 1,864 B `entry.js` was found by the C++ lottery `work/opt29/lot/strike2.cpp` (exact command in the opt29 section; the entry renames the tail identifiers `$,A,C,D` of `entry.tmpl.js` to `M,$,A,C`). `build/ev6.js`/`evb6.js` score variants (code + quantised data + side).
+- `entry.js` — the submission, **1,861 bytes** (415 code + 1,446 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
+- `entry.tmpl.js` — the same BFS decoder with `DATA` in place of the payload (`419 B` including `/*DATA*/`).
+- `work/opt30/opt_alpha.cpp` & `work/opt30/lottery.cpp` — C++ alphabet SA optimizer and 2-opt / correlated-perturbation / 1B–4B UTF-8 DP lottery that produced the committed **1,861 B** `entry.js` (2026-12-07; see the `opt30` section below).
+- `build/build6.js` — encoder for the previous DFS `.some`/base-142 template (2026-12-06, 1,864–1,869 B); `work/opt29/lot/strike2.cpp` produced the previous 1,864 B DFS entry. `build/ev6.js`/`evb6.js` score DFS variants.
 - `build/build5.js` — encoder for the older templates (no longer reads the current one) (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
 - `build/build4.js` — encoder for the 1,917 B template: `node build/build4.js entry.tmpl.js entry.js`; `build/sb.js` is its library (dump, offline weight fit, quantisation), `build/evs4.js base.tmpl.js variants.js` scores replacement variants and `build/ordsearch4.js tmpl seed seconds` searches the alphabet.
 - `build/build3.js` — encoder for the templates up to 1,934 B (online-learned weights): `node build/build3.js tmpl.js out.js` (traces via `build/lib2.js` + `exp/bits2.js`; `build/build.js`/`lib.js` are the old pipeline for the pre-2026-10-25 templates and cannot read the current one)
@@ -11,18 +12,16 @@
 
 ## Structure
 
-1. **Representation**: the word set as a DFS over a prefix trie. Each node is coded in three kinds of binary decisions:
-   - `E`: is this prefix a word? (a leaf is always a word, so when E=0 "has a child" is implied)
-   - `M`: is there another child? (context = group of the previous child's index)
-   - `L`: unary over the alphabet order from the previous child + 1 onward: "is it this letter?" (sibling-order exclusion comes for free)
-   - E is asked at every node; M is skipped only for the first child of a non-word (`l<0>e`, see below); M's key is `l>>4` (first child / child 0–15 / later); the last letter of L is asked too (the model learns it for free and it saves `++l<25&&`).
-2. **Model**: logistic mixing (a single-layer mixer) of 8 inputs per decision.
-   - Inputs: the path's last 1, 2, 3 and 5 letters, and the last 1, 2, 3 and 5 entries of the path's vowel/consonant pattern `u`, each combined with the decision key.
-   - Each input is ln((6·n1+1)/(6·n0+3)) of stationary counts (a `[3,1]` array per context in properties of `F`, bumped by 6).
-   - Each input has its own fixed scalar weight (8 levels, m/7−.4, sent in the payload; see "Semi-static weights" below), keyed by (decision type, order, letter/vowel via `v<s`, whether the path is longer than the order, `!s[j]`).
-   - Product form (ported from `../pokemon`): p = 1/(1+Π r_j^w_j), r = n0/n1 of the cell, so no `Math.exp` and, with fixed weights, no `Math.log` either.
-3. **Coding**: a binary range coder with 7 bits/char. The payload is a comment at the very start of `F`'s parameter list and is read back through `F+0` (so no separate `g=_=>0` holder; `F` also stores counts and weights). The code text after the payload doubles as the last digits of the code value.
-4. **Alphabet order**: vowels first (`l<6` is the vowel flag), and the order itself was tuned by local search.
+1. **Representation**: the word set as a **BFS (level-by-level)** traversal over a prefix trie (`for([$,A,z]of Q=[[X=h="","1",R=i=8]])`). Each node is coded in three kinds of binary decisions via a single loop `for(l=-1;F(++l)?F(~l>>3,...):1;);`:
+   - `E` (`D = 0`): is this prefix a word? (`l = 0`, prints `$` via `console.log($)`).
+   - `L` (`D = 1..26`): unary over the alphabet order `_oeaiusrylhtnpgwcmkbdqvjfzx` ("is child letter `l` present?").
+   - `M` (`D = ~l>>3` ∈ `{-1,-2,-3,-4}`): after each positive `E` or `L`, "is there another child?" (stops the scan when `0`).
+2. **Model**: logistic mixing (single-layer mixer in product form) of 8 inputs per decision.
+   - Inputs: the path's last 1, 2, 3 and 6 letters (`$`), and the last 1, 2, 3 and 6 entries of the path's vowel/consonant pattern `A` (initialized to `"1"`, updated with `+(l>5)` so the 5 true vowels `oeaiu` map to `0` and consonants including `y` map to `1`), combined as `v.slice(-j)+j+D`.
+   - **Soft exponential depth kernel (`z = 2**L`)**: because BFS visits depths monotonically, initializing new cells with `[z, z/3]` and updating `c[+b]+=z` while pushing `z*2` to the queue is algebraically identical to multiplying all counts by `0.5` at every level boundary — zero loop over `F`.
+   - Each input has one fixed semi-static scalar weight (8 levels `m/7-.5`, 3 bits decoded on first use via exact integer `R>>=3`), keyed by `[D<0, j, v<$, !A[j]]` (**30 weight sets**, merging `E` and `L` weights; `!A[j]` tests `L < j` since `A` has length `L + 1`).
+3. **Coding**: exact integer binary range coder (`R >>= 3`, base `B = 142`, offset `+15`). The payload sits in a comment inside the order array `F=D=>[6,/*DATA*/V=1,2,3]...` starting at index 8 of `F+0`, so `R = i = 8` requires no `HEAD` byte (`R0/8 = 1.0`, `q0 = 0` unconstrained optimal) and places the free identifier `V` (34 safe choices) at `TAIL[2]` (`*/V=1,2,3]`). Payload digits are packed with an exact shortest-path UTF-8 DP packer using 1-byte, 2-byte, 3-byte, and 4-byte surrogate-pair UTF-8 sequences.
+4. **Alphabet order**: 5 true vowels first (`l>5` is the consonant flag), tuned by multithreaded simulated annealing (`work/opt30/opt_alpha.cpp`).
 
 ## Golf notes (2026-10-25 round, 1,986 → 1,942)
 
@@ -177,4 +176,32 @@ Conclusion: the leads do not reach 1,852. Data (~1,451 cont) is within a few byt
   ```
   cd work/opt29/lot && clang++ -O3 -std=c++17 -Iinc -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp strike2.cpp -o strike2
   ONLY=oeiauyrlhntspwgcmdkbfvjxzq GB=1471 DCX=0.3 TL=600 NP=1000000 OMP_NUM_THREADS=2 ./strike2   # writes fused_best_1864.js
+  ```
+
+## 2026-12-07 round (opt30, 1,864 → 1,861)
+
+Switch from DFS (`394 B` code, `1,867.24 B` pre-lottery) to **BFS + exponential depth kernel `z = 2**L`** (`415 B` code, **`1,862.60 B` pre-lottery**), combined with `R = i = 8`, 2-opt discrete weight fitting, and an exact 1B/2B/3B/4B-surrogate UTF-8 DP packer: **1,864 → 1,861 B** (`415 B` code + `1,446 B` payload, verified with `verifier.js` and bare V8 sandbox). Tools in `work/opt30/` (`opt_alpha.cpp`, `lottery.cpp`).
+
+```
+F=D=>[6,/*DATA*/V=1,2,3].flatMap(j=>[$,A].map(v=>(c=F[c=v.slice(-j)+j+D]=F[c]||[z,z/3],R<5e4&&(R*=B=142,h=h/B|0||(F+0).charCodeAt(i++)+15,X=X*B+--h%B),V*=(c[0]/c[1])**(F[m=[D<0,j,v<$,!A[j]]]=F[m]||(X-(X%=R>>=3))/R/7-.5),c))).map(c=>c[+b]+=z,R=(b=X<(y=R/++V|0))?y:(X-=y,R-y))|b;for([$,A,z]of Q=[[X=h="","1",R=i=8]])for(l=-1;F(++l)?F(~l>>3,l?Q.push([$+"_oeaiusrylhtnpgwcmkbdqvjfzx"[l],A+ +(l>5),z*2]):console.log($)):1;);
+```
+
+- **BFS + `z = 2**L` depth kernel** (−22 B data vs DFS for +21 B code): in level-order BFS, depth `L` increases monotonically, so `c=[z,z/3]` and `c[+b]+=z` with `z*2` pushed to the queue gives an exact exponential depth decay (`weight = 2^(L'−L)`) with zero extra loop over `F`. An unconstrained per-level oracle `z(0..12)` is within `0.98 B` of `2**L` (`1427.07` vs `1428.05`). Orders `{1,2,3,6}` beat `{1,2,3,5}` by −2.6 B in BFS.
+- **Weight-key merge `D<0` (`nk = 30` instead of `45`)** (−1.0 B net): unlike DFS (where `D<0` loses +2.8 B), in BFS merging `E` and `L` weights costs +5.3 B on `q8` while saving −6.29 B on side data (`12.59 B` vs `18.88 B`).
+- **Zero-code BFS refinements**:
+  - `vcut = 5` (`oeaiu`, moving `y` to consonants via `l>5`): **−1.40 B** data.
+  - `u0 = "1"` (consonant sentinel at root instead of `"2"`/`"3"`): **−0.20 B** data.
+  - `!A[j]` instead of `!v[j]`: since `A` has length `L + 1`, `!A[j]` tests `L < j` (fixes the off-by-one boundary where `s.length == j` was lumped into short paths): **−0.26 B** data.
+  - `F=D=>...` (single parameter, no parens): −2 B code. Exact integer `R>>=3` (+1 B vs `R/=8`) eliminates a BFS-specific fractional-range boundary bug (at root `""`, ~40 consecutive `b=1` bits keep `L` pinned to a fractional `L_wr` under `R/=8`).
+- **`R = i = 8` (`F=D=>[6,/*DATA*/V=1,2,3]...`)**: `DATA[0]` sits at index `8` of `F+0` (`D=>[6,/*`), so `R0 = 8` gives `R0 / 8 = 1.000` exactly with zero `HEAD` constraint, zero clipping, `q0 = 0` unconstrained optimal (`0.000 B` pinning loss, saves `log_142(8) = 0.420 B`), and places the free identifier `V` (34 choices) at `TAIL[2]`.
+- **2-opt discrete weight fitting**: collinearity among the 8 contexts traps 1-opt coordinate descent ~0.5–0.9 B above the true discrete minimum (`1436.68 → 1435.97 → 1435.43 B`, pre-lottery **`1,862.60 B`**). Correlated `(k1±1, k2±1)` pair perturbations also unlock dense ultra-low-cost (`dc < 0.30 B`) lottery tickets.
+- **Exact 1B/2B/3B/4B-surrogate UTF-8 DP packer**: with the unchanged `h=h/B|0||(F+0).charCodeAt(i++)+15` decoder (`B = 142`), 3-byte UTF-8 chars (`U+0800..U+FFFF`, non-surrogate) encode either 3 base-142 digits at zero overhead (`d2 ∈ {0,1,2}`, shifting parse phase around `(13, >=74)` holes) or 2 digits (`+1 B` fallback instead of rejecting the prefix), and 4-byte UTF-8 chars (`U+10000..U+10FFFF`) decode in V8 as two UTF-16 surrogates emitting **6 base-142 digits for 4 UTF-8 bytes (−2 B)**. The winning **1,861 B** entry packs `pfx = 1,445` (`D = 1,451`, `tl = 6` `"*/V=1,"`, `th = 5e4`) into `1,446 B` (`1,170` 1B + `114` 2B + `16` 3B chars).
+- **Measured and not worth it in opt30**:
+  - 33-feature BFS Mega Ceiling reaches `1,386.6 B` cont (−45 B; top single features: `+p3_D/0 −9.3`, `+nch_ex −6.5`, `+prev_l>>2 −5.0`, `[c0, 1/c1] −14.8`), but online learners (SGD/AdaGrad/ONS, best `1,431–1,438 B` with 0 side) cost ~490–500 B code, and static side/code overhead blocks adding them to the 415 B decoder.
+  - Hardcoded 30-weight ASCII/packed string tables (`charCodeAt` + indexing costs +14…+20 B net over inline `R>>=3` even at `nk = 30`).
+  - Alternate 8-level grids (`m/7-.5` beats all other 1-char non-zero `m/d−o` grids by ≥1.12 B), `D>0` / `!D` merges, multi-class `A` (`l>>3`, `l/6|0`, `l+2>>3`), `M`-bucket shifts (`~l>>2/4`, `~l-k>>3`), depth-growing priors `[z, k]`, `+z*k` increments, 3-order/5-order subsets, `j=6` `D`-collapse, binary-heap/2-group/4-group tries, PPM-C, BPE, front-coding, and `B = 143/144`.
+- **Build / search commands** (run from repo root):
+  ```
+  g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/opt_alpha.cpp -o /tmp/opt_alpha && /tmp/opt_alpha
+  g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/lottery.cpp -o /tmp/lottery && /tmp/lottery
   ```
