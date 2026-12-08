@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,896 bytes** (615 code incl. the `T`/`P` tables + 9,281 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It is written by `exp/n/mk2.js` from the steering result `exp/n/wins_h3_laser.json` (`CNT=3 node exp/n/mk2.js exp/n/wins_h3_laser.json exp/n/b_h3_laser`, which also builds and verifies; the steered state is `exp/n/ppj_s1_14.json`). Earlier generators: `exp/m/mk.js`, `exp/l/mk.js`, `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **9,893 bytes** (616 code incl. the `T`/`P` tables + 9,277 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. It comes from the HEAD6 steering result `exp/p/wins_h56_v3.json` (steerer `exp/p/steer_h56_v2.cpp`, builder `exp/p/mk_h4.js`) on the annealed state `exp/o/sa21_final.json`. Earlier generators: `exp/n/mk2.js`, `exp/m/mk.js`, `exp/l/mk.js`, `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
 - `build/build.js` — encoder: `node build/build.js entry.tmpl.js entry.js` (~17 s) rebuilds `entry.js` byte for byte (it accepts the deferred `h=h/B|0||…` renormalization and `B` used outside the renormalization).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -94,6 +94,27 @@ Further details:
 - `exp/d/`: the 2026-11-27 round. `r.js` replicates the current model with mixer options (`sw.js` runs job lists through it). `jo3.js` is the joint search over the folded family and also works as a worker for `ys3.js` (order) and `one.js` (one evaluation). `mk3.js` writes a template from a state, and `watch3.sh` builds and verifies an entry at every change of a state file. `tenc.js`/`tbase.js` compute `T` sizes for element orders and offsets, and `brk.js` breaks the cost down by depth. Depth 4 costs 5,322 B and depth 3 3,468 B of the 9,459 B.
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-08 round (9,896 → 9,893)
+
+Done together with a parallel Antigravity (Gemini) session, coordinated through Orca; the HEAD4–6 and `|K` ideas and their steerers (`exp/p/`) are its work, the annealing (`exp/o/`) and the `build/` support are this session's.
+
+```
+R=1;F=(j,z/*DATA*/,k=0)=>{for(c of Y="…")E=!k+[d=j.length-4,t=1],x=[..."T"].map((e,s)=>(e+=[c,...j.padStart(4),z,d||c,k,/(.)\1/.test(j+c)].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<5e6&&(…),z="P"…
+```
+
+(see `entry.tmpl.js` for the exact text; the variables are renamed, the structure is the 9,896 decoder.)
+
+- **Longer fixed head through parameter names** (0 code, −3 payload over HEAD3): the payload comment can sit anywhere in `F`'s parameter list, so everything from `(` to `/*` becomes leading digits of the code value. `F=(j,z/*DATA*/,k=0)` reads `(j,z/*` as 6 head digits (HEAD6; `F=(S,/*DATA*/k=0,q)` is HEAD5, `F=(s/*DATA*/,k=0,q)` HEAD4). The parameter order may change (`(s,q,k=0)` is called with one argument), and the names are free among the 1-byte identifiers that do not collide (swapping with the variables that do), so instead of one 1/144³ window there are up to 54 (HEAD4) or 54·53 (HEAD6) windows at 1/144^HK each. The steerer (`exp/p/steer_h56_v2.cpp`) scans bases (order swaps, Z steps, `w0d`) against all of them.
+- **Rounding constant `y=R/++t|K`** (0 code, from `../pokemon`): any `K` in 0–9 is a valid coder (the encoder uses the same rounding), and each gives another digit stream: 10× more encodable candidates per window hit. The steerer checks the first 200 decisions with exact integer arithmetic per `th × K`.
+- **Annealing** (`exp/o/`, `exp/n/js2.cpp` SA, seed 21, T0 .3, 30000 batches with `FIXLR=1 PARAMS=1`): objective 9369.49 → 9368.42 (`sa21_final.json`). The 9,894 intermediate came from a snapshot of this run with HEAD5 and `|5`.
+- `build/build.js` / `build/lib.js` accept any head before the comment in `F`'s parameters and the `|K` decision; they rebuild this entry and the 9,896 one byte for byte.
+
+Steering after the anneal (`exp/p/steer_h56_v3.cpp`, `steer_h67.cpp`; `wins_h56_v5.json`, `wins_h6_12m.json`, `wins_h67_final.json`): six anchors and 48M bases against HEAD6/HEAD7 windows gave 1,334 live hits (18 HEAD7) and only more 9,893 builds (lowest ideal 9282.78, with an XOR `^7` rounding variant). HEAD7 never encoded. 9,892 needs a HEAD7 encode or about 0.7 B more from the model or the code.
+
+The state is saturated: a fresh SA seed from `sa21_final.json` (`exp/o/sa31.log`), full `js2` rounds (mutate1, exhaustive mutate2, add scan, 1-for-1 swaps) plus a hot SA (T0 .4), and the `Y` move search (`exp/p/y_opt.cpp`, best neighbour +0.39) found nothing.
+
+Measured and not worth it (this session): `~~F[e+0]/2**(z%8)` (−2 code, but the largest zero-count weight drops from 2 to 1: +14 data after a Z/order retune), eps `.02`/`.01` (−1 code, +5.6 untuned), offset `3e5` (−1 code, the 3-byte hole grows to 4687 values and nothing encodes), plain HEAD3 steering with every hit kept (2705 hits → 62 builds, best 9,896, so the state needed to improve); from the Antigravity side, init `(j-8)/B` (+0.35 net), eps `.01` after a full retune (+3.09 net), `a0=1` (`+1`, +36 to +140).
 
 ## 2026-12-07 round (9,901 → 9,896)
 

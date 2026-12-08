@@ -1,0 +1,87 @@
+INIT obj=9369.4900 (data=9284.4900 tp=85) v0=0.398421 HEAD3=[0.3919465,0.3919468)
+  anchor step 1: data=9284.5036 (+0.0136) v0=0.391777
+1164016 bases to binary-search for HEAD3
+3091 raw HEAD3 window hits in 34.4s
+2705 unique HEAD3 window hits
+Top HEAD3 hit est cost: 9369.4654 (tp 85), worst of 2705: 9403.6054
+62 HEAD3 wins
+  total 9897 (code 616 pb 9281 ideal 9285.153) th 7000000 O 290000 R0 1 HK 3 w0d 252 lr 1
+  total 9898 (code 616 pb 9282 ideal 9284.833) th 9000000 O 290000 R0 1 HK 3 w0d 231 lr 1
+  total 9898 (code 616 pb 9282 ideal 9284.849) th 5000000 O 290000 R0 1 HK 3 w0d 253 lr 1
+  total 9898 (code 616 pb 9282 ideal 9285.001) th 6000000 O 290000 R0 1 HK 3 w0d 245 lr 1
+  total 9898 (code 616 pb 9282 ideal 9285.002) th 700000 O 290000 R0 1 HK 3 w0d 224 lr 1
+  total 9898 (code 616 pb 9282 ideal 9285.010) th 7000000 O 290000 R0 1 HK 3 w0d 244 lr 1
+  total 9898 (code 616 pb 9282 ideal 9285.037) th 9000000 O 290000 R0 1 HK 3 w0d 227 lr 1
+  total 9898 (code 616 pb 9282 ideal 9285.077) th 1000000 O 290000 R0 1 HK 3 w0d 246 lr 1
+  total 9898 (code 616 pb 9282 ideal 9285.180) th 6000000 O 290000 R0 1 HK 3 w0d 222 lr 1
+  total 9898 (code 616 pb 9282 ideal 9285.214) th 400000 O 290000 R0 1 HK 3 w0d 221 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.093) th 700000 O 290000 R0 1 HK 3 w0d 252 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.102) th 9000000 O 290000 R0 1 HK 3 w0d 261 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.140) th 8000000 O 290000 R0 1 HK 3 w0d 241 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.175) th 10000000 O 290000 R0 1 HK 3 w0d 261 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.193) th 800000 O 290000 R0 1 HK 3 w0d 238 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.307) th 9000000 O 290000 R0 1 HK 3 w0d 230 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.364) th 6000000 O 290000 R0 1 HK 3 w0d 263 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.396) th 800000 O 290000 R0 1 HK 3 w0d 228 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.413) th 9000000 O 290000 R0 1 HK 3 w0d 238 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.466) th 9000000 O 290000 R0 1 HK 3 w0d 238 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.473) th 5000000 O 290000 R0 1 HK 3 w0d 222 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.536) th 9000000 O 290000 R0 1 HK 3 w0d 239 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.539) th 8000000 O 290000 R0 1 HK 3 w0d 214 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.564) th 7000000 O 290000 R0 1 HK 3 w0d 256 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.581) th 6000000 O 290000 R0 1 HK 3 w0d 255 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.617) th 3000000 O 290000 R0 1 HK 3 w0d 248 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.618) th 1000000 O 290000 R0 1 HK 3 w0d 258 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.622) th 9000000 O 290000 R0 1 HK 3 w0d 266 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.665) th 7000000 O 290000 R0 1 HK 3 w0d 269 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.668) th 10000000 O 290000 R0 1 HK 3 w0d 211 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.722) th 5000000 O 290000 R0 1 HK 3 w0d 220 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.733) th 10000000 O 290000 R0 1 HK 3 w0d 259 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.774) th 3000000 O 290000 R0 1 HK 3 w0d 215 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.928) th 10000000 O 290000 R0 1 HK 3 w0d 261 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.934) th 5000000 O 290000 R0 1 HK 3 w0d 208 lr 1
+  total 9899 (code 616 pb 9283 ideal 9285.996) th 10000000 O 290000 R0 1 HK 3 w0d 214 lr 1
+  total 9899 (code 616 pb 9283 ideal 9286.014) th 4000000 O 290000 R0 1 HK 3 w0d 275 lr 1
+  total 9899 (code 616 pb 9283 ideal 9286.015) th 5000000 O 290000 R0 1 HK 3 w0d 272 lr 1
+  total 9899 (code 616 pb 9283 ideal 9286.016) th 9000000 O 290000 R0 1 HK 3 w0d 247 lr 1
+  total 9900 (code 616 pb 9284 ideal 9286.092) th 6000000 O 290000 R0 1 HK 3 w0d 217 lr 1
+  total 9900 (code 616 pb 9284 ideal 9286.094) th 6000000 O 290000 R0 1 HK 3 w0d 267 lr 1
+  total 9900 (code 616 pb 9284 ideal 9286.216) th 3000000 O 290000 R0 1 HK 3 w0d 214 lr 1
+  total 9900 (code 616 pb 9284 ideal 9286.317) th 5000000 O 290000 R0 1 HK 3 w0d 267 lr 1
+  total 9900 (code 616 pb 9284 ideal 9286.433) th 3000000 O 290000 R0 1 HK 3 w0d 210 lr 1
+  total 9900 (code 616 pb 9284 ideal 9286.598) th 700000 O 290000 R0 1 HK 3 w0d 277 lr 1
+  total 9900 (code 616 pb 9284 ideal 9286.837) th 9000000 O 290000 R0 1 HK 3 w0d 285 lr 1
+  total 9900 (code 616 pb 9284 ideal 9287.014) th 7000000 O 290000 R0 1 HK 3 w0d 202 lr 1
+  total 9900 (code 616 pb 9284 ideal 9287.320) th 5000000 O 290000 R0 1 HK 3 w0d 280 lr 1
+  total 9901 (code 616 pb 9285 ideal 9287.532) th 600000 O 290000 R0 1 HK 3 w0d 201 lr 1
+  total 9901 (code 616 pb 9285 ideal 9287.762) th 10000000 O 290000 R0 1 HK 3 w0d 196 lr 1
+  total 9902 (code 616 pb 9286 ideal 9288.344) th 9000000 O 290000 R0 1 HK 3 w0d 191 lr 1
+  total 9902 (code 616 pb 9286 ideal 9288.533) th 10000000 O 290000 R0 1 HK 3 w0d 192 lr 1
+  total 9902 (code 616 pb 9286 ideal 9288.555) th 3000000 O 290000 R0 1 HK 3 w0d 192 lr 1
+  total 9902 (code 616 pb 9286 ideal 9288.835) th 900000 O 290000 R0 1 HK 3 w0d 188 lr 1
+  total 9902 (code 616 pb 9286 ideal 9290.068) th 6000000 O 290000 R0 1 HK 3 w0d 184 lr 1
+  total 9903 (code 616 pb 9287 ideal 9289.513) th 9000000 O 290000 R0 1 HK 3 w0d 185 lr 1
+  total 9903 (code 616 pb 9287 ideal 9289.739) th 3000000 O 290000 R0 1 HK 3 w0d 197 lr 1
+  total 9904 (code 616 pb 9288 ideal 9290.937) th 3000000 O 290000 R0 1 HK 3 w0d 182 lr 1
+  total 9906 (code 616 pb 9290 ideal 9292.388) th 7000000 O 290000 R0 1 HK 3 w0d 176 lr 1
+  total 9906 (code 616 pb 9290 ideal 9293.204) th 7000000 O 290000 R0 1 HK 3 w0d 173 lr 1
+  total 9913 (code 616 pb 9297 ideal 9299.638) th 800000 O 290000 R0 1 HK 3 w0d 160 lr 1
+  total 9916 (code 616 pb 9300 ideal 9302.452) th 4000000 O 290000 R0 1 HK 3 w0d 155 lr 1
+      224.10 real      1978.11 user         3.01 sys
+           376291328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               25706  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              677264  involuntary context switches
+      12937524841452  instructions retired
+       5229459752352  cycles elapsed
+           375931600  peak memory footprint

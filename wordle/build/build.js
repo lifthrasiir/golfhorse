@@ -8,12 +8,13 @@
 const fs = require('fs'); const { trace } = require('./lib.js');
 
 function build(src, opts = {}) {
-  const { tmpl, bits, Q, div, T: T0, B, R0, O, ideal } = trace(src);
+  const { tmpl, bits, Q, div, OR, T: T0, B, R0, O, ideal } = trace(src);
   const val = O == null ? c => c >> 11 ? c % 57344 + 297361 : c + 17 : c => c >> 11 ? c + O : c + 17; // the decoder's char -> bijective base-144 number
   const digits = c => { const o = []; for (let h = val(c); h; h = h / 144 | 0) o.push(--h % 144); return o; };
   // the payload comment lives either in g=_=>/*DATA*/0 (read as g+0) or in F=(/*DATA*/... (read as F+0)
-  const FM = /F=\(\/\*DATA/.test(tmpl);
-  const PRE = FM ? '(/*' : '_=>/*';
+  // F's parameters may precede the comment (`F=(S,/*DATA*/k=0,q)`): everything from `(` to `/*` is then a fixed head
+  const FM = /F=\([^)]*?\/\*DATA/.test(tmpl);
+  const PRE = FM ? tmpl.match(/F=(\([^)]*?\/\*)DATA/)[1] : '_=>/*';
   const AFTER = FM ? tmpl.slice(tmpl.indexOf('DATA*/') + 4, tmpl.lastIndexOf('};F(') + 1) : '*/00';
   const TAIL = [...AFTER.slice(0, 12)].flatMap(c => digits(c.charCodeAt()));
   // `i` may start inside PRE (e.g. `R=i=1` reads the `/*` of `(/*`): those chars are fixed leading digits of the code value
@@ -29,7 +30,7 @@ function build(src, opts = {}) {
     let R = R00, L = 0n, D = 0;
     for (let j = 0; j < Q.length; j++) {
       while (R < T) { R *= B; L *= BB; D++; }
-      const y = (div ? R / Q[j] : R * Q[j]) | 0;
+      const y = (div ? R / Q[j] : R * Q[j]) | OR;
       if (y < 1 || y >= R) return null;
       if (bits[j]) R = y; else { L += BigInt(y); R -= y; }
     }
@@ -69,7 +70,7 @@ function build(src, opts = {}) {
     let i = I0, R = r0, X = 0, h = 0;
     for (let j = 0; j < Q.length; j++) {
       while (R < th) { R *= B; h = h || val(S.charCodeAt(i++)); X = X * B + --h % B; h = h / B | 0; }
-      const y = (div ? R / Q[j] : R * Q[j]) | 0, b = X < y;
+      const y = (div ? R / Q[j] : R * Q[j]) | OR, b = X < y;
       if (b != bits[j]) throw 'selfcheck failed at ' + j;
       R = b ? y : (X -= y, R - y);
     }

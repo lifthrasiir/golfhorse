@@ -1,0 +1,7 @@
+START Y=uioeaywcsfhdrntblmpgkjzvxq n=30 data=9284.4900 tp=85 obj=9369.4900 (K=144 w0d=238 lr=1 eps=0.014)
+=== ROUND 1 obj 9369.4900 ===
+  [Z4=44] obj 9369.4900 -> 9369.4012 (data 9284.4012 tp 85 n 30) 4s
+  [SCAN] best R1=121 (9372.5119) R2=33 (9371.3721) cur=9369.4012
+=== ROUND 2 obj 9369.4012 ===
+  [SCAN] best R1=121 (9372.5119) R2=33 (9371.3721) cur=9369.4012
+FINAL obj 9369.4012 data 9284.4012 tp 85 n 30 K=144 w0d=238 lr=1
