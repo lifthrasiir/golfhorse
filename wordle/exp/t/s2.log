@@ -1,0 +1,7 @@
+INIT obj=9368.4319 (data=9282.4319 tp=86) v0=0.408055 BASE 145 HK>=4  anchor step 1: data=9282.4499 (+0.0180) v0=0.402111
+  anchor step 2: data=9282.4766 (+0.0447) v0=0.397603
+3000000 bases to scan for HEAD5/6/7 v3 (NTH=9)
+165667 states with 100%-live HEAD5/6/7 (H5=545379 H6=1456 H7=19 pairs) in 343.9s
+139165 unique HEAD5/6/7 states
+Encoding top 30000 states (98956 100%-live pairs; best eff 9361.6130, worst 9364.9491)...
+0 EXACT HEAD5/6/7 WINS!

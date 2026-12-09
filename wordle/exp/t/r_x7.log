@@ -1,0 +1,3 @@
+START Y=uioeaywcsfhdrntblmpgkjzvxq n=30 data=9282.4235 tp=86 obj=9368.4235 (K=144 w0d=235 lr=1 eps=0.014)
+=== ROUND 1 obj 9368.4235 ===
+  [MUT2 j=6 6683->26363] obj 9368.4235 -> 9368.3997 (data 9282.3997 tp 86 n 30) 384s

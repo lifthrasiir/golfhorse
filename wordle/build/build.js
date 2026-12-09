@@ -8,9 +8,11 @@
 const fs = require('fs'); const { trace } = require('./lib.js');
 
 function build(src, opts = {}) {
-  const { tmpl, bits, Q, div, OR, T: T0, B, R0, O, ideal } = trace(src);
-  const val = O == null ? c => c >> 11 ? c % 57344 + 297361 : c + 17 : c => c >> 11 ? c + O : c + 17; // the decoder's char -> bijective base-144 number
-  const digits = c => { const o = []; for (let h = val(c); h; h = h / 144 | 0) o.push(--h % 144); return o; };
+  const { tmpl, bits, Q, div, OR, XR, T: T0, B, R0, O, FD, ideal } = trace(src);
+  // FD (`y=-~(F+0)[C](i++)%65534`, radix 145): an invalid byte (0xFF) reads as U+FFFD, which maps to 0; any other char c to c+1
+  const ych = FD ? c => (c + 1) % 65534 : c => c, chy = FD ? y => y ? y - 1 : 65533 : y => y;
+  const val = O == null ? c => c >> 11 ? c % 57344 + 297361 : c + 17 : c => (c = ych(c)) >> 11 ? c + O : c + 17; // the decoder's char -> bijective base-144 number
+  const digits = c => { const o = []; for (let h = val(c); h; h = h / B | 0) o.push(--h % B); return o; };
   // the payload comment lives either in g=_=>/*DATA*/0 (read as g+0) or in F=(/*DATA*/... (read as F+0)
   // F's parameters may precede the comment (`F=(S,/*DATA*/k=0,q)`): everything from `(` to `/*` is then a fixed head
   const FM = /F=\([^)]*?\/\*DATA/.test(tmpl);
@@ -24,13 +26,13 @@ function build(src, opts = {}) {
   let HV = 0n; for (const d of HEAD) HV = HV * BigInt(B) + BigInt(d);
   const BB = BigInt(B);
   const char3 = O == null ? v => { const t = v - 297361; return t < 2048 ? t + 57344 : t; }
-    : v => { const t = v - O; return t >= 2048 && t <= 65535 && (t < 55296 || t >= 57344) ? t : null; };
+    : v => { const y = v - O; if (y < 2048 || y > (FD ? 65533 : 65535)) return null; const t = chy(y); return t < 55296 || t >= 57344 ? t : null; };
 
   function encode(T, R00) {
     let R = R00, L = 0n, D = 0;
     for (let j = 0; j < Q.length; j++) {
       while (R < T) { R *= B; L *= BB; D++; }
-      const y = (div ? R / Q[j] : R * Q[j]) | OR;
+      const y = XR ? (R / Q[j]) ^ OR : (div ? R / Q[j] : R * Q[j]) | OR;
       if (y < 1 || y >= R) return null;
       if (bits[j]) R = y; else { L += BigInt(y); R -= y; }
     }
@@ -48,9 +50,10 @@ function build(src, opts = {}) {
     const cs = [];
     for (let k = pd.length - 1; k >= 0;) {
       const x = pd[k];
-      if (x >= 16) { cs.push(x - 16); k--; }
-      else if (x <= 12 || x == 13 && pd[k - 1] < 48) { if (k < 1) return null; cs.push(144 * x + pd[k - 1] + 128); k -= 2; }
-      else { if (k < 2) return null; const t = char3(((x + 1) * 144 + pd[k - 1] + 1) * 144 + pd[k - 2] + 1); if (t == null) return null; cs.push(t); k -= 3; }
+      if (x >= 16) { cs.push(chy(x - 16)); k--; }
+      else if (k >= 1 && (x + 1) * B + pd[k - 1] + 1 - 17 <= 2047) { cs.push(chy((x + 1) * B + pd[k - 1] + 1 - 17)); k -= 2; }
+      else if (k < 1 && x * B + B - 16 <= 2047) return null;
+      else { if (k < 2) return null; const t = char3(((x + 1) * B + pd[k - 1] + 1) * B + pd[k - 2] + 1); if (t == null) return null; cs.push(t); k -= 3; }
     }
     return String.fromCharCode(...cs.reverse());
   }
@@ -70,19 +73,25 @@ function build(src, opts = {}) {
     let i = I0, R = r0, X = 0, h = 0;
     for (let j = 0; j < Q.length; j++) {
       while (R < th) { R *= B; h = h || val(S.charCodeAt(i++)); X = X * B + --h % B; h = h / B | 0; }
-      const y = (div ? R / Q[j] : R * Q[j]) | OR, b = X < y;
+      const y = XR ? (R / Q[j]) ^ OR : (div ? R / Q[j] : R * Q[j]) | OR, b = X < y;
       if (b != bits[j]) throw 'selfcheck failed at ' + j;
       R = b ? y : (X -= y, R - y);
     }
   }
-  const n = [0, 0, 0]; for (const c of payload) n[Buffer.byteLength(c) - 1]++;
-  return { prog, r0, th, ideal: ideal / Math.log2(B), payload: Buffer.byteLength(payload), n, code: Buffer.byteLength(tm) - 4, total: Buffer.byteLength(prog) };
+  const bl = t => Buffer.byteLength(t) - (FD ? 2 * t.split('\ufffd').length - 2 : 0); // U+FFFD is written as the single byte 0xFF
+  const n = [0, 0, 0]; for (const c of payload) n[bl(c) - 1]++;
+  return { prog, bytes: toBytes(prog, FD), r0, th, ideal: ideal / Math.log2(B), payload: bl(payload), n, code: Buffer.byteLength(tm) - 4, total: bl(prog) };
 }
-module.exports = { build };
+function toBytes(prog, FD) { // with FD every U+FFFD (only ever in the payload) becomes the invalid byte 0xFF
+  const b = Buffer.from(prog); if (!FD) return b;
+  const o = []; for (let i = 0; i < b.length; i++) if (b[i] == 0xef && b[i + 1] == 0xbf && b[i + 2] == 0xbd) { o.push(0xff); i += 2; } else o.push(b[i]);
+  return Buffer.from(o);
+}
+module.exports = { build, toBytes };
 
 if (require.main === module) {
   const r = build(fs.readFileSync(process.argv[2], 'utf8'));
   if (!r) throw 'no encoding';
-  fs.writeFileSync(process.argv[3], r.prog);
+  fs.writeFileSync(process.argv[3], r.bytes);
   console.error('ideal', r.ideal.toFixed(1), 'payload', r.payload, 'chars', r.n.join('/'), 'code', r.code, 'total', r.total, 'th', r.th, 'R', r.r0);
 }
