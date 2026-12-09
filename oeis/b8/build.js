@@ -14,20 +14,22 @@ if (OF) fs.writeFileSync(OF, r.prog);
 console.log(`ideal=${r.ideal.toFixed(2)} B=${r.B} th=${r.thStr} payload=${r.pb} packed=${r.pc} total=${r.tot}`);
 
 function build(tmpl, P, beam, ths) {
-  const DEC = /([a-zA-Z])=\(b=X<\(y=\1(\*p|\/(\+\+t))(\|0|\|1)\)\)\?y:\(X-=y,\1-y\)/;
+  const DEC = /([a-zA-Z])=\(b=X<\(y=\1(\*p|\/(\+\+t))(\|\d|\^\d)\)\)\?y:\(X-=y,\1-y\)/;
   const RN = /for\(([^;]*);([a-zA-Z])<(\d+e\d+);\2\*=(14[124])\)(h=(?:h\/14[124]\|0)?\|\|.*?,X=X\*14[124]\+--h%14[124](?:,h=h\/14[124]\|0)?);/;
   const d = tmpl.match(DEC), rn = tmpl.match(RN);
   if (!d || !rn) throw 'pattern not found';
   const bits = [];
   for (const ch of P) { const v = ch.charCodeAt(); if (v > 127) throw 'non-ASCII prog'; for (let k = 6; k >= 0; k--) bits.push(v >> k & 1); }
   const Q = [];
-  const pExpr = d[2] === '*p' ? 'p' : '(1/++t)';
+  const pExpr = d[2] === '*p' ? 'p' : '(1/(U[I-1]=++t))';
   const traced = tmpl.replace(DEC, `(b=!!T[I++],Q.push(${pExpr}),b)`).replace(RN, (m, a) => a + ';')
     .replace(/eval\(s\)(\}?)$/, 'OUT(s)$1').replace(/LEN/g, P.length - 1);
   let got;
-  new Function('T', 'Q', 'OUT', 'var I=0;' + traced)(bits, Q, s => got = s);
+  const U = [];
+  new Function('T', 'Q', 'U', 'OUT', 'var I=0;' + traced)(bits, Q, U, s => got = s);
   if (got !== P || Q.length !== bits.length) throw new Error('trace mismatch');
-  const or1 = d[4] === '|1';
+  const rop = d[4][0], rk = +d[4][1];
+  const rnd = (R, j) => { const v = d[2] === '*p' ? R * Q[j] : R / U[j]; return rop === '|' ? v | rk : v ^ rk; };
   const B = +rn[4], BB = BigInt(B);
   const R0 = +((tmpl.match(/[a-zA-Z]=i=(\d+)/) || [, 1])[1]);
   const off = B - 127, dmin1 = B - 128;
@@ -51,7 +53,7 @@ function build(tmpl, P, beam, ths) {
     let R = R0, L = 0n, D = 0;
     for (let j = 0; j < Q.length; j++) {
       while (R < T) { R *= B; L *= BB; D++; }
-      const y = or1 ? R * Q[j] | 1 : R * Q[j] | 0;
+      const y = rnd(R, j);
       if (y < 1 || y >= R) return null;
       if (bits[j]) R = y; else { L += BigInt(y); R -= y; }
     }
@@ -82,7 +84,7 @@ function build(tmpl, P, beam, ths) {
       const S = '_=>/*' + payload + TAILS; let i = R0, R = R0, X = 0, h = 0;
       for (let j = 0; j < Q.length; j++) {
         while (R < th) { R *= B; h = h || off + S.charCodeAt(i++); X = X * B + --h % B; h = h / B | 0; }
-        const y = or1 ? R * Q[j] | 1 : R * Q[j] | 0, b = X < y;
+        const y = rnd(R, j), b = X < y;
         if (b != bits[j]) throw 'selfcheck failed at ' + j;
         R = b ? y : (X -= y, R - y);
       }

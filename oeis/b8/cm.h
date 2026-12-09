@@ -217,7 +217,7 @@ struct Model {
 
 // Range-coder lottery: can (bits,Q) be encoded with threshold TH in base B as valid 1/2-byte UTF-8?
 // Returns payload bytes or -1.  Mirrors b8/build.js (R0=5, tail "*/00", y=R*Q|1).
-static int try_encode(const vector<uint8_t>& bits, const vector<double>& Q, double TH, int B, int R0 = 5) {
+static int try_encode(const vector<uint8_t>& bits, const vector<double>& Q, double TH, int B, int R0 = 5, int rx = 0) {
     const int off = B - 127, dmin1 = B - 128;
     vector<int> tail;
     for (char c : string("*/00")) { vector<int> o; for (int h = c + off; h; h = h / B) o.push_back(--h % B); for (int d : o) tail.push_back(d); }
@@ -225,7 +225,8 @@ static int try_encode(const vector<uint8_t>& bits, const vector<double>& Q, doub
     int D = 0; uint64_t R = R0;
     for (size_t j = 0; j < bits.size(); j++) {
         while ((double)R < TH) { R *= B; L[D++] = 0; }
-        uint64_t y = ((uint64_t)(R * Q[j])) | 1ULL;
+        uint64_t y = rx ? ((uint64_t)(R * Q[j])) ^ 1ULL : ((uint64_t)(R * Q[j])) | 1ULL;
+        if (!y) return -1;
         if (y >= R) return -1;
         if (bits[j]) R = y;
         else {

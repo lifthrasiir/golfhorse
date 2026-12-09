@@ -11,7 +11,7 @@
 | **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 79,250 | 1st |
 | **[pokemon](http://golf.horse/pokemon/)** | 2,649 | 1st |
 | **[wordle](http://golf.horse/wordle/)** | 9,890 | 2nd |
-| **[oeis](http://golf.horse/oeis/)** | 3,263 | 1st |
+| **[oeis](http://golf.horse/oeis/)** | 3,225 | 1st |
 
 Submissions before 2026 were all done by hand (they can be found in the git history), while 2026 submissions and onwards use Claude Code... mainly because [winning submissions](https://github.com/joseprio/golfhorse) as of 2026-09 are clearly AI-assisted too. Yes, I know the tide has changed.
 

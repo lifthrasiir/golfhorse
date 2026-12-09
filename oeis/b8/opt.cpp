@@ -221,15 +221,15 @@ int main(int argc, char** argv) {
         x.cfg.lr = lr; x.cfg.wa = wa; x.cfg.lm = lm;
         double id = x.run(c, &bits, &Q) / log2(142.0);
         static std::atomic<int> ntr{0}; if (++ntr % 200 == 0) fprintf(stderr, "lottery traces %d\n", ntr.load());
-        for (int e = 5; e <= 7; e++) for (int m = 1; m <= 9; m++) {
+        for (int rx = 0; rx < 2; rx++) for (int e = 5; e <= 7; e++) for (int m = 1; m <= 9; m++) {
             double th = m * pow(10, e); if (th > 1.5e7) continue;
-            int nb = try_encode(bits, Q, th, 142);
+            int nb = try_encode(bits, Q, th, 142, 5, rx);
             if (nb > 0 && nb <= LOTMAX) {
                 std::lock_guard<std::mutex> lk(mu);
                 if (nb > LOTMAX) return;
                 if (!check(c, tid + 10)) { fprintf(stderr, "LOTHIT invalid prog\n"); return; }
-                char pb[64]; snprintf(pb, 64, "_lr%d_wa%d_lm%g", lr, wa, lm);
-                string fn = string("b8/lothits/hit") + to_string(nhit++) + "_" + to_string(nb) + "_" + to_string((int)th) + pb + ".js";
+                char pb[64]; snprintf(pb, 64, "_lr%d_wa%d_lm%g_%s", lr, wa, lm, rx ? "x1" : "o1");
+                string fn = string("b8/lothits/hit") + to_string(getpid()) + "_" + to_string(nhit++) + "_" + to_string(nb) + "_" + to_string((int)th) + pb + ".js";
                 wr(fn, c); LOTMAX = nb - 1;
                 fprintf(stderr, "LOTHIT %s ideal=%.2f payload=%d th=%g\n", fn.c_str(), id, nb, th);
             }

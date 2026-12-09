@@ -19,9 +19,9 @@ int main(int argc, char** argv) {
             m.cfg.lr = lrs[k];
             double id = m.run(P, &bits, &Q) / log2((double)B);
             int hits = 0;
-            for (double th : ths) {
-                int nb = try_encode(bits, Q, th, B);
-                if (nb > 0) { printf("HIT lr=%g th=%g ideal=%.2f payload=%d\n", lrs[k], th, id, nb); fflush(stdout); hits++; }
+            for (int rx = 0; rx < 2; rx++) for (double th : ths) {
+                int nb = try_encode(bits, Q, th, B, 5, rx);
+                if (nb > 0) { printf("HIT lr=%g th=%g ideal=%.2f payload=%d r=%s\n", lrs[k], th, id, nb, rx ? "^1" : "|1"); fflush(stdout); hits++; }
             }
             fprintf(stderr, "lr=%g ideal=%.2f hits=%d\n", lrs[k], id, hits);
         }
