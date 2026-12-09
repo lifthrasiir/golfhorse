@@ -1,7 +1,7 @@
 # golf.horse oeis entry
 
 - `entry.js` — the submission, **3,217 bytes** (537 decoder, packed, + 11 wrapper + 2,669 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (647 B unpacked → 536 B packed).
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (packs to 537 B).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - **Build**: `node b8/build.js entry.tmpl.js src/prog.js entry.js` (~6 s; reads base 141/142 and the threshold from the template, falls back to other thresholds if needed, self-checks the range code, RegPacks with beam 32). Then `node verifier.js oeis.txt entry.js`.
 - `build/build3.js` — older encoder for the pre-`w=[...x,...z]` templates (does not match the current template). `build/lib3.js` is its trace mode.
@@ -19,7 +19,7 @@ The independent sequence lines are sorted by their body text, so that similar co
 
 ## Model
 
-The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `7-~(n*.8)` (8+⌊.8n⌋) and the other count is multiplied by .91. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `(b-p)*(1-r**-.1)/68`. (These constants are near a flat optimum and were picked by the base-142 lottery.)
+The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `8-~(n*.8)` (9+⌊.8n⌋) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `(b-p)*(1-r**-.1)/66`. (These constants are near a flat optimum and were picked by the base-142 lottery.)
 
 The 13 contexts `z` are computed once per char (current order in the template is chosen for RegPack): orders 0 (`1`), 1, 2, 3, 5; the current word `s.match(/\w*$/)`; on the class string `A` (digits → 0, word chars → 1, other chars kept) the last 1, 4 and 8 classes, the number shape `/0*.?.?0*$/`, the current line `/.*$/`; the paren depth `D` alone and with the last class.
 
@@ -38,6 +38,99 @@ A binary range coder reads the payload as base-142 digits: a 1-byte char `c` is 
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-12-09/10 round (3,263 → 3,217)
+
+Progress: 3,263 → 3,261 (a `^1` rounding lottery hit) → 3,242/3,236/3,232/3,225 (round-1 formula-golf agents merged, plus annealing) → 3,219/3,218/3,217 (round-2 agents plus annealing). The 3,217 B entry has payload 2,669 (ideal 2,669.79), decoder 537 packed, and lr `/66`, count increment `8-~(…*.8)`, loser decay `*=.92`, threshold `6e6`, rounding `|1`. The leader was at 3,229 B when this round started.
+
+### Tools
+
+- **Rounding `e/++t^1` as an extra lottery ticket.** `|1` and `^1` pack to the same size, and each gives an independent coin flip for base-142 encodability, so they double the tickets per (program, lr, wa, lm, threshold). The pieces:
+  - `cm.h` `try_encode(…, rx)` handles both roundings.
+  - `opt.cpp` and `lot.cpp` loop over both. Hit files get an `_x1`/`_o1` suffix and are named `hit<pid>_…`, so several annealers can share `b8/lothits/`.
+  - `mk142.sh` takes the rounding as a 7th argument.
+  - `build.js` accepts `|K`/`^K` and stores `t` per step (`U[]`) for the self-check.
+- **`b8/watch.sh dir`: an auto-build watcher.** It polls `dir/*.js` (symlinks to the annealers' `best*.js` work; it uses `stat -L`). When a file changes, it runs `exp/check.js`, then `b8/lot` over lm .91–.93 × wa 6–8 × lr 55–75 × {`|1`, `^1`}. It builds and verifies every hit that beats the current `entry.js` and installs it, along with `entry.tmpl.js` and `src/prog.js`. (`verifier.js` prints `Verified.` to stderr, so grep `2>&1`.)
+- **Annealers:** three `opt4n` seeds in parallel (`TEMP=0.05 RESET=1.5 LOT=0.3`, moves `usbdrgl`), restarted from each merged program. They plateaued at ideal 2,669.2–2,669.6 after about 300k iterations. The best ideal reached was 2,668.65, but no encodable ticket gave a payload under 2,669.
+
+### What worked: formula golf by region (subagents, scored with `b8/ev` and checked with `exp/check.js`)
+
+The first round had three agents, each owning a disjoint line range of the annealed program. The second round had two agents: new formulas for expensive lines, and structural or cross-line changes. The results were merged by content, not by line number, because the annealer renames letters.
+
+- **Lines 1–86: −14.0.**
+  - Graph-count cycle exponent over all ordered pairs: `W(a.map(v=>W(a.map(k=>x(v,k)))-(v%2|h/2)))*h/2`, −2.5.
+  - A002083 as `n?W(h.slice(n>>1)):1`, shaped like Stern's line, −1.6.
+  - `U=c(400)` to match the later `c(400)`, −1.1.
+  - Sum of squares as `W(c(n+1).map(k=>k**2))`, −1.1.
+  - Sylvester `(v=h[n-1])*v-v+1n`, −1.1.
+  - Primes `C(m+=1,P)`, −1.2.
+  - Many operand swaps, e.g. `i(n)*y(n-1)`, and renames that turn a line into a near-copy of a neighbour.
+- **Lines 87–145: −11.8.**
+  - Radon `[1,2,4,8,9,10,12][o(n^n+1)-1]`, −2.8.
+  - Golomb `-~h[n-h[h[n-1]-1]]` (h[-1] is undefined, so n=0 gives 1), −1.7.
+  - `n%10==(''+n)[0]`, −1.4.
+  - `o(n)%2-1`, −1.2.
+  - `0**n`, −1.0.
+  - Hooley `k<2.7*j`, −0.8.
+  - Dedekind psi `R(j)&&n/j`, −0.4.
+- **Lines 146–end: −7.1.**
+  - Statement-order local search inside the region, −2.0.
+  - A035099 `s[1]=40n`, −1.0.
+  - A025487 range `c(2400)` with key `g(n).map(V)` (a weaker invariant than the prime signature, but its first occurrences still match), −2.3.
+  - E4 `…*240||1`, −0.45.
+  - `r=[0n]` folded into an extra argument, −0.56.
+  - A letter swap in A005588, −0.7.
+- **Mersenne exponents (from the user): −1.0.** The difference list halved and summed as `s+=k*2||1`.
+- **New formulas (round 2): −3.2.**
+  - `q=(h,n,k=1n)` drops two `,1n` arguments, −2.1.
+  - Landau `l(48,r=(n,k=1,v=k)=>Math.max(…`, −1.1.
+- **Structural changes (round 2): −5.5.**
+  - Inline helpers `S` (4 uses) and `f` (2 uses) and delete them, −0.8.
+  - Move the necklace pair A000031/A000029 into the delta block, −1.8.
+  - Rewrite the odd-divisor sum as `map(j=>j%2&&j)`, like its neighbour, −1.1.
+  - `C(m+=3,n=>Q(n)==1)` and `l(m+=1,n=>o(n))` instead of point-free `V`/`o`, −1.1.
+  - Greedy helper reordering (`P`, `g`, `u`), −0.66.
+
+The common theme: this model prices repeated code very cheaply, so a change pays when it makes a line look more like code that is already there. That is true even when the change is longer in raw bytes (inlining helpers, `n=>o(n)`, `c(400)`). A change that shortens raw code but breaks a repetition loses.
+
+### Measured and dropped
+
+The agent logs had many more entries. These are the ones worth remembering.
+
+- **New helpers or abstractions all lose:**
+  - `G(X,F)` for `W(g(X).map(F))`: +20.
+  - Linear-recurrence helper: +25.
+  - Triangle helper: +14.
+  - e/π digit helper: +11.
+  - `l` passing `i(n)` or `h[n-1]` as a 2nd argument: +1.4…+16.
+  - Merging `w`/`W`: +6.
+  - `++m` for `m+=1`: +8.
+- **Shorter raw code that breaks a repetition:**
+  - g3 loop `(h[n-1]*h[n-3])**4n`: +0.5.
+  - Mersenne `.5` instead of `k*2||1`: +0.12.
+  - A000311 with the k=1 term folded: +0.3.
+  - q as a single sum: +3.6.
+  - Kendall–Mann polynomial as a base-2^64 BigInt: +9.5.
+- **Data rows:**
+  - A000001 with the cyclic orders removed: +8.
+  - A055512 via ρ(n)=L(n)/(n!·U(n)) from the A006966 row: +1 residual char.
+  - A000019/A002106 prime positions as d(p−1)+2 plus residuals: +28.
+  - g3 is the best integer log-linear predictor (≤6 lags) overall, and the current row and print orders are optimal under exhaustive permutation.
+- **Model and decoder:**
+  - x-set weights initialised from the z-set: +15, or at best −0.17 with a factor of .1.
+  - Single extra contexts (s4, s6, s7, s8, A2, A3, A6, sline, wordD, s2D, A2D): each costs more code than it saves.
+  - `ini` .007: −1 ideal, +2 packed.
+  - RegPack beam 64/128: no change.
+  - Decoder micro-variants: none packed smaller.
+- **Encoding:**
+  - The wordle 0xFF/U+FFFD trick would make base 142 always encodable (or base 143 a lottery) but costs about +8 B of decoder.
+  - Base 141 always encodes, but costs about 4 B.
+
+### Next steps
+
+1. Annealing has plateaued, so further gains need new formulas. The cheapest remaining lines come from `b8/lc src/prog.js | sort -k2 -nr`, and the data rows (A000001, A001034 tail, g3 residuals) still dominate.
+2. A third agent round could follow the theme above: look for lines that can be rewritten as near-copies of other lines, rather than for shorter formulas.
+3. The scratchpad tools from the agents (variant evaluators `tv.js`/`t.sh`, rename and operand-swap sweeps, block absorb and extract sweeps) were not kept. Their essentials are `b8/ev` plus string-replacement variants.
 
 ## 2026-12-06 round (3,300 → 3,263)
 
