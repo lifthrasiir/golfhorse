@@ -1,6 +1,6 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,225 bytes** (537 decoder, packed, + 11 wrapper + 2,677 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.js` — the submission, **3,217 bytes** (537 decoder, packed, + 11 wrapper + 2,669 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
 - `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (647 B unpacked → 536 B packed).
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - **Build**: `node b8/build.js entry.tmpl.js src/prog.js entry.js` (~6 s; reads base 141/142 and the threshold from the template, falls back to other thresholds if needed, self-checks the range code, RegPacks with beam 32). Then `node verifier.js oeis.txt entry.js`.

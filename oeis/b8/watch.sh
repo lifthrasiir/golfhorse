@@ -8,7 +8,7 @@ typeset -A seen
 while true; do
   for f in $1/*.js(N); do
     [ -f $f ] || continue
-    m=$(stat -f %m $f); [ "${seen[$f]}" = "$m" ] && continue; seen[$f]=$m
+    m=$(stat -L -f %m $f); [ "${seen[$f]}" = "$m" ] && continue; seen[$f]=$m
     cp $f $W/p.js; cur=$(wc -c < entry.js)
     node exp/check.js $W/p.js | tail -1 | grep -q "ok 176/176" || continue
     for lm in .91 .92 .93; do for wa in 6 7 8; do
