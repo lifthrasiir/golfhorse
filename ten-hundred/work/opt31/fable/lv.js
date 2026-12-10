@@ -1,0 +1,14 @@
+const fs=require('fs'),{run}=require('../sim.js');const t=fs.readFileSync('../base.js','utf8');
+const T=(name,f,n=8)=>{const L=[...Array(n)].map((_,m)=>f(m));const r=run(t,L);console.log(name.padEnd(28),'q',r.qc.toFixed(2),'side',r.side.toFixed(2),'sum',(r.qc+r.side).toFixed(2),L.map(x=>x.toFixed(2)).join(' '));};
+T('m/7-.5',m=>m/7-.5);
+T('(m-3.5)**3/40+..',m=>(m-3.5)**3/40);
+T('(m-3)**3/30',m=>(m-3.2)**3/30);
+T('m*m/40-.5',m=>m*m/40-.5);
+T('m*m/49-.4',m=>m*m/49-.4);
+T('(m/7-.5)*|.|*3',m=>{const x=m/7-.5;return x*(.4+2.4*Math.abs(x));});
+T('m/5-.6',m=>m/5-.6);
+T('m/4-.8',m=>m/4-.8);
+T('m/5-.5',m=>m/5-.5);
+T('sinh', m=>Math.sinh((m-3.3)/1.6)/3);
+T('.8**m..', m=>1.2-1.8*.75**m);
+T('m**.5/2-.6', m=>(m+.3)**.5/1.6-.8);

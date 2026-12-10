@@ -1,0 +1,6 @@
+base info 1448.247 code 414 base ticket 1456
+NEW 1866 cost 0.117 th 3e5 id E p 1448 nR 1451 after 2 tickets
+NEW 1865 cost -0.001 th 3e5 id E p 1448 nR 1451 after 8 tickets
+NEW 1864 cost 0.063 th 4e6 id E p 1448 nR 1451 after 40 tickets
+NEW 1862 cost 0.019 th 4e6 id E p 1448 nR 1451 after 397 tickets
+tickets 275405 encodable 96205 best total 1862

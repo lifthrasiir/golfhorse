@@ -1,0 +1,1 @@
+F=D=>[6,1,2,3].flatMap(j=>[$,A].map(v=>(c=F[c=v.slice(-j)+j+D]=F[c]||[z,z/3],LOG(c[0]/c[1],[D<0,j,v<$,!A[j]]),c))).map(c=>c[+b]+=z,b=BIT(D,$,l))|b;for([$,A,z]of Q=[["","1",8]])for(l=-1;F(++l)?F(~l>>3,l?Q.push([$+"_oeaiusrylhtnpgwcmkbdqvjfzx"[l],A+ +(l>5),z*2]):console.log($)):1;);

@@ -1,7 +1,7 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,861 bytes** (415 code + 1,446 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
-- `entry.tmpl.js` — the same BFS decoder with `DATA` in place of the payload (`419 B` including `/*DATA*/`).
+- `entry.js` — the submission, **1,860 bytes** (414 code + 1,446 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
+- `entry.tmpl.js` — the same BFS decoder with `DATA` in place of the payload (`418 B` including `/*DATA*/`); it decodes the same payload as the 1,861 B entry bit for bit (see the `opt31` section).
 - `work/opt30/opt_alpha.cpp` & `work/opt30/lottery.cpp` — C++ alphabet SA optimizer and 2-opt / correlated-perturbation / 1B–4B UTF-8 DP lottery that produced the committed **1,861 B** `entry.js` (2026-12-07; see the `opt30` section below).
 - `build/build6.js` — encoder for the previous DFS `.some`/base-142 template (2026-12-06, 1,864–1,869 B); `work/opt29/lot/strike2.cpp` produced the previous 1,864 B DFS entry. `build/ev6.js`/`evb6.js` score DFS variants.
 - `build/build5.js` — encoder for the older templates (no longer reads the current one) (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
@@ -205,3 +205,41 @@ F=D=>[6,/*DATA*/V=1,2,3].flatMap(j=>[$,A].map(v=>(c=F[c=v.slice(-j)+j+D]=F[c]||[
   g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/opt_alpha.cpp -o /tmp/opt_alpha && /tmp/opt_alpha
   g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/lottery.cpp -o /tmp/lottery && /tmp/lottery
   ```
+
+## 2026-12-10 round (opt31, 1,861 → 1,860)
+
+The only gain is a 1-byte golf of the decision tail, found by a golf subagent. It drops the variable `b`:
+```
+old: .map(c=>c[+b]+=z,R=(b=X<(y=R/++V|0))?y:(X-=y,R-y))|b
+new: .map(c=>c[X<y|0]+=z,y=R/++V|0)|X<y?R=y:!(X-=y,R-=y)
+```
+Only `y` is computed before the update map. Each callback tests `X<y` itself, which is valid because X is unchanged until the map ends. `[cells]|X<y` is `0|bit`. F now returns `y` (truthy) for 1 and `false` for 0, and the walker only tests truthiness. The arithmetic is bit-identical, so the 1,861 B payload is reused unchanged.
+
+Tools are in `work/opt31/`:
+- `sim.js`/`var.js` are a BFS template scorer (hooks `LOG(base,key)`/`BIT(D,$,l)`; `var.js base.js <code> '["from","to"]'` prints TOT, baseline 1863.16).
+- `golf/check.js` splices the current payload into a template and runs the verifier. It checks bit-identical golf.
+- `fenc.js` is a float-exact encoder: trace, backward interval propagation through the exact IEEE ops, forward digit choice, a JS port of the UTF-8 DP packer, and a 4 ms replay.
+- `flottery.js` is the lottery on top of `fenc.js`.
+- `fable/` holds the paradigm experiments.
+
+Measured and not worth it:
+- **Float coder without `|0`** (−2 code; verified locally with `fenc.js`). It is **not portable**. V8 7.0's `**` (x87-based MathPowStub) can differ by an ulp from modern Node's fdlibm pow. A float y then shifts X, the error grows ×142 per digit, and decoding breaks. The `|0` quantisation is what makes the entry robust.
+- **`R>>=3` → `R/=8`, keeping `|0`** (−1 code; portable, since basic IEEE ops are identical across engines). Fractional R puts the digit lattice out of phase with the code intervals. Wherever the code value sits at a range edge, the fractional part of X (fixed by the trace, not by the digits) must fall in a narrow window. There is one structural event at the start (the root's run of b=1), which disappears for thresholds ≥ 2e5, plus about one random event mid-stream. Re-fitted levels give info 1448.25 digits. A 12-seed lottery of 3.3M tickets (about 35 % encodable) found nothing below payload 1,448 / total 1,862. The trace ends on upper-half decisions (M=0), so the last read windows are `[lo,141]`, and the low tail digits `*`, `/`, `=` (56, 61, 75) rarely fit. Only `*/E` was ever matched. `lot/best_r8_1862.js` is a verified example.
+- **Time-based decay** instead of `z`: +2.8. Per-order and per-stream decay rates: flat. Separate weights for n0 and 1/n1: +4.6. Prior sweep: `[z,z/3]` stays best. `A=""` start: −2 code, +2 data.
+- **Paradigms** (Fable agent, `fable/`):
+  - Anchored-suffix orders `j=-4`: +1.5.
+  - Sibling count in the M key: +9 or worse.
+  - "Single word below" tail flag: +15.
+  - `+A` (10^depth) as the kernel: +23.
+  - Reversed words: +37.
+  - One trie per word length: +82.
+  - Tail dictionary / DAWG: cannot win.
+  - Edit-distance graph: 41 % of the words have no edit-1 neighbour, average degree 1.9.
+  - Repeated subtrees are mostly single-word tails (`{er}` ×36, `{ly}` ×18) that the context model already predicts.
+- **Code golf** (four agents, `golf/`):
+  - Walker: all variants tie at 415.
+  - Coder: rANS +12, dropping `--` is unencodable, BigInt reader +43, char-as-one-digit −17 code but +140 data, 0xFF base 143 +7 net.
+  - From-scratch rewrite: a self-recursive F driving the node walk ties at 415.
+  - Helper for `F[k]=F[k]||v`: +11, because the weight default must be lazy.
+- **Key facts:** cell keys (43,799, never contain a comma) and weight keys (30, always contain one) never collide. The order-6 `$` cells are fresh on 97 % of lookups, so that input is in effect a per-weight-key bias.
+- **joseprio's 2,083 B entry:** front coding + order-1 context + rANS, base 128. Nothing transferable.
