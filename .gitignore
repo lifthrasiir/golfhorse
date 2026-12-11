@@ -13,3 +13,10 @@ node_modules/
 # wordle C++ search tools compiled in place (extensionless binaries)
 /wordle/exp/j/*
 !/wordle/exp/j/*.*
+# cached model Q arrays (regenerable, ~15 MB each)
+/wordlist.asc/**/*.q
+
+# oeis C++ tools compiled in place (extensionless binaries)
+/oeis/b8/*
+!/oeis/b8/*.*
+!/oeis/b8/*/
