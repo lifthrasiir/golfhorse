@@ -1,7 +1,7 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,860 bytes** (414 code + 1,446 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
-- `entry.tmpl.js` — the same BFS decoder with `DATA` in place of the payload (`418 B` including `/*DATA*/`); it decodes the same payload as the 1,861 B entry bit for bit (see the `opt31` section).
+- `entry.js` — the submission, **1,859 bytes** (414 code + 1,445 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. The entry came from the lottery `work/opt32/lot7.cpp` (alphabet `oeiausrylhtnpgwcmkbdjvqfzx`, orders `2,1,3,6`, `R<8e4`, `|6`, `R=i=7`), which writes the complete program; see the `opt32` section.
 - `work/opt30/opt_alpha.cpp` & `work/opt30/lottery.cpp` — C++ alphabet SA optimizer and 2-opt / correlated-perturbation / 1B–4B UTF-8 DP lottery that produced the committed **1,861 B** `entry.js` (2026-12-07; see the `opt30` section below).
 - `build/build6.js` — encoder for the previous DFS `.some`/base-142 template (2026-12-06, 1,864–1,869 B); `work/opt29/lot/strike2.cpp` produced the previous 1,864 B DFS entry. `build/ev6.js`/`evb6.js` score DFS variants.
 - `build/build5.js` — encoder for the older templates (no longer reads the current one) (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
@@ -206,11 +206,12 @@ F=D=>[6,/*DATA*/V=1,2,3].flatMap(j=>[$,A].map(v=>(c=F[c=v.slice(-j)+j+D]=F[c]||[
   g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/lottery.cpp -o /tmp/lottery && /tmp/lottery
   ```
 
-## 2026-12-24 round (opt32, 1,860 B unchanged)
+## 2026-12-24 round (opt32, 1,860 → 1,859)
 
 - **`*` as a leading digit** (−0.56 ideal, no code): with `R=i=7` instead of `8`, the `*` of `/*` is the first payload digit (56). That fixes the levels of the first four weights (`[false,j,false,true]`) to 0, 3, 5, 0 in reading order for orders `6,1,3,2` or `2,1,3,6`. The orders `6,1,2,3` do not allow it as cheaply. Effective ideal 1,447.18 against 1,447.74 digits. `work/opt32/head.js` enumerates every comment position, start index, order and stream order; nothing else is below 1,447.4.
 - `work/opt32/lot7.cpp` is the opt30 lottery for this head, with the current 414 B code, all `|0`–`|9` and `^1`–`^9` roundings and locked first weights (run from the repo root: `NT=<threads> GB=1446 ./lot7 ten-hundred/work/opt32/al.txt`; `GB=1446` hunts 1,859). It found another verified 1,860 B entry after about 3,200 encodings.
-- Hunting 1,859 locally went through 6 to 7 alphabets of `al.txt` without a hit. Alphabets with a base cost above `BCMAX` (1436.4) are skipped, so the list is shorter than its 137 lines suggest.
+- **The 1,859 B entry** came from the same lottery on an 8-vCPU Colab VM with `al.txt` in reverse order: a hit after 385 s and 3.08M encodings (all threads together). Log line: `code=414 + payload=1445 [pfx=1448], D=1451, tl=3, th=80000, bc+dc=1436.060, t=E`. The payload is 3 bytes shorter than its 1,448 digits: one digit is the `*` of `/*`, and one surrogate pair carries 6 digits in 4 bytes.
+- Before that, hunting 1,859 locally went through 6 to 7 alphabets of `al.txt` without a hit. Alphabets with a base cost above `BCMAX` (1436.4) are skipped, so the list is shorter than its 137 lines suggest.
 - **Letter class by formula** instead of `A+ +(l>5)`, with the alphabet re-annealed for each (`work/opt32/cls.cpp`; reference 1,435.74): `A+l%2` (−4 code) 1,453.46 after 1,361 evaluations, `A+l%3` 1,472.8, `l%4` to `l%9` 1,494 to 1,519, `A+(l>>3)` 1,467.7, `A+(l>>2)` 1,488.4, `A+(l&4)` 1,465.1 (short anneals). None pays.
 - **Scored with `var.js`** (TOT, reference 1,862.16): `z=A**.3` instead of the queue's `z` 1,862.12, a tie in code; `z++` clock 1,877.1; `z=Q.push(…)` 1,875.5; read index as clock 1,870.6; inverted M 1,871.8; no `+j` in the cell key 1,897.1; `A[j]` for `!A[j]` 1,867.3; no `!A[j]` 1,877.7; no `D<0` 1,880.3; M key `~l/8` 1,875.5, `~l` 1,874.5, `-1` 1,883.7; prior `[3,1]` 1,882.5; `z/2` 1,868.3; order 4 for 6 1,869.1. Run it under a timeout: the M key `-l>>3` never finishes.
 
