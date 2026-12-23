@@ -1,6 +1,6 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,883 bytes** (617 code incl. the `T`/`P` tables + 9,266 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 50 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
+- `entry.js` — the submission, **9,881 bytes** (615 code incl. the `T`/`P` tables + 9,266 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 50 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. Its identifiers are renamed for the HEAD6 window (`F=(D,J,/*DATA*/k=0)`), so `build/lib.js` cannot trace it directly. Rebuild from this directory with `node exp/u/mkf.js exp/u/w9883.json out 1` (writes `out.js`/`out.tmpl.js`, identical to `entry.js`/`entry.tmpl.js`, and runs the verifier).
 - `build/build.js` — encoder for templates with the canonical identifiers: `node build/build.js tmpl.js out.js`. It handles radix 144 and radix 145 (`-~y%65534`), `|K` and `^K` rounding, the deferred `h=h/B|0||…` renormalization, and writes U+FFFD as the single byte `0xFF`. It still rebuilds the 9,893 entry (`git show HEAD~1:wordle/entry.tmpl.js`) byte for byte.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
@@ -98,7 +98,9 @@ Further details:
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
 
-## 2026-12-24 round (9,890 → 9,883)
+## 2026-12-24 round (9,890 → 9,881)
+
+- **Shorter decision tail** (−2, last step, same payload): `R-=y=R/++t^3,a=X<y),a?R=y:k++|(X-=y,d?…`. `R-=y=…` reads the old `R`, so afterwards `R` is the 0-branch range. `mkf.js` emits this form; sizes below are from before it. For `steerx`, `CODE0` is therefore 2 lower than written below.
 
 Two bit-identical restructurings (the 9,884 payload is the 9,890 one, byte for byte):
 

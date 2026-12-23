@@ -8,7 +8,7 @@ const QM=+process.env.QM||0;
 function tmpl(w){
  const fmt=x=>String(x).replace(/^0\./,'.');const T=String.fromCharCode(...w.codes),P=String.fromCharCode(...w.Z);
  const den=QM?`(${fmt(w.a0)}+(F[e+1]${QM>1?'*'+QM:''}>>q%8))`:`(~~F[e+1]*2**(1-q%8)+${fmt(w.a0)})`;
- let t=`R=i=1;F=(j,z,k/*DATA*/=0)=>{for(c of Y="${w.Y}")E=!k+[d=j.length-4,t=1],[..."${T}"].map((e,s)=>(e+=[c,...j.padStart(4),z,d||c,k,/(.)\\1/.test(j+c)].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<${w.th.toExponential().replace('+','')}&&(R*=B=145,h=h/B|0||(y=-~(F+0)[C](i++)%65534)+(y>>11?${w.O/1e3}e3:17),X=X*B+--h%B),q="${P}"[C](s),t*=(F[s]=(~~F[e+0]+.9**q*B)/${den})**(F[E+s]=F[E+s]||s/${w.w0d}),e)).map((e,s)=>F[F[E+s]-=(a-1/t)*(F[s]**${fmt(w.eps)}-1)/++s,e+=+a]=-~F[e],a=X<(y=R/++t${RMS[w.rm]})),a?R=y:k++|(X-=y,R-=y,d?F:console.log)(j+(z=c))};F(X=h='')`;
+ let t=`R=i=1;F=(j,z,k/*DATA*/=0)=>{for(c of Y="${w.Y}")E=!k+[d=j.length-4,t=1],[..."${T}"].map((e,s)=>(e+=[c,...j.padStart(4),z,d||c,k,/(.)\\1/.test(j+c)].map((x,i)=>[,x,Y.search(x)<6][e[C="charCodeAt"]()/3**i%3|0]),R<${w.th.toExponential().replace('+','')}&&(R*=B=145,h=h/B|0||(y=-~(F+0)[C](i++)%65534)+(y>>11?${w.O/1e3}e3:17),X=X*B+--h%B),q="${P}"[C](s),t*=(F[s]=(~~F[e+0]+.9**q*B)/${den})**(F[E+s]=F[E+s]||s/${w.w0d}),e)).map((e,s)=>F[F[E+s]-=(a-1/t)*(F[s]**${fmt(w.eps)}-1)/++s,e+=+a]=-~F[e],R-=y=R/++t${RMS[w.rm]},a=X<y),a?R=y:k++|(X-=y,d?F:console.log)(j+(z=c))};F(X=h='')`;
  const HK=w.HK,fixed=[w.sch,HK>=5?w.qch:null,HK==7?w.kch:null],used=new Set(fixed.filter(Boolean));
  const code=t.replace(/"[^"]*"/g,'""');const ids=[...new Set(code.match(ID))];
  const free=[...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_$'].filter(n=>!ids.includes(n)&&!used.has(n));
@@ -26,7 +26,7 @@ function tmpl(w){
 }
 let cur;const memo={};
 lib.trace=()=>{const{canon,t}=cur,Y=canon.match(/Y="([a-z]+)"/)[1];const bits=mk(Y);
- if(!memo[canon]){const s=canon.replace(/R<[\de]+&&\(R\*=B=145,h=.*?X=X\*B\+--h%B\),/,'').replace(/a=X<\(y=R\/\+\+t[|^]\d\)/,'a=!__T[__I++],__Q.push(++t)').replace('a?R=y:','a||').replace('(X-=y,R-=y,d?','(d?').replace('R=i=1;','').replace('/*DATA*/','');
+ if(!memo[canon]){const s=canon.replace(/R<[\de]+&&\(R\*=B=145,h=.*?X=X\*B\+--h%B\),/,'').replace(/R-=y=R\/\+\+t[|^]\d,a=X<y/,'a=!__T[__I++],__Q.push(++t)').replace('a?R=y:','a||').replace('(X-=y,d?','(d?').replace('R=i=1;','').replace('/*DATA*/','');
   const out=[],Q=[];new Function('__T','__Q','console','var __I=0,B=145;'+s)(bits,Q,{log:s=>out.push(s)});
   if(out.length!=WL.length||new Set(out).size!=WL.length||Q.length!=bits.length)throw'trace mismatch';
   let id=0;Q.forEach((p,j)=>id-=Math.log2(bits[j]?1-1/p:1/p));memo[canon]={Q,id}}
