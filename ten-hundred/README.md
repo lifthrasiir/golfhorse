@@ -1,7 +1,7 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,859 bytes** (414 code + 1,445 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. The entry came from the lottery `work/opt32/lot7.cpp` (alphabet `oeiausrylhtnpgwcmkbdjvqfzx`, orders `2,1,3,6`, `R<8e4`, `|6`, `R=i=7`), which writes the complete program; see the `opt32` section.
+- `entry.js` — the submission, **1,826 bytes** (353 code + 1,473 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. Rebuild (from this directory, about 1 s): `node work/opt33/mk.js .41 oeaiucrylstmhdgnwbpkfzxvjq 98 1 2 out.js`. See the `opt33` section, which describes the current model.
 - `work/opt30/opt_alpha.cpp` & `work/opt30/lottery.cpp` — C++ alphabet SA optimizer and 2-opt / correlated-perturbation / 1B–4B UTF-8 DP lottery that produced the committed **1,861 B** `entry.js` (2026-12-07; see the `opt30` section below).
 - `build/build6.js` — encoder for the previous DFS `.some`/base-142 template (2026-12-06, 1,864–1,869 B); `work/opt29/lot/strike2.cpp` produced the previous 1,864 B DFS entry. `build/ev6.js`/`evb6.js` score DFS variants.
 - `build/build5.js` — encoder for the older templates (no longer reads the current one) (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
@@ -11,6 +11,8 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js ten-hundred.txt entry.js`
 
 ## Structure
+
+(Describes the 1,859 B decoder. The current one keeps the walk and the coder, but has five contexts, formula weights and no `A`; see `opt33`.)
 
 1. **Representation**: the word set as a **BFS (level-by-level)** traversal over a prefix trie (`for([$,A,z]of Q=[[X=h="","1",R=i=8]])`). Each node is coded in three kinds of binary decisions via a single loop `for(l=-1;F(++l)?F(~l>>3,...):1;);`:
    - `E` (`D = 0`): is this prefix a word? (`l = 0`, prints `$` via `console.log($)`).
@@ -205,6 +207,24 @@ F=D=>[6,/*DATA*/V=1,2,3].flatMap(j=>[$,A].map(v=>(c=F[c=v.slice(-j)+j+D]=F[c]||[
   g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/opt_alpha.cpp -o /tmp/opt_alpha && /tmp/opt_alpha
   g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/lottery.cpp -o /tmp/lottery && /tmp/lottery
   ```
+
+## 2026-12-24 round (opt33, 1,859 → 1,826)
+
+A smaller model: 61 B less code for 28 B more payload.
+
+```
+F=D=>/*DATA*/[3,2,V=1,0,-z].map((j,k)=>(c=F[c=$.slice(-j)+j+D]=F[c]||[z,z/3],R<98&&(…),V*=(c[0]/c[1])**(D<0?k/6:.41-!j),c)).map(c=>c[X<y|0]+=z,R-=y=R/++V|1)|X<y?R=y:0*(X-=y);
+```
+
+- **Formula weights** instead of transmitted ones: `.41-!j` for E and L, `k/6` for M. This drops `F[m]`, its key and about 11 B of side data.
+- **Five contexts** instead of eight: the last 3, 2 and 1 letters, the whole prefix (`j=0`), and `j=-z`.
+- **No `A`.** `z*2|l>5` keeps the 2^depth count weight and stores the vowel/consonant pattern in the low bits. For `j=-z` the slice is empty, so that key is the depth plus the whole class pattern.
+- **Decision tail**: `R-=y=R/++V|1` reads the old `R`, so afterwards `R` is the 0-branch range. `0*(X-=y)` and not `!(X-=y)`: the root's E decision ends with `X==y`.
+- **Payload right after `=>`**, read with `++i`, `R=i=4`: the code value must be below 1/4, which `.41` satisfies and `.40` does not. A raw newline is a syntax error before `=>`.
+- `R<98` with `|1` saves 1 B for about 0.2 B of data.
+- Portability: the output is unchanged when every `**` result is perturbed by up to 1e-10 relative (`noise.js`), so the old V8's `**` is safe.
+- Tools in `work/opt33/`, all run from this directory: `lot.cpp` (exact lottery, `T99=1 ./lot .41 <alphabet> <secs> <seed> <margin>`), `mk.js` (build), `sa.cpp` (alphabet annealing), `s.cpp` (contexts and weight formulas). About 470,000 encodings gave 17 at 1,826 and none at 1,825. Only the order `3,2,1,0` was tried in the lottery.
+- **Measured and lost** (estimates): no class bit +14 data for −4 code; M key `~l` +56, `-1` +32, `~l>>2` +7; one weight for all M inputs +15.6 for −7 code; sixth context `1+z%8/9` about +1 net; class cut `l>4` +9, `l>6` +4; prior `z*.3` +2; alphabetical order +82 and more for about −14 code. On the old model: `F(++l)||F(…)` 1,871.8, a fuzzy weight read tied, a flat context list 1,859.1.
 
 ## 2026-12-24 round (opt32, 1,860 → 1,859)
 
