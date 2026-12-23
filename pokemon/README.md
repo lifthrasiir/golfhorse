@@ -1,6 +1,6 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,641 bytes** (374 code + 2,267 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte and 3-byte UTF-8 chars, so upload the file as-is.
+- `entry.js` — the submission, **2,638 bytes** (371 code + 2,267 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte and 3-byte UTF-8 chars, so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
 - Build (2026-12-24, `opt28`): `node exp/opt28/mk.js "$(cat exp/opt28/entry.hit)" entry.js entry.tmpl.js` (~1 s; deterministic, self-checks). `entry.hit` holds the winning line of the lottery (`exp/opt28/lot.cpp`). Always run `node verifier.js pokemon.txt entry.js` as well. See the 2026-12-24 section.
 - The 2,649 B `opt27` entry was built with `exp/opt27/mk.js` (`exp/opt27/cand_2649.tmpl.js`).
@@ -158,7 +158,10 @@ Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 tem
 - **Holed base-142 (`R*=B=142`, `+15`, ported from `../ten-hundred` and `../oeis`) + `R/++t|1` rounding** (−2 data, 0 code): switching from base-141 (`+14`) to holed base-142 (`+15`) lowers ideal payload from 2,292.56 B to 2,289.29 B at zero code cost. Searching rare trailing-character swaps and thresholds (`exp/cross/pk_fast142.js`, `pk_search142.js`, `pk_find142.cpp`) found a hole-free encoding with alphabet `_aioruylehtngdskfbmpczwvxq'é j-♂.2♀`, `R<6e5`, `R/++t|1`, `tl=3`: **2,659 B** (369 code + 2,290 payload, verified with `verifier.js`).
 - **Remaining headroom**: since base `ideal142` is 2,289.29 B, longer parallel search over trailing special-character swaps (`pos 26..34`) with free parameter-name tail matching (`tl=4..5`) can reach 2,658–2,657 B. `R=i=2` (`HEAD="*"`) requires `init_cv` in `[0.1972, 0.2007)` vs current `0.3178`, which does not pay.
 
-## Golf notes (2026-12-24 round, `opt28`: 2,649 → 2,641)
+## Golf notes (2026-12-24 round, `opt28`: 2,649 → 2,638)
+
+- **Shorter decision tail** (−3, last step, same payload): `c[b=X<y|0]-=~b,R-=y=R/++t|7)|b?R=y:!(X-=y))`. `R-=y=…` reads the old `R`, so afterwards `R` is the 0-branch range and that branch only needs `X-=y`. `!(X-=y)` would be true at `X==y`; this payload has no such decision (otherwise use `0*(X-=y)`, +1). `mk.js` applies it after the head/tail matching, so `lot.cpp` totals are 3 B too high.
+- Measured with the ten-hundred `opt33` ideas: its BFS walker about 2,669 before re-annealing the alphabet, a single `z` instead of `K` and `A` about +60, a separate M weight formula +7 or worse.
 
 The Representation, Model and Coding sections above describe older decoders. The current one is the `opt27` DFS walker with these changes.
 

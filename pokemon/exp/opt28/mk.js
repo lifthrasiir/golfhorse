@@ -12,6 +12,8 @@ const map={};for(const[a,b]of want)map[a]=b;const used=new Set(t.replace(/"[^"]*
 const taken=new Set(want.map(x=>x[1])),freeN=[...want.map(x=>x[0]),...'NMPQSTUVWYZ'].filter(n=>!taken.has(n)&&(map[n]||!used.has(n)));
 for(const n of used)if(!map[n]&&taken.has(n))map[n]=freeN.shift();
 t=renameIds(t,map);
+// shorter decision tail (same arithmetic, -3 B); if a payload has a decision with X===y the self-check below fails: use 0*(X-=y) for !(X-=y)
+t=t.replace(/c\[\+b\]-=~b,R=\(b=X<\(y=(R\/\+\+t\|\d)\)\)\?y:\(X-=y,R-y\)\)\|b\)/,'c[b=X<y|0]-=~b,R-=y=$1)|b?R=y:!(X-=y))');
 const at=t.indexOf('DATA'),fs0=t.indexOf('F=')+2;const dig=s=>[...s].map(c=>c.charCodeAt()+14);
 const hd=dig(t.slice(fs0+1,at)),td=dig(t.slice(at+4,at+4+ +tl));
 let low=0n,M=1n,T=0n;for(let k=D-td.length;k<D;k++){low=low*142n+BigInt(dg[k]);M*=142n}for(const x of td)T=T*142n+BigInt(x);
