@@ -1,11 +1,24 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **79,250 bytes** (v14, 2026-12-06; 77,050 B payload + 2,189 B packed code + 11 B wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. Measured here: **383.8 G instructions** (v13: 388.6 G), **~127 G cycles** on a loaded machine where v13 measured 114.7 G at the same time (v13 measured 106.5 G idle, so v14 is roughly 119 G cycles / ~27 s idle), peak RSS **2.92 GB** (`Float32Array(14e7)` pool, 130.3M used).
+- `entry.js` — the submission, **79,029 bytes** (v15, 2026-12-24; 76,738 B payload + 2,281 B packed code + wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. **Passed on golf.horse** (2026-12-24). Measured here on a loaded machine, back to back with v14: **410.9 G instructions** (v14: 382.6 G), 129.4 G cycles (v14: 122.9 G), peak RSS **3.20 GB** (v14: 3.00 GB; `Float32Array(17e7)` pool, 132.7M used).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v14.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
-- **Build (v14):** `b5/mk.sh b5/v14.tmpl.js out.js 2 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. Reproduces `entry.js` byte-for-byte.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v15.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
+- **Build (v15):** `b5/mk.sh b5/v15.tmpl.js out.js 1 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. Reproduces `entry.js` byte-for-byte.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
+
+## v15 (2026-12-24): 79,250 -> 79,029 (passed on server)
+
+Ideal payload 77,049.10 -> 76,737.31, packed code 2,189 -> 2,281. All numbers are exact JS traces (`b4/build4.js`); "ideal" is the base-144 payload.
+
+- **Counter inheritance**: contexts are now visited in ascending order, and on a tag mismatch the order-2..7 suffix counters start at `p/2+.25`, where `p` is the current probability of the next-lower order, instead of .5. Inheriting everything gives p = 0 or 1 and NaN; .7/.4/.2 of it are worse than .5/.6.
+- **Larger count offset**: `.18` -> `.3` pays only together with, or because of, the inheritance (-41 B for both, -13.6 B for the offset alone). An offset that grows with the context index, `.1+u/200`, is about 14 B better again.
+- **Split mixer error** (-71 B): the selectors are split into two contiguous halves (`u<15`), and each half is trained on the prediction `t/2 + (its own half's sum)` instead of the shared one. Interleaved halves gain 52 B, three interleaved groups with weight .3 gain 64 B, 8 or 31 groups lose.
+- **Ancestor-mask x suffix contexts**: `[p&63,m]` (-60 B), then `[p&63,s.slice(-4)]`, `[g&63,m]`, `[n&63,m]`, `[dd,b]`, and the selector `[e&63,b]`.
+- **Removed** (weak in the drop-one test): `s.slice(w[0]-1)`, `h+b`, `[p,l]`, and the contexts `e0`, `y0` (both stay as selectors). 46 contexts / 32 selectors.
+- **Ruled out** (ideal B against the variant's base): skip context `s.slice(0,-2)+b` -1..+1; cousin masks (OR of the nodes `prefix+*+b`) -3 at best, as a selector +5; a node looked up with one letter deleted +3; compound-word flags -3..+19; OR of all prefix-strip matches +9; per-input variance normalisation +98; NLMS step +45; counters pulled towards the mixed prediction +18/+97; output temperature 1.03 +10, .97 -7 (useless after the offset change); label smoothing ~0; learned second-layer weights over the groups -20 at best for ~100 raw chars; per-decision-type rates +6..+93.
+- **Server limit**: 410.9 G instructions passed; 455 G (v12) timed out.
+- `b5/gen.js`-style variants were traced 8 at a time on the Windows machine; its ideals equal the local ones exactly.
 
 ## v14 (2026-12-06): 79,406 -> 79,250
 
