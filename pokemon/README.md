@@ -1,8 +1,9 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,649 bytes** (394 code + 2,255 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte UTF-8 chars, so upload the file as-is.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload (canonical form matched by the builder's regexes).
-- Build (2026-12-06, `opt27`): `node exp/opt27/mk.js entry.tmpl.js - - entry.js` (~1 s; deterministic). `mk.js` wraps `exp/opt27/tail27.js`, which traces the template with an oracle, then tries every `R<XeY` threshold (1e3..9e7) × `|0..|9` rounding and matches the code after the payload (`*/s,L,u,l=-1,D=K…`) as the last digits, renaming the free identifiers there; it self-checks the result. Always run `node verifier.js pokemon.txt entry.js` as well. Details and the C++ search tools: `exp/opt27/` and the 2026-12-06 golf notes below.
+- `entry.js` — the submission, **2,641 bytes** (374 code + 2,267 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte and 3-byte UTF-8 chars, so upload the file as-is.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
+- Build (2026-12-24, `opt28`): `node exp/opt28/mk.js "$(cat exp/opt28/entry.hit)" entry.js entry.tmpl.js` (~1 s; deterministic, self-checks). `entry.hit` holds the winning line of the lottery (`exp/opt28/lot.cpp`). Always run `node verifier.js pokemon.txt entry.js` as well. See the 2026-12-24 section.
+- The 2,649 B `opt27` entry was built with `exp/opt27/mk.js` (`exp/opt27/cand_2649.tmpl.js`).
 - The 2,650 B `opt26` entry and the 2,659 B one before it were built with `exp/opt26/build_u2.js` / `exp/cross/`; the 2,661 B fixed-weight entry with `node exp/fw/build_fw.js entry.tmpl.js entry.js`. `exp/fw/` holds the fixed-weight builder (`build_fw.js`), Hessian-weighted permutation search (`search_perm.js`), C++17 SA alphabet/digit optimizer source (`opt_ord2.cpp`), and the tied 2,661 B 6-digit bit-shift variant (`alt_rshift_2661.tmpl.js` / `alt_rshift_2661.js`).
 - The previous 2026-11-29 evening semi-static entry (2,680 B) was built with `node exp/or/xp.js` (oracle decisions; `build6.js` cannot read the current walker). `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
 - `build/build6.js` — encoder (up to the 2,695 B template): `node build/build6.js entry.tmpl.js entry.js` (~25 s, nearly all of it the weight fit). It uses `build/fit.js` (weight levels) and `build/build5.js` (trace and range encoder for both digit readers; on its own it builds the online-learning templates).
@@ -156,6 +157,32 @@ Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 tem
 
 - **Holed base-142 (`R*=B=142`, `+15`, ported from `../ten-hundred` and `../oeis`) + `R/++t|1` rounding** (−2 data, 0 code): switching from base-141 (`+14`) to holed base-142 (`+15`) lowers ideal payload from 2,292.56 B to 2,289.29 B at zero code cost. Searching rare trailing-character swaps and thresholds (`exp/cross/pk_fast142.js`, `pk_search142.js`, `pk_find142.cpp`) found a hole-free encoding with alphabet `_aioruylehtngdskfbmpczwvxq'é j-♂.2♀`, `R<6e5`, `R/++t|1`, `tl=3`: **2,659 B** (369 code + 2,290 payload, verified with `verifier.js`).
 - **Remaining headroom**: since base `ideal142` is 2,289.29 B, longer parallel search over trailing special-character swaps (`pos 26..34`) with free parameter-name tail matching (`tl=4..5`) can reach 2,658–2,657 B. `R=i=2` (`HEAD="*"`) requires `init_cv` in `[0.1972, 0.2007)` vs current `0.3178`, which does not pay.
+
+## Golf notes (2026-12-24 round, `opt28`: 2,649 → 2,641)
+
+The Representation, Model and Coding sections above describe older decoders. The current one is the `opt27` DFS walker with these changes.
+
+- **Weights from the context index** (−20 code, about +15 data): `("861757989"[k+!K+(K<1)]/7-.6)` → `(k**.2-.8)`. The convex optimum with one weight per context, shared by E, M and L, is only about 21 B above the untied 21 weights. Its shape is one strongly negative weight (order 0, −.7) and six rising from .25 to .65. `k**.2-.8` gives −.8, .2, .35, .45, .52, .58, .63, so sorting the contexts by weight replaces the table. `(k/8||-.7)` has the same length and is 1.5 B worse after an alphabet search.
+- **Code before the payload as leading digits** (0 code, about −5 payload): `R=i=1;F=($,K/*DATA*/,u,l=-1,…`. The reader starts at index 1 of `F+0`, so `$,K/*` are the first five base-142 digits. `$` (digit 50) is the only identifier whose digit falls in the reachable range of the code value (.21–.37). The model must put the value in `$,X/*` (.35502–.35504, X free): this costs about 1.6 B of ideal against the unconstrained optimum.
+- **DP packer** (from `../ten-hundred`): 1/2/3-byte chars and surrogate pairs, so a base-142 hole costs about 1 B instead of rejecting the encoding.
+
+Tools (`exp/opt28/`; build with `clang++ -O3 -march=native -std=c++17`):
+
+- `fast.h`: exact integer-keyed replica, 2 ms per evaluation. It matches the JS trace, including the string-key collisions of `2` and `-`.
+- `walk.cpp`: DFS/BFS, depth or time kernels, arbitrary context lists and convex weight fits; reads one override line per variant from stdin.
+- `sa.cpp`: alphabet annealing. `near.cpp`: vowel × context orders near a target code value.
+- `head.cpp`: finds models whose first digits spell a valid head of 5–9 chars. `lot.cpp`: keeps a head, changes late decisions only, encodes exactly and matches the tail with free names. `mk.js`: builds a `HIT` line in JS.
+
+Measured and not worth it (continuous untied optimum unless noted; DFS baseline 2,248.4):
+
+- BFS queue walker, about +11 code: 2,268.2 without a kernel, 2,261.0 with `1.5**L`, 2,265.4 with `2**L`. The depth contexts already carry what the kernel adds in ten-hundred. ten-hundred's own context set with 48 weights gets 2,241.3, before paying for those weights.
+- Decision tail of ten-hundred (`c[+b]-=~b,b=X<(y=…))|b?R=y:!(X-=y,R-=y)`): same length.
+- Horner form `t=(t*c[0]/c[1])**(j?.75:-3)`: −3 code, +5 data. Equal weights `(.4-!j)`: −7 code, +10 data.
+- Order 0 replaced by a prior on the letter index (`t=.9**K`): +50.
+- Dropping the `j>L||` guard (−6 code): +10.5. `u-9` for `u-20`: +31. M asked as "is this the last child?", which saves the `!` in a `.some` walker: +43.
+- An extra context: at most −3.7 for 5 B or more of code. Other priors, increments, weight constants, time or depth kernels under DFS: no gain above 0.5 B.
+
+Why the search stopped: heads of 6–9 chars would save 1–4 B more, but only about 1,100 distinct 70-decision prefixes exist within 3 B of the optimum (4.6M models tried), so more compute on `head.cpp` does not help. `lot.cpp` still scales with compute, slowly: about 100 encodings per core-second, and 2,641 was reached by two different models in about 13 core-minutes, 2,640 by none.
 
 ## Golf notes (2026-12-06 round, `opt27`: 2,650 → 2,649)
 

@@ -1,0 +1,1 @@
+R=i=3;F=(/*DATA*/s,L,u,l=-1,D=K=>[0,2,~L,t=1,u-20,-L,3].map((j,k)=>j>L||(c=F[c=s.slice(L-j)+K+j]=F[c]||[2,1],R<8e4&&(R*=B=142,h=h/B|0||(F+0).charCodeAt(i++)+15,X=X*B+--h%B),t*=(c[0]/c[1])**(k**.2-.8),c)).map(c=>c[+b]-=~b,R=(b=X<(y=R/++t|3))?y:(X-=y,R-y))|b)=>{for(;D(++l)?D(~l>>3,l?F(s+"_oyiaeulrhntdsbkpfgmcwzxvqj- .é♂'2♀"[l],-~L,2*u&2|l<7):console.log(s)):1;);};F(X=h='')
