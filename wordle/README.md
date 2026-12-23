@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,890 bytes** (625 code incl. the `T`/`P` tables + 9,265 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 65 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. Its identifiers are renamed for the HEAD5 window (`F=(b,/*DATA*/z,k=0)`), so `build/lib.js` cannot trace it directly: rebuild with `node exp/t/mk145.js exp/t/w145_s1.json out 1` (~70 s; writes `out.js`/`out.tmpl.js`, identical to `entry.js`/`entry.tmpl.js`, and runs the verifier). It comes from the base-145 HEAD5 steering `exp/t/steer145.cpp` on the annealed state `exp/o/sa21_final.json`. Earlier generators: `exp/p/mk_h4.js`, `exp/n/mk2.js`, `exp/m/mk.js`, `exp/l/mk.js`, `exp/k/build_k.js`, `exp/j/mk9.js`, `exp/i/mk2.js`, `exp/g/hole.js`, `exp/f/mkf.js`, `exp/e/mk.js`. (`build/mk.js` and the `build/v*.tmpl.js` files are the 2026-10-24 generator and its outputs; they no longer match `build/lib.js`.)
+- `entry.js` — the submission, **9,883 bytes** (617 code incl. the `T`/`P` tables + 9,266 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 50 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. Its identifiers are renamed for the HEAD6 window (`F=(D,J,/*DATA*/k=0)`), so `build/lib.js` cannot trace it directly. Rebuild from this directory with `node exp/u/mkf.js exp/u/w9883.json out 1` (writes `out.js`/`out.tmpl.js`, identical to `entry.js`/`entry.tmpl.js`, and runs the verifier).
 - `build/build.js` — encoder for templates with the canonical identifiers: `node build/build.js tmpl.js out.js`. It handles radix 144 and radix 145 (`-~y%65534`), `|K` and `^K` rounding, the deferred `h=h/B|0||…` renormalization, and writes U+FFFD as the single byte `0xFF`. It still rebuilds the 9,893 entry (`git show HEAD~1:wordle/entry.tmpl.js`) byte for byte.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -97,6 +97,31 @@ Further details:
 - `exp/t/`: the 2026-12-09 part 2 round (base 145): `steer145.cpp` (steerer; `BASE`, `O3`, `HKMIN`, `VMID` env), `mk145.js` (template, build, verify), `lot.js` (unsteered thresholds × roundings), `kname*.js` (tail names), `js2.cpp`/`core.h` (screens). `run*.sh` are the exact runs (build the binaries first: `clang++ -O3 -march=native -std=c++17 -o steer145 steer145.cpp`, same for `js2`).
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-24 round (9,890 → 9,883)
+
+Two bit-identical restructurings (the 9,884 payload is the 9,890 one, byte for byte):
+
+- **One decision tail** (−2, 9,888): the decision is stored in `a`, and both range updates move into the `a?…:…` tail, `a?k++|(R=y,d?F:console.log)(b+(z=c)):(X-=y,R-=y)`, instead of a separate `R=(a=…)?y:(X-=y,R-y)` before it.
+- **Chained maps** (−4, 9,884): `x=[..."T"].map(f),a=…,x.map(g)` → `[..."T"].map(f).map(g,a=…)`. The second map's ignored `thisArg` is evaluated after the first map has run and before `g` runs, so `x` is not needed.
+
+Then a re-encoded one:
+
+- **Flipped polarity** (−2 code, +0.6 data untuned; −1 net after steering, 9,883): `a` is now the zero flag and the ones take the upper interval, so the tail is `a?R=y:k++|(X-=y,R-=y,d?F:console.log)(…)`. The ratio is inverted, `(n1+a1)/(n0*I+a0)`. The stream now starts at about .594 in [0,1), which is a letter digit, so the leading payload digits are the source from index 1, `D,J,/*` (`R=i=1;F=(`), and the first of them is a free identifier. Heads are HK4 `s,/*`, HK5 `s,q/*`, HK6 `s,q,/*` and HK7 `s,q,k/*`.
+
+Tools in `exp/u/`:
+
+- `steerx.cpp` is `exp/t/steer145.cpp` for the flipped decoder (`clang++ -O3 -march=native -std=c++17 -pthread`, run from `wordle/`). `mkf.js` turns its wins into templates, traces the unrenamed form and builds with `build/build.js`. The JS trace and the C++ replica agree (9283.0282).
+- **Five offsets**: `293e3` to `297e3` have the same length and only move the surrogate hole. The hole is the main reason a stream does not encode (about 1 in 500 does), and earlier rounds only tried `297e3`. The neighbouring holes overlap, so this is worth less than 5×. The 9,883 entry uses `294e3`.
+- **Head reuse** (`EXPAND`): swapping or moving late letters of `Y` often leaves the first digits unchanged, so one rare HK6/7 head gives many encoding attempts for +0.4 to +2.6 of data each. 25 heads × 113 orders gave 17,555 encodings and one build at 9,883 or less.
+- **HKMIN=7** needs a filter fix, now in `steerx.cpp`: `coarse_rec` rejected identifier digits finer than its tolerance, so HEAD7 was found only through the HEAD6 pattern. Before the fix 1.1M bases gave 0 HEAD7 pairs; with it 200k bases gave 4. HKMIN 5 and 6 keep the old filter: at HKMIN=5 it loses about 1 pair in 8 but runs about twice as fast.
+- More steering is worth 1–2 B. From `wordle/`: `CODE0=531 NTH=<cores> NB=3000000 HKMIN=6 NC=30000 EXPAND=3000 XHK=6 XC=2.4 XT=7200 ./steerx exp/t/sa21_k145.json wx.json 1.3`, then `node exp/u/mkf.js wx.json out 5`. `EXPAND` is single-threaded.
+
+Measured and not worth it (objective = data + `T` + `P`, reference 9,368.43):
+
+- Shifted zero counts, `(.2+(F[e+0]*2>>q%8))` (−4 code): 9,388.3 untuned, stuck at 9,375.2 after a partial retune (order moves only); it needs less than 9,372.4 to break even. `F[e+0]>>q%8` (−6 code): 9,441.4 untuned, 9,398.2 partly retuned. Rescaling `P` for multipliers 3, 4, 7, 8, 9 and 16 first: 9,385 to 9,407.
+- **No `k` element** (`!k` → `!J`, about −9 code net of one head digit): only 3 of the 30 contexts read `k`, but removing it costs +51 untuned and 9,389.9 after one round of retuning; it needs less than about 9,377.
+- **Shorter zero side** (`exp/u/zf.cpp`, descent over `P` only; data, reference 9,282.4): `n0+q%8/10` 9,360, `n0+2**(q%8)/10` 9,356, `n0*(q%8)+.7` 9,350, `n0+.2` 9,375; other starting values of `t` (.3, 4, 9) are worse. The codes save at most about 12 B, so the per-context geometric zero weight stays.
 
 ## 2026-12-09 round, part 2 (9,893 → 9,890)
 
