@@ -206,6 +206,14 @@ F=D=>[6,/*DATA*/V=1,2,3].flatMap(j=>[$,A].map(v=>(c=F[c=v.slice(-j)+j+D]=F[c]||[
   g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/lottery.cpp -o /tmp/lottery && /tmp/lottery
   ```
 
+## 2026-12-24 round (opt32, 1,860 B unchanged)
+
+- **`*` as a leading digit** (−0.56 ideal, no code): with `R=i=7` instead of `8`, the `*` of `/*` is the first payload digit (56). That fixes the levels of the first four weights (`[false,j,false,true]`) to 0, 3, 5, 0 in reading order for orders `6,1,3,2` or `2,1,3,6`. The orders `6,1,2,3` do not allow it as cheaply. Effective ideal 1,447.18 against 1,447.74 digits. `work/opt32/head.js` enumerates every comment position, start index, order and stream order; nothing else is below 1,447.4.
+- `work/opt32/lot7.cpp` is the opt30 lottery for this head, with the current 414 B code, all `|0`–`|9` and `^1`–`^9` roundings and locked first weights (run from the repo root: `NT=<threads> GB=1446 ./lot7 ten-hundred/work/opt32/al.txt`; `GB=1446` hunts 1,859). It found another verified 1,860 B entry after about 3,200 encodings.
+- Hunting 1,859 locally went through 6 to 7 alphabets of `al.txt` without a hit. Alphabets with a base cost above `BCMAX` (1436.4) are skipped, so the list is shorter than its 137 lines suggest.
+- **Letter class by formula** instead of `A+ +(l>5)`, with the alphabet re-annealed for each (`work/opt32/cls.cpp`; reference 1,435.74): `A+l%2` (−4 code) 1,453.46 after 1,361 evaluations, `A+l%3` 1,472.8, `l%4` to `l%9` 1,494 to 1,519, `A+(l>>3)` 1,467.7, `A+(l>>2)` 1,488.4, `A+(l&4)` 1,465.1 (short anneals). None pays.
+- **Scored with `var.js`** (TOT, reference 1,862.16): `z=A**.3` instead of the queue's `z` 1,862.12, a tie in code; `z++` clock 1,877.1; `z=Q.push(…)` 1,875.5; read index as clock 1,870.6; inverted M 1,871.8; no `+j` in the cell key 1,897.1; `A[j]` for `!A[j]` 1,867.3; no `!A[j]` 1,877.7; no `D<0` 1,880.3; M key `~l/8` 1,875.5, `~l` 1,874.5, `-1` 1,883.7; prior `[3,1]` 1,882.5; `z/2` 1,868.3; order 4 for 6 1,869.1. Run it under a timeout: the M key `-l>>3` never finishes.
+
 ## 2026-12-10 round (opt31, 1,861 → 1,860)
 
 The only gain is a 1-byte golf of the decision tail, found by a golf subagent. It drops the variable `b`:
