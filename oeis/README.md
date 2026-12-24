@@ -1,6 +1,6 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,100 bytes** (534 decoder, packed, + 11 wrapper + 2,555 payload). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.js` — the submission, **3,093 bytes** (534 decoder, packed, + 11 wrapper + 2,548 payload). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
 - `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (packs to 534 B). Its one-letter names come from the search in `b8/co.js`; the text below uses the older, mnemonic names.
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - **Build**: `node b8/build.js entry.tmpl.js src/prog.js entry.js` (~6 s; reads base 141/142 and the threshold from the template, falls back to other thresholds if needed, self-checks the range code, RegPacks with beam 32). Then `node verifier.js oeis.txt entry.js`.
@@ -19,7 +19,7 @@ The independent sequence lines are sorted by their body text, so that similar co
 
 ## Model
 
-The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `5-~(.8*n)` (6+⌊.8n⌋) and the other count is multiplied by .93. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `R=(b-p)*(1-r**-.1)/18`. The rate decays across the weight sets: `w.map(q=>q[j]-=R*=.93)`, so the first sets (with the bit-tree node) learn about 2.4 times faster than the matching ones without it. (These constants are near a flat optimum and were picked by the base-142 lottery.)
+The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `5-~(.8*n)` (6+⌊.8n⌋) and the other count is multiplied by .93. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `R=(b-p)*(1-r**-.1)/16`. The rate decays across the weight sets: `w.map(q=>q[j]-=R*=.93)`, so the first sets (with the bit-tree node) learn about 2.4 times faster than the matching ones without it. (These constants are near a flat optimum and were picked by the base-142 lottery.)
 
 The 12 contexts `z` are computed once per char (current order in the template is chosen for packed size and payload together, because it also sets each weight set's rate): orders 0 (`1`), 2, 3, 5; the current word `s.match(/\w*$/)`; on the class string `A` (digits → 0, word chars → 1, other chars kept) the last 1, 4 and 8 classes, the number shape `/0*.?.?0*$/`, the current line `/.*$/`; the paren depth `D` alone and with the last class.
 
@@ -39,7 +39,7 @@ A binary range coder reads the payload as base-142 digits: a 1-byte char `c` is 
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
 
-## 2026-12-24 round (3,217 → 3,100)
+## 2026-12-24 round (3,217 → 3,093)
 
 Progress: 3,217 → 3,203 → 3,190 (base 141, formula golf) → 3,178 → 3,177 (base 142 with 3-byte chars, annealed) → 3,174 (more annealing) → 3,169 → 3,165 (decoder: decaying rate, shorter tail, 12 contexts). The 3,165 B entry has payload 2,620 (ideal 2,620.23): lr 23, count increment 7, loser decay .91, rate decay .93, threshold 4e6, rounding `|1`. A short annealing trial on Colab then gave the installed **3,164 B** entry, payload 2,619 (ideal 2,619.38): lr 19, count increment 5, loser decay .93, rate decay .93, threshold 3e6, `^1`; its program differs from the 3,165 B one only in `n*(n*3-1)/2`. Longer annealing (8 processes on Colab, 0.7 h) gave 3,163 B: payload 2,618, ideal 2,617.45, lr 17, the other constants as before. Alternating 5 minutes of annealing on 4 cores with a lottery on each result (`b8/roll.sh`) then gave 3,162, 3,160 and 3,159 B. The annealing then flattened out: the last 20 minutes on 4 cores took the best ideal from 2,614.39 to 2,614.32. Renaming the array `p` to `s` in the Euler-transform line and the line after it (`s=[0n]` repeats other text) gave −1.96 at once, and two more rounds gave a **3,158 B** entry: payload 2,613, ideal 2,611.82, lr 16, both decays .93, threshold 8e6, `^1`.
 
@@ -50,7 +50,7 @@ Progress: 3,217 → 3,203 → 3,190 (base 141, formula golf) → 3,178 → 3,177
   - a memo initialiser dropped by reusing another array: -3.2
   - necklaces/bracelets without the dependence on the previous line, Catalan numbers from the binomial, and two rewrites towards repeated text: -9
 
-  A second set, on the annealed text, took it to 2,560.2, and annealing gave 3,104 B and then the installed **3,100 B** entry (payload 2,555, ideal 2,554.47, lr 18, wa 5, both decays .93, threshold 8e5, `^1`):
+  A second set, on the annealed text, took it to 2,560.2, and annealing gave 3,104 B, 3,100 B and then the installed **3,093 B** entry (payload 2,548, ideal 2,548.15, lr 16, wa 5, both decays .93, threshold 7e6, `|1`):
   - `M(L+=0,n=>n?S(...):1)` instead of `S(...)||!n`, the same shape as its neighbours: -4.3
   - Schröder, Catalan and Motzkin numbers all written as the convolution `v(a(n).map(k=>h[k]*h[n-k-1]))`: -2.3
   - both `u(94,r.flatMap(...))` lines mapped to pairs, then `.slice(1)`: -1.8
