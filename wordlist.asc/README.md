@@ -4,7 +4,7 @@
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
 - `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v16.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
 - **Build (v16):** `b5/mk.sh b5/v16.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. Reproduces `entry.js` byte-for-byte.
-- `b5/v16-full.js` (+ `.tmpl.js`) — **78,757 bytes**, the same model with two more contexts. Verified locally, but 424.7-425.6 G instructions, which is above what the server is known to accept (411 G passed, 455 G timed out). Not submitted.
+- `b5/v16-full.js` (+ `.tmpl.js`) — **78,757 bytes**, the same model with two more contexts. Verified locally, but 424.7-425.6 G instructions, and it **timed out on golf.horse** (submitted 2026-12-24).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
@@ -31,7 +31,7 @@ Ideal payload 77,049.10 -> 76,737.31, packed code 2,189 -> 2,281. All numbers ar
 - **Ancestor-mask x suffix contexts**: `[p&63,m]` (-60 B), then `[p&63,s.slice(-4)]`, `[g&63,m]`, `[n&63,m]`, `[dd,b]`, and the selector `[e&63,b]`.
 - **Removed** (weak in the drop-one test): `s.slice(w[0]-1)`, `h+b`, `[p,l]`, and the contexts `e0`, `y0` (both stay as selectors). 46 contexts / 32 selectors.
 - **Ruled out** (ideal B against the variant's base): skip context `s.slice(0,-2)+b` -1..+1; cousin masks (OR of the nodes `prefix+*+b`) -3 at best, as a selector +5; a node looked up with one letter deleted +3; compound-word flags -3..+19; OR of all prefix-strip matches +9; per-input variance normalisation +98; NLMS step +45; counters pulled towards the mixed prediction +18/+97; output temperature 1.03 +10, .97 -7 (useless after the offset change); label smoothing ~0; learned second-layer weights over the groups -20 at best for ~100 raw chars; per-decision-type rates +6..+93.
-- **Server limit**: 410.9 G instructions passed; 455 G (v12) timed out.
+- **Server limit**: 410.9 G instructions passed (v15); 425 G (`v16-full`, 2026-12-24) and 455 G (v12) timed out. `v16-full` timed out although it used fewer cycles and less memory here than v15 in some runs, so go by instructions.
 - `b5/gen.js`-style variants were traced 8 at a time on the Windows machine; its ideals equal the local ones exactly.
 
 ## v14 (2026-12-06): 79,406 -> 79,250
