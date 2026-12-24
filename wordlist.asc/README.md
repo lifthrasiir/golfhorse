@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v32 (2026-12-25): 78,188 (`b5/v32.js`), verified locally, not submitted
+
+- Each second-layer factor is a sum of three, all chosen by the decision type plus one of `min(h,9)`, `h-a`, and `n&7` with `h-w[0]>2`. Payload 75,862.0 B, packed code 2,424 B; 53 contexts and 35 weight sets. Build with `CELL='p[99]'`.
+- **Weight bucket 0 must stay unused** (`p[0..34]` holds the set outputs): with another hash multiplier that used it, the model diverged. Checked over the whole run for v31 and v32.
+- The sum of the three factors stays between -40.9 and 3.9 (start -10.8). Closest probability to a rounding boundary: 100 double steps.
+- Time against v30 on Node 11.15, arm64: +14.4, +9.6, +4.5% on a busy machine; a near-identical build gave +9.1, +8.0, +9.3%. Peak 2.37 GB. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+
 ## v31 (2026-12-25): 78,226 (`b5/v31.js`), verified locally, not submitted
 
 - v30's second-layer factors are now chosen by `h-a` (prefix length minus the length of its suffix matched in the table) as well as the decision type, and each weight update is scaled by the set's factor. The set outputs are kept in `p[u]`. Payload 76,037.8 -> 75,960.3 B, packed code 2,374 -> 2,368 B; still 53 contexts and 35 weight sets.
