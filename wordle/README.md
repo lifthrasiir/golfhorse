@@ -1,7 +1,7 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,881 bytes** (615 code incl. the `T`/`P` tables + 9,266 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 50 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. Its identifiers are renamed for the HEAD6 window (`F=(D,J,/*DATA*/k=0)`), so `build/lib.js` cannot trace it directly. Rebuild from this directory with `node exp/u/mkf.js exp/u/w9883.json out 1` (writes `out.js`/`out.tmpl.js`, identical to `entry.js`/`entry.tmpl.js`, and runs the verifier).
+- `entry.js` — the submission, **9,864 bytes** (599 code incl. the `T`/`P` tables + 9,265 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 64 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload; `build/lib.js` cannot trace it. Rebuild from this directory in two steps: `node exp/u/mkf.js exp/u/w9880.json old 1` (the same payload in the older 9,880 B decoder), then `node exp/v/mki.js exp/u/w9880.json old.js out` (writes `out.js`/`out.tmpl.js`, identical to `entry.js`/`entry.tmpl.js`). Run the verifier afterwards.
 - `build/build.js` — encoder for templates with the canonical identifiers: `node build/build.js tmpl.js out.js`. It handles radix 144 and radix 145 (`-~y%65534`), `|K` and `^K` rounding, the deferred `h=h/B|0||…` renormalization, and writes U+FFFD as the single byte `0xFF`. It still rebuilds the 9,893 entry (`git show HEAD~1:wordle/entry.tmpl.js`) byte for byte.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -98,7 +98,22 @@ Further details:
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
 
-## 2026-12-24 round (9,890 → 9,881)
+## 2026-12-24 round, closure decoder (9,880 → 9,864)
+
+Same decisions, same rounding and same payload as the 9,880 B entry; only the code changed (615 → 599).
+
+- **The first map returns one closure per context**, and the second map is `.map(e=>e(X<y),…)`. The ratio and the weight are locals of the closure (`z` is the callback's unused third argument, `q` and `w` are default parameters), so `F[s]` and the second `F[E+s]` lookup are gone.
+- **Count pairs as one array**: `e=F[key]=F[e]||[.9**q*B,.2]`, updated by `e[+a]+=2**(a-a*q%8)`. It replaces both `~~F[…]` reads and `-~F[e]`. With the closures: −9.
+- **Weight key** `E=[!k,d=…,s]` as a default parameter, `t=1` moved out: −2. The decision is passed into the closure instead of being stored in `a`: −1.
+- **`R-=y=R/++t|5`** leaves `R` as the 0-branch range (−2 on the old decoder; `exp/u/mkf.js` emits it too).
+- Counts now accumulate in floating point. Perturbing every non-trivial `**` by a relative 1e-15 to 1e-14 left the output correct in 7 of 7 runs; 1e-13 broke it in the one run made (the 9,880 B decoder passed its one run at 1e-13).
+- Time and memory: 36 s against 42 s back to back on a loaded machine, 428 MB against 308 MB.
+- **Alternative with real-valued `R`** (598 code): `R/=++t`, `X<R||`, `X+=~R`, `R*=t-1`. `exp/v/steerg.cpp` steers it and `exp/v/mkh.js` builds it; the best total is also 9,864. It needs `R` to agree closely between `**` implementations, so the integer form is installed.
+- Lost (ideal data, reference 9,271.8–9,272.1): `P` derived from the context index, about 25 B short after 6-minute anneals (`2**(1-s%5)` 9,393.6 data+`T` against the 9,369–9,372 needed); an extra mixer weight per slot 9,261.2 for +21 code; increments scaled by `|err|**.1` 9,267.8 for +20; zero increment `(t-1)**(a*q%.9)` 9,288.0 for +3; denominator `n*4>>q%8|1` 9,288.2 after one sweep, for about −7 on the old code; storing `ratio**.12` +4.2 for no code.
+
+## 2026-12-24 round (9,890 → 9,880)
+
+- **Longer steering run** (−1): the full `steerx` run on a second machine found payload 9,265 (`w9880.json`: th 9e6, `|5`, offset 294e3, eps .014). Its `total` fields still count the old 617 B code.
 
 - **Shorter decision tail** (−2, last step, same payload): `R-=y=R/++t^3,a=X<y),a?R=y:k++|(X-=y,d?…`. `R-=y=…` reads the old `R`, so afterwards `R` is the 0-branch range. `mkf.js` emits this form; sizes below are from before it. For `steerx`, `CODE0` is therefore 2 lower than written below.
 
