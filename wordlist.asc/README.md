@@ -1,12 +1,30 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the current build, **78,672 bytes** (v17, 2026-12-24). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. **Timed out on golf.horse (2026-12-24)**; the last version that passed on golf.horse is v15 (79,029 B, commit e447dcb). On Node 11 (V8 7.0) it needs 17-18% less user time than v15; peak memory about 3.09 GB (v15: 3.03-3.05).
+- `entry.js` — the current build, **78,757 bytes** (v19-055, 2026-12-24), about 47% of v15's running time. The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars plus raw 0xFF bytes (read as U+FFFD), with a separate radix for each length; the packed code is a template literal with raw control chars. Upload the file as-is. **Not submitted yet**; the last version that passed on golf.horse is v15 (79,029 B, commit e447dcb).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v17.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
-- **Build (v17):** `b5/mk.sh b5/v17.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. The same command with `b5/v16.tmpl.js` reproduces v16 (commit 6871796) byte for byte; v17 has not been rebuilt that way yet.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v19-055.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
+- **Build (v19):** `b5/mk6.sh` with `b5/build6.js`. **Build (v17):** `b5/mk.sh b5/v17.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. The same command with `b5/v16.tmpl.js` reproduces v16 (commit 6871796) byte for byte; v17 has not been rebuilt that way yet.
 - `b5/v16-full.js` (+ `.tmpl.js`) — **78,757 bytes**, the same model with two more contexts. Verified locally, but 424.7-425.6 G instructions, and it **timed out on golf.horse** (submitted 2026-12-24).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
+
+## v19 (2026-12-24): made for speed, 78,804 / 78,757 / 78,728 B (verified locally, not submitted)
+
+The server's speed varies a lot (see the probes under v15), so these builds aim at about half of v15's time. All three print the full list on Node 25 and on Node 11.15 (V8 7.0, arm64 and x64 Linux); v19-055 also on Node 16.
+
+| build | bytes | user s, x64 Linux, Node 11, alone (v15: 68.7) | peak RSS |
+|---|---:|---:|---:|
+| `b5/v19-047.js` | 78,804 | 31.0, 32.4 | 2.1 GB |
+| `b5/v19-055.js` (`entry.js`) | 78,757 | 32.2 | 2.2 GB |
+| `b5/v19-059.js` | 78,728 | 37.8 | 2.1 GB |
+
+The numbers in the names are the share of v15's time in one pair on the arm64 VM. On x64, v19-047 took 45.4%, 45.7% and, with 6 processes reading memory at random, 46.8% of v15's time.
+
+- **Payload reader**: its own radix for 1-, 2- and 3-byte characters, plus raw 0xFF bytes, about -90 B on any model. The probability has to be rounded, because `Math.exp` differs in the last bits between engines. The same reader on the v15 model is `b5/v15-r1.js` (78,944 B, v15's speed).
+- **Array parts are hashed directly** instead of being joined into strings (about +81 B, the largest saving of time).
+- **All fields of a slot in one 8-byte cell**, 2^27 slots instead of 2^28: fewer cache misses and most of the memory saving (about +51 B).
+- **A table replaces `Math.log`** (about +34 B); the mixer loops take two inputs per step (about +9 B); the bit-history index is no longer hashed (shorter and faster).
+- v19-047 and v19-059 also drop 4 contexts and 3 weight sets; v19-059 leaves out the direct hashing.
 
 ## v17 (2026-12-24): 78,783 -> 78,672 (timed out on server)
 
