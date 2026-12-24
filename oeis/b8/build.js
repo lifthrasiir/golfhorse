@@ -51,19 +51,24 @@ function build(tmpl, P, beam, ths) {
   ideal /= Math.log2(B);
   exports.ideal = ideal;
   // shortest UTF-8 packing (DP over digit positions): 1-, 2- and 3-byte chars; a char is 1-3 digits, low digit first.
+  // State 1 = the last char is '*', which must not be followed by '/' (a payload may end in '*': `**/` closes the comment).
   function pk(pd) {
-    const n = pd.length, cost = new Float64Array(n + 1).fill(Infinity), from = new Array(n + 1);
-    cost[0] = 0;
+    const n = pd.length, cost = [0, 1].map(() => new Float64Array(n + 1).fill(Infinity)), from = [[], []];
+    cost[0][0] = 0;
     for (let k = 1; k <= n; k++) for (let w = 1, v = 0; w <= 3 && w <= k; w++) {
       v = 0; for (let q = k - 1; q >= k - w; q--) v = v * B + pd[q] + 1;
       const c = v - off;
       if (c < 0 || c > 65535 || c >= 0xD800 && c < 0xE000) continue;
-      const x = cost[k - w] + (c < 128 ? 1 : c < 2048 ? 2 : 3);
-      if (x < cost[k]) { cost[k] = x; from[k] = [w, c]; }
+      const t = +(c === 42);
+      for (const f of c === 47 ? [0] : [0, 1]) {
+        const x = cost[f][k - w] + (c < 128 ? 1 : c < 2048 ? 2 : 3);
+        if (x < cost[t][k]) { cost[t][k] = x; from[t][k] = [w, c, f]; }
+      }
     }
-    if (cost[n] === Infinity) return null;
+    let st = +(cost[1][n] < cost[0][n]);
+    if (cost[st][n] === Infinity) return null;
     const cs = [];
-    for (let k = n; k > 0; k -= from[k][0]) cs.push(from[k][1]);
+    for (let k = n; k > 0;) { const [w, c, f] = from[st][k]; cs.push(c); k -= w; st = f; }
     return String.fromCharCode(...cs.reverse());
   }
   function encode(T) {
@@ -83,7 +88,8 @@ function build(tmpl, P, beam, ths) {
       for (let j = 0; j < D; j++) { dg.push(Number(v % BB)); v /= BB; }
       dg.reverse();
       const s = pk(dg.slice(0, D - tl));
-      if (s == null || s.includes('*/') || s.endsWith('*')) continue;
+      if (s == null) continue;
+      if (s.includes('*/')) throw 'comment closed early';
       return s;
     }
     return null;
