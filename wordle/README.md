@@ -1,7 +1,8 @@
 # golf.horse wordle entry
 
-- `entry.js` — the submission, **9,864 bytes** (599 code incl. the `T`/`P` tables + 9,265 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 64 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload; `build/lib.js` cannot trace it. Rebuild from this directory in two steps: `node exp/u/mkf.js exp/u/w9880.json old 1` (the same payload in the older 9,880 B decoder), then `node exp/v/mki.js exp/u/w9880.json old.js out` (writes `out.js`/`out.tmpl.js`, identical to `entry.js`/`entry.tmpl.js`). Run the verifier afterwards.
+- `entry.js` — the submission, **9,857 bytes** (591 code incl. the `T`/`P` tables + 9,266 payload). The payload is a comment that holds raw 1-byte chars (NUL/CR included), 64 raw `0xFF` bytes (invalid UTF-8, read as U+FFFD) and 2- and 3-byte UTF-8 chars (some from the private-use area), so upload the file as-is, byte for byte.
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload; `build/lib.js` cannot trace it. Rebuild from this directory: `node exp/v/mkr.js exp/v/w9857.json out 1` (writes `out.js`/`out.tmpl.js`, identical to `entry.js`/`entry.tmpl.js`, and runs the verifier).
+- `exp/v/int9859.js` — a verified 9,859 B fallback with integer range arithmetic, in case the server's `**` ever breaks the real-valued one.
 - `build/build.js` — encoder for templates with the canonical identifiers: `node build/build.js tmpl.js out.js`. It handles radix 144 and radix 145 (`-~y%65534`), `|K` and `^K` rounding, the deferred `h=h/B|0||…` renormalization, and writes U+FFFD as the single byte `0xFF`. It still rebuilds the 9,893 entry (`git show HEAD~1:wordle/entry.tmpl.js`) byte for byte.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordle.txt entry.js` (~8 s, ~260 MB).
 
@@ -97,6 +98,14 @@ Further details:
 - `exp/t/`: the 2026-12-09 part 2 round (base 145): `steer145.cpp` (steerer; `BASE`, `O3`, `HKMIN`, `VMID` env), `mk145.js` (template, build, verify), `lot.js` (unsteered thresholds × roundings), `kname*.js` (tail names), `js2.cpp`/`core.h` (screens). `run*.sh` are the exact runs (build the binaries first: `clang++ -O3 -march=native -std=c++17 -o steer145 steer145.cpp`, same for `js2`).
 - `exp/c/`: the second 2026-11-26 round. `m.js`/`m2.js` are DFS replicas with many more context kinds; `pf*.js` and `q.js` measure continuous and quantized per-context parameters; `jo.js` is the joint context/parameter search, `ys.js` the order search and `mkt.js` writes a template from a search state (`{feats,Z,Y}`). `watch.sh` rebuilds and verifies an entry at every change of a search's state file and keeps the smallest (`best.js`); the final state is `final.st.json`.
 - `exp/b/`: the first 2026-11-26 round. `bfs.js` is a fast replica in level order with optional lower-level contexts and letter-free contexts; `greedy2.js`, `ys3.js` and `pool1.js` are the searches on it; `mkn.js` and `sub.js` build and trace template variants. Micro-golf: `{a;g[e+=+b]=…}` → `g[a,e+=+b]=…` (−2), `>127` → `>>7` (−1). (`w=g[[s.length,!k]]||=…` would save 6 more, but golf.horse runs an old Node without logical assignment.)
+
+## 2026-12-24 round, recursive decoder (9,864 → 9,857)
+
+- **One recursive function over the contexts** instead of a map of closures and a second map: `(G=(s,z,e=T[s],…)=>e?(…,t*=…,G(++s),update):a=X<…)(0)`. The updates run as the recursion unwinds, and the end of `T` is the base case. Same decisions, so payloads carry over: −5 (`exp/v/g1.js` converts an `mki.js` build; its result is `int9859.js`).
+- **Real-valued `R`**: `a=X<(R/=++t))(0),a||k++|(X+=~R,R*=t-1,…)` is 3 B shorter in code than the integer form, with a payload of 9,266 from a `steerg` run (`w9857.json`). `mkr.js` builds it; use `CODE0=509` for `steerg` totals.
+- **Tolerance to `**` differences** (relative noise on every non-trivial `**`, several seeds): the installed form was correct in 5 of 5 runs at 1e-15 to 3e-15 and in 4 of 5 at 1e-14; the integer form passed all 4 runs up to 1e-14. Rounding differences between engines are around 1e-16. The closest rounding margin of `R` is 6.6e-12 relative.
+- Lost, as net bytes after a joint anneal over `T`, `P`, order and `w0d` (4–14 minutes, so not proven optima): dropping `/(.)\1/` +4, `A[d+3]==c` instead +3.5, `d||c` → `d` +7, increment `.5**(a*q%8)` +2.2, a second pass over the contexts with other weight keys about +6. Untuned: a summed second weight set −11 to −14 data for 21 or more code, `.2` → `1` +83, `s/99` +126, rate damped by the count +10.
+- The state from `exp/t/sa21_k145.json` is still the best known one: 9,356.15 data + table.
 
 ## 2026-12-24 round, closure decoder (9,880 → 9,864)
 
