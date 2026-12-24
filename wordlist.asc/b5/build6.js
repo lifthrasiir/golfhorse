@@ -41,7 +41,8 @@ if(require.main===module){
     else throw 'set CELL'}
   const qf=process.argv[4],key=crypto.createHash('md5').update(tmpl).digest('hex');let Q,bits;
   if(qf&&fs.existsSync(qf+'.k6')&&fs.readFileSync(qf+'.k6','utf8')==key){const b=fs.readFileSync(qf);const n=b.length/9;Q=new Float64Array(b.buffer.slice(b.byteOffset,b.byteOffset+8*n));bits=new Uint8Array(b.subarray(8*n))}
-  else{const r=trace(tmpl);console.error('ideal144',r.ideal144.toFixed(2));Q=Float64Array.from(r.Q);bits=r.bits;if(qf){fs.writeFileSync(qf,Buffer.concat([Buffer.from(Q.buffer),Buffer.from(bits)]));fs.writeFileSync(qf+'.k6',key)}}
+  else{const r=trace(tmpl.replace('f=h=u=0;','f=h=u=r=0;')); // trace() returns r
+   console.error('ideal144',r.ideal144.toFixed(2));Q=Float64Array.from(r.Q);bits=r.bits;if(qf){fs.writeFileSync(qf,Buffer.concat([Buffer.from(Q.buffer),Buffer.from(bits)]));fs.writeFileSync(qf+'.k6',key)}}
   let mn=1/0;for(let i=0;i<Q.length;i++){const x=Q[i],r=Math.fround(x),u32=2**(Math.floor(Math.log2(x))-23),u64=u32/2**29,g=(u32/2-Math.abs(x-r))/u64;if(g<mn)mn=g;Q[i]=r}console.error('smallest distance to a float32 rounding boundary:',mn.toFixed(0),'double ulps');
   let nat=0;for(let i=0;i<Q.length;i++)nat-=Math.log(bits[i]?Q[i]:1-Q[i]);console.error('entropy in base-144 bytes',(nat/Math.log(144)).toFixed(2));
   // a payload must not contain "*/": try all short thresholds with small shifts of the 3-byte offset (same code length)
@@ -58,7 +59,7 @@ if(require.main===module){
       r.tot=r.bytes+.7*rd.length;if(!best||r.tot<best.tot){best={...r,T,rd};console.error('T',T,'3-byte radix',c3,rd,'bytes',r.bytes,'fixups',r.fix)}}}
   console.error(JSON.stringify(st));
   if(!best)throw 'no usable payload';
-  const code=QF(tmpl).replace(O,()=>reader(best.T,best.rd)).replace('f=h=u=r=0','f=u=r=0').replace('for(m=.99999/',()=>'for(m='+CELL+'=.99999/');if(!code.includes('m='+CELL+'='))throw 'rounding not inserted';
+  const code=QF(tmpl).replace(O,()=>reader(best.T,best.rd)).replace('f=h=u=r=0','f=u=r=0').replace('f=h=u=0','f=u=0').replace('for(m=.99999/',()=>'for(m='+CELL+'=.99999/');if(!code.includes('m='+CELL+'='))throw 'rounding not inserted';
   const parts=code.split('DATA');if(parts.length!=2)throw 'DATA';
   const enc=s=>Buffer.concat(s.split('\uFFFD').flatMap((x,i)=>i?[Buffer.from([255]),Buffer.from(x)]:[Buffer.from(x)]));
   fs.writeFileSync(process.argv[3],Buffer.concat([Buffer.from(parts[0]),enc(best.s),Buffer.from(parts[1])]));

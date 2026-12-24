@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v31 (2026-12-25): 78,226 (`b5/v31.js`), verified locally, not submitted
+
+- v30's second-layer factors are now chosen by `h-a` (prefix length minus the length of its suffix matched in the table) as well as the decision type, and each weight update is scaled by the set's factor. The set outputs are kept in `p[u]`. Payload 76,037.8 -> 75,960.3 B, packed code 2,374 -> 2,368 B; still 53 contexts and 35 weight sets.
+- Build with `CELL='p[99]'`. `p[99]` and `p[0..34]` belong to weight bucket 0, which this model never uses: check that again after any change to the hashes or contexts.
+- The factors stay between -10.7 and 7.1 over the whole run (start -3.6), so nothing diverges. Closest probability to a rounding boundary: 348 double steps.
+- Time against v30, one full arm64 pair on Node 11.15: +2.2%. Peak 2.26 GB (v30 2.33 GB). Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+
 ## v30 (2026-12-25): 78,312 (`b5/v30.js`), passed on the server
 
 - **Second mixing layer:** each weight set's output gets a learned factor, one per decision type (`m`, `e`, `l`). On v29's model it saves 80 B of payload for about 48 B of code and 1% of time. The rest is later search results; 53 contexts, 35 weight sets. Payload 76,037.8 B.
