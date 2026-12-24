@@ -1,14 +1,22 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the current build, **78,783 bytes** (v16, 2026-12-24; ideal payload 76,577 B, packed code 2,195 B). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. **Not submitted yet**; the last version that passed on golf.horse is v15 (79,029 B, commit e447dcb). Measured here interleaved with v15: **409-410 G instructions** (v15: 410-412 G), equal cycles within the noise (114.3 / 132.3 G against 114.4 / 130.7 G), peak RSS **2.93 GB** (v15: 3.19 GB; `Float32Array(14e7)` pool).
+- `entry.js` — the current build, **78,672 bytes** (v17, 2026-12-24). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. **Not submitted yet**; the last version that passed on golf.horse is v15 (79,029 B, commit e447dcb). On Node 11 (V8 7.0) it needs 17-18% less user time than v15; peak memory about 3.09 GB (v15: 3.03-3.05).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v16.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
-- **Build (v16):** `b5/mk.sh b5/v16.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. Reproduces `entry.js` byte-for-byte.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v17.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
+- **Build (v17):** `b5/mk.sh b5/v17.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. The same command with `b5/v16.tmpl.js` reproduces v16 (commit 6871796) byte for byte; v17 has not been rebuilt that way yet.
 - `b5/v16-full.js` (+ `.tmpl.js`) — **78,757 bytes**, the same model with two more contexts. Verified locally, but 424.7-425.6 G instructions, and it **timed out on golf.horse** (submitted 2026-12-24).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
-## v16 (2026-12-24): 79,029 -> 78,783 (verified locally, not submitted)
+## v17 (2026-12-24): 78,783 -> 78,672 (verified locally, not submitted)
+
+48 contexts / 33 selectors. Verified on Node 25 (393 G instructions, 3.11 GB) and on Node 11.15 (V8 7.0.276, arm64 and x64 Linux).
+
+- **Weight sets keyed by an integer hash**, and the selector strings are built once per node instead of once per decision (`H=(a,h)=>a.map(...)`). This makes it much faster on V8 7.0, which pays for more contexts and a pool of 19e7 floats.
+- **Timing on x64 Linux, Node 11.15** (Ryzen 7 9700X), user seconds, each pair started together: v17 against v15 65.2/79.8, 62.4/74.8, 61.3/74.1; against v16 65.1/78.7. That is 17-18% less every time.
+- **One at a time under a memory limit** (3.5 and 3.2 GB, with and without swap): mean user time v15 70.2, v16 70.6, v17 54.5 s; nothing was killed or swapped, so memory does not explain the v16 timeout.
+
+## v16 (2026-12-24): 79,029 -> 78,783 (timed out on server)
 
 Ideal payload 76,737.31 -> 76,577.10, packed code 2,281 -> 2,195; 41 contexts / 33 selectors. `b5/v16-full` is 76,541.15 / 2,205 with 43 contexts. All ideals are exact JS traces.
 
@@ -31,7 +39,7 @@ Ideal payload 77,049.10 -> 76,737.31, packed code 2,189 -> 2,281. All numbers ar
 - **Ancestor-mask x suffix contexts**: `[p&63,m]` (-60 B), then `[p&63,s.slice(-4)]`, `[g&63,m]`, `[n&63,m]`, `[dd,b]`, and the selector `[e&63,b]`.
 - **Removed** (weak in the drop-one test): `s.slice(w[0]-1)`, `h+b`, `[p,l]`, and the contexts `e0`, `y0` (both stay as selectors). 46 contexts / 32 selectors.
 - **Ruled out** (ideal B against the variant's base): skip context `s.slice(0,-2)+b` -1..+1; cousin masks (OR of the nodes `prefix+*+b`) -3 at best, as a selector +5; a node looked up with one letter deleted +3; compound-word flags -3..+19; OR of all prefix-strip matches +9; per-input variance normalisation +98; NLMS step +45; counters pulled towards the mixed prediction +18/+97; output temperature 1.03 +10, .97 -7 (useless after the offset change); label smoothing ~0; learned second-layer weights over the groups -20 at best for ~100 raw chars; per-decision-type rates +6..+93.
-- **Server limit**: 410.9 G instructions passed (v15); 425 G (`v16-full`, 2026-12-24) and 455 G (v12) timed out. `v16-full` timed out although it used fewer cycles and less memory here than v15 in some runs, so go by instructions.
+- **Server limit** (100 s on V8 ~7.0): v15 passed; v16 (78,783 B), `v16-full` (78,757 B) and v12 (79,683 B) timed out. **Instruction counts on a new Node do not predict this**: v16 needs 410 G against v15's 411 G on Node 25 and still failed. Compare user time on Node 11.15 (V8 7.0.276) against v15, both started together. x64 Linux: v16 +1.6% and +0.8%, v16 with its mask tables back in Maps -2.7% (one pair). arm64 Linux VM, one pair: v16 +7%. The likely reading is that v15 itself is close to the limit, but the cause is not proven; v16 also commits about 0.8 GB more memory on Windows (4.0 against 3.2 GB).
 - `b5/gen.js`-style variants were traced 8 at a time on the Windows machine; its ideals equal the local ones exactly.
 
 ## v14 (2026-12-06): 79,406 -> 79,250
