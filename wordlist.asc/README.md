@@ -8,11 +8,15 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
-## v22 (2026-12-24): 78,537 (`b5/v22.js`, verified locally, not submitted; x64 time being measured)
+## v22 (2026-12-24): 78,537 (`b5/v22.js`, verified locally, failed on the server)
 
 - **Three new weight sets**, `f.slice(0,2)+b`, `xx.slice(-6)`, `t.slice(h,h+3)`: about -40 B of payload for about 12 B of code. The best of 30 new contexts gave only -5 B for 8 to 12 B.
 - Separate slot arrays again (still 2^27 slots): code -34 B, payload +2 B, 3 to 5% more time on arm64. Update-skip threshold 3e-5 -> 1e-5: -3 B. Zero-code search: -13 B.
 - Verified on Node 25, 16 and 11.15 and with +-1 ulp noise on exp/log (3 seeds); the closest probability is 136 double ulps from a rounding boundary. Peak 2.1 GB. One arm64 pair on a loaded Mac: 1.12 of v21's time.
+- **Time, x64 Linux, Node 11.15**, user s against v21: pairs 45.2/43.0 (+5.1%) and 44.4/41.7 (+6.4%), single runs one after the other 39.6/35.4 (+11.7%), with 2 to 3 cores busy with other work. Peak 2.04 GB.
+
+- **Server result**: "Failed verification. Not sure why, maybe an internal error.", neither the timeout nor the wrong-output message. Cause unknown. No unusual characters against v19 to v21, and less peak memory than v21. `b5/v22-r1.js` is the same payload and code packed differently (78,537 B, verified on Node 25 and 11.15), for a second try, as the site refuses identical files.
+- The first v12 (79,683 B) got "Invalid code (or an internal error)" on 2026-12-03. Probes then showed that its syntax, its allocations and its first 15% of words were fine, and a faster version passed. Both failing builds were slower than the last passing one and used no more memory, so a timeout is the likeliest cause, but it is not proven. A possible mechanism in [verifier.cpp](https://github.com/ixchow/gh-verifier/blob/master/verifier.cpp): the watchdog thread calls `std::exit(2)` while the main thread is still running the program, so the process can crash during the exit instead of returning 2.
 
 ## v21 (2026-12-24): 78,679 -> 78,617 (passed on server)
 
@@ -147,7 +151,7 @@ Data 77,724 -> 77,563 (**−161 B**; ideal 77,563.25 B), packed code 2,186 -> 2,
 
 ## v12h (2026-12-03): 79,683 (server timeout) -> 79,921 (passed on server)
 
-The initial v12 (`79,683 B`, 31.0 s / 455 G instructions here) timed out on the golf.horse 100 s V8 7.0 backend (confirmed via `probe.js`, `probe_mem.js`, and `probe_early.js`). Rewriting the hot path cut runtime from 31.0 s → **20.9 s**, instructions from 455 G → **289 G** (cycles 134 G → **85.5 G**), peak RSS from 3.42 GB → **2.76 GB**, and JS heap from 474 MB → **~160 MB** with **0 B data loss** (`77,724 B` payload), passing on golf.horse:
+The initial v12 (`79,683 B`, 31.0 s / 455 G instructions here) failed on the golf.horse 100 s V8 7.0 backend with "Invalid code (or an internal error)", most likely a timeout (`probe.js`, `probe_mem.js` and `probe_early.js` ruled out syntax, allocation and early runtime errors). Rewriting the hot path cut runtime from 31.0 s → **20.9 s**, instructions from 455 G → **289 G** (cycles 134 G → **85.5 G**), peak RSS from 3.42 GB → **2.76 GB**, and JS heap from 474 MB → **~160 MB** with **0 B data loss** (`77,724 B` payload), passing on golf.horse:
 
 - Single flat `Float32Array(13e7)` weight pool `p` with integer offsets `z[e] = r += 98` (eliminates 1.4M `Float32Array(98)` allocations).
 - Replaced `C.flatMap`, `x.map`, `x.slice(0,14).map`, `for..of`, and `A(g,...)` calls in `v` with plain `for` loops over reused `Uint32Array(96)`, `Float32Array(97)`, `Uint32Array(22)`, inline 2-char FNV hash (`'e0'`, `'m0'..'m3'`, `'la'..'lz'`), and 14-bit integer seen-order bitmask `b`.
