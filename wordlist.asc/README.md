@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v26 (2026-12-24): 78,504 (`b5/v26.js`, verified locally, not submitted) and 78,529 with prefetch (`b5/v26-pre.js`)
+
+- v23-33's shared slot buffer and 33 weight sets, with the later zero-code search gains and `t.slice(o,o+4)` in place of a weaker set. `v26-pre.js` adds a prefetch loop, which needs one read per slot here and costs 25 B.
+- Time against v21, full arm64 pairs: `v26.js` +2.7, +2.6%, `v26-pre.js` -11.2, -8.6%.
+- Verified on Node 25, 16 and 11.15; `v26.js` also with +-1 ulp noise seeds 1 to 8.
+- **Memory per coded bit** (simulated, first 15,000 words, 4 KB pages): slot pages touched 55 (v21), 58 (v23-33, v26), 214 (v24-2step); slot TLB misses 46, 46, 190; weight-pool TLB misses 22, 22, 25. Keeping all slots of a context on one page would cut the slot misses to 10 for about 25 to 40 B (not built); the same for the weight pool cuts 22 to 8 but loses about 100 B more.
+
 ## v24 (2026-12-24): 78,516 and 78,523 (verified locally; both timed out on the server)
 
 - **Prefetch**: a short loop first reads all 48 counter slots of a bit, so that their cache misses overlap. No change to the output, about 9% less time on arm64. It needs reads of all four arrays; its code equals what separate arrays save.
