@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v28 (2026-12-25): 78,383 (`b5/v28.js`), verified locally, not submitted
+
+- v26-pre's layout (shared slot buffer + prefetch) with a new model: 53 contexts instead of 48, 33 weight sets. Payload 76,339.4 -> 76,177.3 B.
+- Found by a greedy search that adds contexts and weight sets and also removes weak ones. Single additions to v26 had gained only 3 to 4 B each; the alternation gained far more.
+- Time against v26-pre, three full arm64 pairs on Node 11.15: +8.0, +7.7, +6.5%. Peak 2.33 GB (v26-pre 2.23 GB).
+- Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. One probability is only 6 double steps from a rounding boundary (18 to 269 in other recent builds).
+
 ## v27 (2026-12-24): page-local slots, 78,535 (`b5/v27.js`) and 78,562 with prefetch (`b5/v27-pre.js`), verified locally, not submitted
 
 - The context hash picks the 4 KB page and the decision only the slot inside it, so successive decisions at one node reuse the same 48 pages: slot TLB misses per bit 46 -> 10, cache misses 26 -> 23.
