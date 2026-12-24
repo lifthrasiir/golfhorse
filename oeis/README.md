@@ -1,6 +1,6 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,088 bytes** (534 decoder, packed, + 11 wrapper + 2,543 payload). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.js` — the submission, **3,087 bytes** (534 decoder, packed, + 11 wrapper + 2,542 payload). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
 - `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (packs to 534 B). Its one-letter names come from the search in `b8/co.js`; the text below uses the older, mnemonic names.
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - **Build**: `node b8/build.js entry.tmpl.js src/prog.js entry.js` (~6 s; reads base 141/142 and the threshold from the template, falls back to other thresholds if needed, self-checks the range code, RegPacks with beam 32). Then `node verifier.js oeis.txt entry.js`.
@@ -19,7 +19,7 @@ The independent sequence lines are sorted by their body text, so that similar co
 
 ## Model
 
-The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `5-~(.8*n)` (6+⌊.8n⌋) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `R=(b-p)*(1-r**-.1)/17`. The rate decays across the weight sets: `w.map(q=>q[j]-=R*=.92)`, so the first sets (with the bit-tree node) learn about 2.7 times faster than the matching ones without it. (These constants are near a flat optimum and were picked by the base-142 lottery.)
+The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `5-~(.8*n)` (6+⌊.8n⌋) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `R=(b-p)*(1-r**-.1)/16`. The rate decays across the weight sets: `w.map(q=>q[j]-=R*=.92)`, so the first sets (with the bit-tree node) learn about 2.7 times faster than the matching ones without it. (These constants are near a flat optimum and were picked by the base-142 lottery.)
 
 The 12 contexts `z` are computed once per char (current order in the template is chosen for packed size and payload together, because it also sets each weight set's rate): orders 0 (`1`), 2, 3, 5; the current word `s.match(/\w*$/)`; on the class string `A` (digits → 0, word chars → 1, other chars kept) the last 1, 4 and 8 classes, the number shape `/0*.?.?0*$/`, the current line `/.*$/`; the paren depth `D` alone and with the last class.
 
@@ -39,7 +39,7 @@ A binary range coder reads the payload as base-142 digits: a 1-byte char `c` is 
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
 
-## 2026-12-24 round (3,217 → 3,088)
+## 2026-12-24 round (3,217 → 3,087)
 
 Progress: 3,217 → 3,203 → 3,190 (base 141, formula golf) → 3,178 → 3,177 (base 142 with 3-byte chars, annealed) → 3,174 (more annealing) → 3,169 → 3,165 (decoder: decaying rate, shorter tail, 12 contexts). The 3,165 B entry has payload 2,620 (ideal 2,620.23): lr 23, count increment 7, loser decay .91, rate decay .93, threshold 4e6, rounding `|1`. A short annealing trial on Colab then gave the installed **3,164 B** entry, payload 2,619 (ideal 2,619.38): lr 19, count increment 5, loser decay .93, rate decay .93, threshold 3e6, `^1`; its program differs from the 3,165 B one only in `n*(n*3-1)/2`. Longer annealing (8 processes on Colab, 0.7 h) gave 3,163 B: payload 2,618, ideal 2,617.45, lr 17, the other constants as before. Alternating 5 minutes of annealing on 4 cores with a lottery on each result (`b8/roll.sh`) then gave 3,162, 3,160 and 3,159 B. The annealing then flattened out: the last 20 minutes on 4 cores took the best ideal from 2,614.39 to 2,614.32. Renaming the array `p` to `s` in the Euler-transform line and the line after it (`s=[0n]` repeats other text) gave −1.96 at once, and two more rounds gave a **3,158 B** entry: payload 2,613, ideal 2,611.82, lr 16, both decays .93, threshold 8e6, `^1`.
 
@@ -56,7 +56,7 @@ Progress: 3,217 → 3,203 → 3,190 (base 141, formula golf) → 3,178 → 3,177
   - both `u(94,r.flatMap(...))` lines mapped to pairs, then `.slice(1)`: -1.8
   - `h[n-1]` written out instead of a temporary, perfect numbers and repunits as quotients (`10n**i(n)/9n`), and smaller ones: about -4
 
-  A sweep that tried about 12,000 small rewrites per second on every independent line gave eight more (-2.6 on the annealed text): the falling factorial also assigned to an unused variable, `(n,k)=>y(n)/y(n-k)` as `o=(n,k)=>...` (-1.0), `||1` after `.pop()` as in the neighbouring line (-0.4), `1` for `1n` and the reverse where the check allows it (-0.7 together), `z(n-=j)` (-0.3), and `n<2?n:` in the `l(40,...)` line (-0.1). That is the installed **3,088 B** entry (payload 2,543, ideal 2,543.42, lr 17, wa 5, both decays .92, threshold 3e5, `|1`). The best ideal after more annealing is 2,542.35. The decoder packs to 534 B when the loser decay and the rate decay are equal (.92 or .93) and to 535 B in the unequal cases tried (.92/.93, .92/.94, .93/.92); renaming variables did not recover that byte.
+  A sweep that tried about 12,000 small rewrites per second on every independent line gave eight more (-2.6 on the annealed text): the falling factorial also assigned to an unused variable, `(n,k)=>y(n)/y(n-k)` as `o=(n,k)=>...` (-1.0), `||1` after `.pop()` as in the neighbouring line (-0.4), `1` for `1n` and the reverse where the check allows it (-0.7 together), `z(n-=j)` (-0.3), and `n<2?n:` in the `l(40,...)` line (-0.1). Annealing after that gave 3,088 B and then the installed **3,087 B** entry (payload 2,542, ideal 2,542.15, lr 16, wa 5, both decays .92, threshold 4e6, `|1`). The decoder packs to 534 B when the loser decay and the rate decay are equal (.92 or .93) and to 535 B in the unequal cases tried (.92/.93, .92/.94, .93/.92); renaming variables did not recover that byte.
 
 The packer must avoid `*/` inside the payload. `build.js` used to reject such an encoding and `lotdp` did not notice it, so a 2,617 hit could not be built. Both now run the packing DP with a state for "the last char is `*`", which cost 1 B in that case; a payload may end in `*`.
 
