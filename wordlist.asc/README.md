@@ -8,12 +8,18 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v22 (2026-12-24): 78,537 (`b5/v22.js`, verified locally, not submitted; x64 time being measured)
+
+- **Three new weight sets**, `f.slice(0,2)+b`, `xx.slice(-6)`, `t.slice(h,h+3)`: about -40 B of payload for about 12 B of code. The best of 30 new contexts gave only -5 B for 8 to 12 B.
+- Separate slot arrays again (still 2^27 slots): code -34 B, payload +2 B, 3 to 5% more time on arm64. Update-skip threshold 3e-5 -> 1e-5: -3 B. Zero-code search: -13 B.
+- Verified on Node 25, 16 and 11.15 and with +-1 ulp noise on exp/log (3 seeds); the closest probability is 136 double ulps from a rounding boundary. Peak 2.1 GB. One arm64 pair on a loaded Mac: 1.12 of v21's time.
+
 ## v21 (2026-12-24): 78,679 -> 78,617 (passed on server)
 
 - **Plain `Math.log`** instead of the table (-35 B), the history byte in the tag array and smaller spellings (-8 B), zero-code search (-20 B, about half from the hash seed shift).
 - **Time, x64 Linux, Node 11.15**, user s against v19-055: alone 36.2/33.4, pairs 41.8/37.8 and 40.2/35.8 (8-12% more; `Math.log` is dearer on x64, on the arm64 VM the two are equal). Peak 2.17 GB. The slowest build known to pass since the server slowed down.
 - Verified on Node 25, 16 and 11.15 and with +-1 ulp noise on exp/log (3 seeds); the closest probability is 34 double ulps from a rounding boundary.
-- **Larger ideas that do not pay** (exact trace on the v20 model, 76,466.4 B; payload change, packed code): separate mixer weights for young and mature counts +61 to +92 B; shared weights plus a correction for young counts +26 to +31 B; a final SSE stage -33 B at best for about 60 B of code; a learning rate per weight from its own error energy -27 to -28 B for 21-25 B of code, about 800 MB and extra time; a learning rate per input +50 to +63 B.
+- **Larger ideas that do not pay** (exact trace on the v20 model, 76,466.4 B; payload change, packed code): separate mixer weights for young and mature counts +0.2 to +156 B (the +0.2 splits only empty from used slots); shared weights plus a correction for young counts +5.7 to +36 B; a final SSE stage -33 B at best for about 60 B of code; a learning rate per weight from its own error energy -27 to -28 B for 21-25 B of code, about 800 MB and extra time; a learning rate per input +50 to +63 B.
 
 ## v20 (2026-12-24): 78,757 -> 78,679 (passed on server)
 
