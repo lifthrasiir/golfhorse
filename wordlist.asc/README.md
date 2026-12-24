@@ -13,6 +13,7 @@
 - The context hash picks the 4 KB page and the decision only the slot inside it, so successive decisions at one node reuse the same 48 pages: slot TLB misses per bit 46 -> 10, cache misses 26 -> 23.
 - Payload +10 B from more collisions (nine hash variants scored, eight of them +8 to +19 B; half a page +36 B), the rest of the +31 B over v26 is code and rounding.
 - Time against v21, three full arm64 pairs: `v27.js` -10.2, -10.6, -10.6%, `v27-pre.js` -14.9, -13.5, -14.1%. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+- User time against v21 on Node 11.15, pairs. EPYC 7B12: `v27.js` -13.9, -17.6%, `v27-pre.js` -18.9, -18.1%, `v27.js` +2.8% over `v26-pre.js`. Ryzen 7 9700X: `v27.js` -12.5, -12.4%, `v27-pre.js` -24.5, -24.3%, `v27.js` +9.3% over `v26-pre.js`. So page-table misses seem to matter most on the EPYC, ordinary cache misses also on the Ryzen.
 
 ## v26 (2026-12-24): 78,504 (`b5/v26.js`, verified locally, not submitted) and 78,529 with prefetch (`b5/v26-pre.js`)
 
