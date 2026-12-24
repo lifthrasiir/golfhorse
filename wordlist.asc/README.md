@@ -8,6 +8,18 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v23 (2026-12-24): faster forms of v22 (verified locally, not submitted; x64 time being measured)
+
+v21's shared-buffer slot layout, two golf edits and a later state of the zero-code search. The layout alone left v22's 36 weight sets 6 to 7% above v21 on Node 11 (arm64), so the sets that save the fewest bytes were removed; each costs about 2% of the time.
+
+| build | weight sets | size | time against v21, three full arm64 pairs |
+|---|---:|---:|---|
+| `b5/v23-33.js` | 33 | 78,567 | +2.6, +1.8, +3.1% |
+| `b5/v23-32.js` | 32 | 78,592 | +1.1, +0.7, +1.1% |
+| `b5/v23-31.js` | 31 | 78,611 | 0.0, -0.2, +0.2% |
+
+All three verified on Node 25, 16 and 11.15 and with +-1 ulp noise (3 seeds). Peak about 2.2 GB, as v21.
+
 ## v22 (2026-12-24): 78,537 (`b5/v22.js`, verified locally, failed on the server)
 
 - **Three new weight sets**, `f.slice(0,2)+b`, `xx.slice(-6)`, `t.slice(h,h+3)`: about -40 B of payload for about 12 B of code. The best of 30 new contexts gave only -5 B for 8 to 12 B.
