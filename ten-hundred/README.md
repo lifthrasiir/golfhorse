@@ -1,7 +1,7 @@
 # golf.horse ten-hundred entry
 
-- `entry.js` — the submission, **1,826 bytes** (353 code + 1,473 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
-- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. Rebuild (from this directory, about 1 s): `node work/opt33/mk.js .41 oeaiucrylstmhdgnwbpkfzxvjq 98 1 2 out.js`. See the `opt33` section, which describes the current model.
+- `entry.js` — the submission, **1,825 bytes** (352 code + 1,473 data) (the payload lives in a comment containing raw bytes, NUL/CR, 2-byte and 3-byte UTF-8 chars, so upload it as a file).
+- `entry.tmpl.js` — the same decoder with `DATA` in place of the payload. Rebuild (from this directory, about 1 s): `LIST='[2,3,0,V=1,-z]' node work/opt33/mk3.js .41 oeaiucrylshtdmgnwkbpfxzvjq 96 1 2 out.js`. See the `opt33` section, which describes the current model.
 - `work/opt30/opt_alpha.cpp` & `work/opt30/lottery.cpp` — C++ alphabet SA optimizer and 2-opt / correlated-perturbation / 1B–4B UTF-8 DP lottery that produced the committed **1,861 B** `entry.js` (2026-12-07; see the `opt30` section below).
 - `build/build6.js` — encoder for the previous DFS `.some`/base-142 template (2026-12-06, 1,864–1,869 B); `work/opt29/lot/strike2.cpp` produced the previous 1,864 B DFS entry. `build/ev6.js`/`evb6.js` score DFS variants.
 - `build/build5.js` — encoder for the older templates (no longer reads the current one) (semi-static weights, 7-bit or base-141 reader, `R=i=3`, shorter weight read emitted from the canonical one): `node build/build5.js entry.tmpl.js entry.js`. Since 2026-11-29 `build/sb.js` derives the true decisions by running the template against an oracle (`ORC` env, default for the current key scheme; the old schemes are listed in a comment there, `NOORC=1` uses `exp/bits2.js`), and `build5.js` retries other levels for the first weight when the fitted one gives no encoding. `exp/b5/` and `exp/b6/` hold the variants of the last two rounds (`v*.js`, scored with `build/evs4.js`).
@@ -208,7 +208,12 @@ F=D=>[6,/*DATA*/V=1,2,3].flatMap(j=>[$,A].map(v=>(c=F[c=v.slice(-j)+j+D]=F[c]||[
   g++ -O3 -std=c++17 -pthread ten-hundred/work/opt30/lottery.cpp -o /tmp/lottery && /tmp/lottery
   ```
 
-## 2026-12-24 round (opt33, 1,859 → 1,826)
+## 2026-12-24 round (opt33, 1,859 → 1,825)
+
+- **Mirrored coder** (−1, last step): `X` stays in `[1,R]`, starts at `R`, is read with `X=X*B-h--%B`, the ratio is `c[1]/c[0]`, and the tail is `X>y?X-=y:!(R=y)`, so no `0*` is needed. A text character is then digit code+15. Context order `[2,3,0,V=1,-z]`, ideal 1,473.44 at best (`[3,2,0,V=1,-z]` 1,473.27, the older order 1,473.57). Tools: `lot7.cpp` (`T99=1 ORD=3201z ./lot7 .41 <alphabet> <secs> <seed> <margin>`) and `mk3.js`. 40 core-minutes gave about 90 encodings at 1,825 and none at 1,824. The output is unchanged with `**` perturbed by up to 1e-12 relative (8 runs).
+- Also lost: exact-letter M keys −0.6 data at most, other priors +3.5 or worse, `.4-!j` (sits exactly on the 1/4 limit), `V=2` or 3 as a bias +19, a 1-digit threshold +13.
+
+The 1,826 B step:
 
 A smaller model: 61 B less code for 28 B more payload.
 
