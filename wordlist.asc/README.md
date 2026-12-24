@@ -13,6 +13,7 @@
 - Each second-layer factor is a sum of three, all chosen by the decision type plus one of `min(h,9)`, `h-a`, and `n&7` with `h-w[0]>2`. Payload 75,862.0 B, packed code 2,424 B; 53 contexts and 35 weight sets. Build with `CELL='p[99]'`.
 - **Weight bucket 0 must stay unused** (`p[0..34]` holds the set outputs): with another hash multiplier that used it, the model diverged. Checked over the whole run for v31 and v32.
 - The sum of the three factors stays between -40.9 and 3.9 (start -10.8). Closest probability to a rounding boundary: 100 double steps.
+- User time on Node 11.15, pairs. Ryzen 7 9700X: +9.5, +10.7% over v30, -3.9, -6.4% against v21. EPYC 7B12: +11.7, +16.3% over v30, **+3.9, +6.3% against v21**, near the slowest build that has passed (v23-33, +5.6, +6.6%). Held back for that reason.
 - Time against v30 on Node 11.15, arm64: +14.4, +9.6, +4.5% on a busy machine; a near-identical build gave +9.1, +8.0, +9.3%. Peak 2.37 GB. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
 
 ## v31 (2026-12-25): 78,226 (`b5/v31.js`), verified locally, not submitted
