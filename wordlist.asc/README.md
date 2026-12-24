@@ -8,6 +8,12 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v29 (2026-12-25): 78,345 (`b5/v29.js`) and 78,354 (`b5/v29-33.js`), verified locally, not submitted
+
+- v28's layout with a further greedy and zero-code search: 53 contexts, 34 weight sets (v29-33: 33). Payload 76,124.6 and 76,147.4 B.
+- Time against v26-pre, three full arm64 pairs on Node 11.15: v29 +8.6, +8.0, +8.6%, v29-33 +7.1, +8.3, +3.8% (v28: +8.0, +7.7, +6.5%). Peak 2.32 GB.
+- Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 43 double steps (v29), 7 (v29-33).
+
 ## v28 (2026-12-25): 78,383 (`b5/v28.js`), verified locally, not submitted
 
 - v26-pre's layout (shared slot buffer + prefetch) with a new model: 53 contexts instead of 48, 33 weight sets. Payload 76,339.4 -> 76,177.3 B.
