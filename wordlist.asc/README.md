@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v24 (2026-12-24): 78,516 and 78,523 (verified locally, not submitted; x64 time being measured)
+
+- **Prefetch**: a short loop first reads all 48 counter slots of a bit, so that their cache misses overlap. No change to the output, about 9% less time on arm64. It needs reads of all four arrays; its code equals what separate arrays save.
+- The time goes into two weight sets (`t.slice(o,o+4)`, `w[0]`, 35 in total, about -20 B, +2% each) and, in `b5/v24.js` only, a single-step weight update (-7 B, +4 to 6%). Zero-code search: about -25 B.
+- Time against v21, three full arm64 pairs: `v24.js` (78,516 B) +0.9, -1.5, -1.3%; `v24-2step.js` (78,523 B) -4.1, -5.3, -7.3%. Peak 2.1 GB.
+- Verified on Node 25, 16 and 11.15; +-1 ulp noise seeds 1 to 8 (`v24.js`) and 1 to 3 (`v24-2step.js`, same payload). A 78,531 B sibling failed noise seed 1 although it was right on all three engines, so every build now gets eight seeds.
+
 ## v23 (2026-12-24): 78,617 -> 78,567 (v23-33 passed on the server)
 
 v21's shared-buffer slot layout, two golf edits and a later state of the zero-code search. The layout alone left v22's 36 weight sets 6 to 7% above v21 on Node 11 (arm64), so the sets that save the fewest bytes were removed; each costs about 2% of the time.
