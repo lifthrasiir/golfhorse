@@ -46,12 +46,16 @@ if(require.main===module){
   let nat=0;for(let i=0;i<Q.length;i++)nat-=Math.log(bits[i]?Q[i]:1-Q[i]);console.error('entropy in base-144 bytes',(nat/Math.log(144)).toFixed(2));
   // a payload must not contain "*/": try all short thresholds with small shifts of the 3-byte offset (same code length)
   let best=null,st={tried:0,wrong:0,comment:0,ok:0};const t0=Date.now();
-  const THS=process.env.THS?process.env.THS.split(','):[6,7,8,9].flatMap(e=>[1,2,3,4,5,6,7,8,9].map(m=>m+'e'+e)),SHIFTS=+process.env.SHIFTS||34;
-  lot:for(let sh=0;sh<SHIFTS;sh++){const c3=sh?3137050+sh*3:'31371e2',rd=READ.replace('31371e2',c3);
+  const THS=process.env.THS?process.env.THS.split(','):[6,7,8,9].flatMap(e=>[1,2,3,4,5,6,7,8,9].map(m=>m+'e'+e)),H3=(process.env.H3||'32e5,31e5,3e6,33e5,29e5,28e5,305e4,315e4,295e4,325e4,285e4').split(',');
+  // An integer shift of an offset keeps every remainder, so it gives the same payload again; another 3-byte radix does not.
+  // Offsets follow from it: the 3-byte range starts where the 2-byte one ends, and the part above the surrogates closes the gap.
+  const num=(lo,hi)=>{for(let e=6;e>=0;e--){const v=Math.floor(hi/10**e)*10**e;if(v>=lo)return e>1?v/10**e+'e'+e:''+v}};
+  const rdOf=h=>{const H=+h,top=Math.floor((2048+18553)/21e3*H-2048);for(let e=2;e>=0;e--){const c3=Math.floor(top/10**e)*10**e,c4=num(H-65405,c3-2048);if(c4)return READ.replace('32e5',h).replace('31371e2',(''+c3).replace(/00+$/,z=>'e'+z.length)).replace('3135e3',c4)}};
+  lot:for(const h of H3){const rd=rdOf(h),c3=h;if(!rd)continue;
     for(const T of THS){if(Date.now()-t0>(+process.env.LSECS||100)*1e3)break lot;st.tried++;
       let r;try{r=encode(Q,bits,+T,rd)}catch(e){r={err:0}}if(r.err!=null){st.wrong++;continue}
       if(r.s.includes('*/')){st.comment++;continue}st.ok++;
-      if(!best||r.bytes<best.bytes){best={...r,T,rd};console.error('T',T,'offset',c3,'bytes',r.bytes,'fixups',r.fix)}}}
+      r.tot=r.bytes+.7*rd.length;if(!best||r.tot<best.tot){best={...r,T,rd};console.error('T',T,'3-byte radix',c3,rd,'bytes',r.bytes,'fixups',r.fix)}}}
   console.error(JSON.stringify(st));
   if(!best)throw 'no usable payload';
   const code=QF(tmpl).replace(O,()=>reader(best.T,best.rd)).replace('f=h=u=r=0','f=u=r=0').replace('for(m=.99999/',()=>'for(m='+CELL+'=.99999/');if(!code.includes('m='+CELL+'='))throw 'rounding not inserted';
