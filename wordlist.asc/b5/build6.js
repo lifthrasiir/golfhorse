@@ -32,7 +32,10 @@ function encode(Q,bits,T,rd){
   let s='';for(const c of out)s+=String.fromCharCode(c);return{s,fix,bytes}}
 if(require.main===module){
   const tmpl=fs.readFileSync(process.argv[2],'utf8').replace(/\n$/,'');if(!O.test(tmpl))throw 'reader pattern not found';// scratch cell for rounding the probability: it must lie outside everything the model reads or writes
-  if(!process.env.CELL){const pm=tmpl.match(/p=new Float32Array\((\d+)e6\)/),pd=tmpl.match(/>>>(\d+)\)\*(\d+)/),pn=tmpl.match(/p=new Float32Array\((\d+e\d+)\)/);
+  // shortest: one more element in q, behind the last input (the mixer loops must start at the old length)
+  const qm=tmpl.match(/q=new Float32Array\((\d+)\)/),qok=qm&&tmpl.split('j='+qm[1]+';j;)').length==3;let QF=x=>x;
+  if(!process.env.CELL&&qok&&!process.env.PCELL){CELL='q['+qm[1]+']';QF=x=>x.replace(qm[0],'q=new Float32Array('+(+qm[1]+1)+')')}
+  else if(!process.env.CELL){const pm=tmpl.match(/p=new Float32Array\((\d+)e6\)/),pd=tmpl.match(/>>>(\d+)\)\*(\d+)/),pn=tmpl.match(/p=new Float32Array\((\d+e\d+)\)/);
     if(pm)CELL='p['+(pm[1]-1)+'e6]';
     else if(pd&&pn){const c=Math.ceil(2**(32-pd[1])*pd[2]/1e6)*1e6;if(c>=+pn[1])throw 'no free cell in p: set CELL';CELL='p['+c/1e6+'e6]'}
     else throw 'set CELL'}
@@ -51,7 +54,7 @@ if(require.main===module){
       if(!best||r.bytes<best.bytes){best={...r,T,rd};console.error('T',T,'offset',c3,'bytes',r.bytes,'fixups',r.fix)}}}
   console.error(JSON.stringify(st));
   if(!best)throw 'no usable payload';
-  const code=tmpl.replace(O,()=>reader(best.T,best.rd)).replace('f=h=u=r=0','f=u=r=0').replace('for(m=.99999/',()=>'for(m='+CELL+'=.99999/');if(!code.includes('m='+CELL+'='))throw 'rounding not inserted';
+  const code=QF(tmpl).replace(O,()=>reader(best.T,best.rd)).replace('f=h=u=r=0','f=u=r=0').replace('for(m=.99999/',()=>'for(m='+CELL+'=.99999/');if(!code.includes('m='+CELL+'='))throw 'rounding not inserted';
   const parts=code.split('DATA');if(parts.length!=2)throw 'DATA';
   const enc=s=>Buffer.concat(s.split('\uFFFD').flatMap((x,i)=>i?[Buffer.from([255]),Buffer.from(x)]:[Buffer.from(x)]));
   fs.writeFileSync(process.argv[3],Buffer.concat([Buffer.from(parts[0]),enc(best.s),Buffer.from(parts[1])]));

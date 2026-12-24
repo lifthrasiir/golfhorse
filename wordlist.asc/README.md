@@ -1,12 +1,19 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the current build, **78,757 bytes** (v19-055, 2026-12-24), about 47% of v15's running time. The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars plus raw 0xFF bytes (read as U+FFFD), with a separate radix for each length; the packed code is a template literal with raw control chars. Upload the file as-is. **Passed on golf.horse (2026-12-24)**; before it, v15 (79,029 B, commit e447dcb) passed.
+- `entry.js` — the current build, **78,679 bytes** (v20, 2026-12-24), under half of v15's running time. The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars plus raw 0xFF bytes (read as U+FFFD), with a separate radix for each length; the packed code is a template literal with raw control chars. Upload the file as-is. **Not submitted yet**; the last version that passed on golf.horse is v19-055 (78,757 B, commit acc6c1e).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v19-055.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
-- **Build (v19):** `b5/mk6.sh b5/v19-055.tmpl.js out.js 4 3 && node --stack-size=10240 verifier.js wordlist.asc out.js` (`b5/build6.js` makes the payload). It gives the same payload, the same unpacked code and the same size as `entry.js`; the packed bytes can differ, as the packer is random. `build6.js` stores the rounded probability in a cell of `p` above the weight sets, and must never use one the model touches: always run the verifier on a new build. **Build (v17):** `b5/mk.sh b5/v17.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. The same command with `b5/v16.tmpl.js` reproduces v16 (commit 6871796) byte for byte; v17 has not been rebuilt that way yet.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v20.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
+- **Build (v20, v19):** `b5/mk6.sh b5/v20.tmpl.js out.js 4 3 && node --stack-size=10240 verifier.js wordlist.asc out.js` (`b5/build6.js` makes the payload). It gives the same payload, the same unpacked code and the same size as `entry.js`; the packed bytes can differ, as the packer is random. `build6.js` stores the rounded probability in an extra element at the end of `q` (v19: `PCELL=1`, a cell of `p` above the weight sets), and must never use one the model touches: always run the verifier on a new build. **Build (v17):** `b5/mk.sh b5/v17.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. The same command with `b5/v16.tmpl.js` reproduces v16 (commit 6871796) byte for byte; v17 has not been rebuilt that way yet.
 - `b5/v16-full.js` (+ `.tmpl.js`) — **78,757 bytes**, the same model with two more contexts. Verified locally, but 424.7-425.6 G instructions, and it **timed out on golf.horse** (submitted 2026-12-24).
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
+
+## v20 (2026-12-24): 78,757 -> 78,679 (verified locally, not submitted)
+
+- **Contexts are string sums** instead of joined arrays, so the direct hashing code of v19 is not needed (-77 B of code, +3 B of model).
+- **The rounded probability goes to `q[98]`**, one element behind the mixer inputs.
+- Verified on Node 25, 16 and 11.15, and with +-1 ulp noise on exp/log (3 seeds). The closest probability is 9 double ulps from a rounding boundary (v19-055: 361).
+- **Time, x64 Linux, Node 11.15**, user s against v19-055: alone 32.2/35.1, pairs 35.4/37.6 and 35.4/38.3 (6-8% less); peak 2.17 GB (2.15).
 
 ## v19 (2026-12-24): made for speed, 78,757 B passed on server; 78,804 / 78,728 B not submitted
 
