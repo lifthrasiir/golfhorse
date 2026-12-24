@@ -1,8 +1,8 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,638 bytes** (371 code + 2,267 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte and 3-byte UTF-8 chars, so upload the file as-is.
+- `entry.js` — the submission, **2,636 bytes** (370 code + 2,266 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte and 3-byte UTF-8 chars, so upload the file as-is.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
-- Build (2026-12-24, `opt28`): `node exp/opt28/mk.js "$(cat exp/opt28/entry.hit)" entry.js entry.tmpl.js` (~1 s; deterministic, self-checks). `entry.hit` holds the winning line of the lottery (`exp/opt28/lot.cpp`). Always run `node verifier.js pokemon.txt entry.js` as well. See the 2026-12-24 section.
+- Build (2026-12-24, `opt29`): `node exp/opt29/mkp2.js "$(cat exp/opt29/entry.hit)" out.js` (~1 s; deterministic). Then `node verifier.js pokemon.txt out.js`. `entry.hit` is the winning line of the lottery (`exp/opt29/lot3.cpp`). The 2,638 B `opt28` entry: `node exp/opt28/mk.js "$(cat exp/opt28/entry.hit)" out.js out.tmpl.js`.
 - The 2,649 B `opt27` entry was built with `exp/opt27/mk.js` (`exp/opt27/cand_2649.tmpl.js`).
 - The 2,650 B `opt26` entry and the 2,659 B one before it were built with `exp/opt26/build_u2.js` / `exp/cross/`; the 2,661 B fixed-weight entry with `node exp/fw/build_fw.js entry.tmpl.js entry.js`. `exp/fw/` holds the fixed-weight builder (`build_fw.js`), Hessian-weighted permutation search (`search_perm.js`), C++17 SA alphabet/digit optimizer source (`opt_ord2.cpp`), and the tied 2,661 B 6-digit bit-shift variant (`alt_rshift_2661.tmpl.js` / `alt_rshift_2661.js`).
 - The previous 2026-11-29 evening semi-static entry (2,680 B) was built with `node exp/or/xp.js` (oracle decisions; `build6.js` cannot read the current walker). `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
@@ -157,6 +157,16 @@ Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 tem
 
 - **Holed base-142 (`R*=B=142`, `+15`, ported from `../ten-hundred` and `../oeis`) + `R/++t|1` rounding** (−2 data, 0 code): switching from base-141 (`+14`) to holed base-142 (`+15`) lowers ideal payload from 2,292.56 B to 2,289.29 B at zero code cost. Searching rare trailing-character swaps and thresholds (`exp/cross/pk_fast142.js`, `pk_search142.js`, `pk_find142.cpp`) found a hole-free encoding with alphabet `_aioruylehtngdskfbmpczwvxq'é j-♂.2♀`, `R<6e5`, `R/++t|1`, `tl=3`: **2,659 B** (369 code + 2,290 payload, verified with `verifier.js`).
 - **Remaining headroom**: since base `ideal142` is 2,289.29 B, longer parallel search over trailing special-character swaps (`pos 26..34`) with free parameter-name tail matching (`tl=4..5`) can reach 2,658–2,657 B. `R=i=2` (`HEAD="*"`) requires `init_cv` in `[0.1972, 0.2007)` vs current `0.3178`, which does not pay.
+
+## Golf notes (2026-12-24 round, `opt29`: 2,638 → 2,636)
+
+- **Letter-by-letter recursion** (−1 code): `,l,D=…=>D(l)&&!D(~l>>3,X)||F($,K,A,-~l)` instead of the inner `for`. `l` starts as `undefined`, which `~l`, `l?` and `-~l` handle. (In ten-hundred the loop is shorter.)
+- **Free first letter in the head** (about −1 data): `R=i=2` with `(0+F)` puts the first parameter name at index 2, so the first digit can be any identifier letter. The starting range of 2 costs 0.14 B.
+- **Mirrored coder** (same length here): `X` stays in `[1,R]`, starts at `R`, is read with `X=X*B-h--%B`, the ratio is `c[1]/c[0]`, and the tail is `X>y?X-=y:!(R=y)`. `X==y` cannot go wrong. A text character is then digit code+15.
+- **Class rule `3*A%9^l<7`** instead of `2*A&2|l<7`: −0.5 ideal, same length.
+- The output is unchanged with every `**` perturbed by 1e-15 to 1e-12 relative (8 runs each).
+- Tools in `exp/opt29/`: `hh.cpp` (head finder, `./hh secs seed LIM secs_per_task`), `lot3.cpp` (`./lot3 secs seed margin maxtl < HEADs`), `mkp2.js` (build). 29 core-minutes gave 14 encodings at 2,636 and none at 2,635. New heads help more than more late-letter lottery: the one found has ideal 2,271.2, the unconstrained optimum is 2,269.3.
+- Lost: a BFS walker with its own context search (best 2,667 against 2,633 on the same estimate), depth and class in one number about +9, a single `z` about +34, no class context +21 to +23 data, depth-weighted counts 0 to +4.4, about 12,000 weight formulas (none beat `k**.2-.8`), no `j>K||` guard +17, class cut 6 or 8 +4 to +5.
 
 ## Golf notes (2026-12-24 round, `opt28`: 2,649 → 2,638)
 
