@@ -8,12 +8,19 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v27 (2026-12-24): page-local slots, 78,535 (`b5/v27.js`) and 78,562 with prefetch (`b5/v27-pre.js`), verified locally, not submitted
+
+- The context hash picks the 4 KB page and the decision only the slot inside it, so successive decisions at one node reuse the same 48 pages: slot TLB misses per bit 46 -> 10, cache misses 26 -> 23.
+- Payload +10 B from more collisions (nine hash variants scored, eight of them +8 to +19 B; half a page +36 B), the rest of the +31 B over v26 is code and rounding.
+- Time against v21, three full arm64 pairs: `v27.js` -10.2, -10.6, -10.6%, `v27-pre.js` -14.9, -13.5, -14.1%. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+
 ## v26 (2026-12-24): 78,504 (`b5/v26.js`, verified locally, not submitted) and 78,529 with prefetch (`b5/v26-pre.js`)
 
 - v23-33's shared slot buffer and 33 weight sets, with the later zero-code search gains and `t.slice(o,o+4)` in place of a weaker set. `v26-pre.js` adds a prefetch loop, which needs one read per slot here and costs 25 B.
 - Time against v21, full arm64 pairs: `v26.js` +2.7, +2.6%, `v26-pre.js` -11.2, -8.6%.
-- Verified on Node 25, 16 and 11.15; `v26.js` also with +-1 ulp noise seeds 1 to 8.
-- **Memory per coded bit** (simulated, first 15,000 words, 4 KB pages): slot pages touched 55 (v21), 58 (v23-33, v26), 214 (v24-2step); slot TLB misses 46, 46, 190; weight-pool TLB misses 22, 22, 25. Keeping all slots of a context on one page would cut the slot misses to 10 for about 25 to 40 B (not built); the same for the weight pool cuts 22 to 8 but loses about 100 B more.
+- User time against v21 on Node 11.15, pairs. EPYC 7B12: `v26.js` +1.3, +3.5% (+2.6% over v23-33), `v26-pre.js` -17.6, -18.1%. Ryzen 7 9700X: `v26.js` +2.3, +2.3%, `v26-pre.js` -20.4, -24.6%. Peak 2.17 GB.
+- Both verified on Node 25, 16 and 11.15 and with +-1 ulp noise seeds 1 to 8 (same payload).
+- **Memory per coded bit** (simulated, first 15,000 words, 4 KB pages): slot pages touched 55 (v21), 58 (v23-33, v26), 214 (v24-2step); slot TLB misses 46, 46, 190; weight-pool TLB misses 22, 22, 25. Keeping all slots of a context on one page cuts the slot misses to 10 (v27); the same for the weight pool cuts 22 to 8 but loses about 100 B more.
 
 ## v24 (2026-12-24): 78,516 and 78,523 (verified locally; both timed out on the server)
 
