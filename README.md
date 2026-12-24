@@ -1,6 +1,6 @@
 # golf.horse submissions
 
-[golf.horse](http://golf.horse/) is a website that hosts scoreboards for the shortest known programs that print particular wordlists. This repository contains my ([Kang Seonghoon](https://mearie.org/), formerly known as [Hasegawa Sayuri](http://sayuri.tx0.org/golfhorse/)[^1]) submissions to golf.horse, all of which placed first or second as of 2026-12-24:
+[golf.horse](http://golf.horse/) is a website that hosts scoreboards for the shortest known programs that print particular wordlists. This repository contains my ([Kang Seonghoon](https://mearie.org/), formerly known as [Hasegawa Sayuri](http://sayuri.tx0.org/golfhorse/)[^1]) submissions to golf.horse, all of which placed first or second as of 2026-12-25:
 
 [^1]: Yup, I have too many pseudonyms to count.
 
@@ -8,7 +8,7 @@
 |----------|------:|------:|
 | **[ten-hundred](http://golf.horse/ten-hundred/)** | 1,825 | 1st |
 | **[sigbovik](http://golf.horse/sigbovik/)** | 549 | 1st (tied) |
-| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 78,567 | 2nd |
+| **[wordlist.asc](http://golf.horse/wordlist.asc/)** | 78,529 | 2nd |
 | **[pokemon](http://golf.horse/pokemon/)** | 2,636 | 2nd |
 | **[wordle](http://golf.horse/wordle/)** | 9,857 | 1st |
 | **[oeis](http://golf.horse/oeis/)** | 3,076 | 1st |
