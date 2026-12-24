@@ -1,11 +1,25 @@
 # golf.horse wordlist.asc entry
 
-- `entry.js` — the submission, **79,029 bytes** (v15, 2026-12-24; 76,738 B payload + 2,281 B packed code + wrapper). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. **Passed on golf.horse** (2026-12-24). Measured here on a loaded machine, back to back with v14: **410.9 G instructions** (v14: 382.6 G), 129.4 G cycles (v14: 122.9 G), peak RSS **3.20 GB** (v14: 3.00 GB; `Float32Array(17e7)` pool, 132.7M used).
+- `entry.js` — the current build, **78,783 bytes** (v16, 2026-12-24; ideal payload 76,577 B, packed code 2,195 B). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars read as base-144 digits (NUL/CR included); the packed code is a template literal with raw control chars. Upload the file as-is. **Not submitted yet**; the last version that passed on golf.horse is v15 (79,029 B, commit e447dcb). Measured here interleaved with v15: **409-410 G instructions** (v15: 410-412 G), equal cycles within the noise (114.3 / 132.3 G against 114.4 / 130.7 G), peak RSS **2.93 GB** (v15: 3.19 GB; `Float32Array(14e7)` pool).
 - `entry-slow.js` — the v10 model with the recursive hash `A` (82,535 B). It is kept for reference only: it is larger than `entry.js` now.
-- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v15.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
-- **Build (v15):** `b5/mk.sh b5/v15.tmpl.js out.js 1 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. Reproduces `entry.js` byte-for-byte.
+- `entry.tmpl.js` — the unpacked decoder of `entry.js` (= `b5/v16.tmpl.js`); the build substitutes the renormalization threshold (`d<...`) and the split constant `K` in `e=d*m|K`.
+- **Build (v16):** `b5/mk.sh b5/v16.tmpl.js out.js 4 2 && node verifier.js wordlist.asc out.js` — `b5/build5.js` (trace + base-144 range encoder; searches `K=1..9` × thresholds `25e5,1e6..9e6,11e5..99e5,M/9..M/99` for a payload without `*/`), `b5/pack5` (`b5/pack.cpp` = `b3/pack.cpp` + `SEED` env; compiled on demand), unpack roundtrip check. Reproduces `entry.js` byte-for-byte.
+- `b5/v16-full.js` (+ `.tmpl.js`) — **78,757 bytes**, the same model with two more contexts. Verified locally, but 424.7-425.6 G instructions, which is above what the server is known to accept (411 G passed, 455 G timed out). Not submitted.
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
+
+## v16 (2026-12-24): 79,029 -> 78,783 (verified locally, not submitted)
+
+Ideal payload 76,737.31 -> 76,577.10, packed code 2,281 -> 2,195; 41 contexts / 33 selectors. `b5/v16-full` is 76,541.15 / 2,205 with 43 contexts. All ideals are exact JS traces.
+
+- **Two-way hash bucket** (-31 B): on a tag mismatch with an occupied slot, the neighbour `l^1` is tried, and replaced if it does not match either. Always keeping the slot with the higher count instead gains 1 B more, for more code. Doubling the table without buckets gave -17 B.
+- **8-bit tag that includes the context index**, `s=s+u*7&255` (-13 B), and inheritance up to `u<9` (-3 B). A three-way bucket or a table twice the size gains nothing more.
+- **Contexts and selectors**: `[p&63,m,U]`, `[p&63,n&63,l]`, `[y,e,b]`, `[f,b]` added as contexts and `[x&63,b]` for all of `p,y,e,g` as selectors; `m+k`, `i+k`, `s.slice(-7)`, `[p&63,m]`, `[n,l]`, `[g,l]`, `[e,l]`, `f&63` removed.
+- **Decision-independent contexts are hashed once per node** (-10 G instructions, +1 B): everything that does not use the match bits moved from the per-decision list to the cached list `u`.
+- **Golf**: one object `z` with key prefixes 0/1/2 replaces two Maps and the weight-set index (-22 packed); `[r,o,e0,y0]=[f,d,e,y].map(...)` (-15); weight-set and slot indices stored as properties of the functions `A` and `F` (-9); no `f&&` / `d&&` guards (-15, and -15 B ideal); `d-=e=d*m|1,(b=f<e)?d=e:f-=e` (3 raw chars, 0-1 packed). `build5.js` accepts the old and new decoder forms; `b4/build4.js` accepts only the old one.
+- **Zero-code search** (`b5/search.js`: random moves of `b`/`b0` letters, constants, and context/selector positions, traced on other machines through a shared folder): about -30 B over some 860 traces. The biggest were `b0` swap 11/4 (-6), a selector reorder (-9) and a selector reorder (-7).
+- **Ruled out** (ideal B against the variant's base): new weight sets copied from the previous set of the same selector +648, blended 50/50 or 25/75 with the constant -4/-5, copied from another selector +29..+162; input scale that depends on the context index -2..+104 or on the count +6/+17; error blended over two groups of inputs +80/+140; masks of sibling nodes (`z[0+parent+'e']`), cousins and shorter suffixes as contexts -18..+13, for 13+ packed bytes each; shorter tuple contexts, 1-6 packed bytes saved for 5-35 B of payload; dropping the caps of `Math.min(h,9)` +26.
+- **Ruled out for size and speed**: one update closure per context (`x[j]=u=>...`) +10 packed and +92 G instructions; a shared `G=x=>Math.log(1/x-1)` helper +5 packed.
 
 ## v15 (2026-12-24): 79,250 -> 79,029 (passed on server)
 

@@ -8,6 +8,8 @@ const W = fs.readFileSync(WL_PATH, 'utf8').split('\n').filter(Boolean);
 const RN1 = /for\(([^;]*);d<([^;]+);\)d\*=144,h=h\|\|\(\(y=a\.charCodeAt\(i\+\+\)\)>>11\?y%57344\+297361:y\+17\),f=f\*144\+--h%144,h=h\/144\|0;/;
 const RN2 = /for\(([^;]*);d<([^;]+);\)d\*=144,h=h\/144\|0\|\|\(\(y=a\.charCodeAt\(i\+\+\)\)>>11\?y%57344\+297361:y\+17\),f=f\*144\+--h%144;/;
 const DEC = /([a-zA-Z_$][\w$]*)=\(([a-zA-Z_$][\w$]*)=([a-zA-Z_$][\w$]*)<\(([a-zA-Z_$][\w$]*)=\1\*([a-zA-Z_$][\w$]*)\|\d\)\)\?\4:\(\3-=\4,\1-\4\)/;
+// shorter equivalent: d-=e=d*m|1,(b=f<e)?d=e:f-=e
+const DEC2 = /([a-zA-Z_$][\w$]*)-=([a-zA-Z_$][\w$]*)=\1\*([a-zA-Z_$][\w$]*)\|\d,\(([a-zA-Z_$][\w$]*)=([a-zA-Z_$][\w$]*)<\2\)\?\1=\2:\5-=\2/;
 
 function makeBits(b0, b) {
   const rank = {}, rank0 = {};
@@ -65,8 +67,8 @@ function trace(tmpl) {
   const { b, b0 } = extractOrders(tmpl);
   const bits = makeBits(b0, b);
   const rn = tmpl.match(RN2) || tmpl.match(RN1);
-  if (!DEC.test(tmpl) || !rn) throw new Error('RN or DEC pattern not found');
-  const traced = tmpl.replace(DEC, '($2=!!T[I++],Q.push($5))').replace(RN2, '$1;').replace(RN1, '$1;');
+  if (!(DEC.test(tmpl) || DEC2.test(tmpl)) || !rn) throw new Error('RN or DEC pattern not found');
+  const traced = tmpl.replace(DEC, '($2=!!T[I++],Q.push($5))').replace(DEC2, '$4=!!T[I++],Q.push($3)').replace(RN2, '$1;').replace(RN1, '$1;');
   const out = [], Q = [];
   const t0 = Date.now();
   const fn = new Function('T', 'Q', 'console', 'var I=0;' + traced + ';return {r:r, plen:p.length};');
@@ -159,7 +161,7 @@ if (require.main === module) {
   let best = null;
   const KS = (process.env.KS || '1').split(',');
   outer: for (const K of KS) for (const th of THS) {
-    const tm = tmpl0.replace(/d<[^;]+;/, 'd<' + th + ';').replace(/\*([a-zA-Z_$][\w$]*)\|\d\)\)\?/, (_, v) => '*' + v + '|' + K + '))?');
+    const tm = tmpl0.replace(/d<[^;]+;/, 'd<' + th + ';').replace(/\*([a-zA-Z_$][\w$]*)\|\d(\)\)\?|,\()/, (_, v, z) => '*' + v + '|' + K + z);
     const MM = 2 ** +(tmpl0.match(/M=1<<(\d+)/) || [0, 28])[1];
     const thv = th.startsWith('M/') ? MM / +th.slice(2) : +th;
     const e = encode(thv, +K);
