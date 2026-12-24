@@ -29,7 +29,7 @@ static inline int bnot(double x) { // JS ~x for finite/NaN doubles in our range
 
 struct Cfg {
     vector<string> ctx = {"e","s1","s2","s3","s5","num","A4","A8","A1","A1D","D","word","Aline"};
-    double alpha = 0.1, lr = 65, ini = 0.01, wa = 6, wm = 0.8, lm = 0.92;
+    double alpha = 0.1, lr = 65, ini = 0.01, wa = 6, wm = 0.8, lm = 0.92, dec = 1;   // dec: R*=dec per weight set in the update
     bool fast = true;
     bool zw = true;   // include z (context-only) weight sets
     bool xw = true;   // include x (context x node) weight sets
@@ -42,7 +42,7 @@ static void setkv(Cfg& c, const string& kv) {
     auto lst = [&](vector<string>& L) { L.clear(); size_t s = 0; while (s <= v.size()) { size_t q = v.find(',', s); if (q == string::npos) q = v.size(); if (q > s) L.push_back(v.substr(s, q - s)); s = q + 1; } };
     if (k == "ctx") lst(c.ctx); else if (k == "wx") lst(c.wx);
     else if (k == "lr") c.lr = stod(v); else if (k == "alpha") c.alpha = stod(v); else if (k == "ini") c.ini = stod(v);
-    else if (k == "wa") c.wa = stod(v); else if (k == "wm") c.wm = stod(v); else if (k == "lm") c.lm = stod(v);
+    else if (k == "wa") c.wa = stod(v); else if (k == "dec") c.dec = stod(v); else if (k == "wm") c.wm = stod(v); else if (k == "lm") c.lm = stod(v);
     else if (k == "amode") c.amode = stoi(v); else if (k == "exact") c.fast = v != "1";
     else if (k == "zw") c.zw = v == "1"; else if (k == "xw") c.xw = v == "1";
     else { fprintf(stderr, "bad key %s\n", k.c_str()); exit(1); }
@@ -198,7 +198,7 @@ struct Model {
                 if (bits) { bits->push_back(b); Q->push_back(p); }
                 double Rj[64];
                 for (int j = 0; j < nc; j++) Rj[j] = (b - 1 / t) * q[j] / cfg.lr;
-                for (int k = 0; k < nw; k++) { double* w = &W[(size_t)wi[k] * nc]; for (int j = 0; j < nc; j++) w[j] -= Rj[j]; }
+                for (int k = 0; k < nw; k++) { double* w = &W[(size_t)wi[k] * nc]; for (int j = 0; j < nc; j++) w[j] -= Rj[j] *= cfg.dec; }
                 for (int j = 0; j < nc; j++) {
                     uint32_t id = ci[j];
                     double& win = b ? c1[id] : c0[id];

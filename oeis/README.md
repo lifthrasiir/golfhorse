@@ -1,7 +1,7 @@
 # golf.horse oeis entry
 
-- `entry.js` — the submission, **3,217 bytes** (537 decoder, packed, + 11 wrapper + 2,669 payload). The payload is a comment holding raw 1-byte and 2-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
-- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (packs to 537 B).
+- `entry.js` — the submission, **3,164 bytes** (534 decoder, packed, + 11 wrapper + 2,619 payload). The payload is a comment holding raw 1-, 2- and 3-byte UTF-8 chars (NUL/CR included), so upload the file as-is.
+- `entry.tmpl.js` — the unpacked decoder with `DATA`/`LEN` placeholders (packs to 534 B). Its one-letter names come from the search in `b8/co.js`; the text below uses the older, mnemonic names.
 - `src/prog.js` — the program that the payload decodes to. It prints all 176 lines; `node exp/check.js src/prog.js` checks it line by line.
 - **Build**: `node b8/build.js entry.tmpl.js src/prog.js entry.js` (~6 s; reads base 141/142 and the threshold from the template, falls back to other thresholds if needed, self-checks the range code, RegPacks with beam 32). Then `node verifier.js oeis.txt entry.js`.
 - `build/build3.js` — older encoder for the pre-`w=[...x,...z]` templates (does not match the current template). `build/lib3.js` is its trace mode.
@@ -19,13 +19,13 @@ The independent sequence lines are sorted by their body text, so that similar co
 
 ## Model
 
-The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `8-~(n*.8)` (9+⌊.8n⌋) and the other count is multiplied by .92. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `(b-p)*(1-r**-.1)/66`. (These constants are near a flat optimum and were picked by the base-142 lottery.)
+The model works on 7-bit symbols, MSB first. Each context gives a count-based input ln((n0+1)/(n1+1)). On each update the observed bit's count becomes `5-~(.8*n)` (6+⌊.8n⌋) and the other count is multiplied by .93. Product-form logistic mixing combines them: p = 1/(1+Π r^w), with gradient `R=(b-p)*(1-r**-.1)/19`. The rate decays across the weight sets: `w.map(q=>q[j]-=R*=.93)`, so the first sets (with the bit-tree node) learn about 2.4 times faster than the matching ones without it. (These constants are near a flat optimum and were picked by the base-142 lottery.)
 
-The 13 contexts `z` are computed once per char (current order in the template is chosen for RegPack): orders 0 (`1`), 1, 2, 3, 5; the current word `s.match(/\w*$/)`; on the class string `A` (digits → 0, word chars → 1, other chars kept) the last 1, 4 and 8 classes, the number shape `/0*.?.?0*$/`, the current line `/.*$/`; the paren depth `D` alone and with the last class.
+The 12 contexts `z` are computed once per char (current order in the template is chosen for packed size and payload together, because it also sets each weight set's rate): orders 0 (`1`), 2, 3, 5; the current word `s.match(/\w*$/)`; on the class string `A` (digits → 0, word chars → 1, other chars kept) the last 1, 4 and 8 classes, the number shape `/0*.?.?0*$/`, the current line `/.*$/`; the paren depth `D` alone and with the last class.
 
-Weight sets: `w=[...x,...z]`, i.e. one weight vector per context value both with (`x=[c,j,o]`) and without the bit-tree node, 26 sets in total, keyed `g[[c,j]]`, initialised to .01 and summed.
+Weight sets: `w=[...x=z.map(…),...z]`, i.e. one weight vector per context value both with (`x=[c,j,o]`) and without the bit-tree node, 24 sets in total, keyed `g[[c,j]]`, initialised to .01 and summed.
 
-A binary range coder reads the payload as base-142 digits: a 1-byte char `c` is the digit `c+14`, a 2-byte char is two digits (low digit first), read lazily through `h` (`h=h/142|0||15+(g+0).charCodeAt(i++)`, `X=X*142+--h%142`; bijective numeration, cf. `../wordle`). Not every code string maps to chars ≤ U+07FF in base 142, so the program/threshold pair is picked by a lottery (`b8/opt.cpp`); base 141 always works and costs ~4 B more.
+A binary range coder reads the payload as base-142 digits: a 1-byte char `c` is the digit `c+14`, a 2-byte char is two digits (low digit first), read lazily through `h` (`h=h/142|0||15+(g+0).charCodeAt(i++)`, `X=X*142+--h%142`; bijective numeration, cf. `../wordle`). Not every code string maps to valid chars in base 142, so the program/threshold pair is picked by a lottery (`b8/lotdp.cpp`); base 141 always works and costs ~4 B more.
 
 `exp/fast.js` is a hashed typed-array clone of the older (v15) model; `exp/fast17.js` adds the word and class-8 contexts and sits about 15 chars above the real size. It runs at 20–70 ms per evaluation and sits about 17 chars above the real ideal size. It drives the order search (`exp/osearch.js`) and the context experiments.
 
@@ -38,6 +38,57 @@ A binary range coder reads the payload as base-142 digits: a 1-byte char `c` is 
 - `exp/osearch_f17.js` / `exp/osearch_r.js`: line-order local search against `fast17` / the real model (the real one is ~1 s per evaluation, too slow to be useful). `exp/try.js prog.js variants.json` evaluates string-replacement variants in parallel; `exp/apply.py` applies the chosen ones.
 - `build/lib.js` runs the decoder template in trace mode: the true bits of the program in, probabilities out. Encoder and decoder therefore share one model implementation.
 - Always run `verifier.js` on a built entry. Trace mode cannot catch e.g. an undeclared variable read in the decoder.
+
+## 2026-12-24 round (3,217 → 3,164)
+
+Progress: 3,217 → 3,203 → 3,190 (base 141, formula golf) → 3,178 → 3,177 (base 142 with 3-byte chars, annealed) → 3,174 (more annealing) → 3,169 → 3,165 (decoder: decaying rate, shorter tail, 12 contexts). The 3,165 B entry has payload 2,620 (ideal 2,620.23): lr 23, count increment 7, loser decay .91, rate decay .93, threshold 4e6, rounding `|1`. A short annealing trial on Colab then gave the installed **3,164 B** entry, payload 2,619 (ideal 2,619.38): lr 19, count increment 5, loser decay .93, rate decay .93, threshold 3e6, `^1`; its program differs from the 3,165 B one only in `n*(n*3-1)/2`.
+
+### Tools
+
+- **3-byte chars make base 142 practical.** The decoder `15+(g+0).charCodeAt(i++)` with `h/142|0||…` reads any code unit unchanged: a 3-byte char is 3 digits when its code + 15 ≥ 20306 (no loss), or 2 digits (1 B lost). `build.js` `pk()` is now a shortest-path DP over 1-, 2- and 3-digit chars. About 30% of tickets encode, against roughly 1 in 2,000 before, so the lottery now also finds payloads at or just below the ideal size.
+- **`b8/lotdp.cpp`** — the matching lottery: `lotdp prog.js <max payload> <threads> <LOTCFG entries>` scans lr × wa × lm × dec × thresholds × roundings in 1–2 minutes on 2 cores. Of the rounding constants only `|1` and `^1` pack to the minimum. Build a hit with `mkt.js` and `build.js`.
+- **Leftover state and `undefined` as sources of savings.** These beat the usual operand and letter tweaks: see the first group below. Sweeps that try every single-token deletion found most of them.
+- `b8/opt.cpp` still uses the old 2-byte `try_encode` for its built-in lottery; run it without `LOT` and use `lotdp` afterwards.
+
+- **`b8/co.js`** — anneals packed decoder size plus ideal payload together, over context order and choice, constants, spellings and one-letter names: `node b8/co.js src/prog.js <seconds> <seed> out.json [init.json]`. It needs `b8/srv` (`srv.cpp`). `out.json` holds the decoder text; put `g=_=>/*DATA*/0;` in front and `LEN` for 8900 to get a template.
+- **`b8/mkt.js`** sets lr, wa, lm, dec, threshold and rounding in such a template (`mk142.sh` only fits the older ones). `cm.h` has the new key `dec`; `lotdp` scans it, with lr from `LR0` to `LR1` (default 14–28). `build.js` accepts the new decision tail and any one-letter names.
+- **`b8/oa.cpp`** — single-thread annealer with a time limit, an operand-swap move `o`, and copying of better states between seeds. Pass the model as arguments, e.g. `ctx=num,A1,word,A1D,Aline,A8,s5,s3,s2,A4,e,D lr=18 wa=5 wm=0.8 lm=0.93 dec=0.93`.
+
+### What worked: decoder
+
+- **Learning rate that depends on the weight set:** `q[j]-=R*=.93` instead of `q[j]-=R`: about −5.4 payload for +3 packed. Free per-set rates would give about −10, but simple formulas such as `/(k+5)` cost +6 or more.
+- **Decision tail** `e-=y=e/++t|1,(b=X<y)?e=y:X-=y`: −2 packed. After the assignment `e` already holds the 0-branch range.
+- **`w=[...x=z.map(…),...z]`:** −2 packed.
+- **Dropping the order-1 context `s1`:** worth only 2.5 B of payload under the new rates, less than its code.
+- **Re-ordering the contexts** for the new rates: about −1 to −2.
+
+### What worked: program (ideal bytes; letters as before the last annealing)
+
+- **Initialisers that are not needed:**
+  - `h=[]` in the Euler transform `B`: −2.1.
+  - `h=[]` in the g3 loop: −1.7.
+  - `c=[]` in the a(20) loop: −2.1.
+- **Missing arguments:** in the 9-term line `l(9,…r(k,10)-r(k,n-k)…)` and its helper `u(n,10)` the second argument can be left out, because `undefined<0` is false: −4.2.
+- **Printing:** `t=(k,c)=>console.log(c.slice(0,k))` without `+''`: −2.7. The official verifier.cpp converts arguments with `String::Utf8Value`, so arrays print as `1,2,3`.
+- **Near-copies of other lines:**
+  - Kendall–Mann over `a(400)`: −2.3.
+  - Landau with `sort((v,k)=>v-k).pop()`: −2.3, and passing `k` instead of `k+1`: −1.0.
+  - Fraction lists sharing `v>1?[k,v]:1`: −1.8.
+  - `B(40,…)` for `B(17,…)`: −1.3; `a(400)` for `a(72)`: −0.8.
+  - π(n) as `n&&Q(n+1)+h[n-1]`: −1.4.
+  - A002572 with `.slice(1)`: −1.4.
+  - `c[k]*i(R(n/k))` operand order: −1.0; Bernoulli `g[n-1]*i(…)`: −0.9.
+  - φ and ψ through `R`, the lucky sieve with `-~k%r[n+1]`, π digits, `(n+o)[0]` for `(n+'')[0]` (`o` is a function, so the sum is a string): 0.5–0.9 each.
+- **Annealing** after the merge: −2.7 in about 25 minutes on 2 cores, then −1.4 in 12 minutes after the last edits.
+
+### Measured and dropped
+
+- Decoder: one closure per context holding ratio and update: +11 packed or more. Count pair as one array: +16. Rates that depend on time or on the bit-tree node, and sharpening the mix: at most −0.3. Per-input rates −3.2, per-input initial weights −2.0, per-input exponents −3.2, all with free constants and before code cost. Other contexts (s4, s6, A2, A3, A6, sline, …): none gains as an addition.
+- Posets from topologies (or the reverse) by ratio extrapolation, instead of g3: no gain. Mersenne exponents as mod-3 indices: +4.6. Radon closed forms: +4.8 and up. `Q` through `d(n)`: +3 and up. `k<0?0:c[[n,k]]…` reordered: +2.7 and up.
+- `v*++v/2n` for `v*(v+1n)/2n`: +0.1 to +3.5.
+- Decoder: `D-=` variants and the update written inside `w.map`: none smaller.
+- Independent lines: replacing any single span by any frequent subexpression of the program found nothing below −0.2 on lines 27–102. The sweep ran out of time on part of 103–142 (a smaller token list covered those).
+- Dependent and helper lines: 92,538 single-span substitutions gave 9,151 model-improving candidates. None of the 683 checked (largest gain first) was valid; the rest are unchecked.
 
 ## 2026-12-09/10 round (3,263 → 3,217)
 
