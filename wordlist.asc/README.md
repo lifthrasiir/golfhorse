@@ -12,6 +12,7 @@
 
 - v28's layout with a further greedy and zero-code search: 53 contexts, 34 weight sets (v29-33: 33). Payload 76,124.6 and 76,147.4 B.
 - Time against v26-pre, three full arm64 pairs on Node 11.15: v29 +8.6, +8.0, +8.6%, v29-33 +7.1, +8.3, +3.8% (v28: +8.0, +7.7, +6.5%). Peak 2.32 GB.
+- User time on Node 11.15, pairs. Against v28, Ryzen 7 9700X: v29 +0.4, +1.0%, v29-33 +0.2, +1.1%; EPYC 7B12: v29 -1.3, +4.0, +1.3, +1.2%, v29-33 +1.0, -0.5%. v29 against v21: -15.5% (Ryzen), -9.4% (EPYC). So all three run at about the same speed.
 - Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 43 double steps (v29), 7 (v29-33).
 
 ## v28 (2026-12-25): 78,383 (`b5/v28.js`), verified locally, not submitted
