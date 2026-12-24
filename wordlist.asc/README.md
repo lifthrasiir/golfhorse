@@ -8,12 +8,12 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
-## v24 (2026-12-24): 78,516 and 78,523 (verified locally; 78,516 timed out on the server)
+## v24 (2026-12-24): 78,516 and 78,523 (verified locally; both timed out on the server)
 
 - **Prefetch**: a short loop first reads all 48 counter slots of a bit, so that their cache misses overlap. No change to the output, about 9% less time on arm64. It needs reads of all four arrays; its code equals what separate arrays save.
 - The time goes into two weight sets (`t.slice(o,o+4)`, `w[0]`, 35 in total, about -20 B, +2% each) and, in `b5/v24.js` only, a single-step weight update (-7 B, +4 to 6%). Zero-code search: about -25 B.
 - Time against v21, three full arm64 pairs: `v24.js` (78,516 B) +0.9, -1.5, -1.3%; `v24-2step.js` (78,523 B) -4.1, -5.3, -7.3%. Peak 2.1 GB.
-- x64 Linux, Node 11.15 (Ryzen 7 9700X), user s in pairs with v21: `v24.js` 34.4/41.6 and 35.7/42.8 (-17%), `v24-2step.js` 33.8/42.2 and 35.9/44.5 (-20%). **`v24.js` still ran out of time on the server.** Pattern so far: all builds with one shared slot buffer (v19-055, v20, v21, v23-33) passed, those with four separate arrays (v22 twice, v24) failed. Hypothesis, not proven: memory misses cost more on the server, and separate arrays have up to four per slot.
+- x64 Linux, Node 11.15 (Ryzen 7 9700X), user s in pairs with v21: `v24.js` 34.4/41.6 and 35.7/42.8 (-17%), `v24-2step.js` 33.8/42.2 and 35.9/44.5 (-20%). **Both still ran out of time on the server.** Pattern so far: all builds with one shared slot buffer (v19-055, v20, v21, v23-33) passed, those with four separate arrays (v22 twice, v24, v24-2step) failed. Hypothesis, not proven: memory misses cost more on the server, and separate arrays have up to four per slot.
 - Verified on Node 25, 16 and 11.15; +-1 ulp noise seeds 1 to 8 (`v24.js`) and 1 to 3 (`v24-2step.js`, same payload). A 78,531 B sibling failed noise seed 1 although it was right on all three engines, so every build now gets eight seeds.
 
 ## v23 (2026-12-24): 78,617 -> 78,567 (v23-33 passed on the server)
