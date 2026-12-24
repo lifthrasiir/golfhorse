@@ -16,13 +16,14 @@
 - User time on Node 11.15, pairs. Ryzen 7 9700X: +9.5, +10.7% over v30, -3.9, -6.4% against v21. EPYC 7B12: +11.7, +16.3% over v30, **+3.9, +6.3% against v21**, near the slowest build that has passed (v23-33, +5.6, +6.6%). Held back for that reason.
 - Time against v30 on Node 11.15, arm64: +14.4, +9.6, +4.5% on a busy machine; a near-identical build gave +9.1, +8.0, +9.3%. Peak 2.37 GB. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
 
-## v31 (2026-12-25): 78,226 (`b5/v31.js`), verified locally, not submitted
+## v31 (2026-12-25): 78,226 (`b5/v31.js`), ran out of time on the server
 
 - v30's second-layer factors are now chosen by `h-a` (prefix length minus the length of its suffix matched in the table) as well as the decision type, and each weight update is scaled by the set's factor. The set outputs are kept in `p[u]`. Payload 76,037.8 -> 75,960.3 B, packed code 2,374 -> 2,368 B; still 53 contexts and 35 weight sets.
 - Build with `CELL='p[99]'`. `p[99]` and `p[0..34]` belong to weight bucket 0, which this model never uses: check that again after any change to the hashes or contexts.
 - The factors stay between -10.7 and 7.1 over the whole run (start -3.6), so nothing diverges. Closest probability to a rounding boundary: 348 double steps.
 - User time on Node 11.15, pairs. Ryzen 7 9700X: +1.1, +1.6% over v30, -13.1% against v21. EPYC 7B12: -0.3, +1.7% over v30, -6.9% against v21. Peak 2.34 GB on both, as v30.
-- One full arm64 pair against v30: +2.2%. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+- One full arm64 pair against v30: +2.2%.
+- The timeout is unexplained: v30, at the same speed, had passed. `b5/v31-r1.js` is the same payload and the same unpacked code, packed again with another seed, for a second try (identical files are refused). Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
 
 ## v30 (2026-12-25): 78,312 (`b5/v30.js`), passed on the server
 
