@@ -16,6 +16,7 @@
 - **Timing on x64 Linux, Node 11.15** (Ryzen 7 9700X), user seconds, each pair started together: v17 against v15 65.2/79.8, 62.4/74.8, 61.3/74.1; against v16 65.1/78.7. That is 17-18% less every time.
 - **One at a time under a memory limit** (3.5 and 3.2 GB, with and without swap): mean user time v15 70.2, v16 70.6, v17 54.5 s; nothing was killed or swapped, so memory did not look like the cause of the v16 timeout.
 - **It timed out on the server all the same.** So neither instruction counts nor paired Node 11 user time on our machines predicts the server; the cause is unknown until the server itself is measured.
+- **Server probes** (2026-12-24). The site shows "Failed verification." with either "Ran out of time." or "Incorrect output." (checked with a control that prints one wrong word and ends). Probes must end the program themselves (print a wrong word, then throw), as the site may check the output only after the end. Results: v15 did not finish within 85 s; v17 did not reach 75% of the words within 100 s; **v15 did not reach 75% within 100 s either**. The same v15 code had passed earlier that day, so the server was much slower during the probes than during that pass. On a Ryzen 7 9700X (Node 11, alone) v15 takes about 71 s and v17 about 57 s: the pass means a server at most 1.4 times slower than that machine, the probes mean at least 1.9 times (v15) and 2.3 times (v17). So the v16 and v17 timeouts do not show that these builds are slower than v15.
 
 ## v16 (2026-12-24): 79,029 -> 78,783 (timed out on server)
 
