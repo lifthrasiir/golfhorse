@@ -13,6 +13,7 @@
 - **Second mixing layer:** each weight set's output gets a learned factor, one per decision type (`m`, `e`, `l`). On v29's model it saves 80 B of payload for about 48 B of code and 1% of time. The rest is later search results; 53 contexts, 35 weight sets. Payload 76,037.8 B.
 - Build with `CELL='q[200]'` in the environment of `build6.js`: the encoder does not recognise the larger `q` and would otherwise put its rounding cell elsewhere.
 - Time against v29, three full arm64 pairs on Node 11.15: +1.3, +3.7, +1.1%. Peak 2.33 GB. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+- User time on Node 11.15, pairs. Ryzen 7 9700X: +1.7, +1.5% over v29, -12.6% against v21. EPYC 7B12: +3.0, +2.3% over v29, -5.3% against v21.
 - Other structural ideas, full-length payload: factors also grouped by the longest-suffix context (64 groups) -12.5 B, weight updates scaled by the factor -8.0 B (both about break-even after code), uneven split of the mixer error -3.9 B, final probability correction (28 variants) +16.7 B at best, counter-state changes -1.4 B at best.
 
 ## v29 (2026-12-25): 78,345 (`b5/v29.js`, passed on the server) and 78,354 (`b5/v29-33.js`, not submitted)
