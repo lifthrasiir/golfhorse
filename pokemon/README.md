@@ -168,6 +168,16 @@ Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 tem
 - Tools in `exp/opt29/`: `hh.cpp` (head finder, `./hh secs seed LIM secs_per_task`), `lot3.cpp` (`./lot3 secs seed margin maxtl < HEADs`), `mkp2.js` (build). 29 core-minutes gave 14 encodings at 2,636 and none at 2,635. New heads help more than more late-letter lottery: the one found has ideal 2,271.2, the unconstrained optimum is 2,269.3.
 - Lost: a BFS walker with its own context search (best 2,667 against 2,633 on the same estimate), depth and class in one number about +9, a single `z` about +34, no class context +21 to +23 data, depth-weighted counts 0 to +4.4, about 12,000 weight formulas (none beat `k**.2-.8`), no `j>K||` guard +17, class cut 6 or 8 +4 to +5.
 
+### Structural second look (2026-12-24, no gain)
+
+All figures are ideal payload bytes from an independent JS scorer that reproduces the entry's 2,271.56; "fit" means continuous in-sample weights without side cost or code, so a lower bound.
+
+- L costs 1,815 B (26,495 decisions), E 228 B, M 228 B. One fitted weight per context gives 2,269.6, so `k**.2-.8` costs only 2 B. Twelve contexts together fit to 2,266.8.
+- Weights per decision kind: −15 fit, but a 21-weight table; one context split by kind −6.1 at best; cheap formulas −1.4 for 8 or more bytes. By fresh order-2 cell −5.7, kind × fresh order-3 cell −24 (42 weights). Learned weights −2 to −11 for 20 or more bytes of code.
+- Extra contexts (sibling, parent, grandparent, in-word match, order 2 + class): 0 to −1.4 fit.
+- Class rule: about 4,600 `a*A%m op l<c` forms and 958 state/context pairs, none better than `3*A%9^l<7`. `.1-A` for `A-20` +10.7 for −1 code.
+- Priors per context −3.1; other increments +6 to +70; halving counts +1 to +67; guard variants +10 to +27; alphabet rotated by parent class +7; rare names printed literally about +60; plain 7-bit reader about −15 code, +48 data.
+
 ## Golf notes (2026-12-24 round, `opt28`: 2,649 → 2,638)
 
 - **Shorter decision tail** (−3, last step, same payload): `c[b=X<y|0]-=~b,R-=y=R/++t|7)|b?R=y:!(X-=y))`. `R-=y=…` reads the old `R`, so afterwards `R` is the 0-branch range and that branch only needs `X-=y`. `!(X-=y)` would be true at `X==y`; this payload has no such decision (otherwise use `0*(X-=y)`, +1). `mk.js` applies it after the head/tail matching, so `lot.cpp` totals are 3 B too high.
