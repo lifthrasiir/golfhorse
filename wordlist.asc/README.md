@@ -40,7 +40,7 @@
 - User time on Node 11.15, pairs. Ryzen 7 9700X: +1.1, +1.6% over v30, -13.1% against v21. EPYC 7B12: -0.3, +1.7% over v30, -6.9% against v21. Peak 2.34 GB on both, as v30.
 - One full arm64 pair against v30: +2.2%.
 - The timeout is unexplained: v30, at the same speed, had passed. `b5/v31-r1.js` is the same payload and the same unpacked code, packed again with another seed, for a second try (identical files are refused). It ran out of time too. `b5/v30-r1.js` is v30 repacked in the same way, as a probe: it ran out of time as well. So v30 passed at the limit, and v31 needs no cause of its own.
-- **Timings on an Intel CPU fit the server results, those on AMD do not.** Xeon 2.20 GHz (Broadwell-EP, 256 KB L2, Colab), Node 11.15 user time, pairs: v24 (failed) +12.5, +12.4% against v21 (passed); v31 +0.9, +0.5% over v30; v30 roughly +6% against v21 (from different pairs). All builds on that CPU against v21: v26-pre -6.1% (passed), v23-33 +3.4% (passed), v30 about +5% (passed once, failed once), v31 about +6% (failed twice), v24-2step +7.7%, v24 +12.5%, v22 +28.5% (all failed). So the limit lies near +5%; v21 itself varies by 4% between pairs. Aim to be faster than v21 there. Denormal floats play no part: there are none in v21, v24, v26-pre, v30 or v31. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+- **Timings on an Intel CPU fit the server results, those on AMD do not.** Xeon 2.20 GHz (Broadwell-EP, 256 KB L2, Colab), Node 11.15 user time, pairs: v24 (failed) +12.5, +12.4% against v21 (passed); v31 +0.9, +0.5% over v30; v30 +5.7% against v21. All builds on that CPU against v21: v26-pre -6.1% (passed), v23-33 +3.4% (passed), v30 +5.7% (passed once, failed once), v31 +6.0% (failed twice), v24-2step +7.7%, v24 +12.5%, v22 +28.5% (all failed). So the limit lies near +5%; v21 itself varies by 4% between pairs. Aim to be faster than v21 there. Denormal floats play no part: there are none in v21, v24, v26-pre, v30 or v31. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
 
 ## v30 (2026-12-25): 78,312 (`b5/v30.js`), passed on the server
 
@@ -69,6 +69,7 @@
 
 - The context hash picks the 4 KB page and the decision only the slot inside it, so successive decisions at one node reuse the same 48 pages: slot TLB misses per bit 46 -> 10, cache misses 26 -> 23.
 - Payload +10 B from more collisions (nine hash variants scored, eight of them +8 to +19 B; half a page +36 B), the rest of the +31 B over v26 is code and rounding.
+- User time on the Intel Xeon: `v27.js` -3.2, -4.0% against v26-pre and -8.5% against v21, `v27-pre.js` -5.5, -5.0% against v26-pre. The page-local layout is the fastest there, more so than on AMD.
 - Time against v21, three full arm64 pairs: `v27.js` -10.2, -10.6, -10.6%, `v27-pre.js` -14.9, -13.5, -14.1%. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
 - User time against v21 on Node 11.15, pairs. EPYC 7B12: `v27.js` -13.9, -17.6%, `v27-pre.js` -18.9, -18.1%, `v27.js` +2.8% over `v26-pre.js`. Ryzen 7 9700X: `v27.js` -12.5, -12.4%, `v27-pre.js` -24.5, -24.3%, `v27.js` +9.3% over `v26-pre.js`. So page-table misses seem to matter most on the EPYC, ordinary cache misses also on the Ryzen.
 
