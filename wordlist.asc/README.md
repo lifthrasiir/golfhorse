@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v36 (2026-12-25): 78,158 (`b5/v36.js`), verified locally, not submitted
+
+- v35-r1 with a history input for only the last 31 of its 51 contexts (the others carried almost no information), two more weight sets (36), no slot prefetch, two products per step in the mixer sum again, and constants retuned for the log-free input, now `l/(l*l-.26)/10-l*4.5` (`|l*l-.26|` never below 0.01).
+- User time on the Intel Xeon against v26-pre, both orders (unpacked test files): **this model -2.9, -3.2%**; with four products per step -3.9, -4.9%; without the two sets, four products -7.1, -8.8%; with sets and prefetch, four products -6.9, -8.9%.
+- Approximate prices there: weight set +1.7% for 8 to 10 B, context about +1.1 to 1.5% for 4 to 7 B, slot prefetch -3.5% for 28 B, four products per step -1.4% for 5 B.
+- Build with `CELL='p[83]'`. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 43 double steps. Weight bucket 0 unused; factor sums between -44.9 and 3.1. Peak 2.1 GB, 0.2 GB less than v30.
+
 ## v35 (2026-12-25): 78,218 (`b5/v35.js`), and 78,205 (`b5/v35-r1.js`), both passed on the server, 1st place
 
 - Built for speed: v27's page-local slots with the slot prefetch, three factor groups, three contexts fewer than v33 (49), no `Math.log` in the mixer input (`(l=n[l/4])/(l*l-.27)/6-l*4` instead; `|l*l-.27|` is never below 0.02) and four products per step in the mixer sum, which needs an odd number of contexts.
