@@ -8,10 +8,15 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v40 (2026-12-25): 78,017 (`b5/v40.js`), verified locally, not submitted
+
+- 36 weight sets, 27 history inputs, two products per step, no factor cache. A new slot starts at the previous context's prediction divided by the context's number, instead of half of it for the first 7 contexts only: 3 B shorter and about 5 B less payload. Shorter popcount (limit 3 instead of 4) and common-prefix functions, `%64` for `&63`, two context changes from the search.
+- Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15, and with 24 of 24 noise seeds. Closest probability to a rounding boundary: 81 double steps. Weight bucket 0 unused; factor sums between -47.6 and 4.7. Peak 2.07 GB.
+
 ## Trials after v39 (2026-12-25)
 
 - 36 weight sets, no factor cache, arguments reordered (`t-40`, about 78,049 B): -5.3% against v26-pre on the Xeon, one pair.
-- One product per step instead of two is too slow there: in the update loop (-5 B) -1.6, -1.7%, in the sum loop (-4 B) +2.6% in the one undisturbed pair, in both (-11 B) +4.6, +3.4%.
+- One product per step instead of two is too slow there: in the update loop (-5 B) -1.6, -1.7%, in the sum loop (-4 B) +2.6, +1.4, +0.6%, in both (-11 B) +4.6, +3.4%.
 - More model does not pay any more: 29 to 39 history inputs instead of 27 make the payload 1 to 2 B larger; the best of 21 further contexts saves 6 B for as much code.
 
 ## v39 (2026-12-25): 78,054 (`b5/v39.js`), passed on the server
