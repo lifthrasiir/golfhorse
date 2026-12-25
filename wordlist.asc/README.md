@@ -8,6 +8,12 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## Trials after v39 (2026-12-25)
+
+- 36 weight sets, no factor cache, arguments reordered (`t-40`, about 78,049 B): -5.3% against v26-pre on the Xeon, one pair.
+- One product per step instead of two is too slow there: in the update loop (-5 B) -1.6, -1.7%, in the sum loop (-4 B) +2.6% in the one undisturbed pair, in both (-11 B) +4.6, +3.4%.
+- More model does not pay any more: 29 to 39 history inputs instead of 27 make the payload 1 to 2 B larger; the best of 21 further contexts saves 6 B for as much code.
+
 ## v39 (2026-12-25): 78,054 (`b5/v39.js`), passed on the server
 
 - v38's model without cached factor sums (they are recomputed in the weight update; +0.7, +0.2% on the Xeon for about 7 B) and with a history of `x` one digit shorter in the code.
