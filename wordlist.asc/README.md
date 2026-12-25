@@ -13,7 +13,7 @@
 - 37 weight sets, one clamped byte array instead of two (made from the Float32Array's own buffer), slot checksum `s+u&255`, shorter code for the last two words. Correct on Node 25, 16 and 11.15, but only with 19 of 24 noise seeds (+-1 ulp in `Math.exp`); v37-r1 passes all it was given.
 - Cause, traced for seed 3: at decision 58,615 one weight's float32 store lies so close to a rounding boundary that the noise flips it; a rounded probability differs at decision 92,167 and the decoder fails 50 decisions later. The distance of the probabilities to a rounding boundary (397 double steps here) does not cover this. **Use 24 seeds from now on.**
 - User time on the Intel Xeon: -5.3, -4.4% against v26-pre, +0.5, -1.6% against v36; correct in all four runs there (x64 Node 11.15).
-- `Math.exp` really differs between engines: on arm64, Node 11.15 and 25 agree in every bit of a full run, Node 16 differs by one ulp in 964 of 2,000,000 inputs.
+- `Math.exp` really differs between engines: on arm64, Node 11.15 and 25 agree in every bit of a full run, Node 16 differs by one ulp in 964 of 2,000,000 inputs. On x64 (Xeon and EPYC) Node 8, 10, 11.15, 12, 14, 16, 18, 20 and 25 all give arm64 Node 16's values, so that one is the best stand-in for the server. v38 decodes correctly there, with the same stored weights as on arm64 Node 11.15.
 
 ## v37 (2026-12-25): 78,137 (`b5/v37.js`), verified locally, not submitted
 
