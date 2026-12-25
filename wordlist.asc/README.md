@@ -8,6 +8,12 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v39 (2026-12-25): 78,054 (`b5/v39.js`), verified locally, not submitted
+
+- v38's model without cached factor sums (they are recomputed in the weight update; +0.7, +0.2% on the Xeon for about 7 B) and with a history of `x` one digit shorter in the code.
+- Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15; the unpacked file passes 24 of 24 noise seeds. Closest probability to a rounding boundary: 290 double steps. Weight bucket 0 unused; factor sums between -45.8 and 2.6. Peak 2.06 GB.
+- With 36 weight sets instead of 37 about 6 B larger, with four products per step another 6 B.
+
 ## v38 (2026-12-25): 78,072 (`b5/v38.js`), passed on the server although it fails some noise seeds
 
 - 37 weight sets, one clamped byte array instead of two (made from the Float32Array's own buffer), slot checksum `s+u&255`, shorter code for the last two words. Correct on Node 25, 16 and 11.15, but only with 19 of 24 noise seeds (+-1 ulp in `Math.exp`); v37-r1 passes all it was given.
