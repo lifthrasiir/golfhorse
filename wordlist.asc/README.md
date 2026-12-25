@@ -11,6 +11,7 @@
 ## v40 (2026-12-25): 78,017 (`b5/v40.js`), verified locally, not submitted
 
 - 36 weight sets, 27 history inputs, two products per step, no factor cache. A new slot starts at the previous context's prediction divided by the context's number, instead of half of it for the first 7 contexts only: 3 B shorter and about 5 B less payload. Shorter popcount (limit 3 instead of 4) and common-prefix functions, `%64` for `&63`, two context changes from the search.
+- User time on the Intel Xeon: **-3.4, -4.3% against v26-pre**, +0.5% against v39.
 - Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15, and with 24 of 24 noise seeds. Closest probability to a rounding boundary: 81 double steps. Weight bucket 0 unused; factor sums between -47.6 and 4.7. Peak 2.07 GB.
 
 ## Trials after v39 (2026-12-25)
