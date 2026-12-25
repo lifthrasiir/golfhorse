@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v42 (2026-12-25): 77,924 (`b5/v42.js`), verified locally, not submitted
+
+- v41's form with the search's contexts, sets, letter order and constants (`q` starts at -3.4, output rate 2.5, slot rate `.05+u/71`). The second layer's factor groups are now `Math.min(h-a,3)`, the last letter with the decision's character `yy`, and `n%8` with `h-w[0]>2`; the first two replace `h-a` and `Math.min(h,9)`.
+- 36 weight sets. A 37th (`o`, the common prefix with the previous word) saves about 9 B, but `t-42s37` is only -1.7, -1.6% against v26-pre on the Intel Xeon and +2.2, +2.1% against `t-42thr`: too slow.
+- User time on the Intel Xeon against v26-pre (unpacked `t-42s36`): **-2.9, -3.9%**. An earlier 36-set state, `t-42thr`: -4.2, -5.7%, and +0.4% against v41; updating weights down to an error of 1e-5 instead of 2e-5 (`t-42`) costs +1.7% and saves nothing.
+- Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15, and with 24 of 24 noise seeds. Closest probability to a rounding boundary: 14 double steps. Weight bucket 0 unused; factor sums between -40.3 and 4.0. Peak 2.05 to 2.10 GB.
+
 ## v41 (2026-12-25): 77,956 (`b5/v41.js`), passed on the server
 
 - **History byte without a length marker.** A slot's byte of recent bits had a leading 1 marking how many bits it held; now it is just halved, with 99 added for a 1 bit. About 47 B less payload than v40, and shorter code. The byte's table index is the context number and the byte only (the decision type is not needed, the context number is worth 75 B, the slot's count hurts by 37 to 120 B), its input scale .7, and a new slot no longer resets it.
