@@ -12,7 +12,8 @@
 
 - **History byte without a length marker.** A slot's byte of recent bits had a leading 1 marking how many bits it held; now it is just halved, with 99 added for a 1 bit. About 47 B less payload than v40, and shorter code. The byte's table index is the context number and the byte only (the decision type is not needed, the context number is worth 75 B, the slot's count hurts by 37 to 120 B), its input scale .7, and a new slot no longer resets it.
 - Tuning is nearly flat: other forms and weights (32 to 120) gain at most 2 B; 29 or 33 history inputs instead of 27 are 2.6 and 5 B worse, 23 is 11 B worse.
-- Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15. Closest probability to a rounding boundary: 77 double steps. Weight bucket 0 unused; factor sums between -46.7 and 3.9. Peak 2.05 GB.
+- User time on the Intel Xeon: **-2.8, -3.8% against v26-pre**, -0.1, -1.0% against v40.
+- Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15, and with 24 of 24 noise seeds. Closest probability to a rounding boundary: 77 double steps. Weight bucket 0 unused; factor sums between -46.7 and 3.9. Peak 2.05 GB.
 
 ## v40 (2026-12-25): 78,017 (`b5/v40.js`), passed on the server
 
