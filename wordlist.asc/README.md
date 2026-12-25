@@ -13,6 +13,7 @@
 - v35-r1 with a history input for only the last 31 of its 51 contexts (the others carried almost no information), two more weight sets (36), no slot prefetch, two products per step in the mixer sum again, and constants retuned for the log-free input, now `l/(l*l-.26)/10-l*4.5` (`|l*l-.26|` never below 0.01).
 - User time on the Intel Xeon against v26-pre, both orders (unpacked test files): **this model -2.9, -3.2%**; with four products per step -3.9, -4.9%; without the two sets, four products -7.1, -8.8%; with sets and prefetch, four products -6.9, -8.9%.
 - Two more sets on v36's form (38, about 78,141 B, `t-h31ns4`): -0.9, -1.8% against v26-pre, too slow to submit. With four fewer history inputs (27, about 78,142 B) -3.2, -2.5%, with four products per step instead (78,147 B) -4.2, -4.1%, with both (78,147 B) -5.3, -5.5%.
+- Weight rows of 80 floats starting on a cache line (float index 12 mod 16, as glibc puts big arrays 16 bytes past a page start; confirmed on Linux): only -0.8, -1.1% for about 13 B, dropped.
 - Approximate prices there: weight set +0.9 to 1.7% for 8 to 10 B, context about +1.1 to 1.5% for 4 to 7 B, slot prefetch -3.5% for 28 B, four products per step -1.4 to -2.6% for 5 B.
 - Build with `CELL='p[83]'`. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 43 double steps. Weight bucket 0 unused; factor sums between -44.9 and 3.1. Peak 2.1 GB, 0.2 GB less than v30.
 
