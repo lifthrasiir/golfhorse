@@ -15,6 +15,8 @@
 - Adding more has stopped paying: of 25 more sets and 34 more contexts tried singly, the best set saves 10.8 B of payload for 10 B of code, the best context (`s.slice(-7)`) 4.9 B for more than that. 23 history inputs instead of 27 cost 12 B.
 - Build with `CELL='p[79]'`. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 32 double steps. Weight bucket 0 unused; factor sums between -45.9 and 3.9. Peak 2.1 GB.
 
+- `b5/v37-r1.js` (78,131 B): the same model and payload arithmetic with a shorter slot formula, `(U[u+29]>>>5^s>>>15&511)<<3`, and four parentheses fewer. Same checks passed.
+
 ## v36 (2026-12-25): 78,158 (`b5/v36.js`), passed on the server
 
 - v35-r1 with a history input for only the last 31 of its 51 contexts (the others carried almost no information), two more weight sets (36), no slot prefetch, two products per step in the mixer sum again, and constants retuned for the log-free input, now `l/(l*l-.26)/10-l*4.5` (`|l*l-.26|` never below 0.01).
