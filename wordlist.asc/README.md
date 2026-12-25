@@ -8,6 +8,14 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v33 (2026-12-25): 78,187 (`b5/v33.js`, three factor groups) and 78,233 (`b5/v33-1g.js`, one group), verified locally, not submitted
+
+- Faster forms of v32 and v31: a second prefetch loop reads one weight of every set before the mixer loop, the factor groups are hashed once per decision and their cells are contiguous, and one context and one weight set are gone (52 and 34).
+- Build with `CELL='p[105]'` (the factor update loop reads `p[99]`). Weight bucket 0 must stay unused, as in v32; checked.
+- Time against v30 on Node 11.15, full arm64 pairs: v33 -9.1, -9.1, -8.7%, v33-1g -8.0, -10.6%. Peak 2.33 and 2.29 GB.
+- Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 69 and 172 double steps.
+- Removing the cheapest contexts from v33 costs +7.7, +20, +50, +79 B of payload for 1, 2, 4, 6 of them, before the shorter code.
+
 ## v32 (2026-12-25): 78,188 (`b5/v32.js`), verified locally, not submitted
 
 - Each second-layer factor is a sum of three, all chosen by the decision type plus one of `min(h,9)`, `h-a`, and `n&7` with `h-w[0]>2`. Payload 75,862.0 B, packed code 2,424 B; 53 contexts and 35 weight sets. Build with `CELL='p[99]'`.
@@ -23,7 +31,8 @@
 - The factors stay between -10.7 and 7.1 over the whole run (start -3.6), so nothing diverges. Closest probability to a rounding boundary: 348 double steps.
 - User time on Node 11.15, pairs. Ryzen 7 9700X: +1.1, +1.6% over v30, -13.1% against v21. EPYC 7B12: -0.3, +1.7% over v30, -6.9% against v21. Peak 2.34 GB on both, as v30.
 - One full arm64 pair against v30: +2.2%.
-- The timeout is unexplained: v30, at the same speed, had passed. `b5/v31-r1.js` is the same payload and the same unpacked code, packed again with another seed, for a second try (identical files are refused). It ran out of time too. `b5/v30-r1.js` is v30 repacked in the same way, as a probe: if it fails now, the server is slower than when v30 passed; if it passes, v31 itself is slower there. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
+- The timeout is unexplained: v30, at the same speed, had passed. `b5/v31-r1.js` is the same payload and the same unpacked code, packed again with another seed, for a second try (identical files are refused). It ran out of time too. `b5/v30-r1.js` is v30 repacked in the same way, as a probe: it ran out of time as well. So v30 passed at the limit, and v31 needs no cause of its own.
+- **Timings on an Intel CPU fit the server results, those on AMD do not.** Xeon 2.20 GHz (Broadwell-EP, 256 KB L2, Colab), Node 11.15 user time, pairs: v24 (failed) +12.5, +12.4% against v21 (passed); v31 +0.9, +0.5% over v30; v30 roughly +6% against v21 (from different pairs). Aim to be faster than v21 there. Denormal floats play no part: there are none in v21, v24, v26-pre, v30 or v31. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8.
 
 ## v30 (2026-12-25): 78,312 (`b5/v30.js`), passed on the server
 
