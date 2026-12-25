@@ -12,7 +12,7 @@
 
 - v38's model without cached factor sums (they are recomputed in the weight update; +0.7, +0.2% on the Xeon for about 7 B) and with a history of `x` one digit shorter in the code.
 - Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15; the unpacked file passes 24 of 24 noise seeds. Closest probability to a rounding boundary: 290 double steps. Weight bucket 0 unused; factor sums between -45.8 and 2.6. Peak 2.06 GB.
-- With 36 weight sets instead of 37 about 6 B larger, with four products per step another 6 B.
+- User time on the Intel Xeon against v26-pre (unpacked test files): **-2.9, -3.9%**; with 36 weight sets instead of 37 (about 6 B larger) -5.5, -6.0%.
 
 ## v38 (2026-12-25): 78,072 (`b5/v38.js`), passed on the server although it fails some noise seeds
 
