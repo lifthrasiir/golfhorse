@@ -8,6 +8,11 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v34 (2026-12-25): 78,220 (`b5/v34.js`) and 78,174 (`b5/v34-3g.js`), verified locally, not submitted
+
+- v33-1g and v33 without the weight prefetch loop; same payloads. On the Intel Xeon, against no prefetch: slot loop only -9.3%, both loops -7.3%, weight loop only +2.4%. On arm64 the weight loop had looked like an 11% gain.
+- Build with `CELL='p[105]'`. Verified on Node 25; the arithmetic is that of v33, which passed on Node 16 and 11.15 and with noise seeds 1 to 8.
+
 ## v33 (2026-12-25): 78,187 (`b5/v33.js`, three factor groups) and 78,233 (`b5/v33-1g.js`, one group), verified locally, not submitted
 
 - Faster forms of v32 and v31: a second prefetch loop reads one weight of every set before the mixer loop, the factor groups are hashed once per decision and their cells are contiguous, and one context and one weight set are gone (52 and 34).
