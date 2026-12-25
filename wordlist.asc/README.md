@@ -8,6 +8,12 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v41 (2026-12-25): 77,956 (`b5/v41.js`), verified locally, not submitted
+
+- **History byte without a length marker.** A slot's byte of recent bits had a leading 1 marking how many bits it held; now it is just halved, with 99 added for a 1 bit. About 47 B less payload than v40, and shorter code. The byte's table index is the context number and the byte only (the decision type is not needed, the context number is worth 75 B, the slot's count hurts by 37 to 120 B), its input scale .7, and a new slot no longer resets it.
+- Tuning is nearly flat: other forms and weights (32 to 120) gain at most 2 B; 29 or 33 history inputs instead of 27 are 2.6 and 5 B worse, 23 is 11 B worse.
+- Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15. Closest probability to a rounding boundary: 77 double steps. Weight bucket 0 unused; factor sums between -46.7 and 3.9. Peak 2.05 GB.
+
 ## v40 (2026-12-25): 78,017 (`b5/v40.js`), passed on the server
 
 - 36 weight sets, 27 history inputs, two products per step, no factor cache. A new slot starts at the previous context's prediction divided by the context's number, instead of half of it for the first 7 contexts only: 3 B shorter and about 5 B less payload. Shorter popcount (limit 3 instead of 4) and common-prefix functions, `%64` for `&63`, two context changes from the search.
