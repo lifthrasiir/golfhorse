@@ -15,7 +15,7 @@
 - `b5/v35.js` itself against v26-pre on the Xeon, both orders: **-5.9, -5.7%**.
 - Build with `CELL='p[99]'`. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 35 double steps. Weight bucket 0 unused; factor sums between -42.9 and 1.5. Peak 2.30 GB.
 
-- `v35-r1.js` has 51 contexts instead of 49 (one fewer than v33); -12.1% against v34 on the Xeon. Build with `CELL='p[103]'`. Same checks passed; closest rounding boundary 84 double steps, peak 2.33 GB.
+- `v35-r1.js` has 51 contexts instead of 49 (one fewer than v33); -12.1% against v34 on the Xeon, and -2.3, -3.4% against v26-pre (unpacked test file). Build with `CELL='p[103]'`. Same checks passed; closest rounding boundary 84 double steps, peak 2.33 GB.
 - Three full arm64 pairs on Node 11.15 against v30: v35 -12.0, -14.3, -10.8%, v35-r1 -11.2, -11.6, -10.3%.
 
 ## v34 (2026-12-25): 78,220 (`b5/v34.js`), ran out of time on the server, and 78,174 (`b5/v34-3g.js`), not submitted
