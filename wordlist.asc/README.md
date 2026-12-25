@@ -8,6 +8,12 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v35 (2026-12-25): 78,218 (`b5/v35.js`), verified locally, not submitted
+
+- Built for speed: v27's page-local slots with the slot prefetch, three factor groups, three contexts fewer than v33 (49), no `Math.log` in the mixer input (`(l=n[l/4])/(l*l-.27)/6-l*4` instead; `|l*l-.27|` is never below 0.02) and four products per step in the mixer sum, which needs an odd number of contexts.
+- User time on the Intel Xeon, one pair each against v34 (unpacked test files): this model -14.3%, so about -12% against v21 (v26-pre: -6.1%). One context removed instead of three -12.1%, the same without page-local slots -5.8%, one factor group with page-local slots and no prefetch -11.8%.
+- Build with `CELL='p[99]'`. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 35 double steps. Weight bucket 0 unused; factor sums between -42.9 and 1.5. Peak 2.30 GB.
+
 ## v34 (2026-12-25): 78,220 (`b5/v34.js`), ran out of time on the server, and 78,174 (`b5/v34-3g.js`), not submitted
 
 - v33-1g and v33 without the weight prefetch loop; same payloads. On the Intel Xeon, against no prefetch: slot loop only -9.3%, both loops -7.3%, weight loop only +2.4%. On arm64 the weight loop had looked like an 11% gain.
