@@ -1,0 +1,1 @@
+const m=require('./tm.js'),fs=require('fs');let src=m.src({al:"_uoiaeynlrtdsgkbhfmpczwvxqj. -é♀'♂2",f:process.argv[2],h:process.argv[3],u:"3*A%9^l<7",m0:'-1',q0:'1',base:'2'});const words=fs.readFileSync('/home/user/entry2/pokemon/pokemon.txt','utf8').trim().split('\n');console.log(m.score(src,words).bytes);

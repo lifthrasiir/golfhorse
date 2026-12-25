@@ -1,0 +1,2 @@
+#include "gk.h"
+int main(int c,char**v){loadtrie();GM m;m.set(v[1]);m.c00=2.5;m.ry=1;m.t0=1;m.cu=2;m.ms=4;m.o4=true;m.CDv=6;m.nx=[](double A,double l){return (double)(((int)(A!=A?0:6*A)%9)^(int)(l<7));};vector<GM::D3> t;m.tr=&t;printf("%.4f\n",m.run());FILE*f=fopen(v[2],"rb");double z[3];int k=0;for(size_t i=0;i<t.size()&&fread(z,8,3,f)==3;i++)if(fabs(z[0]-t[i].t)>1e-9*z[0]||z[1]!=t[i].b||z[2]!=t[i].n){if(k++<8)printf("i%zu real %.9g %g %g mine %.9g %d %d\n",i,z[0],z[1],z[2],t[i].t,t[i].b,t[i].n);}printf("diff %d of %zu\n",k,t.size());}

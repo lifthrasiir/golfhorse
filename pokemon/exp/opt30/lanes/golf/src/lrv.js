@@ -1,0 +1,6 @@
+// quick scorer of LR template variants: node lrv.js ; each variant = overrides
+const {execFileSync}=require('child_process'),fs=require('fs');const S='/tmp/claude-0/s/832148506583/scratchpad/';
+exports.tmpl=o=>{o={f:'1,2,t=3,b/2-y,-y,~l/40-A,~y',P:'(j,k)',h:'k*k/6',c0:'[1,1]',up:'c[0]*=1+g/(c[1]+=g*g)',al:"_eauioyhlrpmsndktgfbwvzqcxjé '.-2♀♂",key:null,cls:'3*A%9^l<7',m:'>>3',init:"$=i=h=b=''",g:'1/t-b',...o};
+return `F=(/*DATA*/X,y,A,l,D=s=>[${o.f}].map(${o.P}=>($>4e3?0:$=$*142+(h=-h/142|0||(F+0).charCodeAt(i++)),c=F[c=${o.key||`[X.slice(y-j),s>>${o.h},j]`}]=F[c]||${o.c0},t*=c[0],c)).map(c=>${o.up},b=$%++t<1,$=$*!b-$/t^-b${o.g=="NOG"?"":",g="+o.g})|b)=>D(l)&&!D(~l${o.m},l?F(X+"${o.al}"[l],-~y,${o.cls}):console.log(X))||F(X,y,A,-~l);F(${o.init})`};
+exports.score=(o,tag='v')=>{const T=exports.tmpl(o);fs.writeFileSync(S+tag+'.t.js',T);let r;try{r=+execFileSync('node',['trace.js',S+tag+'.t.js',S+tag+'.bin'],{cwd:__dirname,stdio:['ignore','pipe','ignore']}).toString().match(/ideal (\S+)/)[1]}catch(e){r=NaN}const c=Buffer.byteLength(T)-4;return [c,+r.toFixed(2),+(c+r).toFixed(2)]};
+if(require.main===module)for(const o of JSON.parse(fs.readFileSync(0)))console.log(exports.score(o).join(' '),JSON.stringify(o));

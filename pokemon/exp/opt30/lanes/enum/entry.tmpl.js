@@ -1,0 +1,1 @@
+R=$=i=2;F=(X,y/*DATA*/,A,l,D=s=>[0,2,~y,A-20,t=1,-y,3].map((j,k)=>j>y||(c=F[c=X.slice(y-j)+s+j]=F[c]||[2,1],R<1e5&&(R*=B=142,h=h/B|0||(0+F).charCodeAt(i++)+15,$=$*B-h--%B),t*=(c[1]/c[0])**(k**.2-.8),c)).map(c=>c[b=$>V|0]-=~b,R-=V=R/++t|3)|b?$-=V:!(R=V))=>D(l)&&!D(~l>>3,l?F(X+"_uoiaeynlrtdsgkbhfmpczwvxqj. -é♀'♂2"[l],-~y,3*A%9^l<7):console.log(X))||F(X,y,A,-~l);F(h='')

@@ -1,0 +1,22 @@
+# count lane notes (evaluator scale: baseline 2269.8 untuned, 2266.8 with 7+4 params fitted in-sample; real scorer 2271.6)
+- single multiplicative kernel over history (l1,l2,l3,y,A): 2395.7; nested suffix 2405; 11 features 2368.6; sum of two kernels' logits: 2367.7 (in-sample fitted constants)
+- cell priors inherited from mixture at creation (ev prior=1): exponent goes to 0, no gain; skip unseen cells: 2300.1; prior in p-space from mixture 2300
+- update rules (all in-sample): inc*(.48+pe) 2264.05; inc*pe^.34 2262.0; only b=1: 2266.4; only b=0: 2264.5; cell-local surprise 2266.4; odds^-.12 2263.6; opp decay 2274; inc=.32+.37b... 2263.2; confidence shrink 2266.8 -> <=5 B for >=7 B code
+- Luce/softmax direct symbol coding (letter+end+stop in one draw, 8024 symbols): 2428.8 (stop key by p>>3), 2455 (single stop)
+- single-number cells (st.cpp), 7 fitted weights: c/(1+c z) on 0, c*k on 1: 2324; c+=k on 1: 2327; pure decay: 2342
+- single-number odds cell with multiplicative error update F*=(2+1/t+b)/3 (online LR without refit): 2312.8 fitted with 7 weights; code about -24..-30 B -> worth following
+- extra contexts in count mixer (fitted): skip l2 2266.6; prev sibling 2264.5; l1&l3 2266.7; first letter 2266.7; A&l1 2265.4 (vs 2266.8)
+- online odds (on.cpp), equal rate for all contexts, eta+init fitted: 7-ctx set minus order 0: 2356; greedy context growth up to 13 contexts only 2324; per-ctx rates (6) 2333. Code gain only ~24-35 B => dead
+- chain backoff over all contexts, order of contexts searched, d/inc fitted: odds chain (n1+dt)/(n0+d) 2447; Dirichlet p-space chain 2448; t^a*(c1/c0) (no negative order 0) 2361; t^a*((c1+bt)/(c0+d))^(1-a) 2417 => dead
+- children-decided order (M asked before descending, sim2.h wm=1): 2266.8 (no change); + ctx "parent branched" 2266.1, "chain length" 2263.4, flag*A 2265.0; in DFS order 2264.4 at best => not worth code
+- class rules a*A%m (^|) (l<c | l/c | l%c), 9486 rules at fixed alphabet then short anneal: best 4*A%16|l<7 2270.8 vs 3*A%9^l<7 2271.4; l/7 forms >=2281 (cls.log)
+- observed/expected cells (oe.cpp), equal weights for all contexts (no exponent needed): c1+=(1-p) on hit, c0+=p on miss: 6 ctx 2312, greedy to 12 ctx (pA,y/3,A1,dup 3,4,y/2,p1) 2286.5; f2 (c1+=1, c0+=p): 2309 -> 2285.3 with 12 ctx. Code about -10 + 2..10 per ctx => not enough alone
+- oe with weights/extra contexts in count mixer + error increments: 11 ctx with fitted weights 2258.9 (floor, no code account)
+- PRIMING (new): run the same decision walk first on words from JS built-in names (names.js, V8 7.0), counts scaled by x1: fitted baseline 2266.8 -> Math 2264.3, String.prototype 2253.3, global names split 2247.5 / raw 2252.1, all builtins (193 words) 2243.0. Unfitted (scale .3): 2254.6 raw globals. Code: Reflect.ownKeys(this) = 21 chars + a training walk (>=15) > gain 15..19. Dead unless training is nearly free.
+- cell prior depending on letter index (scale, shift), on context position k, or on time: 0 .. -1.4 fitted => dead
+- one soft kernel expert (l1,l2,l3,y,A,y+1,c1) added to cnt.bin with refitted scale (r3.py, 90 s random search): 2273.27 -> 2269.64 in-sample
+- soft kernels replacing the cells (r2.py, L-BFGS 70 its, NOT converged): 2303 (4 experts), 2324, 2335
+- KN update exclusion (lower order updated only if higher cell new; factor fitted): factor returns to 1.00, no gain
+- per-kind bias+scale: E 2262.2 (2 params, all refitted), M 2265.6, depth 2264.3, time 2266.3, letter idx 2265.8; bias alone on current weights is worse (>=2272.7)
+- drop/duplicate a context for E or M only: best 2268.0 (M without order 1, bias -.69), 2269.1 (M without order 2)
+- code lengths of decoders with new mixers (len.js, syntax-checked, not run as decoders): base 370; oe `c[b]+=b?1/t:1-1/t`, no exponent, [3,2] 361 -> 361+2323.7=2684.7; online odds 344 -> +2356.3=2700; chain 355 -> +2447=2802. Baseline 370+2271.6=2641.6

@@ -1,0 +1,4 @@
+const{gen}=require('./en');let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;const n=48;const out=new Map;
+for(const vs of ['bt','bu','bs','by','bA','bl','bj','bk','bp','bq','br']){const V={};for(const v of vs)V[v]=new Float64Array(n);for(let i=0;i<n;i++){const y=i%8==1?NaN:1+(R()*9|0),s=i%5==4?-1-(R()*4|0):i%5==3?NaN:1+(R()*33|0),t=1+Math.exp((R()-.4)*6),p=2+(R()*30|0),q=1+2*(R()*9|0);const E={y,s,l:s>0?s:NaN,A:y!=y?NaN:R()*9|0,p,q,r:p/q,t,u:t/(t-1),k:R()*7|0,b:R()*2|0,j:[0,1,2,3,-y,~y,-15][R()*7|0]};for(const v of vs)V[v][i]=E[v]}
+ for(const[s,p,v]of gen(V,5)){if(!/b/.test(s)||!v.every(x=>Math.abs(x)<20))continue;let P=0,N=0;for(const x of v)x>0?P++:x<0&&N++;if(P>30)out.set('U:'+s,1);else if(N>30)out.set(`U:-(${s})`,1)}}
+console.log('i1:5**!y\tmk:~l|7\tU:-(~b)');for(const e of out.keys())console.log('i1:5**!y\tmk:~l|7\t'+e);

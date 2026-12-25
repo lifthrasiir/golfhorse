@@ -1,0 +1,4 @@
+const{gen}=require('./en');let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;const n=30;
+const mx=+process.argv[2],vs=process.argv[3];const V={};for(const v of vs)V[v]=new Float64Array(n);for(let i=0;i<n;i++){const s=i%5==4?-1-(R()*4|0):i%5==3?NaN:1+(R()*33|0);const y=1+(R()*9|0),q=1+2*(R()*9|0),p=2+(R()*30|0);const E={t:Math.exp((R()-.4)*6),k:R()*7|0,s,y,A:R()*9|0,l:s>0?s:NaN,j:[0,1,2,3,-y,~y,-15][R()*7|0],p,q,r:p/q};for(const v of vs)V[v][i]=E[v]}
+console.log('tag:base');const cx=['0,2,~y,A-20,1,-y,3','2,~y,A-20,1,-y,3','A-20,2,~y,1,-y,3','1,2,3,A-20,-y,~y','0,A-20,2,~y,-y,1,3','-y,~y,A-20,1,2,3'];
+for(const[s,p,v]of gen(V,mx,{keepPrec:9}))if(v.every(isFinite)&&v.every(x=>x>-1&&x<3)){for(const c of cx){const e=p<11?`(${s})`:s;console.log(`cx:${c}\tW:=(t*r)**${e}`);if(p>=9)console.log(`cx:${c}\tW:=t**${e}*r`);if(c!=cx[0])console.log(`cx:${c}\tW:^${s}`)}}

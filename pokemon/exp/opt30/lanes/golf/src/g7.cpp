@@ -1,0 +1,5 @@
+#include "gf.h"
+#define N(x) ((x)!=(x)?0:(x))
+#define n(x) (~(int)N(x))
+#define J(e) [](double y,double A,double l,bool b)->double{return e;}
+int main(int c,char**v){loadtrie();GM m;m.set(v[1]);vector<pair<double,string>> o;for(int o4=0;o4<2;o4++)for(double t0:{1.,2.,3.})for(double a:{2.,2.5,2.7,3.,4.,1.})for(double q:{2.,3.,1.,1.5,2.5})for(int f=0;f<5;f++)for(double cu:{1.,1.5,1.6,1.8,2.,2.5,3.,4.}){m.o4=o4;m.t0=t0;m.c00=a;m.c01=q;m.ry=f==1?1:0;m.r1=f==2?1:f==3?-1:0;if(f==4)m.ry=-1;if(a-m.ry<=0||q+m.r1<=0)continue;m.cu=cu;m.lim=2275*log(142.);double x=m.run();if(m.bits>m.lim)continue;auto L=[](double z){char b[9];sprintf(b,"%g",z);return (int)strlen(b);};double k=x+(f?3:0)+L(a)+L(q)+L(cu)+2*o4-(3+3+1+1);char s[99];sprintf(s,"o4%d t%g [%g%s,%g%s] cu%g data %.2f",o4,t0,a,f==1?"-!y":f==4?"+!y":"",q,f==2?"+!y":f==3?"-!y":"",cu,x);o.push_back({k,s});}sort(o.begin(),o.end());for(int i=0;i<16&&i<(int)o.size();i++)printf("%.2f %s\n",o[i].first,o[i].second.c_str());}

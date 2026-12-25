@@ -1,0 +1,5 @@
+const {execFileSync}=require('child_process'),fs=require('fs');const S='/tmp/claude-0/s/832148506583/scratchpad/';
+exports.tmpl=o=>{o={f:'3,~l/9-A,~y,1,-y,t=2',sl:'y-j',c0:'[2,2]',up:'c[+b]+=b||2/t',al:"_eyaiuonklswdrbchtgfvmpzxjqé .-♀♂2'",cls:'3*A%9^l<7',ch:'-~y',key:null,...o};
+return `F=($/*DATA*/,y,A,l,D=s=>[${o.f}].map(j=>(X>4e3?0:X=X*142+(h=-h/142|0||(F+0).charCodeAt(i++)),c=F[c=${o.key||`$.slice(${o.sl})+s+j`}]=F[c]||${o.c0},t*=c[0]/c[1],c)).map(c=>${o.up},b=X%++t<1,X=X*!b-X/t^-b)|b)=>D(l)&&!D(~l>>3,l?F($+"${o.al}"[l],${o.ch},${o.cls}):console.log($))||F($,y,A,-~l);F(X=i=h='')`};
+exports.score=(o,tag='w')=>{const T=exports.tmpl(o);fs.writeFileSync(S+tag+'.t.js',T);let r;try{r=+execFileSync('node',['trace.js',S+tag+'.t.js',S+tag+'.bin'],{cwd:__dirname,stdio:['ignore','pipe','ignore']}).toString().match(/ideal (\S+)/)[1]}catch(e){r=NaN}const c=Buffer.byteLength(T)-4;return [c,+r.toFixed(2),+(c+r).toFixed(2)]};
+if(require.main===module)for(const o of JSON.parse(fs.readFileSync(0)))console.log(exports.score(o).join(' '),JSON.stringify(o));

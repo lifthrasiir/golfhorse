@@ -1,0 +1,1 @@
+sed 's/if(secs<=0)return 0;/{auto t=chrono::steady_clock::now();for(int i=0;i<50;i++)S.run(1e8);printf("%.3f ms\\n",chrono::duration<D>(chrono::steady_clock::now()-t).count()*20);}&/' sa3.cpp > tt.cpp; clang++ -O3 -march=native -ffast-math -fno-finite-math-only -std=c++17 -o tt tt.cpp; ./tt

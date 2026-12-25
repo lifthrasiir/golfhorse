@@ -1,0 +1,2 @@
+const L=require('./lib');const al=process.argv[2];const S=L.mkS();S.J=0;let D=L.rows(al);const b=['0','2','~y','A-20','1','-y','3'];const go=(b,o,g)=>console.log(L.comp(o)(D,b.map(j=>L.ctx(D,j,undefined,g)),1e9,S));
+go(b,{});go(b,{},'0');go(b.slice(0,6),{K:6});go(b,{U:'v=1+b/t'});go([...b.slice(0,6),'s<3'],{U:'v=c0/3+b'});go(b,{W:'t=(t*p/q)**.7'});D=L.rows(al,'l%4','~l>>2');go(b,{pre:'const u=t/(t-1)',U:'v=u+k'});

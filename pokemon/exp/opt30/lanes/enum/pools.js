@@ -1,0 +1,10 @@
+const{gen}=require('./en');const fs=require('fs');let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;const n=40;
+const env=vs=>{const V={};for(const v of vs)V[v]=new Float64Array(n);for(let i=0;i<n;i++){const s=i%5==4?-1-(R()*4|0):i%5==3?NaN:1+(R()*33|0);const y=i%6==1?NaN:1+(R()*9|0);const E={t:1+Math.exp((R()-.4)*6),k:R()*7|0,s,y,A:y!=y?NaN:R()*9|0,l:s>0?s:NaN,b:R()*2|0,j:[0,1,2,3,-y,~y,-15][R()*7|0]};for(const v of vs)V[v][i]=E[v]}return V};
+const u=(f,a)=>{a=[...new Set(a)].sort((x,y)=>x.length-y.length);fs.writeFileSync(f,a.join('\n')+'\n');console.log(f,a.length)};
+const pos=v=>v.every(x=>x>0&&isFinite(x));
+let I=[];for(const v of ['j','k','t','s','y','A','jt','js','jy'])I.push(...gen(env(v),4).filter(x=>pos(x[2])&&Math.max(...x[2])<12).map(x=>x[0]));for(const a of ['1','2','3'])for(const c of ['+!j','**!j','-!j','|!j','<<!j','+!k','|s<0','|s<1'])I.push(a+c);u('pi.txt',I);
+let W=[];for(const v of ['j','k','kj','js','ks','jy','jt'])W.push(...gen(env(v),v.length>1?4:5,{keepPrec:9}).filter(x=>x[2].every(z=>z>-3&&z<3)&&/[a-z]/.test(x[0])).map(x=>x[0]));
+for(let a=1;a<9;a++)for(const b of ['.6','.7','.8','.9','1'])W.push(`k**.${a}-${b}`,`k**.${a}-${b}`);for(let a=3;a<8;a++)for(const c of ['!j','!k'])for(const f of ['k/9','k/8','k/7','k/20','k/30','k/40','y/50','y/60','y/99','!s/9','!~s/9','j/99','j/50'])W.push(`.${a}-${c}`,`.${a}-${c}+${f}`,`.${a}-${c}-${f}`,`${f}+.${a}-${c}`);u('pw.txt',W);
+let U=[];for(const v of ['b','bt','bs','bk'])U.push(...gen(env(v),5).filter(x=>x[2].every(z=>Math.abs(z)<9)&&/b/.test(x[0])).map(x=>x[0]));u('pu.txt',U);
+let K=[];for(const v of ['sj','sk','sb','sy','sA'])K.push(...gen(env(v),4).filter(x=>/s/.test(x[0])).map(x=>x[0]));u('pk.txt',K);
+let C=[];for(const v of ['yAs','bys','byA'])C.push(...gen(env(v),v=='yAs'?4:5).map(x=>x[0]).filter(x=>/[a-z]/i.test(x)||x.length<3));for(const y of ['~y','-y'])for(const b of ['b/2','b/3','b/9'])C.push(...Array(40).fill(b+(y=='-y'?y:'+'+y)),y+'-'+b);u('ctxpool.txt',C);

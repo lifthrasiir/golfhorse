@@ -1,0 +1,48 @@
+# lr lane notes
+- gp.h/g1.cpp/g2.cpp: exact online GP classification per K (ADF, no refit needed, incremental Cholesky). Subset K with n<1500 ("sub1500"): count mixer 866.3, lr1 887.7, lr2 (13 feat) 880.3.
+- GP additive suffix kernel, 7 params tuned: 882.5. Product/ANOVA kernel 13 params: 870.2.
+- raw.cpp: drop M decisions, independent Bernoulli per letter + nonempty normaliser: 2371 (in-sample weights, best init 8/inc 2) vs 2273. Dead.
+- MAP LR with prior mean m0 (per=4, 7 plain ctx tuned): 2299. GP g2 full: 2281.7 (L 1814.6), +m0 -> sub1500 866.7. In-sample mix cnt+GP 2252. GP code would be ~+100 B: dead.
+- *** Diagonal Gaussian ADF online ("adpredictor": cell = mean,variance; no history/refit), mode 1 of lr.cpp: 7 plain ctx 2306. Greedy features (gr.cpp) with CROSS-LETTER sharing (class of K instead of K): 6 feats 2275, 7: 2259.8, 8: 2253, 10: 2246.5, 11: 2244.1 (default alphabet, tuned variances, no alphabet search).
+- ad.cpp: update rules, 7 feats: ADF exact 2261.6; without kappa 2261.6; precision q+=g*g, w+=g/q (empirical Fisher, shortest JS) 2260.5; q+=p 2264.9; q+=const 2267.7. One SHARED prior precision q0 (1.39, with logit=2**t i.e. scale ln2): 2268.8, so per-feature variances cost only ~9 B.
+- gj.cpp: features in the entry's own key style [X.slice(y-j), s>>shift, j], shared q0, no guard: 7 feats "b/2-y:4 2:0 1:0 b/2-y:1 A/9-l-1:31 3:0 -y:31" = 2265.6 at the count mixer's alphabet (starting set of the entry's contexts: 2322). Est. code +26 vs entry -> needs alphabet SA.
+- Refit vs online with the same shared features (6 feats): online ADF 2262 tuned/2284 at rough values, MAP dual replay tuned 2293.9, variance-corrected replay 2299.8. => refitting over history is WORSE than one online pass once features are shared. (per=4 = replay at word ends; per=3 not better here.)
+- tm.js: real JS template + oracle scorer. sa.cpp verified equal to it: default alphabet, list 1,2,3,b/2-y,A/9+~l,-y,b/2-y, shift k*k/8, key [slice,s>>h,j,k]: code 399 + ideal 2267.07 = 2666.07. Without k in key: 2289 (numeric collisions of j).
+- TOTAL = 355 + objective printed by sa.cpp (objective = data + variable bytes); entry baseline 2641.6 => need objective < 2286.6.
+- va.cpp: update variants on JS-form model all within +-3 B (learning-rate scale, |g|^p, decay, increments); best: gradient from mixture of joint and own prediction, -4 B (needs ~15 B code).
+- cs.py/ce.js: adding b (previous bit) or shared-letter contexts to the COUNT mixer: "b/2+~y ... b/2-y" 2267.5 vs 2271.6 (+8 B code); shared (s>>9) contexts hurt with formula weights (2284+), in-sample fitted weights only -8.
+- Golf: multiplicative cells c[0]*=2**(g/(c[1]+=g*g)), t*=c[0], R/++t : -2 B. t=1 inside list (m0=0) another -3.
+- sh.cpp (SA over alphabet + j list + shift formula etc., objective = data + variable code): ~2295 after 5 min x 2 seeds => 390 code + 2258.80 ideal = 2648.80, round trip OK-2650 (entry 2641.6 on the same metric).
+- vb.cpp: single-number cells with constant learning rate (would save 26 B): +60..95 data. Dead. Count-based rate 1/sqrt(n): +9.
+- vc.cpp: own+joint gradient: re-tuned, <1 B. Dead. But prior m0=-1.6 is worth ~3 B: get it free by flipping polarity (t=odds of b=0) and writing t=3 (or t=2) inside the list as the order-3 context.
+- In-sample mix count mixer + ADF: 2248.9 (+GP 2242.7). All model families saturate at 2240-2270.
+- sx.cpp (numeric letter history A=A/36+l, contexts A*N|0): 2315 objective vs 2295, the 3-letter class state is what matters. Dead.
+- rt.js: flipped-polarity template with encoder + decoder round trip (digits array instead of the text reader): OK. code 391 + 2262.84 = 2653.84.
+- fixed 2x cross product of list x shifts: worse (2287+).
+- Final SA (si.cpp, 560 s x 2 seeds): best objective 2294.80. rt2.js = original polarity + round trip; best real template recorded there: see report (390 code + 2258.80 ideal = 2648.80, round trip OK).
+## Round 2 (uABS coder), 07:55-
+- sn.cpp (mkn.py): update rules on new coder; objective + 295 = TOTAL. c[0]*=1-g/(c[1]+=g*g) init [1,2], t=3: 2255.70, code 362 => 2617.7. c[0]*=1-(b-1/t)/(c[1]+=b): 2260.4/358. ++c[1]: 2360. /=1+ needs q0=2, 2258.6. Signed c[+b]+=g with sharing: 2299 [-3,2]; g+g 2287; g/2 2283.
+- vd.cpp: md21 rule locally optimal in all its constants (joint retune of 7 numbers: 2256.0 vs 2259.3).
+- After annealing md21: 2257.95 + 62 + 295 = 2614.95.
+- *** c[+b]+=b||2/t with ratio read, init [2,2], NO sharing, NO weights, NO k: 329 code + 2285.4 = 2614.4 before a real anneal (sp.cpp, mkn2.py, md=23). See TEMPLATE.md.
+- bld.sh + enc/ans4.cpp: first real file 2610 B (331 code, head (H/*, T=3e3), verified V8 7.0.
+## Round 3 (08:33-)
+- vg.cpp: single-number ratio cells (-15..-18 code), 8 update forms, tuned: best 2356 (+75). Dead. Separate F[key+bit] numbers: +7 code. Deferred update (Q.map at next call): +10 code.
+- No A (class) context: +38 data for -21 code. No depth contexts: +210. No order 3: +10.7 for -2. Order 4 extra: worse.
+- Class rules (23 forms x cut 6..8): 3*A%9^l<7 best.
+- ve/vf.cpp: continuous retune of all constants at fixed alphabet: 2281.5 -> 2272.7 at most (with P-dependent b=1 increment); root prior -3 more.
+- Root prior c0-!y ([2.6-!y,2], t=1) + anneal: 334 + 2274.03 = 2608.03. sq.cpp had a bug (row init at first touch of the row rather than cell), fixed; sr.cpp is exact against nt.js up to string-key collisions (~0.5).
+- M asked as 'last child' (saves '!'): +120 data. Dead.
+- Real file 2609 B (b2: head (G/*, TH 2e4, D=142, payload 2274, code 335): copied to best.js. b1 (~l/9-A): 2612.
+- ans4.cpp: rng is now reset per pass (backward tables were not reproducible between passes; b2 crashed in build4 before that).
+- ti1 (sr, seed 81, 600 s, unconstrained head): objective 2311.83; class rule 2*A&2|l<7: 334 + 2273.92 = 2607.92.
+- Around ti1 (k3.js, not re-annealed): 18 other class contexts, other init constants all worse (next best A-20: 2612.18).
+- hr forced head: (G/* objective 2315.24.
+## Round 4 (08:58-): enum's guard j>y|| on the root-prior model
+- st.cpp (mkst.py + 2.7/2.9): guard, order 5, ~l/5..8-A, factors 1.6/1.7/1.9. Start 2309.87 obj (TOTAL = obj + 295 ~ 2604.9; exact JS 2605.49).
+- k4.js, fixed enum alphabet, exact JS: init 2.7-!y 2605.45, 2.5-!y 2606.43, 3-!y 2608.08 (337 code), y?2.6:1 2608.27; guard j>=y 2608.66; class 2*A&2|l<7 2607.83; key array 2606.87. None gains more than .04.
+- u1 (480 s, T0 .9 from enum's alphabet): no gain (2309.87). u2 (T0 .9, my alphabet + order 4): no gain, 2311.00. High starting T loses the basin; low-T restarts (u5/u6, T0 .18) used instead.
+- k5/k6.js exact JS, enum alphabet: decay of the hit cell (.99, .98) +260..+500, growth 1.002 +51, decay of the other cell (.9-.98) +465 and worse, weights **.95/**1.05 +0.9/+0.2, increment + c[0]/999 +14. Dead.
+- extra contexts under the guard: ~l 2295, y 2285, -y/9 2286, 5 2267.84 (+2 B), A/9+~l 2280 (all from 2266.49). Dropping 2,3 or ~y: +7..+41 data. Order 4 for 3: 2273.5.
+- u5 (seed 211, 330 s, T0 .18): obj 2309.70, exact JS 339 + 2266.33 = 2605.33. u6 (order 4 start): best with order 4 341 + 2264.36 = 2605.36; the run then dropped order 4 and ended at the u5 alphabet.
+- u7 (hr basin, T0 .3) 2310.82; u8 (_ayei basin, T0 .3) converged to the _eayiuovnlksbcgdrhw basin (see u8.log).

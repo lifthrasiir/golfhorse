@@ -1,0 +1,4 @@
+const{gen}=require('./en');let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;const n=40;const o=new Set;
+for(const vs of ['t','s','j','l','A','y','ty','sy']){const V={};for(const v of vs)V[v]=new Float64Array(n);for(let i=0;i<n;i++){const y=i%6==1?NaN:1+(R()*9|0),s=i%5==4?-1-(R()*3|0)*16:i%5==3?NaN:1+(R()*33|0);const E={t:Math.exp((R()-.4)*6),s,y,A:y!=y?NaN:R()*9|0,l:s>0?s:NaN,j:[-y,3,~y,2,1,-2.3][R()*6|0]};for(const v of vs)V[v][i]=E[v]}
+ for(const[s,p,v]of gen(V,4))if(/[a-z]/i.test(s)){if(v.every(x=>x>.5&&x<9)){o.add('2.7-!y\t'+s);o.add(s+'\t2');o.add(s+'\t3')}if(v.every(x=>Math.abs(x)<=1.6)&&p>7&&s[0]!='-'&&s.length<4){for(const c of ['2.7','2.5','3'])o.add(`${c}-!y+${s}\t2`),o.add(`${c}-!y-${s}\t2`)}}}
+console.log('i0:2.7-!y\ti1:2');for(const e of o)console.log('i0:'+e.replace('\t','\ti1:'));

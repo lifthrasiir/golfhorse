@@ -1,8 +1,16 @@
 # golf.horse pokemon entry
 
-- `entry.js` — the submission, **2,636 bytes** (370 code + 2,266 data). The payload is a comment holding raw 1-byte chars (NUL/CR included) and 2-byte and 3-byte UTF-8 chars, so upload the file as-is.
+- `entry.js` — the submission, **2,600 bytes** (340 code + 2,260 payload). The payload is a comment holding raw control chars (NUL/CR included) and 2-byte and 3-byte UTF-8 chars, so upload the file as-is and never paste it as text.
 - `entry.tmpl.js` — the same decoder with `DATA` in place of the payload.
-- Build (2026-12-24, `opt29`): `node exp/opt29/mkp2.js "$(cat exp/opt29/entry.hit)" out.js` (~1 s; deterministic). Then `node verifier.js pokemon.txt out.js`. `entry.hit` is the winning line of the lottery (`exp/opt29/lot3.cpp`). The 2,638 B `opt28` entry: `node exp/opt28/mk.js "$(cat exp/opt28/entry.hit)" out.js out.tmpl.js`.
+- Build (2026-12-25, `opt30`), about 1 minute, deterministic (needs g++):
+
+  ```
+  cd exp/opt30 && g++ -O3 -march=native -std=c++17 -o ansg ansg.cpp
+  TM=5 node mk.js entry.line ../../entry.js ../../entry.tmpl.js
+  ```
+
+  `mk.js` runs `verifier.js` itself; `node exp/opt30/bare.js entry.js` (ideally with a V8 7.0 node, such as the npm package `node@11.14.0`) also checks it in a context that has only `console.log`.
+- Older entries: 2,636 B `opt29`: `node exp/opt29/mkp2.js "$(cat exp/opt29/entry.hit)" out.js`; 2,638 B `opt28`: `node exp/opt28/mk.js "$(cat exp/opt28/entry.hit)" out.js out.tmpl.js`. `exp/opt30/entry2602.js` is the previous 2,602 B file of this round.
 - The 2,649 B `opt27` entry was built with `exp/opt27/mk.js` (`exp/opt27/cand_2649.tmpl.js`).
 - The 2,650 B `opt26` entry and the 2,659 B one before it were built with `exp/opt26/build_u2.js` / `exp/cross/`; the 2,661 B fixed-weight entry with `node exp/fw/build_fw.js entry.tmpl.js entry.js`. `exp/fw/` holds the fixed-weight builder (`build_fw.js`), Hessian-weighted permutation search (`search_perm.js`), C++17 SA alphabet/digit optimizer source (`opt_ord2.cpp`), and the tied 2,661 B 6-digit bit-shift variant (`alt_rshift_2661.tmpl.js` / `alt_rshift_2661.js`).
 - The previous 2026-11-29 evening semi-static entry (2,680 B) was built with `node exp/or/xp.js` (oracle decisions; `build6.js` cannot read the current walker). `exp/lp/` holds that round (`ord7.js`: alphabet search with oracle bits, symbol 0 fixed).
@@ -157,6 +165,59 @@ Tools: `exp/fw/build_fw.js` builds and self-checks any fixed-weight base-141 tem
 
 - **Holed base-142 (`R*=B=142`, `+15`, ported from `../ten-hundred` and `../oeis`) + `R/++t|1` rounding** (−2 data, 0 code): switching from base-141 (`+14`) to holed base-142 (`+15`) lowers ideal payload from 2,292.56 B to 2,289.29 B at zero code cost. Searching rare trailing-character swaps and thresholds (`exp/cross/pk_fast142.js`, `pk_search142.js`, `pk_find142.cpp`) found a hole-free encoding with alphabet `_aioruylehtngdskfbmpczwvxq'é j-♂.2♀`, `R<6e5`, `R/++t|1`, `tl=3`: **2,659 B** (369 code + 2,290 payload, verified with `verifier.js`).
 - **Remaining headroom**: since base `ideal142` is 2,289.29 B, longer parallel search over trailing special-character swaps (`pos 26..34`) with free parameter-name tail matching (`tl=4..5`) can reach 2,658–2,657 B. `R=i=2` (`HEAD="*"`) requires `init_cv` in `[0.1972, 0.2007)` vs current `0.3178`, which does not pay.
+
+## Golf notes (2026-12-25 round, `opt30`: 2,636 → 2,600)
+
+The sections Representation, Model and Coding above describe much older decoders. The trie walk and the E/M/L decisions are unchanged since `opt29`; the coder and the model are new. Code went from 370 to 340 B, payload from 2,266 to 2,260 B.
+
+### Current decoder
+
+```
+F=(c/*DATA*/,p,A,l,D=s=>[3,-p,~l*6-A,~p,t=1,2,4].map(j=>j>p||($>3e4?0:$=$*142+(h=-h/142|0||(F+0).charCodeAt(i++)),Q=F[Q=c.slice(-j)+s+j]=F[Q]||[2.5-!p,2],t*=Q[0]/Q[1],Q)).map(Q=>Q[+b]+=b||2/t,b=$%++t<1,$=$*!b-$/t^-b)|b)=>…;F($=i=h='')
+```
+
+- **ANS (uABS) coder instead of the range coder** (370 → about 348 code). One state `$`, no range. With P(b=1) = 1/t, `b=$%++t<1,$=$*!b-$/t^-b`; `^-b` truncates and flips the sign in one step. The encoder runs backwards.
+- **Refill** `$>3e4?0:$=$*142+(h=-h/142|0||(F+0).charCodeAt(i++))`: a "digit" may be any integer because the state carries, so the second digit of a 2-byte char is simply negative and no `+15`, `h--` or `%` is needed. Multipliers 141–148, divisors and thresholds 1.5e3–4e4 cost about the same: free lottery tickets.
+- **No weights.** `**(k**.2-.8)` and the index `k` are gone; all contexts count equally. What replaces them is the update: a cell gets +1 for a 1 bit, and +2/t, i.e. twice the predicted probability of a 1, for a 0 bit. About +10 B of ideal data against −17 B of code when it was introduced.
+- **Root prior** `[2.5-!p,2]`: the depth is `undefined` at the root, so cells created there start differently. About −8 B of data for 3 B.
+- **`slice(-j)`** for `slice(y-j)` (−1). The class context must then be an integer below −depth so that its slice is empty: `~l*6-A`, with class rule `6*A%9^l<7`.
+- **M key `~l|15`** instead of `~l>>3` (−1). **Order-4 context** added (+2 code, about −2 data).
+- **Code as digits at both ends.** `F($=i=h='')` starts the reader at `(c/*`, which has to decode the first decisions; the text after the payload, `*/,p,`, supplies the last five digits. The parameter name `p` was chosen for that. No floating-point `**` is left, only `*` and `/`.
+- Runs in about 1.7 s and 70 MB on V8 7.0 (Xeon 2.8 GHz cloud machine, not the Mac).
+
+Path: 2,617 (ANS) → 2,610 (no weights) → 2,605 (root prior) → 2,604 → 2,603 → 2,602 (`slice(-j)`) → 2,600 (order 4, five tail digits).
+
+### Tools (`exp/opt30/`)
+
+Run them from that directory (`m.h` reads `../../pokemon.txt`). Build with `g++ -O3 -march=native -std=c++17`; **no `-ffast-math`** for the searchers: the root state is NaN and the results are then silently wrong.
+
+- `m.h`, `gk.h`: evaluator of this model, bit-exact with V8 on the entry, key collisions included.
+- `h13.cpp`: `./h13 seed secs spread 4 "alphabet"` finds and anneals alphabets whose first digits spell a legal head. It minimises the data left *after* the head, not the ideal size. `./h13 seed secs 0 4 "alphabet" "line" .3` refines one line.
+- `tv.cpp` (`tl.cpp`: earlier version): `./tv n secs 2603 4 "alphabet" linesfile` walks around line n of the file and looks for alphabets where the text after the payload decodes for free. 2603 is the largest estimate before the tail gain. About 3% of near-optimal alphabets have any match.
+- `ansg.cpp`: backward shortest-path encoder. `trace.js`: oracle trace of a template. `tmpl.js`: line → template. `mk.js`: line → verified entry (`D="142 144"` divisors, `TM=5,4,3,2` tail digits, `MS` states).
+- `pool.txt`: 661 annealed lines (tab-separated: estimate, ideal, head, threshold, multiplier, config bits, decisions in the head, alphabet, state after the head, class multiplier). `entry.line`: the winner. Real size is usually 0.6–1 B above the estimate, when an encoding exists at all.
+- `rd.cpp`: reader brute force. `fwg.cpp`: head finder for arbitrary traces.
+- `entry2602.line` is the search line of `entry2602.js`; `mk.js` finds no encoding for it with 2,000 or 4,000 states, because it was packed with the older `lanes/golf/src/ansf.cpp`.
+- `lanes/`: all sources and `NOTES.md` files of the parallel explorations, for reference only. Their scripts contain absolute paths of the cloud machine. `sim` first simulations, `lr` logistic/kernel models and the equal-weight model, `nn` neural nets, `count` closed-form predictors, `enum` expression enumeration, `golf` coder, encoder and lottery, `golf2` second look at the syntax.
+
+### Measured and not worth it
+
+Ideal payload bytes. The first four items compare with the old weighted count model (2,271.6; 2,273.3 in the replica used by some of them).
+
+- **Spending the unused time budget does not pay.** Tiny MLP/RNN trained in the decoder with replay: 2,331–2,342 alone, −14 at best when averaged with the count model, for 275 B of code. Logistic regression refitted over the whole history: 2,285–2,307. One online pass is as good as or better than refitting. In-sample mixes of everything stop at about 2,236.
+- Online logistic regression with contexts shared between neighbouring letters: 2,256–2,259, but 357 B of code or more on the ANS coder, so it lost to the equal-weight model.
+- Backoff chains (Pitman-Yor style) 2,361–2,448, similarity-weighted counts 2,369–2,396, softmax over all symbols 2,429, one number per cell +75.
+- Priming the counts with JS built-in names: −13 to −24 of data, estimated 36 B or more of code, and it depends on the judge's globals.
+- On the new model: no guard `j>p||` −5 code, +6.5 data; no class context about +11 net; M asked as "last child" about +120; another update, init, context, class rule or M key: none better among the short forms enumerated (about 2,000 updates, 277 inits, 4,000 context edits, 2,700 class rules; not exhaustive).
+- Reader capacity: UTF-8 allows base 144.7 against the 142 in use (about 8 B), but none of 1,692 short readers gained 1.5 B net.
+- `X/=b?t:1+1/t` without truncation (−2 code) loses 40 B or more; a single digit per char without `h` (−13 to −17 code) loses about 37 B.
+- Longer heads (`(X,y/*`): one gave a 2,604 B file, 4-char heads win.
+
+### Next steps
+
+- 2,599 needs a line with an estimate near 2,598.5: more `h13` + `tv` + `mk.js` time. The best other line, 2,598.98, encoded to 2,600 or not at all.
+- Not varied yet: order of the context list, other `2/t` spellings of equal length.
+- Much below that needs a new model idea; most alphabet and constant annealing runs end within about 1.3 B of the best.
 
 ## Golf notes (2026-12-24 round, `opt29`: 2,638 → 2,636)
 

@@ -1,0 +1,3 @@
+const n=require('./nt.js');const al="_eayiuovnlksbcgdrhwtfqxpjzé'. -2m♀♂",f="3,-y,~l/8-A,~y,1,2";
+const go=(tag,o,ed)=>{try{let s=n.tpl({al,f,h:"0",u:"c[+b]+=b||2/t",t:1,init:"2.6-!y,2",ms:4,gd:1,...o});if(ed){const z=s;s=ed(s);if(s==z)throw 'noedit'}const d=n.score(s,al),b=Buffer.byteLength(s)-4;console.log((b+d).toFixed(2),b,d.toFixed(2),tag)}catch(e){console.log('ERR',tag,(''+e).slice(0,50))}};
+for(const u of ["(c[+b]+=b||2/t,c[+!b]*=.98)","(c[+b]+=b||2/t,c[+!b]*=.95)","(c[+b]+=b||2/t,c[+!b]*=.9)","c[+b]=c[+b]*1.002+(b||2/t)","c[+b]=c[+b]*1.01+(b||2/t)","c[+b]+=b||2/t+c[0]/999","c[+b]+=b||2/t+c[0]/99","c[+b]+=b||2/t**.98","c[+b]+=b||2/t**1.02"])go('u '+u,{u});

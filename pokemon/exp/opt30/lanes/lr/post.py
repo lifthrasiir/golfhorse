@@ -1,0 +1,7 @@
+s=open('/home/user/w/lr/sq.cpp').read()
+s=s.replace('case 7:c1*=2;break;}','case 7:c1*=2;break;case 8:c0=RR;break;case 9:c1=RR;break;}').replace('"c1+c1*!y"}','"c1+c1*!y","c0=y?c0:r","c1=y?c1:r"}').replace('RB[]={0,4,4,3,3,3,3,6}','RB[]={0,4,4,3,3,3,3,6,3,3}')
+s=s.replace('static int rtg;','static int rtg;static float RR;').replace('rtg=S.rt;','rtg=S.rt;RR=iv(S.r0);').replace('ti=1,rt=0;','ti=1,rt=0,r0=1;').replace('+RB[S.rt]','+RB[S.rt]+(S.rt>7?strlen(IN[S.r0]):0)')
+s=s.replace('Q.rt=g()%3?0:g()%8;','{Q.rt=g()%3?6+g()%4:g()%10;Q.r0=g()%NI;}').replace('if(g()&1)Q.p0=g()%NI;else Q.q0=g()%NI;','{int w=g()%4;if(w<2)Q.p0=g()%NI;if(w&1)Q.q0=g()%NI;if(w==3)Q.r0=g()%NI;}')
+s=s.replace('rt=%d %s |','rt=%d r0=%d %s(r=%s) |').replace('S.rt,RN[S.rt],MD','S.rt,S.r0,RN[S.rt],IN[S.r0],MD').replace('S.rt=stoi(arg(c,v,"rt","0"));','S.rt=stoi(arg(c,v,"rt","0"));S.r0=stoi(arg(c,v,"r0","1"));')
+s=s.replace('else if(r<.98){','else if(r<.982){').replace('for(int rr=0;rr<8;rr++)','for(int rr=0;rr<8;rr++)')
+open('/home/user/w/lr/sr.cpp','w').write(s)

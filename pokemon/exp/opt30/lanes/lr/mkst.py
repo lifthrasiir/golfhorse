@@ -1,0 +1,20 @@
+s=open('/home/user/w/lr/sr.cpp').read()
+def R(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)
+R('rt=0,r0=1;};','rt=0,r0=1,gd=1;};')
+R('{"-l-A/9",6}};','{"-l-A/9",6},{"~l/8-A",6},{"~l/7-A",6},{"~l/6-A",6},{"~l/5-A",6},{"5",1},{"y/2-A",5},{"~l/8-A*9",8}};')
+R('case 88:return -L1-A/9.;}','case 88:return -L1-A/9.;case 89:return -L1/8.-A;case 90:return -L1/7.-A;case 91:return -L1/6.-A;case 92:return -L1/5.-A;case 93:return 5;case 94:return Y/2.-A;case 95:return -L1/8.-A*9;}')
+R('{"c[+b]+=(b+3/t)/2",1,0}};','{"c[+b]+=(b+3/t)/2",1,0},{"c[+b]+=b||1.6/t",1,0},{"c[+b]+=b||1.7/t",1,0},{"c[+b]+=b||1.9/t",1,0}};')
+R('case 42:cb+=(bi+3*P)/2;break;','case 42:cb+=(bi+3*P)/2;break;case 43:cb+=bi?1:1.6f*P;break;case 44:cb+=bi?1:1.7f*P;break;case 45:cb+=bi?1:1.9f*P;break;')
+# guard: a skipped context gets a dummy cell with ratio 1
+R('array<float,2>*p[16];float t=ti;','array<float,2>*p[16];static array<float,2> dum[16];float t=ti;')
+R('if(ld[j]||!*cc){double v=jv(f);','if(*cc<0){dum[j]={1,1};p[j]=&dum[j];continue;}if(ld[j]||!*cc){double v=jv(f);if(S.gd&&y&&v>y){if(!ld[j])*cc=-1;dum[j]={1,1};p[j]=&dum[j];continue;}')
+R('{int c=0;bool ub=false;','{int c=S.gd?5:0;bool ub=false;')
+R('printf(b," kt=%d','printf(b," gd=%d kt=%d'); R(',S.kt,S.V,S.uf',',S.gd,S.kt,S.V,S.uf')
+R('S.kt=stoi(arg(c,v,"kt","0"));','S.kt=stoi(arg(c,v,"kt","0"));S.gd=stoi(arg(c,v,"gd","1"));')
+R('r<.62||','r<.74||');R('r<.75&&','r<.80&&');R('r<.81&&','r<.83&&');R('else if(r<.83&&fm){if','else if(r<.845&&fm){if');R('r<.85&&','r<.86&&')
+R('else if(r<.90&&fm){Q.h=g()%HF.size();}','else if(r<.88&&fm){int k=g()%Q.f.size();static const int al[]={89,90,91,92,58,39,7,56,85,9,81,4,93};Q.f[k]=al[g()%13];}')
+R('else if(r<.925){Q.kt^=1;}','else if(r<.925){Q.gd^=1;}')
+R('mm[]={22,23,27,31,33,34,35,36,37,38,39,42};Q.md=mm[g()%12];','mm[]={22,23,27,31,33,34,43,44,45,38};Q.md=mm[g()%10];')
+open('/home/user/w/lr/st.cpp','w').write(s)
