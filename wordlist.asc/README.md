@@ -8,6 +8,13 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v43 (2026-12-25): 77,908 (`b5/v43.js`), verified locally, not submitted
+
+- v42's form with a further search held to 36 weight sets, 51 contexts and the 2e-5 update threshold: `x` replaces the context `o+f.slice(0,3)+l`, `z+'^'+(h-a)+h` replaces `z+o+a+Math.min(h-a,3)`, output rate 3, new letter order.
+- The search has flattened: 8 B in 90 minutes within these limits. Without them it goes back to a 37th set and the 1e-5 threshold, both too slow on the Xeon. A clearly smaller entry needs a new idea or more time per step.
+- User time on the Intel Xeon against v26-pre, two rounds in both orders: **-2.7, -3.7, -3.0, -3.2%** (`t-43`, one context different, unpacked: -4.5, -2.7%).
+- Build with `CELL='p[79]'`. Correct on Node 16 (same `Math.exp` as x64), 25 and 11.15, and with 24 of 24 noise seeds. Closest probability to a rounding boundary: 972 double steps. Weight bucket 0 unused; factor sums between -42.2 and 4.8. Peak 2.06 to 2.10 GB.
+
 ## v42 (2026-12-25): 77,924 (`b5/v42.js`), passed on the server
 
 - v41's form with the search's contexts, sets, letter order and constants (`q` starts at -3.4, output rate 2.5, slot rate `.05+u/71`). The second layer's factor groups are now `Math.min(h-a,3)`, the last letter with the decision's character `yy`, and `n%8` with `h-w[0]>2`; the first two replace `h-a` and `Math.min(h,9)`.
