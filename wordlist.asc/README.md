@@ -8,6 +8,12 @@
 - `verifier.js` — copy of gh-verifier-lite: `node verifier.js wordlist.asc entry.js`.
 - `build/` holds the v9 pipeline (7-bit coder), `b2/` holds v10–v11 experiments, `b3/` holds v12 scripts and C++ tools, `b4/` holds the v13 C++ simulators (`sim4*.cpp`) and logs, and `b5/` holds the v14 exact-JS experiment harness and logs.
 
+## v38 (2026-12-25): 78,072 (`b5/v38.js`), **not submitted: fails some noise seeds**
+
+- 37 weight sets, one clamped byte array instead of two (made from the Float32Array's own buffer), slot checksum `s+u&255`, shorter code for the last two words. Correct on Node 25, 16 and 11.15, but only with 19 of 24 noise seeds (+-1 ulp in `Math.exp`); v37-r1 passes all it was given.
+- Cause, traced for seed 3: at decision 58,615 one weight's float32 store lies so close to a rounding boundary that the noise flips it; a rounded probability differs at decision 92,167 and the decoder fails 50 decisions later. The distance of the probabilities to a rounding boundary (397 double steps here) does not cover this. **Use 24 seeds from now on.**
+- `Math.exp` really differs between engines: on arm64, Node 11.15 and 25 agree in every bit of a full run, Node 16 differs by one ulp in 964 of 2,000,000 inputs.
+
 ## v37 (2026-12-25): 78,137 (`b5/v37.js`), verified locally, not submitted
 
 - v36's form with 38 weight sets and 27 history inputs, constants and order from a search that charges time as bytes (6 B a weight set, 5.5 B a context, 2 B a history input). Input function `l/(l*l-.262)...`, `|l*l-.262|` never below 0.012.
