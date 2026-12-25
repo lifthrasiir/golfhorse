@@ -12,6 +12,7 @@
 
 - Faster forms of v32 and v31: a second prefetch loop reads one weight of every set before the mixer loop, the factor groups are hashed once per decision and their cells are contiguous, and one context and one weight set are gone (52 and 34).
 - Build with `CELL='p[105]'` (the factor update loop reads `p[99]`). Weight bucket 0 must stay unused, as in v32; checked.
+- User time on the Intel Xeon against v21: **v33 +7.7, +7.2%** (in the range that failed), **v33-1g +4.9, +4.2%** (at the limit). Against v30, one pair each: v33 -4.9% (Ryzen), -2.4% (EPYC); v33-1g -8.1%, -5.4%.
 - Time against v30 on Node 11.15, full arm64 pairs: v33 -9.1, -9.1, -8.7%, v33-1g -8.0, -10.6%. Peak 2.33 and 2.29 GB.
 - Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 69 and 172 double steps.
 - Removing the cheapest contexts from v33 costs +7.7, +20, +50, +79 B of payload for 1, 2, 4, 6 of them, before the shorter code.
