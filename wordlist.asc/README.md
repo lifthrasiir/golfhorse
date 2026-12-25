@@ -12,6 +12,7 @@
 
 - Built for speed: v27's page-local slots with the slot prefetch, three factor groups, three contexts fewer than v33 (49), no `Math.log` in the mixer input (`(l=n[l/4])/(l*l-.27)/6-l*4` instead; `|l*l-.27|` is never below 0.02) and four products per step in the mixer sum, which needs an odd number of contexts.
 - User time on the Intel Xeon, one pair each against v34 (unpacked test files): this model -14.3%, so about -12% against v21 (v26-pre: -6.1%). One context removed instead of three -12.1%, the same without page-local slots -5.8%, one factor group with page-local slots and no prefetch -11.8%.
+- All 12 test files on the Xeon against v34, one pair each (g = factor groups, r = contexts fewer than v33's 52, L = page-local slots with the slot prefetch, n = page-local without it, none = v33's slots with it): g2r3L -14.9, g3r3L -14.3 (v35), g1r0L -13.2, g3r1L -12.1 (v35-r1), g1r1n -11.8, g3r3 -9.0, g2r3 -8.9, g1r1 -8.3, g1r0n -8.1, g2r1 -6.4, g3r1 -5.8, g3r0 -3.9%. Gaps under 2 points are ties.
 - `b5/v35.js` itself against v26-pre on the Xeon, both orders: **-5.9, -5.7%**.
 - Build with `CELL='p[99]'`. Verified on Node 25, 16 and 11.15 and with noise seeds 1 to 8. Closest probability to a rounding boundary: 35 double steps. Weight bucket 0 unused; factor sums between -42.9 and 1.5. Peak 2.30 GB.
 
