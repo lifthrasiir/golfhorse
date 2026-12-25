@@ -11,6 +11,7 @@
 ## v34 (2026-12-25): 78,220 (`b5/v34.js`) and 78,174 (`b5/v34-3g.js`), verified locally, not submitted
 
 - v33-1g and v33 without the weight prefetch loop; same payloads. On the Intel Xeon, against no prefetch: slot loop only -9.3%, both loops -7.3%, weight loop only +2.4%. On arm64 the weight loop had looked like an 11% gain.
+- User time on the Xeon against v21: **v34 +2.3, +3.5%**, v34-3g +4.3, +4.4%.
 - Build with `CELL='p[105]'`. Verified on Node 25; the arithmetic is that of v33, which passed on Node 16 and 11.15 and with noise seeds 1 to 8.
 
 ## v33 (2026-12-25): 78,187 (`b5/v33.js`, three factor groups) and 78,233 (`b5/v33-1g.js`, one group), verified locally, not submitted
